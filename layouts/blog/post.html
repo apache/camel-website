@@ -29,7 +29,7 @@
                 </div>
                 {{ end }}
               {{ end }}
-              <time class="post-date" datetime="{{ dateFormat "2006-01-02" .PublishDate }}">{{ dateFormat "January 2, 2006" .PublishDate }}</time>
+              <div class="post-date"><time datetime="{{ dateFormat "2006-01-02" .PublishDate }}">{{ dateFormat "January 2, 2006" .PublishDate }}</time> &middot; {{ .ReadingTime }} min read</div>
             </div>
 
             <div class="post-share">
