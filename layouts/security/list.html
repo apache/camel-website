@@ -103,7 +103,7 @@
               {{ range $groups }}{{ if eq (int .Key) $year }}{{ $pages = .Pages }}{{ end }}{{ end }}
               <details class="security-year" data-year="{{ $year }}"{{ if ge $year $newest_year }} open{{ end }}>
                 <summary>
-                  <h3 class="security-year-title">{{ $year }}</h3>
+                  <h3 class="security-year-title"><span class="security-year-label">Published in</span> {{ $year }}</h3>
                   <span class="security-year-count" data-total="{{ len $pages }}">{{ with len $pages }}{{ . }} {{ cond (eq . 1) "advisory" "advisories" }}{{ else }}No issues reported{{ end }}</span>
                 </summary>
                 {{ with $pages }}
@@ -129,6 +129,7 @@
                           data-affected="{{ $d.affected_ranges | jsonify }}">
                         <td>
                           <a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>
+                          <span class="security-published">Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></span>
                           {{ if ne $d.project "camel" }}<span class="security-project">{{ index $projects $d.project | default $d.project }}</span>{{ end }}
                         </td>
                         <td>{{ .Params.affected }}</td>

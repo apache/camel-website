@@ -350,6 +350,15 @@
   margin-bottom: calc(18 / var(--rem-base) * 1rem);
 }
 
+.security-year-label {
+  font-family: var(--body-font-family);
+  font-weight: 400;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  letter-spacing: 0;
+  color: var(--color-ink-muted);
+}
+
+.security-published,
 .security-project {
   display: block;
   margin-top: calc(2 / var(--rem-base) * 1rem);
