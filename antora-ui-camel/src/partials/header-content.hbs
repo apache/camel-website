@@ -1,7 +1,7 @@
 <header class="header" aria-label="Header">
   <nav class="navbar" aria-label="Main menu">
     <div class="navbar-inner">
-      <a class="navbar-brand" href="{{siteRootPath}}">
+      <a class="navbar-brand" href="{{#if siteRootPath}}{{siteRootPath}}{{else}}/{{/if}}">
         <img class="navbar-logo" src="{{uiRootPath}}/img/logo-d.svg" alt="">
         <span class="navbar-wordmark">Apache Camel</span>
       </a>
