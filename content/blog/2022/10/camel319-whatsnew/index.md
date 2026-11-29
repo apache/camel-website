@@ -70,7 +70,7 @@ The features are using some of the services provided on the cloud
 - For GCP, we're leveraging Google Pubsub
 - For Azure Key Vault, we're leveraging Azure Eventgrid and Azure Eventhubs
 
-We provide some [Examples](https://github.com/apache/camel-examples/tree/main/examples/vault) in our camel-examples repository.
+We provide some [Examples](https://github.com/apache/camel-examples/tree/main/vault) in our camel-examples repository.
 
 **NOTE:**
 The context reloading feature is implemented as general functionality, which means, that its possible

@@ -71,6 +71,6 @@ Another option is to implement dedicated Camel-specific data mapping functionali
 
 # Feedback is gold
 
-Deploy Karavan as a [cloud-native integration toolkit](https://github.com/apache/camel-karavan/tree/main/karavan-cloud) or install [VS Code extension](https://marketplace.visualstudio.com/items?itemName=camel-karavan.karavan) from the Marketplace.
+Deploy Karavan as a [cloud-native integration toolkit](https://github.com/apache/camel-karavan/tree/3.18.4/karavan-cloud) or install [VS Code extension](https://marketplace.visualstudio.com/items?itemName=camel-karavan.karavan) from the Marketplace.
 
 If you have any idea or find a new issue, please [create a new issue report in GitHub](https://github.com/apache/camel-karavan/issues)!

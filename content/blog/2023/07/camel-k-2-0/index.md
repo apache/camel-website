@@ -221,7 +221,7 @@ We've more planned for the next months so, stay tuned.
 
 # What's left for Camel K > 2.0
 
-The main details of the work we did can be directly found among the Github issues and pull requests in the project. You can have a look at the plan we did for the [Camel K 2.0 milestone 1](https://github.com/apache/camel-k/projects/22).
+The main details of the work we did can be directly found among the Github issues and pull requests in the project. You can have a look at the plan we did for the Camel K 2.0 milestone 1.
 
 Some of the original work planned and not completed may be delivered in the next milestone (likely Camel K version 2.1), but we think we can take a little break before starting the next plan.
 

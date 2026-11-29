@@ -81,7 +81,7 @@ After saving this file, Claude Code will automatically start the MCP server and 
 
 ### OpenAI Codex
 
-For [OpenAI Codex](https://openai.com/index/codex/), you need to configure the MCP server in the `codex-config.json` or through the CLI setup. Add the server to your MCP configuration:
+For [OpenAI Codex](https://openai.com/codex/), you need to configure the MCP server in the `codex-config.json` or through the CLI setup. Add the server to your MCP configuration:
 
 ```json
 {

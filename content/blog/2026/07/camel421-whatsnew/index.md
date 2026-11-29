@@ -195,7 +195,7 @@ camel.diagram.enabled=true
 ### Agent-to-Agent Protocol (A2A)
 
 A new `camel-a2a` component (Preview) provides support for the
-[Agent-to-Agent (A2A) protocol](https://google.github.io/A2A/). As a consumer, it exposes Camel routes
+[Agent-to-Agent (A2A) protocol](https://a2a-protocol.org/). As a consumer, it exposes Camel routes
 as A2A-compliant agents; as a producer, it calls remote A2A agents. The component also provides an
 `a2aSubTask` route step for scoped progress updates.
 

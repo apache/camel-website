@@ -21,7 +21,7 @@ If you look at the endpoint you will quickly notice that the information are not
 
 Prometheus is our tool. It is an application that will collect and aggregate the metrics coming from any source in the cluster. This tool is very well suited to work with other side applications: Grafana, which is in charge to use the collected metrics and draw a graph; AlertManager which is in charge to trigger any alert when certain thresholds are met (for instance, application failures).
 
-This technology stack will be your ally and you can install everything you need following the [Prometheus Quickstart](https://prometheus-operator.dev/docs/prologue/quick-start/).
+This technology stack will be your ally and you can install everything you need following the [Prometheus Quickstart](https://web.archive.org/web/20220521002500/https://prometheus-operator.dev/docs/prologue/quick-start/).
 
 ## Check Grafana and Prometheus datasource
 

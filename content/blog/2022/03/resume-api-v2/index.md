@@ -19,17 +19,17 @@ With this API the users can instruct Camel to start consuming data from the last
 
 The Resume API should not be confused with the [Idempotent Consumer](/components/next/eips/idempotentConsumer-eip.html). Although there is a small overlap between them (in the sense that they avoid processing twice) they operate at different levels. The Resume API works at the component level, ensuring that the component-specific lower level input skip the processed data, whereas the Idempotent Consumer reads it all and filters the duplicates. Additionally, the Resume API offers a greater deal of flexibility for evaluating the data to be resumed. 
 
-Here's an example of that API in action, taken from the [Resume API File Offset Example](https://github.com/apache/camel-examples/tree/main/examples/resume-api/resume-api-file-offset):
+Here's an example of that API in action, taken from the [Resume API File Offset Example](https://github.com/apache/camel-examples/tree/main/resume-api/resume-api-file-offset):
 
 [![asciicast](resume-api-file-offset.svg)](https://asciinema.org/a/477253)
 
 This example shows a sample Camel integration reading a large file and publishing the offsets to a Kafka instance that serves as the storage for the offsets. It displays it consuming batches of 30 lines, then stopping and then resuming from where it stopped.
 
-A similar example to the one above, shows the Resume API v2 processing large directories [Resume API File Set Example](https://github.com/apache/camel-examples/tree/main/examples/resume-api/resume-api-fileset):
+A similar example to the one above, shows the Resume API v2 processing large directories [Resume API File Set Example](https://github.com/apache/camel-examples/tree/main/resume-api/resume-api-fileset):
 
 [![asciicast](resume-api-fileset.svg)](https://asciinema.org/a/477253)
 
-The Resume API v2 also works in clustered mode with the master component. This means that integrations using clustering with this component, can have their secondary nodes pick up the processing from where the primary left off. The [Resume API File Set Clusterized Example](https://github.com/apache/camel-examples/tree/main/examples/resume-api/resume-api-fileset-clusterized) demonstrates how this:
+The Resume API v2 also works in clustered mode with the master component. This means that integrations using clustering with this component, can have their secondary nodes pick up the processing from where the primary left off. The [Resume API File Set Clusterized Example](https://github.com/apache/camel-examples/tree/main/resume-api/resume-api-fileset-clusterized) demonstrates how this:
 
 [![asciicast](resume-api-fileset-cluster.svg)](https://asciinema.org/a/479064)
 

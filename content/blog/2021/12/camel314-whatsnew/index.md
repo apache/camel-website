@@ -47,7 +47,7 @@ Now you can configure a number of route configurations, and then specify on each
 The route reload functionality in Camel is capable of watching a directory folder for file changes, and then automatically trigger a reload of the running routes in the Camel application.
 This functionality is intended for development purposes, and not for production use.
 
-You can see the reloading in action from one of the examples such as: https://github.com/apache/camel-examples/tree/master/examples/main-xml
+You can see the reloading in action from one of the examples such as: https://github.com/apache/camel-examples/tree/main/main-xml
 
 ### Kamelets
 

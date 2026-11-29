@@ -26,15 +26,15 @@ This release supports only Spring Boot 1.5.x. Support for Spring Boot
 * Added better support for `javax.jms.StreamMessage` types
 in JMS component.
 * Optimised JMS to support ActiveMQ Artemis
-http://activemq.apache.org/artemis/docs/latest/large-messages.html[large
-messages] so you can send and receive big messages such as GB's in size.
+[large
+messages](https://artemis.apache.org/components/artemis/documentation/latest/large-messages.html) so you can send and receive big messages such as GB's in size.
 There is an example demonstrating this in
 camel-example-artemis-large-messages.
 * Added support for route coverage reports which allows 3rd party
 tooling via SPI to visualise route coverage to Camel developers.
 * Added route-coverage goal to the
-https://github.com/apache/camel/blob/master/tooling/maven/camel-maven-plugin/src/main/docs/camel-maven-plugin.adoc[Camel
-Maven Plugin] so you can report route coverage from Maven command line.
+[Camel
+Maven Plugin](https://github.com/apache/camel/blob/camel-2.21.0/tooling/maven/camel-maven-plugin/src/main/docs/camel-maven-plugin.adoc) so you can report route coverage from Maven command line.
 * Added support for doing manual commits via Java code when using
 Kafka consumer.
 * Vendor extensions in the swagger generated API docs is now disabled
@@ -147,8 +147,8 @@ etc. The old beavhaior can be turned on by setting `block=false` on the
 direct component level, or on endpoints where needed.
 * When using `camel-saxon` then the SaxonXpathFactory class is created
 in the
-https://www.saxonica.com/html/documentation/xpath-api/jaxp-xpath/factory.html[recommended
-way] from Saxon. It will fallback and create the factory the old way if
+[recommended
+way](https://www.saxonica.com/html/documentation12/xpath-api/jaxp-xpath/factory.html) from Saxon. It will fallback and create the factory the old way if
 not possible.
 * The `camel-json-validator` component has switched from using Everit to
 NetworkNT JSon Schema validator library, as the former had ASF license

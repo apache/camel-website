@@ -41,7 +41,7 @@ spec:
       # ...
 ```
 
-([source](https://github.com/nicolaferraro/apachecon-home-2021/blob/main/s3-sink-binding.yaml), [S3 Kamelet Documentation]())
+([source](https://github.com/nicolaferraro/apachecon-home-2021/blob/main/s3-sink-binding.yaml), [S3 Kamelet Documentation](/camel-kamelets/next/aws-s3-sink.html))
 
 You write this file, apply it to a Kubernetes cluster where Camel K is installed: **done!**
 

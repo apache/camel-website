@@ -151,7 +151,7 @@ Only tools matching those tags are visible over MCP. Untagged tools and tools wi
 Two modules work together:
 
 - **`camel-mcp-server-api`** contains the `McpServerBridge`, the `McpServerEngine` SPI, and a conformance test kit. It has no dependency on any specific HTTP server.
-- **`camel-mcp-server`** provides a Vert.x-based engine for Camel Main and JBang, built on top of the [MCP Java SDK](https://modelcontextprotocol.io/sdk/java).
+- **`camel-mcp-server`** provides a Vert.x-based engine for Camel Main and JBang, built on top of the [MCP Java SDK](https://java.sdk.modelcontextprotocol.io/).
 
 The SPI design follows the same pattern as Camel's `PlatformHttpEngine`. Each runtime provides its own engine backed by its native MCP stack:
 
@@ -174,7 +174,7 @@ The SPI design follows the same pattern as Camel's `PlatformHttpEngine`. Each ru
 
 - **Camel Quarkus** uses the [Quarkus MCP server](https://docs.quarkiverse.io/quarkus-mcp-server/dev/) extension and its programmatic `ToolManager` API. The MCP Java SDK and Reactor never reach the classpath.
 - **Camel Spring Boot** uses the [Spring AI MCP server](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html). Camel tools coexist with Spring AI's native `@McpTool` beans on the same server.
-- **Camel Main / JBang** uses the Vert.x-based engine from `camel-mcp-server`, built on top of the [MCP Java SDK](https://modelcontextprotocol.io/sdk/java).
+- **Camel Main / JBang** uses the Vert.x-based engine from `camel-mcp-server`, built on top of the [MCP Java SDK](https://java.sdk.modelcontextprotocol.io/).
 
 ### Runtime Configuration
 

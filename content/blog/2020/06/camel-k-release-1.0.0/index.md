@@ -43,8 +43,8 @@ We've created a new repository in the Apache organization that hosts getting sta
 
 So far we've added guides that drive you through:
 
-- [01 Basic](https://github.com/apache/camel-k-examples/tree/master/01-basic): Learn the basics of Camel K and some interesting use cases
-- [02 Serverless APIs](https://github.com/apache/camel-k-examples/tree/master/02-serverless-api): How to design a serverless (i.e. auto-scaling, scaling to zero) API and run it in a few minutes
+- [01 Basic](https://github.com/apache/camel-k-examples/tree/1fae994fe597b7c7fe7044756beef643f954c806/01-basic): Learn the basics of Camel K and some interesting use cases
+- [02 Serverless APIs](https://github.com/apache/camel-k-examples/tree/1fae994fe597b7c7fe7044756beef643f954c806/02-serverless-api): How to design a serverless (i.e. auto-scaling, scaling to zero) API and run it in a few minutes
 
 The **basic quickstart is [also available online](https://learn.openshift.com/middleware/courses/middleware-camelk/camel-k-basic)**, so you can have a look at how camel k works **without installing anything on your laptop**.
 
@@ -100,7 +100,7 @@ done **automatically by the Camel K operator**.
 
 We've added much more features for having a better integration with the Knative ecosystem and we've also fixed some compatibility and performance issues that were present in previous versions. The user experience is now much smoother.
 
-If you are a Knative YAML developer (!), instead of using Camel K directly, you also have the option to use **[Knative Camel Sources](https://knative.dev/docs/eventing/samples/apache-camel-source/)** which are part of the Knative release. They are wrappers for Camel K integrations that are compatible with all the tools used by Knative developers (such as the `kn` CLI or the OpenShift serverless console).
+If you are a Knative YAML developer (!), instead of using Camel K directly, you also have the option to use **[Knative Camel Sources](https://web.archive.org/web/20200402165934/https://knative.dev/docs/eventing/samples/apache-camel-source/)** which are part of the Knative release. They are wrappers for Camel K integrations that are compatible with all the tools used by Knative developers (such as the `kn` CLI or the OpenShift serverless console).
 Sources in Knative can only push data into the various Knative endpoints, but not the other way around (i.e. they cannot be used to publish data from Knative to the outside).
 In Camel K you don't have this limitation: the Route is the fundamental building block of a Camel integration and you can do whatever you want with it.
 
@@ -260,7 +260,7 @@ This way you're always notified of problems in the code and you can better under
 
 ## How to try Camel K 1.0
 
-The first step is to go to the [Camel K release page](https://github.com/apache/camel-k/releases) on Github (or the official [Apache release repository](https://dist.apache.org/repos/dist/release/camel/camel-k/1.0.0/)), **download the kamel CLI** for your OS and put it in your system path.
+The first step is to go to the [Camel K release page](https://github.com/apache/camel-k/releases) on Github (or the official [Apache release repository](https://archive.apache.org/dist/camel/camel-k/1.0.0/)), **download the kamel CLI** for your OS and put it in your system path.
 
 Installation is done usually using the `kamel install` command, but, depending on the kind of Kubernetes cluster you're using,
 you may need to execute additional configuration steps.

@@ -30,7 +30,7 @@ Plain Camel Yaml files are available for Camel K and Camel standalone, for insta
 
 ## Yaml schema
 
-The Camel Yaml schema is available in Camel GitHub repository at the following URL https://raw.githubusercontent.com/apache/camel/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/camel-yaml-dsl.json
+The Camel Yaml schema is available in Camel GitHub repository at the following URL https://raw.githubusercontent.com/apache/camel/camel-3.14.0/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/camel-yaml-dsl.json
 
 This Yaml schema is the basis for all following solutions.
 
@@ -47,7 +47,7 @@ It is registered in [Json Schema Store](https://github.com/SchemaStore/schemasto
 
 In the screenshot, please notice the file name visible in the editor title, the Codelens mentioning the Camel YAML DSL as resolved schema and the completion which is based on the schema.
 
-The advantages are that the content of the file is left untouched. It is also working in all editors/IDEs relying on the [Json schema store](https://www.schemastore.org/json/). For instance [IntelliJ](https://www.jetbrains.com/help/idea/json.html#ws_json_using_schemas) or editors/IDEs based on the Yaml Language server (Eclipse Desktop, Eclipse Che, Atom and [more](https://github.com/redhat-developer/yaml-language-server#clients)).
+The advantages are that the content of the file is left untouched. It is also working in all editors/IDEs relying on the [Json schema store](https://www.schemastore.org/). For instance [IntelliJ](https://www.jetbrains.com/help/idea/json.html#ws_json_using_schemas) or editors/IDEs based on the Yaml Language server (Eclipse Desktop, Eclipse Che, Atom and [more](https://github.com/redhat-developer/yaml-language-server#clients)).
 
 The drawbacks are that it doesn't allow to have a versioning. It means that you will always have to follow the latest released version.
 
@@ -55,7 +55,7 @@ The drawbacks are that it doesn't allow to have a versioning. It means that you 
 
 It is possible to use inline metadata to specify the schema corresponding to the file with the [VS Code Yaml](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml). The following modeline-like format must be used:
 
-`# yaml-language-server: $schema=https://raw.githubusercontent.com/apache/camel/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/camel-yaml-dsl.json`
+`# yaml-language-server: $schema=https://raw.githubusercontent.com/apache/camel/camel-3.14.0/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/camel-yaml-dsl.json`
 
 No need to remember this line, on an empty file, you can call 2 completions to access it: `Inlined schema` and then `Camel YAML DSL`.
 
@@ -84,7 +84,7 @@ The modeline is provided by default when creating the Integration file from Comm
 ```json
 {
 	"yaml.schemas": {
-		"https://raw.githubusercontent.com/apache/camel/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/camel-yaml-dsl.json" : "/pattern-defined-in-settings*.yaml"
+		"https://raw.githubusercontent.com/apache/camel/camel-3.14.0/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/camel-yaml-dsl.json" : "/pattern-defined-in-settings*.yaml"
 	}
 }
 

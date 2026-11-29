@@ -13,7 +13,7 @@ The new release of [VS Code Debug Adapter for Apache Camel](https://marketplace.
 
 # Command to start with Jbang and Camel debug
 
-The command `Start camel Application with JBang and debug` allows a straightforward "start and debug" with a single action for simple cases. It assumes that [Jbang is available on command-line](https://www.jbang.dev/documentation/guide/latest/installation.html).
+The command `Start camel Application with JBang and debug` allows a straightforward "start and debug" with a single action for simple cases. It assumes that [Jbang is available on command-line](https://www.jbang.dev/documentation/jbang/latest/installation.html).
 
 ![Single command to start with Jbang and connect Camel debugger](./singleClickCamelDebugWithJBangWithoutVSCodeConfiguration.gif)
 
