@@ -3948,9 +3948,6 @@ __metadata:
     undertaker: "npm:^2.0.0"
     vinyl-buffer: "npm:~1.0"
     vinyl-fs: "npm:^4.0.2"
-  dependenciesMeta:
-    highlight.js@9.18.1:
-      unplugged: true
   languageName: unknown
   linkType: soft
 

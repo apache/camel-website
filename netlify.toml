@@ -1,6 +1,7 @@
-[build]
-  command = "yarn build-all"
-  environment = { CAMEL_ENV = "netlify", YARN_VERSION = "1.22.5" }
+# Netlify does not build this site. Pull request previews are built on GitHub
+# Actions (.github/workflows/pr.yaml) and the result is uploaded with
+# `netlify deploy --no-build --dir public` (.github/workflows/preview.yaml), so
+# no build command, Node.js or Yarn version is set here.
 
-[build.processing]
-  skip_processing = false
+[build]
+  publish = "public"

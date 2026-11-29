@@ -78,11 +78,6 @@
     "@docsearch/css": "^5.0.0",
     "@docsearch/js": "^5.0.0"
   },
-  "dependenciesMeta": {
-    "highlight.js@9.18.1": {
-      "unplugged": true
-    }
-  },
   "resolutions": {
     "http-cache-semantics": "4.1.1",
     "nth-check": "2.1.1",
