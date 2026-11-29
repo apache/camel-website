@@ -63,7 +63,7 @@
     "hugo-extended": "^0.121.2",
     "js-yaml": "^4.3.1",
     "jsdom": "^27.1.0",
-    "netlify-cli": "^26.1.0",
+    "netlify-cli": "^27.20.1",
     "node-html-parser": "^7.0.1",
     "npm-run-all": "~4",
     "opal-runtime": "1.0.11",
@@ -85,11 +85,11 @@
     "qs": "^6.15.2",
     "tmp": "^0.2.7",
     "axios": "^1.9.0",
-    "tar": "^6.2.1",
-    "fast-xml-parser": "^4.5.5",
+    "tar": "^7.5.21",
+    "fast-xml-parser": "^5.12.0",
     "flatted": "^3.4.2",
     "esbuild": "^0.28.1",
-    "minimatch": "^9.0.7",
+    "minimatch": "^11.0.1",
     "braces": "^3.0.3",
     "cross-spawn": "^7.0.6",
     "ws": "^8.17.1",
@@ -108,6 +108,9 @@
     "semver-regex": "^4.0.5",
     "is-svg": "^4.4.0",
     "bn.js": "^5.2.3",
-    "jsonpath": "1.2.1"
+    "jsonpath": "1.3.0",
+    "underscore": "^1.13.8",
+    "imagemin/file-type": "^21.3.1",
+    "tempfile/uuid": "^11.1.1"
   }
 }
