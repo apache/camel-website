@@ -114,18 +114,29 @@ project directory on your filesystem.
 
 ## Build the website and Antora theme
 
-Some of the content for the website is derived from the data received from GitHub API and rate limits can cause
-build failures. For that reason it is necessary to set either the following environment variables:
+Some of the content for the website is derived from the data received from GitHub API: the blog author names and
+the resolved issues of the Camel K, Camel Quarkus, Camel Kafka Connector and Camel Karaf release notes. Without
+credentials GitHub allows 60 requests per hour, and a full build needs several hundred, so a build without them fails
+with errors like:
+
+    ERROR Unable to fetch https://api.github.com/users/...: ... Forbidden. Set GITHUB_TOKEN to a GitHub token for a higher API rate limit, see README.md.
+
+Set the following environment variable (a token without any scopes is enough, as only public data is read):
+
+ - `GITHUB_TOKEN=<personal access token>`
+
+If you use the [GitHub CLI](https://cli.github.com/), you can reuse its token:
+
+    $ GITHUB_TOKEN=$(gh auth token) yarn build:hugo
+
+Or set the following pair of environment variables:
 
  - `HUGO_PARAMS_GitHubUsername=<GitHub username>`
  - `HUGO_PARAMS_GitHubToken=<GitHub token>`
 
-Or the following environment variable:
-
- - `GITHUB_TOKEN=<personal access token>`
-
 These values are used by Hugo when building or running in development mode (`yarn preview:hugo`) or building the
-website (`yarn build:hugo` or `yarn build-all`) to access GitHub API with a higher rate limit.
+website (`yarn build:hugo` or `yarn build-all`) to access GitHub API with a higher rate limit. The responses are cached
+for 12 hours in the Hugo cache directory (`.hugo_data`, or `HUGO_CACHE_DIR`, for `yarn build:hugo`), so rebuilds do not query GitHub again.
 
 **NOTE**: When you clone the `camel-website` repository the binaries present in the Yarn PnP cache or in the
 `.yarn/unplugged` directories are built for x86-64 Linux, so if you're running on a different architecture or OS

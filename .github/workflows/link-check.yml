@@ -1,0 +1,86 @@
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+
+# Checks the external links of the website content once a week and reports the
+# broken ones in an issue. It does not run on pull requests: external sites
+# break, rate limit or block CI runners on their own schedule, which should not
+# fail unrelated changes. Links within the site are checked on every pull
+# request by `yarn check:links` on the built site.
+name: External link check
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    if: github.repository == 'apache/camel-website'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      # Pinned by commit as the ASF requires for third-party actions; this is
+      # the v2.9.0 commit on the allowlist in apache/infrastructure-actions.
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --no-progress 'content/**/*.md'
+          fail: false
+          output: lychee/report.md
+      # One open issue holds the latest report: it is created on the first
+      # failing run, updated on the next ones and closed once all links pass.
+      - name: Report in an issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          TITLE: Broken external links found by the weekly link check
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ISSUE=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ "$EXIT_CODE" = "0" ]; then
+            if [ -n "$ISSUE" ]; then
+              gh issue close "$ISSUE" --comment "All external links pass as of $RUN_URL."
+            fi
+            exit 0
+          fi
+          {
+            echo "The weekly external link check ($RUN_URL) found broken links in \`content/\`."
+            echo "Fix or remove them, or exclude false positives in \`lychee.toml\`."
+            echo
+            cat lychee/report.md
+          } > body.md
+          # An issue body is limited to 65536 characters.
+          if [ "$(wc -c < body.md)" -gt 65000 ]; then
+            head -c 64000 body.md > body.trimmed.md
+            printf '\n\n…the report is truncated, see the job summary of %s for all of it.\n' "$RUN_URL" >> body.trimmed.md
+            mv body.trimmed.md body.md
+          fi
+          if [ -n "$ISSUE" ]; then
+            gh issue edit "$ISSUE" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
