@@ -1,0 +1,1038 @@
+# Structured data for the security advisories in content/security, keyed by
+# CVE id. It drives the filters on /security/ and the "Security fixes in this
+# release" section of the release notes. The advisory pages themselves are
+# signed (CVE-*.txt.asc), so this data is kept here instead of in their front
+# matter. Run `node scripts/security-advisory-data.js` after adding an
+# advisory, then review the new entry.
+#
+#   project          release category id from data/release-categories.yaml
+#                    (camel, camel-k, camel-quarkus, ...), or karavan
+#   components       artifact ids, e.g. camel-aws2-s3; empty when the issue is
+#                    not tied to particular components
+#   affected_ranges  {from: V, before: V} covers from <= v < before,
+#                    {from: V, to: V} covers from <= v <= to; a missing from
+#                    means every earlier version
+#   fixed_versions   the releases that first contain the fix, one per line
+
+CVE-2026-103413:
+  project: karavan
+  components: []
+  affected_ranges:
+    - {from: "4.0.0", before: "4.22.1"}
+  fixed_versions: ["4.22.1"]
+CVE-2026-103412:
+  project: karavan
+  components: []
+  affected_ranges:
+    - {from: "3.18.0", before: "4.22.1"}
+  fixed_versions: ["4.22.1"]
+CVE-2026-101259:
+  project: camel
+  components: [camel-coap]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.18.5", "4.22.2", "4.23.0"]
+CVE-2026-95664:
+  project: camel
+  components: [camel-aws2-s3]
+  affected_ranges:
+    - {from: "4.8.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.18.5", "4.22.2", "4.23.0"]
+CVE-2026-95663:
+  project: camel
+  components: [camel-keycloak]
+  affected_ranges:
+    - {from: "4.16.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.18.5", "4.22.2", "4.23.0"]
+CVE-2026-95629:
+  project: camel
+  components: [camel-docling]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.18.5", "4.22.2", "4.23.0"]
+CVE-2026-95628:
+  project: camel
+  components: [camel-docling]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.18.5", "4.22.2", "4.23.0"]
+CVE-2026-94386:
+  project: camel
+  components: [camel-oauth]
+  affected_ranges:
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.22.2", "4.23.0"]
+CVE-2026-91858:
+  project: camel
+  components: [camel-fop]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-90885:
+  project: camel
+  components: [camel-saxon]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.2"}
+  fixed_versions: ["4.18.5", "4.22.2", "4.23.0"]
+CVE-2026-88901:
+  project: camel
+  components: [camel-smooks]
+  affected_ranges:
+    - {from: "4.7.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-88900:
+  project: camel
+  components: [camel-jgroups]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-88789:
+  project: camel-quarkus
+  components: [camel-quarkus-support-xalan]
+  affected_ranges:
+    - {from: "3.2.0", before: "3.33.3"}
+    - {from: "3.34.0", before: "3.40.0"}
+  fixed_versions: ["3.33.3", "3.40.0"]
+CVE-2026-85317:
+  project: camel
+  components: [camel-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85316:
+  project: camel
+  components: [camel-platform-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85315:
+  project: camel
+  components: [camel-grpc]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85314:
+  project: camel
+  components: [camel-mail]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85313:
+  project: camel
+  components: [camel-jetty]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85312:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85301:
+  project: camel
+  components: [camel-keycloak]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85300:
+  project: camel
+  components: [camel-pqc]
+  affected_ranges:
+    - {from: "4.12.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85296:
+  project: camel
+  components: [camel-as2]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85260:
+  project: camel
+  components: [camel-mllp]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85257:
+  project: camel
+  components: [camel-cxf]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85254:
+  project: camel
+  components: [camel-platform-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85251:
+  project: camel
+  components: [camel-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85250:
+  project: camel
+  components: [camel-xpath]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85249:
+  project: camel
+  components: [camel-tika]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85248:
+  project: camel
+  components: [camel-pqc]
+  affected_ranges:
+    - {from: "4.12.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85247:
+  project: camel
+  components: [camel-knative]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85246:
+  project: camel
+  components: [camel-mina]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85245:
+  project: camel
+  components: [camel-thrift]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-85243:
+  project: camel
+  components: [camel-crypto-pgp]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-84181:
+  project: camel
+  components: [camel-shiro]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-84180:
+  project: camel
+  components: [camel-knative]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-84178:
+  project: camel
+  components: [camel-oauth]
+  affected_ranges:
+    - {from: "4.11.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-84176:
+  project: camel
+  components: [camel-platform-http-vertx]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-83531:
+  project: camel
+  components: [camel-dynamic-router]
+  affected_ranges:
+    - {from: "4.4.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-80354:
+  project: camel-k
+  components: []
+  affected_ranges:
+    - {from: "2.0.0", before: "2.9.3"}
+    - {from: "2.10.0", before: "2.10.2"}
+  fixed_versions: ["2.9.3", "2.10.2", "2.11.0"]
+CVE-2026-80352:
+  project: camel-k
+  components: []
+  affected_ranges:
+    - {from: "2.0.0", before: "2.9.3"}
+    - {from: "2.10.0", before: "2.10.2"}
+  fixed_versions: ["2.9.3", "2.10.2", "2.11.0"]
+CVE-2026-80351:
+  project: camel-k
+  components: []
+  affected_ranges:
+    - {from: "2.0.0", before: "2.9.3"}
+    - {from: "2.10.0", before: "2.10.2"}
+  fixed_versions: ["2.9.3", "2.10.2", "2.11.0"]
+CVE-2026-80344:
+  project: camel
+  components: [camel-as2]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-80343:
+  project: camel
+  components: [camel-netty-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-80312:
+  project: camel
+  components: [camel-oauth]
+  affected_ranges:
+    - {from: "4.11.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-79986:
+  project: camel
+  components: [camel-azure-files]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-79985:
+  project: camel
+  components: [camel-smb]
+  affected_ranges:
+    - {from: "4.2.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-79984:
+  project: camel
+  components: [camel-mina-sftp]
+  affected_ranges:
+    - {from: "4.18.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-79983:
+  project: camel
+  components: [camel-ftp]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-78329:
+  project: camel
+  components: [camel-undertow]
+  affected_ranges:
+    - {from: "4.11.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-78165:
+  project: camel
+  components: [camel-spring-redis]
+  affected_ranges:
+    - {from: "2.11.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-78164:
+  project: camel
+  components: [camel-http, camel-netty-http, camel-undertow, camel-vertx-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-78163:
+  project: camel
+  components: [camel-docling]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-78162:
+  project: camel
+  components: [camel-hazelcast]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.18.5"}
+    - {from: "4.19.0", before: "4.22.1"}
+  fixed_versions: ["4.18.5", "4.22.1", "4.23.0"]
+CVE-2026-71569:
+  project: camel
+  components: [camel-a2a]
+  affected_ranges:
+    - {from: "4.21.0", before: "4.22.2"}
+  fixed_versions: ["4.22.2", "4.23.0"]
+CVE-2026-71300:
+  project: camel
+  components: [camel-atmosphere-websocket]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-66908:
+  project: camel
+  components: [camel-platform-http-main]
+  affected_ranges:
+    - {from: "4.8.0", before: "4.22.0"}
+  fixed_versions: ["4.22.0"]
+CVE-2026-66907:
+  project: camel
+  components: [camel-google-storage]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-66906:
+  project: camel
+  components: [camel-azure-storage-blob]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-63621:
+  project: camel
+  components: [camel-knative]
+  affected_ranges:
+    - {from: "3.15.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-60093:
+  project: camel
+  components: [camel-azure-storage-datalake]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-59230:
+  project: camel
+  components: [camel-mail]
+  affected_ranges:
+    - {from: "2.17.0", before: "4.14.9"}
+    - {from: "4.15.0", before: "4.18.4"}
+    - {from: "4.19.0", before: "4.22.0"}
+  fixed_versions: ["4.14.9", "4.18.4", "4.22.0"]
+CVE-2026-56140:
+  project: camel
+  components: [camel-aws2-sns]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-56139:
+  project: camel
+  components: [camel-undertow]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-55994:
+  project: camel
+  components: [camel-iggy]
+  affected_ranges:
+    - {from: "4.17.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.18.3", "4.21.0"]
+CVE-2026-55993:
+  project: camel
+  components: [camel-atmosphere-websocket]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-53913:
+  project: camel
+  components: [camel-keycloak]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.18.3", "4.21.0"]
+CVE-2026-49365:
+  project: camel
+  components: [camel-netty-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-49099:
+  project: camel
+  components: [camel-salesforce]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-49098:
+  project: camel
+  components: [camel-kafka]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-49097:
+  project: camel
+  components: [camel-irc]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-49086:
+  project: camel
+  components: [camel-dapr]
+  affected_ranges:
+    - {from: "4.12.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-49042:
+  project: camel
+  components: [camel-langchain4j-tools]
+  affected_ranges:
+    - {from: "4.8.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.18.3", "4.21.0"]
+CVE-2026-48206:
+  project: camel
+  components: [camel-jira]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-48205:
+  project: camel
+  components: [camel-dns]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-48204:
+  project: camel
+  components: [camel-mongodb-gridfs]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-48203:
+  project: camel
+  components: [camel-solr]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-47323:
+  project: camel
+  components: [camel-cxf, camel-knative]
+  affected_ranges:
+    - {from: "3.18.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.2"}
+  fixed_versions: ["4.14.6", "4.18.2", "4.19.0"]
+CVE-2026-46726:
+  project: camel
+  components: [camel-vertx-websocket]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46592:
+  project: camel
+  components: [camel-cxf]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46591:
+  project: camel
+  components: [camel-neo4j]
+  affected_ranges:
+    - {from: "4.10.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46590:
+  project: camel
+  components: [camel-pqc]
+  affected_ranges:
+    - {from: "4.18.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.18.3", "4.21.0"]
+CVE-2026-46588:
+  project: camel
+  components: [camel-couchdb]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46587:
+  project: camel
+  components: [camel-couchbase]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46585:
+  project: camel
+  components: [camel-lucene]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46584:
+  project: camel
+  components: [camel-mail]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46457:
+  project: camel
+  components: [camel-nats]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46456:
+  project: camel
+  components: [camel-aws2-sqs]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46455:
+  project: camel
+  components: [camel-keycloak]
+  affected_ranges:
+    - {from: "4.18.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.18.3", "4.21.0"]
+CVE-2026-46454:
+  project: camel
+  components: [camel-cometd]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-46453:
+  project: camel
+  components: [camel-elasticsearch-rest-client]
+  affected_ranges:
+    - {from: "4.3.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-45760:
+  project: camel-k
+  components: []
+  affected_ranges:
+    - {from: "2.0.0", before: "2.8.1"}
+    - {from: "2.9.0", before: "2.9.2"}
+    - {from: "2.10.0", before: "2.10.1"}
+  fixed_versions: ["2.8.1", "2.9.2", "2.10.1"]
+CVE-2026-43867:
+  project: camel
+  components: [camel-pqc]
+  affected_ranges:
+    - {from: "4.18.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.18.3", "4.21.0"]
+CVE-2026-43866:
+  project: camel
+  components: [camel-activemq, camel-amqp, camel-jms, camel-sjms, camel-sjms2]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-43865:
+  project: camel
+  components: [camel-hazelcast]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.21.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-42527:
+  project: camel
+  components: [camel-amqp, camel-cassandraql, camel-consul, camel-infinispan, camel-jms, camel-leveldb, camel-mina, camel-netty, camel-netty-http, camel-sjms, camel-sql, camel-vertx-http]
+  affected_ranges:
+    - {from: "4.14.0", to: "4.14.7"}
+    - {from: "4.18.0", to: "4.18.2"}
+    - {from: "4.20.0", to: "4.20.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.21.0"]
+CVE-2026-40860:
+  project: camel
+  components: [camel-amqp, camel-jms, camel-sjms, camel-sjms2]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.14.7"}
+    - {from: "4.15.0", before: "4.18.2"}
+    - {from: "4.19.0", before: "4.20.0"}
+  fixed_versions: ["4.14.7", "4.18.2", "4.20.0"]
+CVE-2026-40859:
+  project: camel
+  components: [camel-vertx-http, camel-netty-http]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.8"}
+    - {from: "4.15.0", before: "4.18.3"}
+    - {from: "4.19.0", before: "4.20.0"}
+  fixed_versions: ["4.14.8", "4.18.3", "4.20.0"]
+CVE-2026-40858:
+  project: camel
+  components: [camel-infinispan]
+  affected_ranges:
+    - {from: "4.0.0", before: "4.14.7"}
+    - {from: "4.15.0", before: "4.18.2"}
+    - {from: "4.19.0", before: "4.20.0"}
+  fixed_versions: ["4.14.7", "4.18.2", "4.20.0"]
+CVE-2026-40473:
+  project: camel
+  components: [camel-mina]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.2"}
+    - {from: "4.19.0", before: "4.20.0"}
+  fixed_versions: ["4.14.6", "4.18.2", "4.20.0"]
+CVE-2026-40453:
+  project: camel
+  components: [camel-coap, camel-google-pubsub, camel-jms, camel-sjms]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.2"}
+    - {from: "4.19.0", before: "4.20.0"}
+  fixed_versions: ["4.14.6", "4.18.2", "4.20.0"]
+CVE-2026-40048:
+  project: camel
+  components: [camel-pqc]
+  affected_ranges:
+    - {from: "4.19.0", before: "4.20.0"}
+    - {from: "4.18.0", before: "4.18.2"}
+  fixed_versions: ["4.18.2", "4.20.0"]
+CVE-2026-40047:
+  project: camel
+  components: [camel-docling]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.3"}
+  fixed_versions: ["4.18.3", "4.19.0"]
+CVE-2026-40022:
+  project: camel
+  components: [camel-platform-http-main]
+  affected_ranges:
+    - {from: "4.14.1", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.2"}
+  fixed_versions: ["4.14.6", "4.18.2", "4.20.0"]
+CVE-2026-33454:
+  project: camel
+  components: [camel-mail]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.1"}
+  fixed_versions: ["4.14.6", "4.18.1", "4.19.0"]
+CVE-2026-33453:
+  project: camel
+  components: [camel-coap]
+  affected_ranges:
+    - {from: "4.14.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.1"}
+  fixed_versions: ["4.14.6", "4.18.1", "4.19.0"]
+CVE-2026-27172:
+  project: camel
+  components: [camel-consul]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.1"}
+  fixed_versions: ["4.14.6", "4.18.1", "4.19.0"]
+CVE-2026-25747:
+  project: camel
+  components: [camel-leveldb]
+  affected_ranges:
+    - {from: "3.0.0", before: "4.10.9"}
+    - {from: "4.11.0", before: "4.14.5"}
+    - {from: "4.15.0", before: "4.18.0"}
+  fixed_versions: ["4.10.9", "4.14.5", "4.18.0"]
+CVE-2026-23552:
+  project: camel
+  components: [camel-keycloak]
+  affected_ranges:
+    - {from: "4.15.0", before: "4.18.0"}
+  fixed_versions: ["4.18.0"]
+CVE-2025-66169:
+  project: camel
+  components: [camel-neo4j]
+  affected_ranges:
+    - {from: "4.10.0", before: "4.10.8"}
+    - {from: "4.14.0", before: "4.14.3"}
+    - {from: "4.15.0", to: "4.15.0"}
+    - {from: "4.16.0", to: "4.16.0"}
+  fixed_versions: ["4.10.8", "4.14.3", "4.17.0"]
+CVE-2025-30177:
+  project: camel
+  components: [camel-undertow]
+  affected_ranges:
+    - {from: "4.10.0", before: "4.10.3"}
+    - {from: "4.8.0", before: "4.8.6"}
+  fixed_versions: ["4.8.6", "4.10.3"]
+CVE-2025-29891:
+  project: camel
+  components: [camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
+  affected_ranges:
+    - {from: "4.10.0", before: "4.10.2"}
+    - {from: "4.8.0", before: "4.8.5"}
+    - {from: "3.10.0", before: "3.22.4"}
+  fixed_versions: ["3.22.4", "4.8.5", "4.10.2"]
+CVE-2025-27636:
+  project: camel
+  components: [camel-bean, camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
+  affected_ranges:
+    - {from: "4.10.0", before: "4.10.2"}
+    - {from: "4.8.0", before: "4.8.5"}
+    - {from: "3.10.0", before: "3.22.4"}
+  fixed_versions: ["3.22.4", "4.8.5", "4.10.2"]
+CVE-2024-23114:
+  project: camel
+  components: [camel-cassandraql]
+  affected_ranges:
+    - {from: "3.0.0", before: "3.21.4"}
+    - {from: "3.22.0", before: "3.22.1"}
+    - {from: "4.0.0", before: "4.0.4"}
+    - {from: "4.1.0", before: "4.4.0"}
+  fixed_versions: ["3.21.4", "3.22.1", "4.0.4", "4.4.0"]
+CVE-2024-22371:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "3.0.0", before: "3.21.4"}
+    - {from: "3.22.0", before: "3.22.1"}
+    - {from: "4.0.0", before: "4.0.4"}
+    - {from: "4.1.0", before: "4.4.0"}
+  fixed_versions: ["3.21.4", "3.22.1", "4.0.4", "4.4.0"]
+CVE-2024-22369:
+  project: camel
+  components: [camel-sql]
+  affected_ranges:
+    - {from: "3.0.0", before: "3.21.4"}
+    - {from: "3.22.0", before: "3.22.1"}
+    - {from: "4.0.0", before: "4.0.4"}
+    - {from: "4.1.0", before: "4.4.0"}
+  fixed_versions: ["3.21.4", "3.22.1", "4.0.4", "4.4.0"]
+CVE-2023-34442:
+  project: camel
+  components: [camel-jira]
+  affected_ranges:
+    - {from: "3.0.0", to: "3.14.8"}
+    - {from: "3.18.0", to: "3.18.7"}
+    - {from: "3.20.0", to: "3.20.5"}
+    - {from: "4.0.0-M1", to: "4.0.0-M3"}
+  fixed_versions: ["3.14.9", "3.18.8", "3.20.6", "3.21.0", "4.0.0-RC1"]
+CVE-2022-45046:
+  project: camel
+  components: [camel-ldap]
+  affected_ranges:
+    - {from: "3.0.0", to: "3.14.5"}
+    - {from: "3.15.0", to: "3.18.3"}
+    - {from: "3.19.0", to: "3.19.0"}
+  fixed_versions: ["3.14.6", "3.18.4"]
+CVE-2020-11994:
+  project: camel
+  components: []
+  affected_ranges:
+    - {from: "2.22.0", before: "2.23.0"}
+    - {from: "2.23.0", before: "2.24.0"}
+    - {from: "2.24.0", before: "2.25.0"}
+    - {from: "2.25.0", to: "2.25.0"}
+    - {from: "2.25.1", to: "2.25.1"}
+    - {from: "3.0.0", to: "3.3.0"}
+  fixed_versions: ["2.25.2", "3.4.0"]
+CVE-2020-11973:
+  project: camel
+  components: [camel-netty]
+  affected_ranges:
+    - {from: "2.22.0", before: "2.23.0"}
+    - {from: "2.23.0", before: "2.24.0"}
+    - {from: "2.24.0", before: "2.25.0"}
+    - {from: "2.25.0", to: "2.25.0"}
+    - {from: "3.0.0", to: "3.1.0"}
+  fixed_versions: ["2.25.1", "3.2.0"]
+CVE-2020-11972:
+  project: camel
+  components: [camel-rabbitmq]
+  affected_ranges:
+    - {from: "2.22.0", before: "2.23.0"}
+    - {from: "2.23.0", before: "2.24.0"}
+    - {from: "2.24.0", before: "2.25.0"}
+    - {from: "2.25.0", to: "2.25.0"}
+    - {from: "3.0.0", to: "3.1.0"}
+  fixed_versions: ["2.25.1", "3.2.0"]
+CVE-2020-11971:
+  project: camel
+  components: [camel-management]
+  affected_ranges:
+    - {from: "2.22.0", before: "2.23.0"}
+    - {from: "2.23.0", before: "2.24.0"}
+    - {from: "2.24.0", before: "2.25.0"}
+    - {from: "2.25.0", before: "2.26.0"}
+    - {from: "3.0.0", to: "3.1.0"}
+  fixed_versions: ["3.2.0"]
+CVE-2019-0194:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.21.0", to: "2.21.3"}
+    - {from: "2.22.0", to: "2.22.2"}
+    - {from: "2.23.0", to: "2.23.0"}
+  fixed_versions: ["2.21.5", "2.22.3", "2.23.1"]
+CVE-2019-0188:
+  project: camel
+  components: [camel-xmljson]
+  affected_ranges:
+    - {before: "2.24.0"}
+  fixed_versions: ["2.24.0"]
+CVE-2018-8041:
+  project: camel
+  components: [camel-mail]
+  affected_ranges:
+    - {from: "2.20.0", to: "2.20.3"}
+    - {from: "2.21.0", to: "2.21.1"}
+    - {from: "2.22.0", to: "2.22.0"}
+  fixed_versions: ["2.20.4", "2.21.2", "2.22.1"]
+CVE-2018-8027:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.20.0", to: "2.20.3"}
+    - {from: "2.21.0", to: "2.21.0"}
+  fixed_versions: ["2.20.4", "2.21.1"]
+CVE-2017-12634:
+  project: camel
+  components: [camel-castor]
+  affected_ranges:
+    - {from: "2.19.0", to: "2.19.3"}
+    - {from: "2.20.0", to: "2.20.0"}
+  fixed_versions: ["2.19.4", "2.20.1"]
+CVE-2017-12633:
+  project: camel
+  components: [camel-hessian]
+  affected_ranges:
+    - {from: "2.19.0", to: "2.19.3"}
+    - {from: "2.20.0", to: "2.20.0"}
+  fixed_versions: ["2.19.4", "2.20.1"]
+CVE-2017-5643:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.17.0", to: "2.17.5"}
+    - {from: "2.18.0", to: "2.18.2"}
+  fixed_versions: ["2.17.6", "2.18.3"]
+CVE-2017-3159:
+  project: camel
+  components: [camel-snakeyaml]
+  affected_ranges:
+    - {from: "2.17.0", to: "2.17.4"}
+    - {from: "2.18.0", to: "2.18.1"}
+  fixed_versions: ["2.17.5", "2.18.2"]
+CVE-2016-8749:
+  project: camel
+  components: [camel-jackson, camel-jacksonxml]
+  affected_ranges:
+    - {from: "2.16.0", to: "2.16.4"}
+    - {from: "2.17.0", to: "2.17.4"}
+    - {from: "2.18.0", to: "2.18.1"}
+  fixed_versions: ["2.16.5", "2.17.5", "2.18.2"]
+CVE-2015-5348:
+  project: camel
+  components: [camel-jetty, camel-servlet]
+  affected_ranges:
+    - {from: "2.15.0", to: "2.15.4"}
+    - {from: "2.16.0", to: "2.16.0"}
+  fixed_versions: ["2.15.5", "2.16.1"]
+CVE-2015-5344:
+  project: camel
+  components: [camel-xstream]
+  affected_ranges:
+    - {from: "2.15.0", to: "2.15.4"}
+    - {from: "2.16.0", to: "2.16.0"}
+  fixed_versions: ["2.15.5", "2.16.1"]
+CVE-2015-0264:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.13.0", to: "2.13.3"}
+    - {from: "2.14.0", to: "2.14.1"}
+  fixed_versions: ["2.13.4", "2.14.2", "2.15.0"]
+CVE-2015-0263:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.13.0", to: "2.13.3"}
+    - {from: "2.14.0", to: "2.14.1"}
+  fixed_versions: ["2.13.4", "2.14.2", "2.15.0"]
+CVE-2014-0003:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.11.0", to: "2.11.3"}
+    - {from: "2.12.0", to: "2.12.2"}
+  fixed_versions: ["2.11.4", "2.12.3", "2.13.0"]
+CVE-2014-0002:
+  project: camel
+  components: [camel-core]
+  affected_ranges:
+    - {from: "2.11.0", to: "2.11.3"}
+    - {from: "2.12.0", to: "2.12.2"}
+  fixed_versions: ["2.11.4", "2.12.3", "2.13.0"]
+CVE-2013-4330:
+  project: camel
+  components: [camel-core, camel-ftp]
+  affected_ranges:
+    - {from: "2.9.0", to: "2.9.7"}
+    - {from: "2.10.0", to: "2.10.6"}
+    - {from: "2.11.0", to: "2.11.1"}
+    - {from: "2.12.0", to: "2.12.0"}
+  fixed_versions: ["2.9.8", "2.10.7", "2.11.2", "2.12.1"]

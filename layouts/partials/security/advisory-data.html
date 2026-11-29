@@ -1,0 +1,21 @@
+{{/*
+  Returns the structured data of a security advisory page: project,
+  components, affected_ranges and fixed_versions. Front matter fields win, so
+  an advisory can carry them before it is signed; otherwise they come from
+  data/security-advisories.yaml (see scripts/security-advisory-data.js).
+
+  Context: an advisory page (type security-advisory)
+*/}}
+{{- $data := dict -}}
+{{- with index site.Data "security-advisories" -}}
+  {{- with index . $.Params.cve -}}
+    {{- $data = . -}}
+  {{- end -}}
+{{- end -}}
+{{- $p := .Params -}}
+{{- return dict
+  "project" ($p.project | default $data.project | default "camel")
+  "components" ($p.components | default $data.components | default slice)
+  "affected_ranges" ($p.affected_ranges | default $data.affected_ranges | default slice)
+  "fixed_versions" ($p.fixed_versions | default $data.fixed_versions | default slice)
+-}}

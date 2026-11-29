@@ -5,6 +5,8 @@
     <h2 id="whats_new"><a class="anchor" href="#whats_new"></a>New and Noteworthy</h2>
     {{ .Content }}
 
+    {{- partial "security/fixed-in-release.html" . }}
+
     {{ with .Params.jdk }}
       <h2 id="jdk"><a class="anchor" href="#jdk"></a>Supported Java version</h2>
       This version supports Java {{ delimit . ", " " and " }}.

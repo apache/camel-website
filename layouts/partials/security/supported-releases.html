@@ -1,0 +1,24 @@
+{{/*
+  Returns the Apache Camel releases that currently receive security fixes,
+  newest first: the latest release, then the newest patch of each LTS line
+  whose end-of-life date (release note front matter `eol`) has not passed.
+  Each entry is a dict of version, line (e.g. "4.22.x"), lts and eol.
+*/}}
+{{- $releases := where (where site.Pages "Section" "releases") ".Params.category" "camel" -}}
+{{- $sorted := partial "releases/version_sort.html" $releases -}}
+{{- $result := slice -}}
+{{- $lines := slice -}}
+{{- with index $sorted 0 -}}
+  {{- $line := printf "%s.x" (replaceRE `\.\d+$` "" .Params.version) -}}
+  {{- $lts := and (eq .Params.kind "lts") .Params.eol (gt (time .Params.eol).Unix now.Unix) -}}
+  {{- $result = $result | append (dict "version" .Params.version "line" $line "lts" $lts "eol" (cond $lts .Params.eol "")) -}}
+  {{- $lines = $lines | append $line -}}
+{{- end -}}
+{{- range where $sorted ".Params.kind" "lts" -}}
+  {{- $line := printf "%s.x" (replaceRE `\.\d+$` "" .Params.version) -}}
+  {{- if and (not (in $lines $line)) .Params.eol (gt (time .Params.eol).Unix now.Unix) -}}
+    {{- $result = $result | append (dict "version" .Params.version "line" $line "lts" true "eol" .Params.eol) -}}
+    {{- $lines = $lines | append $line -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

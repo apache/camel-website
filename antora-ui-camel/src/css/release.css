@@ -359,6 +359,16 @@ a.advisory-facts-cta {
   width: 25rem;
 }
 
+.release-security-fixes li {
+  margin-top: calc(6 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+}
+
+.release-severity {
+  font-size: calc(11.5 / var(--rem-base) * 1rem);
+  padding: calc(1 / var(--rem-base) * 1rem) calc(8 / var(--rem-base) * 1rem);
+}
+
 /* responsive */
 
 @media screen and (width <= 1024px) {
