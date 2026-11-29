@@ -4,7 +4,7 @@ Title: "Apache Camel Core"
 
 Apache Camel is an Open Source integration framework that empowers you to quickly and easily integrate various systems consuming or producing data.
 
-The Apache Camel Core is the foundation for all other projects. Ideal for experienced Java developers or architects willing to innovate and build upon a lower level integration framework.
+The Apache Camel Core is the foundation for all other projects: the routing engine, the components and the Java, YAML and XML DSLs. Use it directly for full control, or through Camel Spring Boot, Camel Quarkus or the Camel CLI.
 
 {{< div "row-camel-core-main" >}}
 

@@ -42,7 +42,7 @@ camel:
       filename_format: 'apache-camel-{version}-sbom.json'
 camel-k:
   id: 'camel-k'
-  name: 'Apache Camel-K'
+  name: 'Apache Camel K'
   order: 3
   kinds:
     - name: 'latest'

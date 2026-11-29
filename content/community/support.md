@@ -4,84 +4,87 @@ title: "Support"
 
 ## Getting help
 
-If you are experiencing problems using Camel, then please report your problem to our mailing list or the Zulip chat.
-This allows the entire community to help with your problem.
-If indeed a bug has been identified in the Camel software,
-then document the problem in our [Issue Tracker](https://issues.apache.org/jira/browse/CAMEL).
-Please refrain
-from immediately opening a ticket in the issue tracker unless you are certain it's a problem in the Camel software.
+If you run into a problem with Camel, ask on the [mailing list](/community/mailing-list/) or in the
+[Zulip chat](https://camel.zulipchat.com). Questions there reach the whole community, so you
+usually get an answer faster than from any single person, and the answer helps the next person
+with the same question.
 
-If you are in doubt, we appreciate asking the [mailing list](/community/mailing-list/) or [Zulip](https://camel.zulipchat.com) chat first.
+Many questions are already answered in the [FAQ](/manual/faq/index.html), the
+[user manual](/manual/) and the [component reference](/components/next/), and searching the
+mailing list archives often turns up an earlier discussion.
 
-Please read the section below (How to get help), and follow the bullets advised there first:
+### Check that your version is supported
 
-* [Issue tracker](https://issues.apache.org/jira/browse/CAMEL)
-* [FAQ](/manual/faq/index.html)
+Bug and security fixes go into the supported release lines only. Before reporting a problem,
+check that your Camel version is on the list of [supported releases](/download/). If it is not,
+please try a supported release first: the problem may already be fixed, and a fix for an
+unsupported version will not be released.
 
-### Reporting bugs - Please read this first
+### Reporting bugs
 
-We prefer people to get in touch first using the mailing list, or Zulip chat. Or take time to read FAQs, or search in the mailing list archives to find answers.
-Unfortunately, some people create a JIRA ticket as first thing. **Please don't do that!** Only if you are sure it really is a bug etc. JIRA tickets create noise
-for the Camel team to react on issues that are not bugs but are already covered in FAQs, in the mailing lists etc., or in the existing documentation.
-Also on the mailing lists, there are more people active to help you better.
+When you are fairly sure you have found a bug in Camel, open an issue in the
+[issue tracker](https://issues.apache.org/jira/browse/CAMEL). If you are not sure whether it is a
+bug, a missing feature or a configuration question, ask on the mailing list or Zulip first: the
+community can help you tell, and a good discussion makes a better issue.
 
-Before you can create a JIRA ticket you need to [request an account](https://selfserve.apache.org/jira-account.html). When requesting the account please be specific about the reason you need it. Please give a brief synopsis of the bug you’re encountering or feature you need. If you’re not quite sure you’re hitting an actual bug or you’re not sure if the feature you need is valid, etc. please contact us on the users mailing list or Zulip chat to get some clarity. Account requests with vague reasons will be rejected.
+To create an issue you need a JIRA account, which you can
+[request here](https://selfserve.apache.org/jira-account.html). Please say briefly in the request
+which bug or feature you want to report: requests that give no reason are rejected, to keep
+spam accounts out.
 
-Also, please avoid sending direct emails to members of the Camel team (we are busy already).
-And conversations about Camel should happen in the public mailing lists, instead of via private emails.
+Please keep conversations about Camel on the public mailing lists and chat, rather than emailing
+members of the Camel team directly. Answers given in public help everyone, and more people can
+help you there.
 
 ### Reporting security issues
 
-If you have found a security issue in Camel,
-please contact the Apache Software Foundation [security team](https://www.apache.org/security/).
-Don't share the details in public (i.e., chat or users/developer mailing lists).
-We will receive details you send and resolve the issue as soon as possible.
-We might also contact you requesting further details as needed.
+If you have found a security issue in Camel, please report it privately to the Apache Software
+Foundation [security team](https://www.apache.org/security/), and do not share the details in
+public (chat, issues, or the user and developer mailing lists). The
+[Security Model](/manual/security-model.html) explains what Camel considers a vulnerability. We
+will look at your report as soon as possible, and may contact you for more details. Published
+advisories are listed on the [security page](/security/).
 
-### Alternative discussion forums
+### Other places to ask
 
-There are a number of sites outside Apache that offer discussion forums on Camel.
-For example,[Stack Overflow](http://stackoverflow.com/) is a popular Q & A site with a dedicated [Apache Camel forum](http://stackoverflow.com/questions/tagged/apache-camel).
-You are also likely to find helpful discussions on technical blogs, on [Google](https://www.google.com/search?q=apache+camel),
-or even on [Twitter](https://twitter.com/#!/search/apache%20camel).
+Outside Apache, [Stack Overflow](https://stackoverflow.com/questions/tagged/apache-camel) has many
+answered Apache Camel questions, and blogs and articles cover a lot of common use cases.
 
 ### Using deprecated components
 
-Deprecated components are *not* supported and issues such as bugs may not be fixed. We encourage users to migrate away from using any deprecated component.
-A list of deprecated components is listed on the GitHub page at: https://github.com/apache/camel/tree/master/components#components
+Deprecated components are *not* supported, and bugs in them may not be fixed. Please plan to move
+away from any deprecated component you use. Each component's page in the
+[component reference](/components/next/) says whether it is deprecated.
 
-### How to get help
+## What to include in a report
 
-Before you report a problem, you may wish to read the [FAQ](/manual/faq/index.html).
-When you report an issue, please be sure to include as much information as possible. The more we know, the easier it is to reach an effective solution quickly.
+The more we know, the faster we can find the cause. The **most important information** is the
+**version of Apache Camel** you are using. Please also include:
 
-The **most important information** you can provide us is the **version of Apache Camel** that you are using.  
+* the versions of the other software involved, such as Spring Boot or Quarkus
+* the platform and JDK version
+* the runtime or container you use, if any, and its version
+* the full stack trace: an exception is often wrapped in others, and the cause near the bottom
+  usually explains the error better than the first lines
+* log output; enabling DEBUG logging for the `org.apache.camel` package can help
+* your routes and configuration
+* whether it worked before, and what changed
+* whether it still happens on the latest release, or on the latest SNAPSHOT build
+* whether the issue has already been reported or discussed: search the mailing list archives, the
+  "known issues" in the release notes and the issue tracker
 
-But not only that. Remember to also include information such as:
+## How to get help faster
 
-*  what are the version numbers of involved software components? (this is crucial)
-*  what platform and JDK?
-*  any particular container being used? and if so, what version?
-*  stack traces generally really help! (Remember to post which version of Camel you use, this is important to know when posting stacktraces.) If in doubt, include the whole thing; often exceptions get wrapped in other exceptions and the exception right near the bottom explains the actual error, not the first few lines at the top. It's very easy for us to skim-read past unnecessary parts of a stack trace.
-*  log output can be useful too; sometimes enabling DEBUG logging for the `org.apache.camel` package can help
-*  your code & configuration files are often useful
-*  did it work before? what have you changed to break it?
-*  try upgrading to the latest release and see if it's fixed there
-*  try the latest SNAPSHOT to see if it's fixed in the pre-release
-*  search the user forum to see if it has been discussed before
-*  see the "known issues" section in the release notes
-*  and check the issue tracker to see if the issue has already been reported
-*  do *not* send private emails to Camel Team members to ask them to help you faster. Apache Camel support is volunteer-based and must happen in the open on the public Mailing Lists. If you want to get help faster or in private, then see further below.
+* Provide a JUnit test case, or a small project, that reproduces the problem.
+* [Submit a fix](/community/contributing/) for the bug. Contributions are very welcome.
+* For memory or performance problems, attach the profiler output to the issue (zipped if it is
+  large). For example, run `jcmd`, `jfr` (JDK Flight Recorder), `perf`, async-profiler, JProfiler
+  or YourKit on your application. For a memory leak, telling us which classes take up the memory
+  usually points straight at the cause.
 
-### How to get help faster
+## Commercial support
 
-We can help you much quicker if you try the following
-
-*  provide us with a JUnit test case that demonstrates your issue. For instance, if you think you've found a bug, can you create a test case to demonstrate the bug?
-*  [submit a patch](/community/contributing/) fixing the bug. We may also buy you beer when we meet you if you submit bug fixes :)
-*  for memory leak or performance related issues, attach the profiler or report output as a file (or zipped file if it's huge) to the JIRA we can normally fix things much faster. For example, you could run `jmap`/`jhat`, `perf`, the async profiler, JProfiler or YourKit on your code and send us the output. To find memory leaks, it's quicker to resolve if you can tell us what classes are taking up all the RAM; we can normally figure out what's wrong with that.
-
-## Commercial Support
-
-This is an open source project, so the amount of time we have available to help resolve your issue is often limited as all help is provided on a volunteer basis.
-If you want to get priority help, need to get up to speed quickly, require some training or mentoring, or need full 24 x 7 production support, you could contact one of the following companies with [Commercial Camel Offerings](/manual/commercial-camel-offerings.html).
+Camel is an open source project, and help in the community is given by volunteers, so the time
+anyone can spend on a single problem is limited. If you need priority help, training, mentoring or
+24x7 production support, see the companies that offer
+[commercial Camel support](/manual/commercial-camel-offerings.html).

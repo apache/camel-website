@@ -1,4 +1,6 @@
 # Documentation index (/docs/) - drives layouts/docs/list.html
+# Project descriptions expand the one-liners in data/projects.yaml: keep the two
+# saying the same thing when either changes.
 # Icons resolve through the Antora UI rev-manifest: antora-ui-camel/src/img/<icon>.svg
 
 lead: >-
@@ -46,10 +48,10 @@ projects:
   - name: Camel K
     icon: kubernetes
     desc: >-
-      Apache Camel K is a lightweight integration framework built on Apache
-      Camel that runs natively on Kubernetes and is specifically designed
-      for serverless and microservice architectures. It allows you to run
-      integration code written in Camel DSL on your cloud.
+      Camel K is a lightweight integration framework built on Apache Camel
+      that runs natively on Kubernetes, designed for serverless and
+      microservice workloads. It runs integrations written in any Camel DSL
+      directly on your cluster.
     docs: /camel-k/latest/
     source: https://github.com/apache/camel-k/
     examples: https://github.com/apache/camel-k-examples
@@ -64,10 +66,9 @@ projects:
   - name: Camel Quarkus
     icon: quarkus
     desc: >-
-      This project hosts the efforts to port and package most of the Camel
-      components as Quarkus extensions, a Java platform offering fast boot
-      times and low memory footprint that targets both stock JVMs and
-      GraalVM.
+      Camel as cloud-native Quarkus extensions: the Camel components packaged
+      for Quarkus, with fast startup and a low memory footprint on the JVM
+      and as GraalVM native executables.
     docs: /camel-quarkus/latest/
     source: https://github.com/apache/camel-quarkus/
     examples: https://github.com/apache/camel-quarkus-examples/
@@ -82,7 +83,9 @@ projects:
     examples: https://github.com/apache/camel-spring-boot-examples
   - name: Camel Karaf
     icon: apache-karaf
-    desc: Apache Karaf makes running Apache Camel in the Karaf OSGi container.
+    desc: >-
+      Runs Camel inside the Apache Karaf OSGi container for modular
+      deployments, with Karaf features for the Camel components.
     docs: /camel-karaf/latest/
     source: https://github.com/apache/camel-karaf
   - name: Camel Kit

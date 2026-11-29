@@ -78,8 +78,10 @@
   <section class="home-stats" aria-label="Project activity">
     <div class="home-stats-inner">
       {{/* `if` rather than `with` so . stays bound to the stats map. */}}
+      {{- $label := .label }}
+      {{- with .users }}{{ $label = replace $label "{users}" .num }}{{ end }}
       <p class="home-stats-label">
-        {{- if .url }}<a href="{{ .url | relURL }}">{{ .label }}</a>{{ else }}{{ .label }}{{ end -}}
+        {{- if .url }}<a href="{{ .url | relURL }}">{{ $label }}</a>{{ else }}{{ $label }}{{ end -}}
       </p>
       <ul class="home-stats-list">
         {{- range .items }}
@@ -217,8 +219,22 @@
       <p class="home-eyebrow">{{ .eyebrow }}</p>
       <h2 id="home-news-title">{{ .heading }}</h2>
     </div>
+    {{/* The newest six posts, but at most one release announcement: release
+         posts outnumber everything else, and without the cap they push the
+         articles off the home page. Every release stays on /blog/ and under
+         the Releases category. */}}
+    {{- $news := slice }}
+    {{- $release := false }}
+    {{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+      {{- if ge (len $news) 6 }}{{ break }}{{ end }}
+      {{- $isRelease := in (default slice .Params.categories) "Releases" }}
+      {{- if not (and $isRelease $release) }}
+        {{- $news = $news | append . }}
+        {{- if $isRelease }}{{ $release = true }}{{ end }}
+      {{- end }}
+    {{- end }}
     <ul class="home-grid home-grid--three">
-      {{- range first 6 (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+      {{- range $news }}
       <li class="home-card home-news">
         <time class="home-news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
         <h3 class="home-news-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
