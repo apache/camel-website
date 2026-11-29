@@ -41,7 +41,7 @@ columns:
       - { name: Acknowledgments, url: /acknowledgments/ }
       - { name: Apache Events, url: 'https://www.apache.org/events/current-event.html', external: true }
       - { name: License, url: 'https://www.apache.org/licenses/', external: true }
-      - { name: Security, url: 'https://www.apache.org/security/', external: true }
+      - { name: Security, url: /security/ }
       - { name: Sponsorship, url: 'https://www.apache.org/foundation/sponsorship.html', external: true }
       - { name: Thanks, url: 'https://www.apache.org/foundation/thanks.html', external: true }
       - { name: Why Camel, url: /trust/ }
