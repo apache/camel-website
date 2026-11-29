@@ -46,7 +46,6 @@ When you run an integration we use a default **Service Account**. Changing it to
 If you're developing some tool on top of Camel K with Java language you know it was a bit difficult to get the very last changes in CRDs reflected in a Java API. You either had your own conversion or you leveraged [Fabric8 Camel K client](https://mvnrepository.com/artifact/io.fabric8/camel-k-client). From now on we are going to support a Java dependency which is based on **Fabric8** technology that will automatically turn any change released in Camel K CRD in a new dependency named **camel-k-crds**. We will use the same version used for Camel K release and we will support a snapshot (published nightly) and a release version that will be hosted in Apache repository:
 
 * https://repository.apache.org/content/repositories/releases/org/apache/camel/k/camel-k-crds/ (release)
-* https://repository.apache.org/content/repositories/snapshots/org/apache/camel/k/camel-k-crds/ (snapshot)
 
 We're now looking forward to see a ton of new tools based on Camel K!
 

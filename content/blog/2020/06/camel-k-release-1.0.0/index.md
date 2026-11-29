@@ -266,7 +266,7 @@ Installation is done usually using the `kamel install` command, but, depending o
 you may need to execute additional configuration steps.
 The Camel K documentation contains a section about **[installing it on various types of Kubernetes clusters](/camel-k/next/installation/installation.html)**.
 
-If you have trouble or you need to install it on a particular cluster that is not listed, just reach out in the [Gitter chat](https://gitter.im/apache/camel-k) and
+If you have trouble or you need to install it on a particular cluster that is not listed, just reach out in the Gitter chat and
 we'll do our best to help you.
 
 ## Future
@@ -277,5 +277,4 @@ We need your help to improve Camel K and **we love contributions!**
 
 Join us on:
 
-- Gitter: https://gitter.im/apache/camel-k
 - GitHub: https://github.com/apache/camel-k

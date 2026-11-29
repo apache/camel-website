@@ -14,7 +14,7 @@ The first preview release of [Apache Camel Karavan Designer VS Code extension](h
 The motivation behind the creation of the Karavan Designer  was to make the Apache Camel framework accessible for Non-Java Developers and Citizen-Integrators. 
 Karavan simplifies integration with Camel-K: just create an integration pipeline using visual builder and deploy generated resources to Kubernetes or Openshift.
 
-Integration demo on [Youtube](https://youtu.be/pJLNjphNlTo): from design with Karavan to running on Openshift in 5 minutes.
+Integration demo on Youtube: from design with Karavan to running on Openshift in 5 minutes.
 
 Karavan Designer and project is still in experimental phase. However, it already provides rich set of features:
 

@@ -72,5 +72,5 @@ Each Camel 3 release will contain fewer new features and improvements than befor
 because our focus and work shifted to Camel 4.
 
 The Camel 4 work has already started, and there are some intermediate branches
-with the Jakarta migration such as: https://github.com/apache/camel/tree/jakarta/rewritten
+with the Jakarta migration.
 

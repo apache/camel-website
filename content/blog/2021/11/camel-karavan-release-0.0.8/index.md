@@ -39,4 +39,4 @@ Karavan Serverless gets and applies Integration Custom Resources directly from/t
     ```
 
 5. Open Karavan URL in your browser, ex. `http://127.0.0.1:60708`
-6. Follow the video demonstration on [YouTube](https://youtu.be/m8BCqwHWHCo)
+6. Follow the video demonstration on YouTube

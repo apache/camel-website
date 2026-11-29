@@ -137,8 +137,8 @@ Moderated by [María Arias de Reyna](https://twitter.com/delawen/)
 Jariwala](https://twitter.com/AemieJariwala), [follow-up
 link](https://aemiej.netlify.app/blog-post-6/)
 
-**Experience of Google Summer of Code with Apache Camel**, by [Nayananga
-Muhandiram](https://lk.linkedin.com/in/nayananga-anuradha-muhandiram-30b376137),
+**Experience of Google Summer of Code with Apache Camel**, by Nayananga
+Muhandiram,
 [follow-up
 link](https://medium.com/@nayanangamuhandiram/my-final-submission-of-gsoc-2020-camel-minio-component-for-apache-camel-d2318e2eaa4f)
 
