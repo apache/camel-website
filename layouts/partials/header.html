@@ -18,34 +18,39 @@
     <link rel="icon" type="image/png" href="{{ "favicon-128.png" | relURL }}" sizes="128x128">
     <meta name="application-name" content="Apache Camel">
 
+    {{ $description := partial "seo/description.html" . }}
+    {{ $image := partial "seo/image.html" . }}
+    {{ $isPost := and .IsPage (eq .Section "blog") }}
     <meta property="og:title" content="{{ .Title }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
     <meta property="og:url" content="{{ .Permalink }}">
-    {{ if .Description}}
-        <meta property="og:description" content="{{ .Description }}">
-    {{ else }}
-        {{ if .Params.preview}}
-        <meta property="og:description" content="{{ .Params.preview }}">
-        {{ end }}
+    {{ with $description }}
+    <meta property="og:description" content="{{ . }}">
     {{ end }}
+    {{ if $isPost }}
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{ range .Params.authors }}
+    <meta property="article:author" content="https://github.com/{{ . }}">
+    {{ end }}
+    {{ range .Params.categories }}
+    <meta property="article:tag" content="{{ . }}">
+    {{ end }}
+    {{ else }}
     <meta property="og:type" content="website">
-    {{ $featured := (.Resources.ByType "image").GetMatch "*featured*" }}
-    {{ if not $featured }}
-        {{ $featured = resources.Get "img/default-featured.jpg" }}
     {{ end }}
-    {{ with $featured }}
-        <meta property="og:image" content="{{ $featured.Permalink }}">
-    {{ else }}
-        <meta property="og:image" content="{{ .Site.Params.organizationLogo }}">
-    {{ end }}
+    <meta property="og:image" content="{{ $image.url }}">
+    {{ with $image.width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
+    {{ with $image.height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
     <title>{{ block "title" . }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
     <link rel="alternate" type="application/rss+xml" title="Apache Camel Blog" href="{{ "blog/index.xml" | relURL }}">
     <link rel="alternate" type="text/plain" title="llms.txt: documentation index for AI tools" href="{{ "llms.txt" | relURL }}">
-    {{ if .Description}}
-    <meta name="description" content="{{ .Description }}">
+    {{ with $description }}
+    <meta name="description" content="{{ . }}">
     {{ end }}
     {{ if .Keywords}}
     <meta name="keywords" content="{{ delimit .Keywords "," }}">

@@ -1,11 +1,7 @@
-<script type='application/ld+json'>
-  {
-    "@context": "http://schema.org",
-    "@type": "Organization",
-    "name": "{{ .Site.Title }}",
-    "url": "{{ .Site.BaseURL }}"
-    {{ with .Site.Params.socialProfiles }}, "sameAs": {{ . }}{{ end }}
-    {{ with .Site.Params.organizationLogo }}, "logo": "{{ . }}"{{ end }}
-    {{ with .Site.Params.organizationDescription }}, "description": "{{ . }}"{{ end }} 
-  }
+{{- $org := dict "@context" "https://schema.org" "@type" "Organization" "name" .Site.Title "url" .Site.BaseURL -}}
+{{- with .Site.Params.socialProfiles }}{{ $org = merge $org (dict "sameAs" .) }}{{ end -}}
+{{- with .Site.Params.organizationLogo }}{{ $org = merge $org (dict "logo" .) }}{{ end -}}
+{{- with .Site.Params.organizationDescription }}{{ $org = merge $org (dict "description" .) }}{{ end -}}
+<script type="application/ld+json">
+{{ $org | jsonify | safeJS }}
 </script>

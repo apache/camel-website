@@ -1,0 +1,18 @@
+{{- /*
+  The image for og:image (which X/Twitter cards also read) and the BlogPosting JSON-LD, as a dict
+  with url, width and height. A page bundle "featured" image is cropped to the
+  1200x630 that social cards use when it is large enough, and used as is when
+  it is smaller. SVG is skipped since no social platform renders it. Everything
+  else gets the generic site card (static/img/social-card.png).
+*/ -}}
+{{- $image := dict "url" (absURL "img/social-card.png") "width" 1200 "height" 630 -}}
+{{- with (.Resources.ByType "image").GetMatch "*featured*" -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+    {{- $img := . -}}
+    {{- if and (ge .Width 1200) (ge .Height 630) -}}
+      {{- $img = .Fill "1200x630 jpg q85" -}}
+    {{- end -}}
+    {{- $image = dict "url" $img.Permalink "width" $img.Width "height" $img.Height -}}
+  {{- end -}}
+{{- end -}}
+{{- return $image -}}

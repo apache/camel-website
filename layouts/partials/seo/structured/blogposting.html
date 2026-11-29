@@ -1,0 +1,23 @@
+{{- /* BlogPosting for blog posts, sharing the description and image with the <head> meta tags. */ -}}
+{{- $image := partial "seo/image.html" . -}}
+{{- $authors := slice -}}
+{{- range .Params.authors -}}
+  {{- $authors = $authors | append (dict "@type" "Person" "name" . "url" (printf "https://github.com/%s" .)) -}}
+{{- end -}}
+{{- $post := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "url" .Permalink
+  "mainEntityOfPage" .Permalink
+  "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "image" $image.url
+  "publisher" (dict "@type" "Organization" "name" .Site.Title "logo" (dict "@type" "ImageObject" "url" .Site.Params.organizationLogo))
+-}}
+{{- with partial "seo/description.html" . }}{{ $post = merge $post (dict "description" .) }}{{ end -}}
+{{- with $authors }}{{ $post = merge $post (dict "author" .) }}{{ end -}}
+{{- with .Params.categories }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end -}}
+<script type="application/ld+json">
+{{ $post | jsonify | safeJS }}
+</script>

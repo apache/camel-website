@@ -1,26 +1,20 @@
-{{ $url := replace .Permalink .Site.BaseURL "" }}
-{{ $local := newScratch }}
-{{ $local.Add "path" .Site.BaseURL }}
-{{ $local.Add "breadcrumb" (slice (dict "url" .Site.BaseURL "name" .Site.Title "position" 1 )) }}
-{{ range $index, $element := split $url "/" }}
-  {{ $local.Add "path" $element }}
-  {{ $local.Add "path" "/" }}
-  {{ if ne $element "" }}
-    {{ $local.Add "breadcrumb" (slice (dict "url" ($local.Get "path") "name" . "position" (add $index 2))) }}
-  {{ end }}
-{{ end }}
-
+{{- /*
+  Home > section > ... > page, named after the page titles. Only pages that are
+  rendered are listed, so URL segments without a page of their own (the year
+  and month of a blog permalink, the disabled /categories/ taxonomy page) are
+  not offered as breadcrumbs.
+*/ -}}
+{{- $items := slice -}}
+{{- range $p := (.Ancestors.Reverse | append .) -}}
+  {{- /* disabled kinds, like the /categories/ taxonomy page, have no permalink */ -}}
+  {{- with $p.Permalink -}}
+    {{- $name := $p.Title | default $p.Site.Title -}}
+    {{- if $p.IsHome }}{{ $name = $p.Site.Title }}{{ end -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" $name "item" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $items) 1 -}}
 <script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [{{ range $local.Get "breadcrumb" }}{{ if ne .position 1 }},{{ end }}{
-        "@type": "ListItem",
-        "position": {{ .position }},
-        "item": {
-          "@id": {{ .url }},
-          "name": "{{ .name }}"
-        }
-    }{{ end }}]
-}
+{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}
 </script>
+{{- end -}}
