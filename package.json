@@ -36,8 +36,8 @@
     "check:hugo": "bash tests/hugo/build.sh"
   },
   "devDependencies": {
-    "@antora/cli": "^3.1.15",
-    "@antora/site-generator": "^3.1.15",
+    "@antora/cli": "^3.2.2",
+    "@antora/site-generator": "^3.2.2",
     "@asciidoctor/tabs": "^1.0.0-beta.3",
     "@deadlinks/cargo-deadlinks": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-linux",
     "@deadlinks/cargo-deadlinks-macos": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-macos",

@@ -12,37 +12,37 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@antora/asciidoc-loader@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/asciidoc-loader@npm:3.2.0"
+"@antora/asciidoc-loader@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/asciidoc-loader@npm:3.2.3"
   dependencies:
-    "@antora/logger": "npm:3.2.0"
+    "@antora/logger": "npm:3.2.3"
     "@antora/user-require-helper": "npm:~3.0"
     "@asciidoctor/core": "npm:~2.2"
-  checksum: 10/7f7f379236f01d70f5bba9af2151d2c8ed314052799d08fb1ad8b6871b864f2b55d42fe1cf0bffe7152e697e809e8c5c6603aec0dde3271c4d60085ae30dc21f
+  checksum: 10/0085cd8b26a2a2909a0a9f29eca8e07f55d6b09335e544ad696415cb9cd87d1855531e7c1d1d38c19608bffb9d2389edb652cf5b8d6ad1b05a9cd80066bb0b45
   languageName: node
   linkType: hard
 
-"@antora/cli@npm:^3.1.15":
-  version: 3.2.0
-  resolution: "@antora/cli@npm:3.2.0"
+"@antora/cli@npm:^3.2.2":
+  version: 3.2.3
+  resolution: "@antora/cli@npm:3.2.3"
   dependencies:
-    "@antora/logger": "npm:3.2.0"
-    "@antora/playbook-builder": "npm:3.2.0"
+    "@antora/logger": "npm:3.2.3"
+    "@antora/playbook-builder": "npm:3.2.3"
     "@antora/user-require-helper": "npm:~3.0"
     commander: "npm:~14.0"
   bin:
     antora: bin/antora
-  checksum: 10/d5a13cf27f3a9af43151512409ddd6f796c9f5aa0ef8ecfb9364b6bf06b5fb017d298b067789adc6e2c308de3e832c008734dd17de1ebe6d6fee02af530859c0
+  checksum: 10/a90d813be5fc795590d74c5effacb365319e80373e3b5db27b91974eb14a2503efd29814ac4773cc1448c26c81c5cb4900139335216e62aeb105dea943ec3921
   languageName: node
   linkType: hard
 
-"@antora/content-aggregator@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/content-aggregator@npm:3.2.0"
+"@antora/content-aggregator@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/content-aggregator@npm:3.2.3"
   dependencies:
     "@antora/expand-path-helper": "npm:~3.0"
-    "@antora/logger": "npm:3.2.0"
+    "@antora/logger": "npm:3.2.3"
     "@antora/user-require-helper": "npm:~3.0"
     braces: "npm:~3.0"
     cache-directory: "npm:~2.0"
@@ -56,28 +56,28 @@ __metadata:
     should-proxy: "npm:~1.0"
     simple-get: "npm:~4.0"
     vinyl: "npm:~3.0"
-  checksum: 10/39ef4b23cb8c43747456d6afa141ad296b8428b19cc9cace8ab1d228e735691b5fa88d91fc49a74b073b005a7de2e02eed16f912ba4adf6135854303e299d0a2
+  checksum: 10/31aef680482a48670e631bbbe2ec6d293bed4acebcac5546aeb13b8769c8cabfe1a9c87bb6c095d5ca1016f4f7bb275c04190de81d1e55edd962be03d1d3548f
   languageName: node
   linkType: hard
 
-"@antora/content-classifier@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/content-classifier@npm:3.2.0"
+"@antora/content-classifier@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/content-classifier@npm:3.2.3"
   dependencies:
-    "@antora/asciidoc-loader": "npm:3.2.0"
-    "@antora/logger": "npm:3.2.0"
+    "@antora/asciidoc-loader": "npm:3.2.3"
+    "@antora/logger": "npm:3.2.3"
     mime-types: "npm:~3.0"
     vinyl: "npm:~3.0"
-  checksum: 10/1a4ab17628f7ad3a9793b8e163cb239dbb1d5d551d5e53da071deb05accd234947eda63d7501853ddf07ea7fd871571201e04dff615d983f53dfc8d06f657e06
+  checksum: 10/2cbc658c3d6b4495037ecc52a0ce29cf069c185bbfc007346ca4f0dc7856f436ebe9dedb1c305938a830a39374897919c7c8017a78bd3da807b33aed3f2f1df1
   languageName: node
   linkType: hard
 
-"@antora/document-converter@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/document-converter@npm:3.2.0"
+"@antora/document-converter@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/document-converter@npm:3.2.3"
   dependencies:
-    "@antora/asciidoc-loader": "npm:3.2.0"
-  checksum: 10/5ba261d0884231c778c893209d755a682ef299ab79c7247667e2cc2caa794ce69fabed60beaf745d3d568269ef0ade4afbe409d0eb5a690c3ff14f96545be7bc
+    "@antora/asciidoc-loader": "npm:3.2.3"
+  checksum: 10/b9993a2812ccb5a8f46d83dad8a8954243bb5b9cb88227ae813826b52453c425ae03d05932d61c4f1ce1f0996ea8c7196d67491da6f0602e06baf9a3e090f98a
   languageName: node
   linkType: hard
 
@@ -95,113 +95,113 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@antora/file-publisher@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/file-publisher@npm:3.2.0"
+"@antora/file-publisher@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/file-publisher@npm:3.2.3"
   dependencies:
     "@antora/expand-path-helper": "npm:~3.0"
     "@antora/user-require-helper": "npm:~3.0"
     vinyl: "npm:~3.0"
     yazl: "npm:~3.3"
-  checksum: 10/1c9f34ea5c41fa6fcc77c78862e41f8759cba31c0a8e876ecd75320049806458a497020df89dcf00c02c24b6bdd649da605bca9830c2bbccc2bf51a1a739e838
+  checksum: 10/385c7c7b68ae6d0ca318ea47683d260b3139d5d756c5216fadfb5b9fd524d332499d5fff96121474c94f741eac95da2f64681cf596bd095a1ed925d56118463c
   languageName: node
   linkType: hard
 
-"@antora/logger@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/logger@npm:3.2.0"
+"@antora/logger@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/logger@npm:3.2.3"
   dependencies:
     "@antora/expand-path-helper": "npm:~3.0"
     pino: "npm:~10.3"
-  checksum: 10/22ed4e0c3c6818722fbdb3801eb24c9593bcc2e5a459a9c459169a5d0c99693c6e304d9f73d6383f7be10dc3e7e613f692773e3c5bfb823991c6026f7368f939
+  checksum: 10/b6daeb32bc205cdc3a7b9ae348774b3efd230804e8ba0ed18e1f8c481b99c6cc22f1b7480d6ea1f53f07022567696ad7e330eceb1fb81bbe2c52935b0d1a741e
   languageName: node
   linkType: hard
 
-"@antora/navigation-builder@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/navigation-builder@npm:3.2.0"
+"@antora/navigation-builder@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/navigation-builder@npm:3.2.3"
   dependencies:
-    "@antora/asciidoc-loader": "npm:3.2.0"
-  checksum: 10/dfb0eff9b643379db85b579670b9c00c2726f0202112cebb227434f502f06bbcdd68b7aed7322a442d4cc36bf5c3c718356c9f742a25d56c8828edb2cbbade33
+    "@antora/asciidoc-loader": "npm:3.2.3"
+  checksum: 10/ee9e09e6f3971aa7b36ce43a90aa3a57c76a2b18e9eedff3234be69a1a8504df0d85348cc40d17b8395fccdc161a946324da81bfca562e017a9fb8822ca30ef2
   languageName: node
   linkType: hard
 
-"@antora/page-composer@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/page-composer@npm:3.2.0"
+"@antora/page-composer@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/page-composer@npm:3.2.3"
   dependencies:
-    "@antora/logger": "npm:3.2.0"
+    "@antora/logger": "npm:3.2.3"
     handlebars: "npm:~4.7"
-  checksum: 10/16ae842f07f9f0a8c2f2c77fc2c156d6ad34ab57ddd3237831079239fe46fdf1cba95a4ff9e555444f806f0be70351a3e5a19af19d7bae8c9156c809a6bb7f88
+  checksum: 10/9ceacc23002ef9a413f62dba9bbb4e79df09d924fe8af21dc912ce0db42991a2668510688678b8ab54ecebb474c93c7e1f73a652f90efdef8e5a2588440c56f0
   languageName: node
   linkType: hard
 
-"@antora/playbook-builder@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/playbook-builder@npm:3.2.0"
+"@antora/playbook-builder@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/playbook-builder@npm:3.2.3"
   dependencies:
     "@iarna/toml": "npm:~2.2"
     convict: "npm:~6.2"
     js-yaml: "npm:~5.4"
     json5: "npm:~2.2"
-  checksum: 10/62141bb7ba3e4c309c57bc99d33dc9a79a96eb407dff23483760cd5de3d6454441076751354f94aec1b9aa140db1b8b3196ec2d18cfee9dcf48fc72f4ce3cd90
+  checksum: 10/05e9ef2f1e33cf166aa6e9e24cb00bf439955b32355adfcef4da86696ce2aadd491974cab43b9e25cfc546cddfce1666d7ec49dbe85acfe2caa92d94347cdedc
   languageName: node
   linkType: hard
 
-"@antora/redirect-producer@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/redirect-producer@npm:3.2.0"
+"@antora/redirect-producer@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/redirect-producer@npm:3.2.3"
   dependencies:
-    "@antora/content-classifier": "npm:3.2.0"
+    "@antora/content-classifier": "npm:3.2.3"
     vinyl: "npm:~3.0"
-  checksum: 10/eb4b0944a73f6c022799fc360d81edc555678a06ebebc70aa6e6e4e652eebb0705d8cfdba29eb9adbcab6378277a0798a8525775ce4fef5be136d427115af7e7
+  checksum: 10/48d224e62d7e98b38e609fc5d8871534672f054dd2126820535e926e614e0352047cccadb39d07af3a3f1aac61618b05c85b3f4d2f6b5e00f035c3c6450f1232
   languageName: node
   linkType: hard
 
-"@antora/site-generator@npm:^3.1.15":
-  version: 3.2.0
-  resolution: "@antora/site-generator@npm:3.2.0"
+"@antora/site-generator@npm:^3.2.2":
+  version: 3.2.3
+  resolution: "@antora/site-generator@npm:3.2.3"
   dependencies:
-    "@antora/asciidoc-loader": "npm:3.2.0"
-    "@antora/content-aggregator": "npm:3.2.0"
-    "@antora/content-classifier": "npm:3.2.0"
-    "@antora/document-converter": "npm:3.2.0"
-    "@antora/file-publisher": "npm:3.2.0"
-    "@antora/logger": "npm:3.2.0"
-    "@antora/navigation-builder": "npm:3.2.0"
-    "@antora/page-composer": "npm:3.2.0"
-    "@antora/playbook-builder": "npm:3.2.0"
-    "@antora/redirect-producer": "npm:3.2.0"
-    "@antora/site-mapper": "npm:3.2.0"
-    "@antora/site-publisher": "npm:3.2.0"
-    "@antora/ui-loader": "npm:3.2.0"
+    "@antora/asciidoc-loader": "npm:3.2.3"
+    "@antora/content-aggregator": "npm:3.2.3"
+    "@antora/content-classifier": "npm:3.2.3"
+    "@antora/document-converter": "npm:3.2.3"
+    "@antora/file-publisher": "npm:3.2.3"
+    "@antora/logger": "npm:3.2.3"
+    "@antora/navigation-builder": "npm:3.2.3"
+    "@antora/page-composer": "npm:3.2.3"
+    "@antora/playbook-builder": "npm:3.2.3"
+    "@antora/redirect-producer": "npm:3.2.3"
+    "@antora/site-mapper": "npm:3.2.3"
+    "@antora/site-publisher": "npm:3.2.3"
+    "@antora/ui-loader": "npm:3.2.3"
     "@antora/user-require-helper": "npm:~3.0"
-  checksum: 10/04043699dce61a9a904fdc69430ec4cf366e94f3259ec9cca43d01375b8055759fa8c4f9af35b769791af62fde581ff7b14973df7b2d6b5d668339a46cee41f8
+  checksum: 10/536a7f85c839819d41adaad1a4b5853fe87a87b9d6b3a4660e68b264a088f4dbec5ad463682194ad9e5eb6d2c8e72ef7a0b8b78d32f6eec592be23135f57ae30
   languageName: node
   linkType: hard
 
-"@antora/site-mapper@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/site-mapper@npm:3.2.0"
+"@antora/site-mapper@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/site-mapper@npm:3.2.3"
   dependencies:
-    "@antora/content-classifier": "npm:3.2.0"
+    "@antora/content-classifier": "npm:3.2.3"
     vinyl: "npm:~3.0"
-  checksum: 10/af5a5ae22e2319224b1e8605d3161ddf1f395681eacdcc1675ccb78e9a188ffefa9ed5091d613998884fba676f36607b464f0f5413e535e85bae2f2694b8406d
+  checksum: 10/1173a524abd528730decbd677587b28f42b58977944ec0adcc8f998ab8504fea8b6bb40bd8ef22fc6a3cc5140f3aa71912ce7a5d4fe079734b9ba03f03cb28e8
   languageName: node
   linkType: hard
 
-"@antora/site-publisher@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/site-publisher@npm:3.2.0"
+"@antora/site-publisher@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/site-publisher@npm:3.2.3"
   dependencies:
-    "@antora/file-publisher": "npm:3.2.0"
-  checksum: 10/965edc1b6bcc3afc03918e0d4b0b608f75104276aef9419259603cc6e6b45f8714781fafe6c9d0b908ef71f9fe6a1e7acf1ba29e89f8feced82ed67f944e7a3f
+    "@antora/file-publisher": "npm:3.2.3"
+  checksum: 10/c978828dd64548f69dd9034cecdfe6fe62e7bb4e0f20998bcfaf4efc574567d6013051f2083707a83e15264ef977987cb3bb20a06a5acf375eb41d0a150be6ec
   languageName: node
   linkType: hard
 
-"@antora/ui-loader@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@antora/ui-loader@npm:3.2.0"
+"@antora/ui-loader@npm:3.2.3":
+  version: 3.2.3
+  resolution: "@antora/ui-loader@npm:3.2.3"
   dependencies:
     "@antora/expand-path-helper": "npm:~3.0"
     braces: "npm:~3.0"
@@ -214,7 +214,7 @@ __metadata:
     simple-get: "npm:~4.0"
     vinyl: "npm:~3.0"
     yauzl: "npm:~3.4"
-  checksum: 10/4c2ae0ff2ffb2d33cc7362fd7f40a6ea05f390267320878002b292b201cb9b904620ba8965182806a6796cd4c5e242cefcc8be7c616d930a3bf61435fdef6b78
+  checksum: 10/88a6ca34055e203778e5d81af4304ccdb831a27dcd355c95888be96c7492ae879de36fab3b3ae7da96e110d852f4369f32d804194c30732f80886b8afc505eaa
   languageName: node
   linkType: hard
 
@@ -3982,8 +3982,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "apache-camel-website@workspace:."
   dependencies:
-    "@antora/cli": "npm:^3.1.15"
-    "@antora/site-generator": "npm:^3.1.15"
+    "@antora/cli": "npm:^3.2.2"
+    "@antora/site-generator": "npm:^3.2.2"
     "@asciidoctor/tabs": "npm:^1.0.0-beta.3"
     "@deadlinks/cargo-deadlinks": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-linux"
     "@deadlinks/cargo-deadlinks-macos": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-macos"
