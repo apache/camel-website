@@ -2,7 +2,9 @@
   Returns the structured data of a security advisory page: project,
   components, affected_ranges and fixed_versions. Front matter fields win, so
   an advisory can carry them before it is signed; otherwise they come from
-  data/security-advisories.yaml (see scripts/security-advisory-data.js).
+  data/security-advisories.yaml, which the build generates from the advisory
+  text plus data/security-advisory-overrides.yaml
+  (see scripts/security-advisory-data.js).
 
   Context: an advisory page (type security-advisory)
 */}}

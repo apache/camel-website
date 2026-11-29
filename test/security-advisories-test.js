@@ -7,31 +7,48 @@ const test = require('node:test')
 const yaml = require('js-yaml')
 
 const {
-  compareVersions, inRange, parseAffected, parseFixed, detectProject, detectComponents, readAdvisories, readData,
+  compareVersions, inRange, parseAffected, parseFixed, detectProject, detectComponents, readAdvisories, readOverrides, generate,
 } = require('../scripts/security-advisory-data')
 
 const advisories = readAdvisories()
-const data = readData()
+const overrides = readOverrides()
+// The data the build generates, computed in memory so the tests do not depend
+// on a previous build. Warnings (text the parser cannot read) are not test
+// failures: the build reports them, and the advisory is still listed.
+const { data } = generate(advisories, overrides)
 const categories = Object.keys(yaml.load(fs.readFileSync(path.join(__dirname, '..', 'data', 'release-categories.yaml'), 'utf8')))
 const PROJECTS = new Set([...categories, 'karavan'])
 const VERSION = /^\d+\.\d+\.\d+(-[A-Za-z0-9.]+)?$/
 
-test('every advisory has structured data', () => {
-  const missing = advisories.filter(({ fm }) => !data[fm.cve] && !fm.affected_ranges).map(({ fm }) => fm.cve)
-  assert.deepEqual(missing, [], 'run node scripts/security-advisory-data.js and review the new entries')
+test('every override belongs to an advisory page and uses known fields', () => {
+  const cves = new Set(advisories.map(({ fm }) => fm.cve))
+  assert.deepEqual(Object.keys(overrides).filter((cve) => !cves.has(cve)), [])
+  const fields = new Set(['project', 'components', 'affected_ranges', 'fixed_versions'])
+  for (const [cve, o] of Object.entries(overrides)) {
+    for (const field of Object.keys(o)) assert.ok(fields.has(field), `${cve}: unknown field ${field}`)
+  }
 })
 
-test('every data entry belongs to an advisory page', () => {
-  const cves = new Set(advisories.map(({ fm }) => fm.cve))
-  assert.deepEqual(Object.keys(data).filter((cve) => !cves.has(cve)), [])
+test('overrides win field by field over the parsed text', () => {
+  const advisory = { file: 'CVE-0000-1.md', fm: { cve: 'CVE-0000-1', affected: 'From 4.0.0 before 4.18.5.', fixed: '4.18.5', summary: 'Camel-FTP: x', description: '' } }
+  const { data: d, warnings } = generate([advisory], { 'CVE-0000-1': { components: ['camel-file'] } })
+  assert.deepEqual(d['CVE-0000-1'], {
+    project: 'camel', components: ['camel-file'], affected_ranges: [{ from: '4.0.0', before: '4.18.5' }], fixed_versions: ['4.18.5'],
+  })
+  assert.deepEqual(warnings, [])
+})
+
+test('an advisory the parser cannot read is a warning, not an error', () => {
+  const advisory = { file: 'CVE-0000-2.md', fm: { cve: 'CVE-0000-2', affected: 'all versions', fixed: 'none yet', summary: '', description: '' } }
+  const { data: d, warnings } = generate([advisory], {})
+  assert.deepEqual(d['CVE-0000-2'].affected_ranges, [])
+  assert.equal(warnings.length, 3)
 })
 
 test('the data entries are well formed and consistent', () => {
   for (const [cve, e] of Object.entries(data)) {
     assert.ok(PROJECTS.has(e.project), `${cve}: unknown project ${e.project}`)
     assert.ok(Array.isArray(e.components), `${cve}: components must be a list`)
-    assert.ok(e.affected_ranges.length > 0, `${cve}: no affected ranges`)
-    assert.ok(e.fixed_versions.length > 0, `${cve}: no fixed versions`)
     for (const range of e.affected_ranges) {
       for (const v of Object.values(range)) assert.match(String(v), VERSION, `${cve}: bad version in range`)
       assert.ok(range.before || range.to, `${cve}: range without an upper bound`)
