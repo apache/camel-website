@@ -17,6 +17,10 @@ exclude = [
   # Local and placeholder hosts used in examples
   '^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)([:/]|$)',
   '^https?://([a-z0-9-]+\.)*example\.(com|org|net)([:/]|$)',
+  # Placeholder hosts in examples and advisory texts: single-label hosts
+  # (http://backend/api, http://nexus/) and 1.2.3.4
+  '^https?://[a-z0-9-]+([:/]|$)',
+  '^https?://1\.2\.3\.4([:/]|$)',
   # The site itself; its pages are checked by `yarn check:links`
   '^https?://camel\.apache\.org([:/]|$)',
 ]
