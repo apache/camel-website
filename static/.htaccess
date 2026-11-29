@@ -14,6 +14,14 @@ RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteCond %{REQUEST_FILENAME} ^(.+)\.html$
 RewriteCond %1.md -f
 RewriteRule ^(.+)\.html$ $1.md [L]
+# mod_rewrite only adds "Vary: Accept" when one of the rules above rewrites, so
+# the Markdown response has it and the HTML response of the same URL does not.
+# A cache in front of the site (the CDN) could then serve a stored HTML copy to
+# an agent asking for Markdown. Every HTML response may have a Markdown variant,
+# so they all vary on Accept.
+<IfModule mod_headers.c>
+    Header merge Vary Accept "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+</IfModule>
 
 RewriteRule "^security-advisories.data/(.+)$" "security/$1" [R=permanent,L]
 
@@ -1508,12 +1516,11 @@ AddDefaultCharset utf-8
 # https://www.html5rocks.com/en/tutorials/security/transport-layer-security/
 # https://blogs.msdn.microsoft.com/ieinternals/2014/08/18/strict-transport-security/
 
+# camel.apache.org is served with the value the ASF infrastructure sets for
+# apache.org (on the HSTS preload list with its subdomains), which overrides
+# the one here; keep the two the same so this file shows what is served.
 <IfModule mod_headers.c>
-    Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains" env=HTTPS
-    # (1) or if HSTS preloading is desired (respect (2) for current requirements):
-    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
-    # (4) respectively… (respect (2) for current requirements):
-    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" "expr=%{HTTPS} == 'on'"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
 </IfModule>
 
 # ----------------------------------------------------------------------
@@ -1572,9 +1579,13 @@ AddDefaultCharset utf-8
 # https://blogs.msdn.microsoft.com/ieinternals/2011/01/31/controlling-the-xss-filter/
 # https://www.owasp.org/index.php/Cross-site_Scripting_%28XSS%29
 
+# The XSS filter is gone from current browsers, and where it still exists
+# "1; mode=block" can itself be abused to leak information from a page. OWASP
+# recommends disabling it and relying on the Content-Security-Policy above:
+# https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html#x-xss-protection
+
 <IfModule mod_headers.c>
-    #                           (1)    (2)
-    Header set X-XSS-Protection "1; mode=block" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+    Header set X-XSS-Protection "0" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
 </IfModule>
 
 # ----------------------------------------------------------------------
@@ -1595,12 +1606,39 @@ AddDefaultCharset utf-8
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
 
 <IfModule mod_headers.c>
-    # no-referrer-when-downgrade (default)
-    # This should be the user agent's default behavior if no policy is
-    # specified.The origin is sent as referrer to a-priori as-much-secure
-    # destination (HTTPS->HTTPS), but isn't sent to a less secure destination
-    # (HTTPS->HTTP).
-    Header set Referrer-Policy "no-referrer-when-downgrade" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+    # strict-origin-when-cross-origin, the default of current browsers: the
+    # full URL is sent within the site, only the origin to other HTTPS sites,
+    # and nothing over HTTP. no-referrer-when-downgrade, used before, sent the
+    # full URL of the page to every other site.
+    Header set Referrer-Policy "strict-origin-when-cross-origin" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# | Permissions Policy                                                 |
+# ----------------------------------------------------------------------
+
+# The site uses none of these browser features, so no page, and no frame
+# embedded in one (such as a YouTube video), may ask for them.
+#
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
+
+<IfModule mod_headers.c>
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# | Cross-Origin Opener Policy                                         |
+# ----------------------------------------------------------------------
+
+# Puts the pages in their own browsing context group, so a cross-origin page
+# that opens one cannot reach it through window.opener.
+# same-origin-allow-popups keeps the windows the site opens itself, such as
+# the share links on blog posts, working.
+#
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy
+
+<IfModule mod_headers.c>
+    Header set Cross-Origin-Opener-Policy "same-origin-allow-popups" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
 </IfModule>
 
 # ######################################################################
