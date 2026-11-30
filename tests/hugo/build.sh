@@ -87,6 +87,9 @@ for asset_dir in css js img font data; do
   fi
 done
 
+# Same as yarn build:hugo: generate the security advisory data first.
+node scripts/security-advisory-data.js >/dev/null
+
 if ! node_modules/.bin/hugo --cacheDir "${HUGO_CACHE_DIR:-$REPO/.hugo_data}" ${HUGO_OPTIONS:-} -d "$SITE" >"$LOG" 2>&1; then
   echo "hugo build FAILED. Last 20 lines of $LOG:" >&2
   tail -20 "$LOG" >&2

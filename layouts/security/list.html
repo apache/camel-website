@@ -35,58 +35,121 @@
                 </div>
             </div>
 
-            <h2 class="section-label">Security advisories</h2>
-            <div class="table-wrapper">
-              <table class="security-advisories" aria-label="Security advisories by year">
-                <thead>
-                  <tr>
-                    <th>Reference</th>
-                    <th>Affected</th>
-                    <th>Fixed</th>
-                    <th>Severity</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-              {{ $pages := .Pages.GroupByDate "2006" "desc" }}
-              {{ $earliest_year := (index (.Pages.GroupByDate "2006" "asc") 0).Key }}
-              {{ range $year := seq (now.Format "2006") $earliest_year }}
-                {{ $has_any := false }}
-                {{ range $pages }}
-                  {{ if eq $year (int .Key) }}
-                    {{ $has_any = true}}
-                    {{ break }}
-                  {{ end }}
-                {{ end }}
-                {{ if $has_any }}
-                  {{ range $pages }}
-                    {{ if eq $year (int .Key) }}
-                      <tr>
-                        <th colspan="5" scope="row">{{ .Key }}</th>
-                      </tr>
-                      {{ range .Pages }}
-                        <tr class="security-row">
-                          <td><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a></td>
-                          <td>{{ .Params.affected }}</td>
-                          <td>{{ .Params.fixed }}</td>
-                          <td><span class="severity-chip security-severity severity-chip--{{ .Params.severity | lower }}">{{ .Params.severity | lower | title }}</span></td>
-                          <td>{{ .Params.summary }}</td>
-                        </tr>
-                      {{ end }}
-                    {{ end }}
-                  {{ end }}
-                {{ else }}
-                  <tr>
-                    <th colspan="5" scope="row">{{ $year }}</th>
-                  </tr>
-                  <tr>
-                    <td colspan="5"><em>No issues reported</em></td>
-                  </tr>
-                {{ end }}
+            {{ $projects := dict "camel" "Apache Camel" "camel-k" "Camel K" "camel-quarkus" "Camel Quarkus" "karavan" "Karavan" }}
+            {{ $supported := partial "security/supported-releases.html" . }}
+
+            <h2 class="section-label" id="advisories">Security advisories</h2>
+            <div class="security-context">
+              {{ with .Params.advisories_intro }}<p>{{ . | markdownify }}</p>{{ end }}
+              <p>
+                Security fixes ship in the supported Apache Camel releases:
+                {{ range $i, $r := $supported -}}
+                  {{ if $i }}, {{ end }}<strong>{{ $r.version }}</strong>{{ if $r.lts }} ({{ $r.line }} LTS, supported until {{ dateFormat "January 2006" (time $r.eol) }}){{ else }} (latest){{ end }}
+                {{- end }}.
+                See <a href="{{ "download/" | relURL }}">Download</a> for every supported release line, including the Camel subprojects.
+              </p>
+              {{ $posts := where (where site.RegularPages "Section" "blog") "File.Dir" "like" `camel-security-advisories-` }}
+              {{ with $posts }}
+              <p>
+                Batch announcements:
+                {{ range $i, $p := .ByDate.Reverse -}}
+                  {{ if $i }}, {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+                {{- end }}.
+                More in the <a href="{{ "categories/Security/" | relURL }}">Security</a> blog category.
+              </p>
               {{ end }}
-                </tbody>
-              </table>
             </div>
+
+            {{/* the filters need JavaScript (assets/js/security-advisories.js), so they stay hidden without it */}}
+            <div class="security-filters" id="security-filters" role="search" aria-label="Filter security advisories" hidden
+                  data-supported="{{ $supported | jsonify }}">
+              <label class="security-filter">
+                <span class="security-filter-label">Project</span>
+                <select name="project">
+                  <option value="">All projects</option>
+                  {{ range $id, $name := $projects }}<option value="{{ $id }}">{{ $name }}</option>{{ end }}
+                </select>
+              </label>
+              <label class="security-filter">
+                <span class="security-filter-label">Your version</span>
+                <input name="version" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 4.18.4" aria-describedby="security-version-hint">
+              </label>
+              <label class="security-filter">
+                <span class="security-filter-label">Component</span>
+                <input name="component" type="text" list="security-components" autocomplete="off" spellcheck="false" placeholder="e.g. camel-kafka">
+              </label>
+              <label class="security-filter">
+                <span class="security-filter-label">Severity</span>
+                <select name="severity">
+                  <option value="">Any</option>
+                  {{ range slice "critical" "high" "medium" "low" }}<option value="{{ . }}">{{ . | title }}</option>{{ end }}
+                </select>
+              </label>
+              <label class="security-filter security-filter--wide">
+                <span class="security-filter-label">Search</span>
+                <input name="q" type="search" autocomplete="off" spellcheck="false" placeholder="CVE id or keyword">
+              </label>
+              <button class="security-filter-reset" type="button">Clear</button>
+              <p class="security-filter-hint" id="security-version-hint">A version is checked against the published affected ranges of the selected project (Apache Camel when none is selected).</p>
+            </div>
+            <p class="security-filter-status" id="security-filter-status" role="status" aria-live="polite"></p>
+
+            {{ $components := slice }}
+            {{ $groups := .Pages.GroupByDate "2006" "desc" }}
+            {{ $newest_year := int (index $groups 0).Key }}
+            {{ $earliest_year := int (index $groups (sub (len $groups) 1)).Key }}
+            {{ range $year := seq (now.Format "2006") $earliest_year }}
+              {{ $pages := slice }}
+              {{ range $groups }}{{ if eq (int .Key) $year }}{{ $pages = .Pages }}{{ end }}{{ end }}
+              <details class="security-year" data-year="{{ $year }}"{{ if ge $year $newest_year }} open{{ end }}>
+                <summary>
+                  <h3 class="security-year-title"><span class="security-year-label">Published in</span> {{ $year }}</h3>
+                  <span class="security-year-count" data-total="{{ len $pages }}">{{ with len $pages }}{{ . }} {{ cond (eq . 1) "advisory" "advisories" }}{{ else }}No issues reported{{ end }}</span>
+                </summary>
+                {{ with $pages }}
+                <div class="table-wrapper">
+                  <table class="security-advisories" aria-label="Security advisories published in {{ $year }}">
+                    <thead>
+                      <tr>
+                        <th scope="col">Reference</th>
+                        <th scope="col">Affected</th>
+                        <th scope="col">Fixed</th>
+                        <th scope="col">Severity</th>
+                        <th scope="col">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    {{ range . }}
+                      {{ $d := partial "security/advisory-data.html" . }}
+                      {{ $components = $components | append $d.components }}
+                      <tr class="security-row"
+                          data-project="{{ $d.project }}"
+                          data-components="{{ delimit $d.components " " }}"
+                          data-severity="{{ .Params.severity | lower }}"
+                          data-affected="{{ $d.affected_ranges | jsonify }}">
+                        <td>
+                          <a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>
+                          <span class="security-published">Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></span>
+                          {{ if ne $d.project "camel" }}<span class="security-project">{{ index $projects $d.project | default $d.project }}</span>{{ end }}
+                        </td>
+                        <td>{{ .Params.affected }}</td>
+                        <td>{{ .Params.fixed }}</td>
+                        <td><span class="severity-chip security-severity severity-chip--{{ .Params.severity | lower }}">{{ .Params.severity | lower | title }}</span></td>
+                        <td>{{ .Params.summary }}</td>
+                      </tr>
+                    {{ end }}
+                    </tbody>
+                  </table>
+                </div>
+                {{ end }}
+              </details>
+            {{ end }}
+            <datalist id="security-components">
+              {{ range $components | uniq | sort }}<option value="{{ . }}"></option>{{ end }}
+            </datalist>
+            {{ with resources.Get "js/security-advisories.js" | minify | fingerprint }}
+            <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+            {{ end }}
 
         </article>
     </main>

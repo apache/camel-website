@@ -1,0 +1,91 @@
+# Hand corrections for the security advisory data, keyed by CVE id.
+#
+# The build (yarn build:hugo / preview:hugo) runs scripts/security-advisory-data.js,
+# which reads the affected and fixed versions, the project and the components
+# from each content/security/CVE-*.md and writes data/security-advisories.yaml
+# (generated, not committed). Publishing an advisory needs no extra step.
+#
+# Add an entry here only when the text cannot say it: components the summary
+# does not name as a "Camel-Xxx:" prefix, or a correction to the parsed
+# versions. Each field given here replaces the parsed one:
+#
+#   project          release category id from data/release-categories.yaml
+#                    (camel, camel-k, camel-quarkus, ...), or karavan
+#   components       artifact ids, e.g. camel-aws2-s3
+#   affected_ranges  {from: V, before: V} covers from <= v < before,
+#                    {from: V, to: V} covers from <= v <= to; a missing from
+#                    means every earlier version
+#   fixed_versions   the releases that first contain the fix
+
+CVE-2026-88789:
+  components: [camel-quarkus-support-xalan, camel-quarkus-tika, camel-quarkus-xmlsecurity, camel-quarkus-xslt, camel-quarkus-xslt-saxon]
+CVE-2026-78164:
+  components: [camel-http, camel-netty-http, camel-undertow, camel-vertx-http]
+CVE-2026-47323:
+  # The text ends in the empty range "from 4.19.0 before 4.19.0" (4.19.0 has the fix).
+  affected_ranges:
+    - {from: "3.18.0", before: "4.14.6"}
+    - {from: "4.15.0", before: "4.18.2"}
+CVE-2026-43866:
+  components: [camel-activemq, camel-activemq6, camel-amqp, camel-jms, camel-sjms, camel-sjms2]
+CVE-2026-42527:
+  components: [camel-amqp, camel-cassandraql, camel-consul, camel-infinispan, camel-jms, camel-leveldb, camel-mina, camel-netty, camel-netty-http, camel-sjms, camel-sql, camel-vertx-http]
+CVE-2026-40860:
+  components: [camel-amqp, camel-jms, camel-sjms, camel-sjms2]
+CVE-2026-40453:
+  components: [camel-coap, camel-google-pubsub, camel-jms, camel-sjms]
+CVE-2026-33453:
+  components: [camel-coap]
+CVE-2026-27172:
+  components: [camel-consul]
+CVE-2025-66169:
+  components: [camel-neo4j]
+CVE-2025-29891:
+  components: [camel-bean, camel-exec, camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
+CVE-2025-27636:
+  components: [camel-bean, camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
+CVE-2024-22371:
+  components: [camel-core]
+CVE-2023-34442:
+  components: [camel-jira]
+CVE-2022-45046:
+  components: [camel-ldap]
+CVE-2020-11973:
+  components: [camel-netty]
+CVE-2020-11972:
+  components: [camel-rabbitmq]
+CVE-2020-11971:
+  components: [camel-management]
+CVE-2019-0194:
+  components: [camel-core]
+CVE-2019-0188:
+  components: [camel-xmljson]
+CVE-2018-8041:
+  components: [camel-mail]
+  fixed_versions: ["2.20.4", "2.21.2", "2.22.1"]  # the mitigation text says 2.21.2; the fixed field says 2.21.1
+CVE-2018-8027:
+  components: [camel-core]
+CVE-2017-12634:
+  components: [camel-castor]
+CVE-2017-12633:
+  components: [camel-hessian]
+CVE-2017-5643:
+  components: [camel-core]
+CVE-2017-3159:
+  components: [camel-snakeyaml]
+CVE-2016-8749:
+  components: [camel-jackson, camel-jacksonxml]
+CVE-2015-5348:
+  components: [camel-jetty, camel-servlet]
+CVE-2015-5344:
+  components: [camel-xstream]
+CVE-2015-0264:
+  components: [camel-core]
+CVE-2015-0263:
+  components: [camel-core]
+CVE-2014-0003:
+  components: [camel-core]
+CVE-2014-0002:
+  components: [camel-core]
+CVE-2013-4330:
+  components: [camel-core, camel-ftp]

@@ -1,0 +1,17 @@
+{{/*
+  Returns a dict keyed "<project> <version>" listing, newest first, the
+  advisory pages whose fixed_versions contain that version. Call it with
+  partialCached so it is computed once per build.
+*/}}
+{{- $index := newScratch -}}
+{{- with site.GetPage "/security" -}}
+  {{- range .Pages.ByDate.Reverse -}}
+    {{- $page := . -}}
+    {{- $d := partial "security/advisory-data.html" . -}}
+    {{- range $d.fixed_versions -}}
+      {{- $key := printf "%s %s" $d.project . -}}
+      {{- $index.Add $key (slice $page) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $index.Values -}}

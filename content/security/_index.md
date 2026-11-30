@@ -21,6 +21,8 @@ policy_enforcement:
     Camel includes built-in Security Policy Enforcement that validates security-sensitive configuration during startup and can prevent insecure configurations from reaching production.
 
     See [Security Policy Enforcement](/manual/security-policy.html) for configuration details.
+advisories_intro: |
+  Each advisory below states the affected and fixed versions as published, and links to its PGP-signed text. Use the filters to find the advisories that list your project and version as affected. A release line that had already reached end of life when an advisory was published may not appear in that advisory's ranges, so if you run an unsupported release, upgrade rather than rely on the filter.
 reporting:
   title: "Reporting new security problems with Apache Camel"
   body: |

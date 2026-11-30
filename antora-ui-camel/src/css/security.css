@@ -141,16 +141,6 @@
   padding-right: 0;
 }
 
-.security-advisories tbody th {
-  text-align: left;
-  padding: calc(26 / var(--rem-base) * 1rem) 0 calc(8 / var(--rem-base) * 1rem);
-  font-family: var(--display-font-family);
-  font-weight: 800;
-  font-size: calc(22 / var(--rem-base) * 1rem);
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-}
-
 .security-advisories .security-row {
   border-top: 1px solid var(--color-line-soft);
 }
@@ -191,12 +181,193 @@
   overflow-x: auto;
 }
 
-.security td:only-child {
-  text-align: center;
-}
-
 .security td:first-child {
   white-space: nowrap;
+}
+
+/* advisories context, filters and per-year sections */
+
+.security-context {
+  max-width: calc(820 / var(--rem-base) * 1rem);
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.security-context p {
+  margin: calc(10 / var(--rem-base) * 1rem) 0 0;
+}
+
+.security-context a {
+  color: var(--link-font-color);
+}
+
+.security-context a:hover {
+  color: var(--link_hover-font-color);
+}
+
+.security-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(12 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem);
+  margin-top: calc(24 / var(--rem-base) * 1rem);
+  padding: calc(18 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem);
+  background: var(--panel-background);
+  border: 1px solid var(--panel-border-color);
+  border-radius: 12px; /* radius exemption: raw px */
+}
+
+.security-filters[hidden] {
+  display: none;
+}
+
+.security-filter {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 / var(--rem-base) * 1rem);
+  flex: 1 1 calc(150 / var(--rem-base) * 1rem);
+  min-width: 0;
+}
+
+.security-filter--wide {
+  flex-basis: calc(220 / var(--rem-base) * 1rem);
+}
+
+.security-filter-label {
+  font-family: var(--monospace-font-family);
+  font-size: calc(11.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.security-filter input,
+.security-filter select,
+.security-filter-reset {
+  font: inherit;
+  font-size: calc(14 / var(--rem-base) * 1rem);
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 1px solid var(--color-line-hover);
+  border-radius: 8px; /* radius exemption: raw px */
+  box-sizing: border-box;
+  height: calc(38 / var(--rem-base) * 1rem);
+  padding: 0 calc(10 / var(--rem-base) * 1rem);
+}
+
+.security-filter input[aria-invalid="true"] {
+  border-color: var(--color-orange-deep);
+}
+
+.security-filter input:focus-visible,
+.security-filter select:focus-visible,
+.security-filter-reset:focus-visible {
+  outline: 2px solid var(--color-orange-deep);
+  outline-offset: 1px;
+}
+
+.security-filter-reset {
+  background: transparent;
+  color: var(--color-ink-2);
+}
+
+.security-filter-reset:hover {
+  border-color: var(--color-ink-muted);
+}
+
+.security-filter-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: calc(13 / var(--rem-base) * 1rem);
+  color: var(--color-ink-muted);
+}
+
+.security-filter-status {
+  margin: calc(14 / var(--rem-base) * 1rem) 0 0;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+
+.security-filter-status:empty {
+  display: none;
+}
+
+.security-year {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.security-year[hidden] {
+  display: none;
+}
+
+.security-year > summary {
+  display: flex;
+  align-items: baseline;
+  gap: calc(14 / var(--rem-base) * 1rem);
+  padding: calc(22 / var(--rem-base) * 1rem) 0 calc(10 / var(--rem-base) * 1rem);
+  cursor: pointer;
+  list-style: none;
+}
+
+.security-year > summary::-webkit-details-marker {
+  display: none;
+}
+
+.security-year > summary::before {
+  content: "\25B8";
+  color: var(--color-ink-muted);
+  transition: transform 0.15s;
+}
+
+.security-year[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.security-year > summary:focus-visible {
+  outline: 2px solid var(--color-orange-deep);
+  outline-offset: 2px;
+}
+
+.security-year-title {
+  margin: 0;
+  font-family: var(--display-font-family);
+  font-weight: 800;
+  font-size: calc(22 / var(--rem-base) * 1rem);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.security-year-count {
+  font-family: var(--monospace-font-family);
+  font-size: calc(12.5 / var(--rem-base) * 1rem);
+  color: var(--color-ink-muted);
+}
+
+.security-year .security-advisories {
+  margin-bottom: calc(18 / var(--rem-base) * 1rem);
+}
+
+.security-year-label {
+  font-family: var(--body-font-family);
+  font-weight: 400;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  letter-spacing: 0;
+  color: var(--color-ink-muted);
+}
+
+.security-published,
+.security-project {
+  display: block;
+  margin-top: calc(2 / var(--rem-base) * 1rem);
+  font-size: calc(11.5 / var(--rem-base) * 1rem);
+  color: var(--color-ink-muted);
+}
+
+.security-row[hidden] {
+  display: none;
 }
 
 /* responsive */
