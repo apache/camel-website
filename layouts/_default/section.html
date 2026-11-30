@@ -1,5 +1,6 @@
 {{ partial "header.html" . }}
 
+    <main id="main-content">
     <article class="static doc {{ .Page.Section }}">
 
         {{ with .Title }}
@@ -9,5 +10,6 @@
         {{ .Content }}
 
     </article>
+    </main>
 
 {{ partial "footer.html" . }}

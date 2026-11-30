@@ -2,7 +2,7 @@
 <div class="nav-panel-menu is-active">
   <nav class="nav-menu" data-panel="menu" aria-label="Topics">
     {{#with @root.page.componentVersion}}
-    <h3 class="title"><a href="{{{relativize ./url}}}">{{./title}}</a></h3>
+    <p class="title"><a href="{{{relativize ./url}}}">{{./title}}</a></p>
     {{/with}}
 {{> nav-tree navigation=this}}
   </nav>

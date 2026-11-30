@@ -47,6 +47,14 @@ a {
   text-decoration: none;
 }
 
+/* A visible ring for keyboard focus on every element. :focus-visible leaves
+   mouse clicks alone, so no component needs outline: none to hide a ring on
+   click. Rules in later layers can still restyle the ring for their surface. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
 a:hover {
   text-decoration: underline;
 }

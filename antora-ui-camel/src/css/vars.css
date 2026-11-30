@@ -41,6 +41,11 @@
   --color-orange-deeper: #853c09;
   --color-orange-tint: #fbead8;
   --color-orange-glow: #f2a05a;
+  /* Keyboard focus ring. One colour for every surface, so no rule has to know
+     whether it sits on a light or a dark band: 3.41:1 or more on paper,
+     paper-2, white and orange-tint, and 3.27:1 or more on ink, ink-2, dark-2,
+     dark-3 and dark-line (WCAG 2.2 non-text contrast is 3:1). */
+  --color-focus-ring: #c9620f;
   /* Cool accent: split-complementary (167deg) to the brand orange. Breaks the
      single-hue warmth without clashing. 6.18:1 on paper, 5.72:1 on paper-2. */
   --color-teal-deep: #1f6858;

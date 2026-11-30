@@ -20,7 +20,6 @@
   cursor: pointer;
   font-family: var(--monospace-font-family);
   font-size: calc(12 / var(--rem-base) * 1rem);
-  outline: none;
   padding: calc(3 / var(--rem-base) * 1rem) calc(22 / var(--rem-base) * 1rem)
            calc(3 / var(--rem-base) * 1rem) calc(9 / var(--rem-base) * 1rem);
   position: relative;

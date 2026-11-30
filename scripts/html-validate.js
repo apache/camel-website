@@ -33,6 +33,10 @@ const localBin = path.join(
 );
 const binary = fs.existsSync(localBin) ? localBin : 'html-validate';
 
+// Prints errors in full and only counts warnings; see the formatter for why.
+const formatter = path.join(__dirname, 'html-validate-formatter.js');
+const { MARKER } = require(formatter);
+
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'check-html-'));
 process.on('exit', () => fs.rmSync(scratch, { recursive: true, force: true }));
 
@@ -79,7 +83,7 @@ const runShard = (files, index) =>
       resolve({ code, out });
     };
 
-    const child = spawn(binary, files, {
+    const child = spawn(binary, ['--formatter', formatter, ...files], {
       shell: process.platform === 'win32',
       stdio: ['ignore', fd, fd]
     });
@@ -115,6 +119,23 @@ const runShard = (files, index) =>
   let next = 0;
   let failed = 0;
   let done = 0;
+  const warnings = {};
+
+  // Takes the formatter's warning counts off a shard's report and adds them to
+  // the totals, returning the rest of the report for printing.
+  const takeWarnings = (out) =>
+    out
+      .split('\n')
+      .filter((line) => {
+        if (!line.startsWith(MARKER)) return true;
+        for (const [rule, count] of Object.entries(JSON.parse(line.slice(MARKER.length)))) {
+          const total = (warnings[rule] ??= { messages: 0, files: 0 });
+          total.messages += count.messages;
+          total.files += count.files;
+        }
+        return false;
+      })
+      .join('\n');
 
   // A clean run prints nothing between the header and the summary, which on CI
   // is around six minutes of dead air and looks identical to a hung job. Report
@@ -135,7 +156,8 @@ const runShard = (files, index) =>
       const index = next++;
       const { code, out } = await runShard(shards[index], index);
       done++;
-      if (out) process.stdout.write(out);
+      const report = takeWarnings(out).trim();
+      if (report) process.stdout.write(report + '\n');
       if (code !== 0) failed++;
     }
   };
@@ -144,6 +166,11 @@ const runShard = (files, index) =>
   clearInterval(ticker);
 
   const elapsed = ((Date.now() - started) / 1000).toFixed(1);
+  for (const [rule, total] of Object.entries(warnings).sort()) {
+    process.stdout.write(
+      `check:html: warning ${rule}: ${total.messages} in ${total.files} files (not printed; run html-validate on a file to see them)\n`
+    );
+  }
   process.stdout.write(`check:html: ${files.length} files in ${elapsed}s\n`);
 
   // Set exitCode rather than calling process.exit(): a failing run writes tens of

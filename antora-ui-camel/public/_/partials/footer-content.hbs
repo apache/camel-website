@@ -40,7 +40,7 @@
             </div>
             <div class="footer-icons">
                 {{#each @social}}
-                <a href="{{url}}"{{#if external}} rel="noopener noreferrer nofollow"{{/if}} title="{{title}}"><svg class="brand-icon" focusable="false"><use xlink:href="{{@root.uiRootPath}}/img/brand-logos-a2b35bbdec.svg#{{icon}}" /></svg></a>
+                <a href="{{url}}"{{#if external}} rel="noopener noreferrer nofollow"{{/if}} title="{{title}}" aria-label="{{title}}"><svg class="brand-icon" focusable="false" aria-hidden="true"><use xlink:href="{{@root.uiRootPath}}/img/brand-logos-a2b35bbdec.svg#{{icon}}" /></svg></a>
                 {{/each}}
             </div>
         </div>

@@ -1,20 +1,20 @@
 {{ partial "header.html" . }}
-<main>
+<main id="main-content">
   <article class="static doc release">
-    <h1 id="release"><a class="anchor" href="#release"></a>Apache {{.Params.category}} {{ .Params.version }} Release</h1>
-    <h2 id="whats_new"><a class="anchor" href="#whats_new"></a>New and Noteworthy</h2>
+    <h1 id="release"><a class="anchor" href="#release" aria-hidden="true" tabindex="-1"></a>Apache {{.Params.category}} {{ .Params.version }} Release</h1>
+    <h2 id="whats_new"><a class="anchor" href="#whats_new" aria-hidden="true" tabindex="-1"></a>New and Noteworthy</h2>
     {{ .Content }}
 
     {{- partial "security/fixed-in-release.html" . }}
 
     {{ with .Params.jdk }}
-      <h2 id="jdk"><a class="anchor" href="#jdk"></a>Supported Java version</h2>
+      <h2 id="jdk"><a class="anchor" href="#jdk" aria-hidden="true" tabindex="-1"></a>Supported Java version</h2>
       This version supports Java {{ delimit . ", " " and " }}.
     {{ end }}
 
     {{ partial (printf "releases/%s.html" (lower (replace .Params.category " " "-"))) . }}
 
-    <h2 id="keys"><a class="anchor" href="#keys"></a>Keys</h2>
+    <h2 id="keys"><a class="anchor" href="#keys" aria-hidden="true" tabindex="-1"></a>Keys</h2>
     <p>You can verify your download by following these <a href="http://www.apache.org/info/verification.html">procedures</a> and using these <a href="https://www.apache.org/dist/camel/KEYS">KEYS</a>.</p>
 
   </article>

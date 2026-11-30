@@ -71,7 +71,12 @@
 
 .sidebar.toc .toc-menu a {
   display: block;
-  outline: none;
+}
+
+/* The sidebar TOC scrolls, so draw the ring inside the link, where the
+   container cannot clip it. */
+.toc .toc-menu a:focus-visible {
+  outline-offset: -2px;
 }
 
 .toc .toc-menu a:not(.is-active):hover {
