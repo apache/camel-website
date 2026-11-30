@@ -1,26 +1,36 @@
 ---
 title: "Sources"
+aliases:
+  - "/docs/sources/"
 ---
 
-## Using GitHub
+## Cloning from GitHub
 
-The source code is mirrored to GitHub, so you can also check out the source code from GitHub,
-if you are familiar with using GitHub.
-
-By using GitHub, you can submit pull requests to the project using the standard GitHub way.
+The Apache Camel source code is on GitHub. Clone it with:
 
 ```
-https://github.com/apache/camel/
+git clone https://github.com/apache/camel.git
 ```
 
-## Checking out from git
+To contribute, fork the repository on GitHub and open a pull request. The
+[contributing guide](/camel-core/contributing/) explains how to build Camel and
+what a pull request needs.
+
+Each Camel project has its own repository under the
+[Apache organization on GitHub](https://github.com/apache?q=camel), for example
+[camel-quarkus](https://github.com/apache/camel-quarkus),
+[camel-spring-boot](https://github.com/apache/camel-spring-boot),
+[camel-k](https://github.com/apache/camel-k) and
+[camel-kamelets](https://github.com/apache/camel-kamelets).
+
+## Apache GitBox
+
+GitHub and the Apache GitBox server hold the same repositories, kept in sync.
+You can also clone over HTTPS from GitBox:
 
 ```
 git clone https://gitbox.apache.org/repos/asf/camel.git
 ```
 
-Only project developers can commit to git via this method.
-SSH must be installed on your client machine.
-Enter your site password when prompted.
-
-
+Committers can push to either one. To push to GitHub, link your Apache and GitHub
+accounts at [gitbox.apache.org/setup](https://gitbox.apache.org/setup/).

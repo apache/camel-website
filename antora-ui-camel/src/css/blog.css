@@ -229,6 +229,14 @@
 
 /* Numbered pager: mono, ink active pill (blog.md §4). Scoped by the shared
    .blog-list root so it never leaks into an unrelated future ".pagination". */
+/* Tells the reader that release posts are filtered out of the list. */
+.blog-list-note {
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  margin: calc(10 / var(--rem-base) * 1rem) 0 0;
+}
+
 .blog-list .pagination {
   display: flex;
   gap: calc(6 / var(--rem-base) * 1rem);

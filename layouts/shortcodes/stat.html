@@ -1,0 +1,22 @@
+{{- /*
+  Prints one of the project figures kept in data/home.yaml (stats.items, by
+  `key`, or `users`), so every page quotes the same number:
+
+    {{< stat "commits" >}}   -> 88,000+
+
+  An unknown key fails the build rather than printing nothing.
+*/ -}}
+{{- $key := .Get 0 -}}
+{{- $stats := site.Data.home.stats -}}
+{{- $num := "" -}}
+{{- if eq $key "users" -}}
+  {{- $num = $stats.users.num -}}
+{{- else -}}
+  {{- range $stats.items -}}
+    {{- if eq .key $key }}{{ $num = .num }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $num -}}
+  {{- errorf "stat shortcode: unknown figure %q at %s" $key .Position -}}
+{{- end -}}
+{{- $num -}}

@@ -53,7 +53,7 @@ than years. Designated **Long Term Support (LTS)** releases receive bug and secu
 to a year, giving you a stable target you can plan around. We treat backward compatibility as a
 feature: the rare breaking change is always documented in the
 [Migration and Upgrade](/manual/migration-and-upgrade.html) guide, so an upgrade never holds a
-surprise. The data backs this up: [280+ releases over 19 years with zero gaps](/blog/2026/06/camel-always-on/)
+surprise. The data backs this up: [{{< stat "releases" >}} releases over 19 years with zero gaps](/blog/2026/06/camel-always-on/)
 and a core API so stable that [code from the first commit in 2007 still compiles unchanged](/blog/2026/06/camel-dna-19-years/).
 
 <p>
@@ -95,8 +95,9 @@ someone else to find the problem.
 
 ## A busy advisory page is a good sign
 
-Camel 4.21.0 fixed and disclosed [**32 vulnerabilities**](/security/), and every one of them got a
-full public advisory. The 4.18.3 and 4.14.8 LTS releases shipped the backports within four days.
+In October 2026 we disclosed [**38 vulnerabilities**](/security/) in one batch, and every one of them got a
+full public advisory. The fixes had already shipped in Camel 4.23.0 and in both supported LTS lines,
+4.22.1 and 4.18.5, by the day the advisories went out.
 That is what an active security effort looks like from the outside, not a framework springing
 leaks. Researchers across the industry report their findings to the ASF's private security list, and
 we go looking ourselves: when one component turns out to mishandle inbound message headers, we sweep
@@ -106,13 +107,13 @@ follows.
 
 Each one costs work you never see: triage against the [Security Model](/manual/security-model.html),
 a fix with regression tests, a CVE assignment, and a written, signed advisory carrying the affected
-version ranges and a workaround you can apply today — and then the backport. **26 of those 32 fixes
-were carried all the way back to the 4.14.x LTS line**, so teams on the older LTS got them without a
-major upgrade. None of it becomes public until the fixes have shipped, and we publish even when a
+version ranges and a workaround you can apply today — and then the backport. **All 38 fixes were
+carried back to both LTS lines**, so teams on the older 4.18.x LTS got them without a major upgrade. None of it becomes public until the fixes have shipped, and we publish even when a
 hardening change has no known exploit path — because the alternative is asking you to trust a silence
-you cannot check. For the full timeline and the process behind the July 2026 batch — including two
-fixes that turned out to be incomplete and a vulnerability we introduced ourselves — read
-[Built to Patch Fast](/blog/2026/07/camel-security-advisories-4.21.0/).
+you cannot check. Read [the October 2026 advisories](/blog/2026/10/camel-security-advisories-4.23.0/) for the
+latest batch, and [Built to Patch Fast](/blog/2026/07/camel-security-advisories-4.21.0/) for the full timeline
+and the process behind the July 2026 one — including two fixes that turned out to be incomplete and a
+vulnerability we introduced ourselves.
 
 <p>
 <a class="button dark" href="/security/">See every advisory</a>
@@ -134,7 +135,7 @@ Camel is an Apache Software Foundation project, governed by a meritocratic commu
 ASF's open and vendor-neutral model. No single company controls its roadmap, and no one can take
 it away from you. Development happens entirely in the open on public mailing lists and chat, and
 anyone is free to read the code, propose a change, review a release, or verify a fix for
-themselves. The numbers tell the story: [1,500+ contributors from 450+ companies across 20+ countries](/blog/2026/06/camel-by-the-numbers/).
+themselves. The numbers tell the story: [{{< stat "contributors" >}} contributors from 450+ companies across 20+ countries](/blog/2026/06/camel-by-the-numbers/).
 And behind those contributors, the [same core engineering team](/blog/2026/07/camel-who-maintains/)
 has maintained Camel since 2009 — through multiple acquisitions — contributing 78–96% of all
 commits every single year. When you hit a bug in a component written ten years ago, the person
@@ -207,8 +208,8 @@ major release.
 
 When we counted in June 2026, the community had fixed [7,070 out of 7,081 reported bugs](/blog/2026/06/camel-bug-fix-track-record/)
 — a **99.8% resolution rate** — with a median fix time of **1 day**. That track record has been
-sustained for 17 of the last 19 years across 350+ connectors and 272 production releases, and only 6
-bugs were open at the time. When something breaks, it gets fixed fast, and the data is there to prove it.
+sustained for 17 of the 19 years up to then, across {{< stat "components" >}} connectors and the 272 production releases
+shipped by that date, and only 6 bugs were open at the time. When something breaks, it gets fixed fast, and the data is there to prove it.
 
 <p>
 <a class="button dark" href="/blog/2026/06/camel-bug-fix-track-record/">See the data</a>
@@ -330,7 +331,7 @@ are logged as warnings so existing applications are not broken.
 AI coding assistants are remarkably good at Apache Camel — and it is not an accident. [Nineteen
 years of stable APIs](/blog/2026/06/camel-ai-trained/) mean training data does not go stale,
 11,600+ Stack Overflow questions provide real-world examples, and a predictable component model
-lets LLMs generalize across 350+ connectors. Add a built-in [MCP server](/manual/camel-jbang-mcp.html),
+lets LLMs generalize across {{< stat "components" >}} connectors. Add a built-in [MCP server](/manual/camel-jbang-mcp.html),
 machine-readable catalog metadata, a schema-validated YAML DSL, and dedicated
 [AI integration patterns](/components/next/eips/ai-patterns.html) for building AI-powered
 routes, and Camel is one of the best-trained integration frameworks for AI-assisted development today.
@@ -340,7 +341,7 @@ We measure that rather than claim it. Given the Camel CLI as tools, a frontier m
 description each. A 22 GB local model running on a 64 GB Mac mini went from 0 of 13 with a bare prompt to
 12 of 13 once it had the Camel MCP server and error messages that say what to write — and 99 of
 the 117 things it tripped over along the way were wrong for people too, so they were fixed for
-everyone and ship in Camel 4.23. It works in the other direction as well: for the 4.22 LTS
+everyone and shipped in Camel 4.23. It works in the other direction as well: for the 4.22 LTS
 release, we [pointed a frontier AI model at the codebase](/blog/2026/07/camel-not-afraid-of-ai/)
 and fixed 165 bugs it found — concurrency races, silent data loss, and security gaps that are
 hard for humans to spot.

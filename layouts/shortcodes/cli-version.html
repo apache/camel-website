@@ -1,0 +1,22 @@
+{{- /*
+  Prints the version a Camel CLI launcher manifest selects, read from
+  static/camel-cli/releases/<name>.properties, so examples follow the manifests
+  that update-camel-cli-manifest.sh maintains instead of going stale:
+
+    {{< cli-version "lts" >}}      -> e.g. 4.22.3
+    {{< cli-version "latest" >}}
+    {{< cli-version "4.22" >}}
+*/ -}}
+{{- $name := .Get 0 | default "latest" -}}
+{{- $path := printf "static/camel-cli/releases/%s.properties" $name -}}
+{{- if not (fileExists $path) -}}
+  {{- errorf "cli-version shortcode: %s not found at %s" $path .Position -}}
+{{- end -}}
+{{- $version := "" -}}
+{{- range split (readFile $path) "\n" -}}
+  {{- if hasPrefix . "version=" }}{{ $version = trim (strings.TrimPrefix "version=" .) " \r\t" }}{{ end -}}
+{{- end -}}
+{{- if not $version -}}
+  {{- errorf "cli-version shortcode: no version= line in %s at %s" $path .Position -}}
+{{- end -}}
+{{- $version -}}

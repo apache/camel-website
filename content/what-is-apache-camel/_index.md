@@ -21,7 +21,7 @@ keywords:
 
 It connects your applications, services, APIs, and data — whether they live in the cloud, on-premise, or both.
 You describe what should happen — read from Kafka, transform the data, write to a database — and Camel
-handles the protocols, formats, and error handling. With 350+ ready-made connectors and 65+ proven
+handles the protocols, formats, and error handling. With {{< stat "components" >}} ready-made connectors and 65+ proven
 integration patterns, you write the logic once and run it on Spring Boot, Quarkus, or standalone.
 Routes can be written in Java, YAML, or XML — or designed visually with Kaoto or Karavan.
 
@@ -105,19 +105,19 @@ Camel implements the [Enterprise Integration Patterns](https://www.enterpriseint
 - **Saga** — coordinate distributed transactions across services
 - **Dead Letter Channel** — handle failures gracefully
 
-These aren't theoretical — they're production-tested patterns used by thousands of companies.
+These aren't theoretical — they're production-tested patterns used by [organizations in every industry](/community/user-stories/).
 
 [See all patterns →](/components/next/eips/enterprise-integration-patterns.html)
 
 ## The origin story
 
-The example that shipped with Camel 1.0 was `from("test-jms:queue:test.queue").to("file://test")` — one line, June 2007. Nearly two decades later, that same idea powers every Camel route: take data from here, send it there. The framework grew from 19 components to 350+, from a handful of contributors to 1,500+ — but the DNA never changed.
+The example that shipped with Camel 1.0 was `from("test-jms:queue:test.queue").to("file://test")` — one line, June 2007. Nearly two decades later, that same idea powers every Camel route: take data from here, send it there. The framework grew from 19 components to {{< stat "components" >}}, from a handful of contributors to {{< stat "contributors" >}} — but the DNA never changed.
 
 **[Read the full origin story — Camel DNA →](/camel-dna/)**
 
 ## Trusted in production
 
-Apache Camel has been running in production for nearly two decades. Thousands of companies worldwide rely on it — from startups to governments, across financial services, healthcare, aviation, energy, logistics, telecom, and every industry in between. Processing billions of messages daily.
+Apache Camel has been running in production for nearly two decades. [Organizations worldwide](/community/user-stories/) rely on it — from startups to governments, across financial services, healthcare, aviation, energy, logistics, telecom, and every industry in between. Processing billions of messages daily.
 
 [See who uses Apache Camel →](/community/user-stories/)
 
@@ -132,13 +132,13 @@ Camel also provides an **MCP server** (Model Context Protocol) that connects AI 
 {{< table >}}
 | Metric | Value |
 |---|---|
-| **Connectors** | 350+ |
+| **Connectors** | {{< stat "components" >}} |
 | **Integration patterns** | 65+ |
-| **Contributors** | 1,500+ |
-| **Commits** | 83,000+ |
+| **Contributors** | {{< stat "contributors" >}} |
+| **Commits** | {{< stat "commits" >}} |
 | **Years in production** | Nearly two decades |
-| **Median bug fix time** | 1 day |
-| **Open bugs** | 6 in June 2026 (across 350+ connectors) |
+| **Bugs fixed** | 7,070 of 7,081 reported, 99.8% ([counted in June 2026](/blog/2026/06/camel-bug-fix-track-record/)) |
+| **Median bug fix time** | 1 day (June 2026 count) |
 | **License** | Apache License 2.0 — free, no cost, forever |
 {{< /table >}}
 
@@ -185,7 +185,7 @@ Or design visually: [Kaoto](https://kaoto.io) | [Karavan](https://github.com/apa
 
 - [When to use Apache Camel](/when-to-use/) — common use cases and when Camel is the right fit
 - [Getting Started Guide](/manual/getting-started.html) — build your first integration
-- [Component Catalog](/components/next/) — browse 350+ connectors
+- [Component Catalog](/components/next/) — browse {{< stat "components" >}} connectors
 - [Enterprise Integration Patterns](/components/next/eips/enterprise-integration-patterns.html) — the pattern library
 - [Camel on Spring Boot](/camel-spring-boot/latest/) — the most popular runtime
 - [Camel on Quarkus](/camel-quarkus/latest/) — cloud-native, fast startup

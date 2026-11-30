@@ -1,14 +1,20 @@
 # Home page copy and figures. Rendered by layouts/index.html.
 #
-# The four figures under `stats` were measured on 2026-09-04 against
-# apache/camel (releases rechecked on 2026-10-25). The design reference's
-# numbers were illustrative: two of them overstated the project and one
-# understated it. Recheck with:
+# `stats` is the single source for the project figures on the site: the home
+# page renders it here, and content pages use the `stat` shortcode
+# ({{< stat "commits" >}}), so a figure is updated in one place only. Blog posts
+# keep the figures of the day they were written and do not use the shortcode.
+#
+# Commits rechecked on 2026-11-29 (88,051), releases on 2026-11-29 (285); the
+# other figures were measured on 2026-09-04 and still hold. Recheck with:
 #   gh api "repos/apache/camel/commits?per_page=1&sha=main" -i | grep -i '^link:'
 #   gh api "repos/apache/camel/contributors?per_page=1&anon=true" -i | grep -i '^link:'
 #   gh api repos/apache/camel/tags --paginate --jq '.[].name' | grep -cE '^camel-[0-9]+\.[0-9]+\.[0-9]+$'
 #   ls public/components/next/*-component.html | wc -l
 # The tags command counts releases only: RC and milestone tags are not releases.
+# The commit count is for the main branch of apache/camel; counting every
+# branch, or every Camel repository, gives a larger number, so posts that
+# quote "100,000 commits" measured something else.
 
 hero:
   eyebrow: "In production since 2007 · Apache License 2.0"
@@ -25,23 +31,33 @@ hero:
     url: /what-is-apache-camel/
 
 stats:
-  label: Used by thousands of companies worldwide
   # The counts beside this label evidence activity, not adoption. Point the
-  # claim at the page that actually substantiates it.
+  # claim at the page that actually substantiates it: user-stories lists the
+  # known production users, so the label states that figure and no more.
+  # `{users}` is replaced with users.num.
+  label: "In production at {users} known organizations"
   url: /community/user-stories/
+  users:
+    num: 100+
+    source: 166 entries on /community/user-stories/ (users and products built on Camel), 2026-11-29
+  # `key` is what the stat shortcode looks up.
   items:
-    - num: 83,000+
+    - key: commits
+      num: 88,000+
       label: commits
-      source: 83,428 on apache/camel main, GitHub API, 2026-09-04
-    - num: 1,500+
+      source: 88,051 on apache/camel main, GitHub API, 2026-11-29
+    - key: contributors
+      num: 1,500+
       label: contributors
-      source: 1,583 distinct authors (anon=true), GitHub API, 2026-09-04
-    - num: 350+
+      source: 1,583 distinct authors (anon=true), GitHub API, 2026-09-04; 1,621 on 2026-11-29
+    - key: components
+      num: 350+
       label: components
-      source: 398 component pages in the built docs, 2026-09-04
-    - num: 280+
+      source: 398 component pages in the built docs, 2026-09-04; 411 component docs on apache/camel main, 2026-11-29
+    - key: releases
+      num: 280+
       label: releases
-      source: 282 release tags on apache/camel (RC and milestone tags not counted), GitHub API, 2026-10-25
+      source: 285 release tags on apache/camel (RC and milestone tags not counted), GitHub API, 2026-11-29
 
 get_started:
   eyebrow: Get Started Your Way
