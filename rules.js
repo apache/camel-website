@@ -81,6 +81,75 @@ class StructuredData extends Rule {
   }
 }
 
+// Pages that are not indexed on their own: alias redirects (meta refresh) and
+// pages marked noindex. The static link-checker workaround pages and other
+// files without a canonical link are not pages search engines should list.
+function isIndexablePage (document) {
+  if (document.querySelector('meta[http-equiv="refresh"]') !== null) return false;
+  const robots = document.querySelector('meta[name="robots"]');
+  if (robots !== null && robots.hasAttribute('content') && /noindex/i.test(robots.getAttribute('content').value)) return false;
+  return document.querySelector('link[rel="canonical"]') !== null;
+}
+
+function isAntoraPage (document) {
+  const generator = document.querySelector('meta[name="generator"]');
+  return generator !== null && generator.hasAttribute('content') && generator.getAttribute('content').value.startsWith('Antora');
+}
+
+class MetaDescription extends Rule {
+  documentation(context) {
+    return {
+      description: "Pages must have a non-empty <meta name=\"description\">, it is the snippet search engines show and the fallback for link previews"
+    };
+  }
+
+  setup() {
+    this.on("dom:ready", event => {
+      const document = event.document;
+      // NOTE Antora pages fall back to the first paragraph of the page, which a
+      // page without any paragraph does not have; they are checked once a full
+      // build shows none of them is left without a description.
+      if (!isIndexablePage(document) || isAntoraPage(document)) {
+        return;
+      }
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta === null) {
+        this.report(document.querySelector('html'), 'Missing <meta name="description">, add `description` (or `preview` for blog posts) to the front matter');
+      } else if (!meta.hasAttribute('content') || meta.getAttribute('content').value.trim().length === 0) {
+        this.report(meta, "Empty <meta name=\"description\">");
+      }
+    });
+  }
+}
+
+class OpenGraphImage extends Rule {
+  documentation(context) {
+    return {
+      description: "og:image must be an absolute URL to a raster image, social platforms do not render SVG"
+    };
+  }
+
+  setup() {
+    this.on("dom:ready", event => {
+      const document = event.document;
+      if (!isIndexablePage(document)) {
+        return;
+      }
+      const meta = document.querySelector('meta[property="og:image"]');
+      if (meta === null) {
+        this.report(document.querySelector('html'), 'Missing <meta property="og:image">');
+        return;
+      }
+      const url = meta.hasAttribute('content') ? meta.getAttribute('content').value : '';
+      if (!/^https?:\/\//.test(url)) {
+        this.report(meta, `og:image must be an absolute URL, found: ${url}`);
+      } else if (/\.svg(\?|#|$)/i.test(url)) {
+        this.report(meta, `og:image must not be an SVG, found: ${url}`);
+      }
+    });
+  }
+}
+
 let data;
 
 module.exports = {
@@ -90,6 +159,8 @@ module.exports = {
   rules: {
     "camel/title": HtmlTitle,
     "camel/relative-links": RelativeLinks,
-    "camel/structured-data": StructuredData
+    "camel/structured-data": StructuredData,
+    "camel/meta-description": MetaDescription,
+    "camel/og-image": OpenGraphImage
   }
 };

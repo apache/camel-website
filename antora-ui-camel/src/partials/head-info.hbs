@@ -9,7 +9,7 @@
     <link rel="next" href="{{{relativize ./url}}}">
     {{/with}}
     {{/unless}}
-    {{#with page.description}}
+    {{#with (page_description page)}}
     <meta name="description" content="{{this}}">
     {{/with}}
     {{#with page.keywords}}

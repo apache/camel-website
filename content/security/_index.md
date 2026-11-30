@@ -1,5 +1,6 @@
 ---
 title: "Security"
+description: "Apache Camel security advisories (CVEs), the security model, and how to report a vulnerability to the Apache Camel PMC."
 lead: "Apache Camel security information."
 read_first:
   eyebrow: "Read first"

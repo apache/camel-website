@@ -7,6 +7,8 @@
   ],
   "rules": {
     "attr-quotes": "off",
+    "camel/meta-description": "error",
+    "camel/og-image": "error",
     "camel/relative-links": "error",
     "camel/structured-data": "error",
     "camel/title": "error",

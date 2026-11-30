@@ -1,0 +1,34 @@
+{{- /*
+  The page description used for <meta name="description">, og:description and
+  the BlogPosting JSON-LD, as plain text:
+
+  - security advisories: their one-line `summary` (their `description` is the
+    full advisory text)
+  - other pages: `description`, then the `preview` that blog posts carry
+  - release notes without either: a sentence built from category and version
+  - blog category pages: a sentence built from the category name
+  - anything else: the start of the page content
+
+  Front matter values are capped at 300 characters and content excerpts at 160,
+  so a paragraph-length field does not end up in the <head> verbatim.
+*/ -}}
+{{- $description := "" -}}
+{{- if eq .Type "security-advisory" -}}
+  {{- $description = .Params.summary -}}
+{{- end -}}
+{{- $description = $description | default .Description | default .Params.preview -}}
+{{- $limit := 300 -}}
+{{- if and (not $description) (eq .Type "release-note") -}}
+  {{- $product := "Apache Camel" -}}
+  {{- with index site.Data "release-categories" (.Params.category | default "camel") }}{{ $product = .name }}{{ end -}}
+  {{- $description = printf "Release notes for %s %s, released %s." $product .Params.version (.Date.Format "January 2, 2006") -}}
+{{- end -}}
+{{- if and (not $description) (eq .Kind "term") -}}
+  {{- $description = printf "Apache Camel blog posts in the %s category." .Title -}}
+{{- end -}}
+{{- if not $description -}}
+  {{- $description = .Summary -}}
+  {{- $limit = 160 -}}
+{{- end -}}
+{{- $text := string $description | plainify | htmlUnescape | replaceRE `\s+` " " -}}
+{{- return (trim $text " " | truncate $limit) -}}
