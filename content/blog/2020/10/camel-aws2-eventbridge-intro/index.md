@@ -39,7 +39,7 @@ The AWS2-Eventbridge component act as producer-only component. At the moment of 
 
 The interesting operations are for sure the putRule and putTargets rule.
 
-I set up a little example in the [camel-examples repository](https://github.com/apache/camel-examples/tree/master/examples/camel-example-main-endpointdsl-aws2), showing what can be done, but we'll talk about this later.
+I set up a little example in the [camel-examples repository](https://github.com/apache/camel-examples/tree/main/aws/main-endpointdsl-aws2), showing what can be done, but we'll talk about this later.
 
 ### Eventbridge Rules, Events Pattern and Targets
 

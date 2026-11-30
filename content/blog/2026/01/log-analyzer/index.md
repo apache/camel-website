@@ -248,7 +248,7 @@ git clone git@github.com:apache/camel-jbang-examples.git
 cd camel-jbang-examples/smart-log-analyzer
 ```
 
-The infrastructure is defined in a Docker Compose file in the [containers](https://github.com/apache/camel-jbang-examples/tree/main/smart-log-analyzer/containers) folder:
+The infrastructure is defined in a Docker Compose file in the [containers](https://github.com/apache/camel-jbang-examples/tree/main/showcase/smart-log-analyzer/containers) folder:
 
 ```bash
 cd containers
@@ -562,7 +562,7 @@ The log generator itself is a simple Camel route that simulates order processing
                     logName: com.example.order.OrderService
 ```
 
-Run it with the OpenTelemetry Java agent (included in the [log-generator](https://github.com/apache/camel-jbang-examples/tree/main/smart-log-analyzer/log-generator) folder):
+Run it with the OpenTelemetry Java agent (included in the [log-generator](https://github.com/apache/camel-jbang-examples/tree/main/showcase/smart-log-analyzer/log-generator) folder):
 
 ```bash
 jbang --javaagent=./opentelemetry-javaagent.jar \
@@ -572,7 +572,7 @@ jbang --javaagent=./opentelemetry-javaagent.jar \
 
 For a more complete example of Camel with OpenTelemetry, including Spring Boot integration, see the [camel-spring-boot-examples/opentelemetry](https://github.com/apache/camel-spring-boot-examples/tree/main/opentelemetry) example.
 
-For detailed instructions on running the complete system, see the [project README](https://github.com/apache/camel-jbang-examples/tree/main/smart-log-analyzer).
+For detailed instructions on running the complete system, see the [project README](https://github.com/apache/camel-jbang-examples/tree/main/showcase/smart-log-analyzer).
 
 ### The UI Console
 
@@ -612,4 +612,4 @@ Apache Camel continues to evolve as a framework that embraces modern development
 
 Modern LLMs have been trained extensively on Apache Camel documentation, examples, and real-world implementations, which means they understand Camel and its DSLs remarkably well. This creates a unique opportunity: you get the best of both worlds. LLMs can generate routes that deliver high business value, built on top of a battle-tested framework with decades of production use. Unlike typical LLM-generated code that can quickly become opaque and difficult to maintain, Camel routes remain human-readable and easy to understand with basic Camel knowledge. The declarative YAML DSL means you can review, modify, and extend the generated routes with confidence. You won't end up with a tangled mess of spaghetti code—instead, you get clean, maintainable integration logic that leverages Camel's enterprise patterns and robust runtime.
 
-The complete source code for this project is available at [github.com/apache/camel-jbang-examples/tree/main/smart-log-analyzer](https://github.com/apache/camel-jbang-examples/tree/main/smart-log-analyzer).
+The complete source code for this project is available at [github.com/apache/camel-jbang-examples/tree/main/smart-log-analyzer](https://github.com/apache/camel-jbang-examples/tree/main/showcase/smart-log-analyzer).

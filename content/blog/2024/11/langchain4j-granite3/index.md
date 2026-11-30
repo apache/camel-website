@@ -18,7 +18,7 @@ In the present case, it turns out the first reason to switch the model was the l
 That said, I took a closer look at the [license](https://github.com/meta-llama/llama/blob/main/LICENSE) of the codellama model used in the example.
 At first, the license looks quite permissive, and we need to acknowledge that it's really good for a commercial company to help with spreading LLMs to a large public.
 On the less bright side, when taking a closer look, we quickly see the limitations of this license as explained in this [article](https://opensource.org/blog/metas-llama-2-license-is-not-open-source#:~:text=Stefano%20Maffulli-,Meta's%20LLaMa%202%20license%20is%20not%20Open%20Source,source%E2%80%9D%20%E2%80%93%20it%20is%20not.).
-Thinking a bit more, a true open source LLM should probably open up the training data and does whatever it takes to have a community being able to contribute like [instructlab](https://instructlab.ai/). But that's a big subject far beyond the scope of this small blog post.
+Thinking a bit more, a true open source LLM should probably open up the training data and does whatever it takes to have a community being able to contribute like [instructlab](https://web.archive.org/web/20241112213626/https://instructlab.ai/). But that's a big subject far beyond the scope of this small blog post.
 
 So, the license was the first driver for switching the model. That said, if we think about the lifecycle of an LLM based application, we could imagine that switching the model is a main use case. For instance, one developer could start with a SAAS based proprietary model and soon after realize that sending private data to an external company is not a good idea. Even developers using a true self hosted open source model could one day need to switch to a model with a better accuracy or a lower memory consumption. To go one step further, we could imagine companies giving up using large foundational models and preferring to train an in-house small language model specialized on their own company use case and even trained with their enterprise specific data.
 
@@ -69,7 +69,7 @@ Up to my knowledge, there are a few parameters that could influence the determin
 
 In our example it's pretty simple:
  * The temperature is [set to zero](https://github.com/apache/camel-quarkus-examples/blob/3.16.x/data-extract-langchain4j/src/main/resources/application.properties#L25) ensuring greedy decoding.
- * The seed is set to a [default value](https://docs.quarkiverse.io/quarkus-langchain4j/dev/ollama.html#quarkus-langchain4j-ollama_quarkus-langchain4j-ollama-chat-model-seed) by Quarkus LangChain4j
+ * The seed is set to a [default value](https://web.archive.org/web/20241204073132/https://docs.quarkiverse.io/quarkus-langchain4j/dev/ollama.html#quarkus-langchain4j-ollama_quarkus-langchain4j-ollama-chat-model-seed) by Quarkus LangChain4j
  * The computation occurs on my local machine without any GPUs
 
 ## Performance

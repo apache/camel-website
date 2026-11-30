@@ -147,7 +147,7 @@ spec:
           emptyDir: {}
 ```
 
-You can `kubectl apply` it and after a while, you should be able to use the service in Camel K connecting via http://nexus/. You can infact change the address in the `settings.xml` above with the new service and run `kamel install --maven-settings configmap:my-maven-proxy/settings.xml`. From now on Camel K will interact only with this proxy.
+You can `kubectl apply` it and after a while, you should be able to use the service in Camel K connecting via `http://nexus/`. You can infact change the address in the `settings.xml` above with the new service and run `kamel install --maven-settings configmap:my-maven-proxy/settings.xml`. From now on Camel K will interact only with this proxy.
 
 ## Some stats
 

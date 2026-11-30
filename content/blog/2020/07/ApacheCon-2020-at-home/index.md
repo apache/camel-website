@@ -26,7 +26,7 @@ also welcome talk proposals on other projects in the software integration space.
 
 Attend for **free** or a small donation to the Apache Software Foundation, to
 register, go to the [Hopin registration
-page](https://hopin.to/events/apachecon-home). Here are some of the reasons why
+page](https://web.archive.org/web/20200807140434/https://hopin.to/events/apachecon-home). Here are some of the reasons why
 you should attend:
 
  * learn about the latest in Apache Camel and the software integration space,

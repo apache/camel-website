@@ -83,7 +83,7 @@ We are following the deprecation of the underlying Camel components:
 ## More test coverage for AWS 2 components
 
 So far, our AWS SDK v2 extensions were not tested properly. We started adding
-[tests](https://github.com/apache/camel-quarkus/tree/master/integration-tests-aws2) that check their behavior
+[tests](https://github.com/apache/camel-quarkus/tree/1.7.0/integration-tests-aws2) that check their behavior
 against the real AWS services. Some of the tests can also run against a
 [Localstack](https://github.com/localstack/localstack) mock container.
 

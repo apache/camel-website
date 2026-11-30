@@ -55,7 +55,7 @@ curl -LO https://repo1.maven.org/maven2/com/github/camel-tooling/camel-dap-serve
 
 * To enable Camel Textual Route debugging, you need to launch this examples with `mvn camel:debug`.
 
-* I have specifically used [example-main](https://github.com/apache/camel-examples/tree/main/examples/main) in this setup.
+* I have specifically used [example-main](https://github.com/apache/camel-examples/tree/main/main) in this setup.
 
 ## In Terminal
 ```sh

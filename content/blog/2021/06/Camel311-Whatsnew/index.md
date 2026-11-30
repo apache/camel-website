@@ -30,7 +30,7 @@ We added a new `camel-kamelet-main` component that is intended for developers to
 This module runs standalone which is intentional as we want to ensure Kamelets are not tied to a specific runtime (or the cloud on Kubernetes)
 but are truly universal in any environment where you can use Camel.
 
-You can find an example with `camel-kamelet-main` at https://github.com/apache/camel-examples/tree/main/examples/kamelet-main
+You can find an example with `camel-kamelet-main` at https://github.com/apache/camel-examples/tree/main/kamelet-main
 
 The YAML DSL has improved error reporting when parsing to better report to Camel end users where the problem is.
 

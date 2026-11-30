@@ -226,7 +226,7 @@ The `Pipeline` expect from us to provide just a `repo-url` and a `repo-branch`. 
 
 As you can see, we have configured several `Tasks` and we can see them in details.
 
-The `git-clone` task is taken from [Tekton hub](https://hub.tekton.dev/tekton/task/git-clone) and it is in charge to checkout the code. You can see the detailed configuration in the documentation page.
+The `git-clone` task is taken from [Tekton hub](https://artifacthub.io/packages/tekton-task/tekton-catalog-tasks/git-clone) and it is in charge to checkout the code. You can see the detailed configuration in the documentation page.
 
 The `kamel-run` task is in charge to run an Integration in a given namespace. It accepts a source filename (the Integration code) and the namespace where to run
 the Integration. The output is the name of the integration (we will need it both for testing and for following promotion):
@@ -379,7 +379,7 @@ kubectl apply -f ci/sa.yaml -n development
 kubectl apply -f ci/rolebinding.yaml -n development
 ```
 
-We also need to install the [`git-clone` task from Tekton hub](https://hub.tekton.dev/tekton/task/git-clone) in `development` namespace:
+We also need to install the [`git-clone` task from Tekton hub](https://artifacthub.io/packages/tekton-task/tekton-catalog-tasks/git-clone) in `development` namespace:
 
 ```
 kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.8/git-clone.yaml -n development

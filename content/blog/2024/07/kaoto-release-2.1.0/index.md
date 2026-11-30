@@ -86,7 +86,7 @@ You can also check out our [examples repository](https://github.com/KaotoIO/kaot
 
 ## What comes next?
 
-Our journey just started and we have a full backlog of exciting functionalities to work on. You can find a more comprehensive Roadmap on [the Kaoto website](https://www.kaoto.io/roadmap/) or alternatively check out our [GitHub Planning Board](https://github.com/orgs/KaotoIO/projects/14/views/1).
+Our journey just started and we have a full backlog of exciting functionalities to work on. You can find a more comprehensive Roadmap on [the Kaoto website](https://kaoto.io/roadmap/) or alternatively check out our [GitHub Planning Board](https://github.com/orgs/KaotoIO/projects/14/views/1).
 
 Kaoto continues to be available as [a VS Code extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-kaoto), ensuring seamless integration into your development environment. We also host [a showcase environment](https://kaotoio.github.io/kaoto/) accessible in your browser for easy exploring.
 

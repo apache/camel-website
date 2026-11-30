@@ -70,7 +70,7 @@ ollama serve
 ## Run the example
 
 The example lives in the [camel-jbang-examples](https://github.com/apache/camel-jbang-examples) repository at
-[`ai/genai-observability`](https://github.com/apache/camel-jbang-examples/tree/main/ai/genai-observability).
+[`ai/genai-observability`](https://github.com/apache/camel-jbang-examples/tree/1bde43a29b38613a82b4c0fa095c90a815af84df/ai/genai-observability).
 It is registered in the CLI example catalog so you can also browse and launch it from the
 [Camel TUI](/manual/camel-jbang-tui.html) example browser.
 

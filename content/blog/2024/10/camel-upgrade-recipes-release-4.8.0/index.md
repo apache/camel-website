@@ -32,7 +32,7 @@ mvn -U org.openrewrite.maven:rewrite-maven-plugin:5.20.0:run -Drewrite.recipeArt
 ```
 
 In this example, the migration aims to assist with the upgrade from 4.3.0 to 4.5.0. 
-Therefore, the command must include all recipes that are greater than 4.3.0 and less than or equal to 4.5.0 from the [Camel Upgrade Recipes' recipes](https://github.com/apache/camel-upgrade-recipes/tree/main/src/main/resources/META-INF/rewrite). 
+Therefore, the command must include all recipes that are greater than 4.3.0 and less than or equal to 4.5.0 from the [Camel Upgrade Recipes' recipes](https://github.com/apache/camel-upgrade-recipes/tree/main/camel-upgrade-recipes/src/main/resources/META-INF/rewrite). 
 This ensures that all relevant transformations are applied during the migration process.
 
 # Technical explanations

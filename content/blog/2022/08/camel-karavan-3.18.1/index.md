@@ -57,7 +57,7 @@ Karavan cloud-native integration toolkit aimed to be deployed to OpenShift (Kube
 
 ## Architecture
 
-Cloud-native mode includes end-user application integrated with Git repository to store projects, Tekton pipelines to build and deploy integrations to OpenShift/Kubernetes and all menifests required to deploy the toolkit itself. Check [how to deploy Karavan to OpenShift](https://github.com/apache/camel-karavan/tree/main/karavan-builder).
+Cloud-native mode includes end-user application integrated with Git repository to store projects, Tekton pipelines to build and deploy integrations to OpenShift/Kubernetes and all menifests required to deploy the toolkit itself. Check [how to deploy Karavan to OpenShift](https://github.com/apache/camel-karavan/tree/3.18.1/karavan-builder).
 
 ![architecture](./karavan-cloud-native.png)
 
@@ -114,6 +114,6 @@ Karavan provides integration with this feature. Preconfigured `application.prope
 
 # Feedback is gold
 
-Deploy Karavan as a [cloud-native integration toolkit](https://github.com/apache/camel-karavan/tree/main/karavan-builder) or install [VS Code extension](https://marketplace.visualstudio.com/items?itemName=camel-karavan.karavan) from the Marketplace.
+Deploy Karavan as a [cloud-native integration toolkit](https://github.com/apache/camel-karavan/tree/3.18.1/karavan-builder) or install [VS Code extension](https://marketplace.visualstudio.com/items?itemName=camel-karavan.karavan) from the Marketplace.
 
 If you have any idea or find a new issue, please [create a new issue report in GitHub](https://github.com/apache/camel-karavan/issues)!

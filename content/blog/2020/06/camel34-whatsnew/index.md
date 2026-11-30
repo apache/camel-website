@@ -42,8 +42,8 @@ This new controller will startup the routes using a background task that can res
 have failed to startup to retry starting (with backoff).
 
 We have provided an example using `camel-main` or `camel-spring-boot` which you can find
-[here](https://github.com/apache/camel-examples/tree/master/examples/camel-example-main-health) and
-[here](https://github.com/apache/camel-spring-boot-examples/tree/master/camel-example-spring-boot-health-checks).
+[here](https://github.com/apache/camel-examples/tree/main/main-health) and
+[here](https://github.com/apache/camel-spring-boot-examples/tree/main/health-checks).
 
 You can find more details in the [Route Controller](/manual/route-controller.html) documentation.
 

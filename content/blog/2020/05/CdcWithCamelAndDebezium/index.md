@@ -11,7 +11,7 @@ preview: "CDC approaches based on Camel and Debezium."
 Change Data Capture (CDC) is a well-established software design pattern for a system that monitors and captures
 data changes, so that other software can respond to those events.
 
-Using a CDC engine like [Debezium](https://debezium.io) along with [Camel]() integration
+Using a CDC engine like [Debezium](https://debezium.io) along with [Camel](/) integration
 framework, we can easily build data pipelines to bridge traditional data stores and new cloud-native event-driven
 architectures.
 
@@ -52,7 +52,7 @@ represents the number of microseconds since Unix Epoch as the server time at whi
 
 Prerequisites: Postgres 11, OpenJDK 1.8 and Maven 3.5+.
 
-[GET CODE HERE](https://github.com/fvaleri/cdc/tree/blog)
+[GET CODE HERE](https://github.com/fvaleri/cdc/tree/main)
 
 ### External systems setup
 

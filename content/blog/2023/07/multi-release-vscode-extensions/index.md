@@ -9,9 +9,9 @@ preview: "New releases of VS Code Extensions: Language Support 0.9.0, Debug Adap
 
 There are new releases of 3 VS Code extensions:
 
-- [Language support for Apache Camel](https://github.com/camel-tooling/camel-lsp-client-vscode/blob/0.9.0/Changelog.md#090) 0.9.0
-- [Debug Adapter for Apache Camel](https://github.com/camel-tooling/camel-dap-client-vscode/blob/0.8.0/Changelog.md#080) 0.8.0
-- [Tooling for Apache Camel K](https://github.com/camel-tooling/vscode-camelk/blob/0.0.34/Changelog.md#0034) 0.0.34
+- [Language support for Apache Camel](https://github.com/camel-tooling/camel-lsp-client-vscode/blob/780f8729a1335c8d2262c969cf97de7522aaee08/Changelog.md#090) 0.9.0
+- [Debug Adapter for Apache Camel](https://github.com/camel-tooling/camel-dap-client-vscode/blob/0.8.0/CHANGELOG.md#080) 0.8.0
+- [Tooling for Apache Camel K](https://github.com/camel-tooling/vscode-camelk/blob/0.0.34/CHANGELOG.md#0034) 0.0.34
 
 # Version upgrades
 

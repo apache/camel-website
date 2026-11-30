@@ -85,7 +85,7 @@ As mentioned above, Quarkus brings the option to compile an application to nativ
 JVM, native applications start faster, require less memory at runtime and are also smaller on disk.
 
 However, the native compilation with GraalVM is all but easy and straightforward. First, there are
-[limitations](https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md) for what your code and all your
+[limitations](https://github.com/oracle/graal/blob/a8d48d742030ba546ede7f37c447d8095717531c/substratevm/LIMITATIONS.md) for what your code and all your
 dependencies may or may not do. Second, the native compiler needs to be configured through many options that may not be
 easy to figure out and maintain.
 

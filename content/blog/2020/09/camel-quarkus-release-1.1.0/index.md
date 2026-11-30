@@ -22,7 +22,7 @@ Here are some of the highlights.
 
 ## New extensions
 
-We added a whopping 174 new extensions in this release! This is because Camel Quarkus will shortly become [the only and default runtime](http://camel.465427.n5.nabble.com/camel-k-switch-to-Quarkus-as-default-framework-for-integrations-td5869959.html) in our sibling project [Camel K](/camel-k/next/). 
+We added a whopping 174 new extensions in this release! This is because Camel Quarkus will shortly become [the only and default runtime](https://lists.apache.org/thread/sftf4l3c9x9zfty3jfp56nqv2332mp0b) in our sibling project [Camel K](/camel-k/next/). 
 159 of the new extensions initially have support for JVM mode only.
 
 In addition, native support has been added to the following 16 extensions:

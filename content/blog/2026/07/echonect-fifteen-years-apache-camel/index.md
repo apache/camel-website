@@ -8,7 +8,7 @@ keywords: ["apache camel", "sms gateway", "case study", "enterprise integration 
 preview: "A five-part, fifteen-year story of building and running Echonect, one of Europe's larger SMS gateways, on Apache Camel. From a twelve-month rebuild deadline in 2011 to 500+ messages per second per node today, and the boring, durable engineering that kept it running."
 ---
 
-<span style="font-size: 1.2em">By [Andriy Andrunevchyn](https://www.linkedin.com/in/andriyandrunevchyn/), CTO @[Software Service & Innovation](https://soft-innovation.ch/)</span>
+<span style="font-size: 1.2em">By Andriy Andrunevchyn, CTO @[Software Service & Innovation](https://soft-innovation.ch/)</span>
 
 *A five-part story of building and running one of Europe's larger SMS gateways.*
 
@@ -32,7 +32,7 @@ Most teams in that spot would migrate. Copy what exists, move it somewhere safe,
 
 That is where my team came in. A small group of Ukrainian developers who had worked together before. Echovox asked the one question that mattered: could we have a new platform ready to start migrating their customers, and above all their connections to mobile operators, inside a year? We said yes. We did not have a detailed plan. We had a whiteboard and a lot of nerve.
 
-We also had [Serge Haller](https://www.linkedin.com/in/sergehaller/), Echovox's CTO, who wrote the specifications: a huge stack of documents that pinned down almost every detail of how the new platform should behave. The nerve was ours. The map was his. How that partnership worked, and why it is still working fifteen years later, is Chapter 2 of this story.
+We also had Serge Haller, Echovox's CTO, who wrote the specifications: a huge stack of documents that pinned down almost every detail of how the new platform should behave. The nerve was ours. The map was his. How that partnership worked, and why it is still working fifteen years later, is Chapter 2 of this story.
 
 ### Why Camel, of all things
 
@@ -80,7 +80,7 @@ The split was clear from the start, and it barely changed in fifteen years. The 
 
 That engineering covered a lot of ground. Hundreds of operators, each with its own rules and its own idea of a protocol. Premium messages that charge the person receiving them, and free bulk messages that do not. Different legal requirements in every country. The countries we opened read like a map of the continent: France, Belgium, Switzerland, Germany, Spain, Norway, the UK, and on from there, each with its own keyword rules and its own regulator to satisfy. The Swiss side knew all of it and wrote it down. We built it.
 
-I keep coming back to the specifications, because they are the reason this worked. [Serge Haller](https://www.linkedin.com/in/sergehaller/), Echovox's CTO, wrote a huge volume of documents that pinned down almost every small detail of how the system should behave. His specs answered questions before we asked them. What happens to a premium message if the delivery report never comes back? How long do we wait, how many times do we retry, who gets charged if it fails? What does sign-up look like in a country whose regulator demands double opt-in, and what must the goodbye message say when a subscriber texts STOP? That is the kind of thing that sinks a messaging platform if you improvise it. We rarely had to improvise.
+I keep coming back to the specifications, because they are the reason this worked. Serge Haller, Echovox's CTO, wrote a huge volume of documents that pinned down almost every small detail of how the system should behave. His specs answered questions before we asked them. What happens to a premium message if the delivery report never comes back? How long do we wait, how many times do we retry, who gets charged if it fails? What does sign-up look like in a country whose regulator demands double opt-in, and what must the goodbye message say when a subscriber texts STOP? That is the kind of thing that sinks a messaging platform if you improvise it. We rarely had to improvise.
 
 The team stayed small on purpose. Four or five software engineers and two QA engineers, most of the time. That is not many people for a system that moves millions of messages a day. It works because the specs are precise and the architecture is modular, so a few people can hold the whole thing in their heads.
 
@@ -285,4 +285,4 @@ So that is Echonect. Four small modules, one queue, three plain message models, 
 
 Fifteen years ago it was a whiteboard, a stack of specifications, and a deadline nobody sane would accept. It is still running, still fast, still growing, kept alive by the same small team for the same Swiss company. Most software this age is called legacy. This one is finished in the middle and busy at the edges, which is exactly where we want it.
 
-[Serge Haller](https://www.linkedin.com/in/sergehaller/) and I now spend a growing share of our time building AI systems at <a href="https://soft-innovation.ch/">Software Service &amp; Innovation</a>. New domain, same rule we bet on in 2011: pick tools that give you a shared vocabulary and clean seams, then let them be boring. The best infrastructure is the kind you eventually stop having to think about.
+Serge Haller and I now spend a growing share of our time building AI systems at <a href="https://soft-innovation.ch/">Software Service &amp; Innovation</a>. New domain, same rule we bet on in 2011: pick tools that give you a shared vocabulary and clean seams, then let them be boring. The best infrastructure is the kind you eventually stop having to think about.
