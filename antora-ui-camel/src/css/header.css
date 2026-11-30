@@ -6,6 +6,31 @@ body {
   padding-top: var(--navbar-height);
 }
 
+/* Skip link: the first focusable element on every page. Hidden until it takes
+   keyboard focus, then shown over the fixed navbar, so keyboard and screen
+   reader users can jump past the navigation to <main id="main-content">. */
+.skip-link {
+  background: var(--color-ink);
+  border: 1px solid var(--color-dark-line);
+  border-radius: calc(6 / var(--rem-base) * 1rem);
+  color: var(--color-on-dark);
+  font-weight: 600;
+  left: var(--page-padding-x, 1rem);
+  padding: calc(10 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem);
+  position: fixed;
+  top: calc(12 / var(--rem-base) * 1rem);
+  transform: translateY(calc(-100% - 2rem));
+  z-index: calc(var(--z-index-navbar) + 1);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:hover {
+  text-decoration: none;
+}
+
 .navbar {
   background: var(--navbar-background);
   backdrop-filter: blur(10px);
@@ -77,7 +102,6 @@ body {
   color: var(--navbar-font-color);
   background: none;
   border: none;
-  outline: none;
   line-height: 1;
   height: var(--navbar-burger-height);
   position: relative;
@@ -92,10 +116,6 @@ body {
      align-items:center places the button itself; -2.1px is the correction. */
   top: -2.1px;
   padding: 0;
-}
-
-.navbar-burger:focus {
-  outline: none;
 }
 
 .navbar-burger span {

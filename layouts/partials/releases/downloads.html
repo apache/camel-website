@@ -105,14 +105,14 @@
 {{/* subsitute as we did the grouping above */}}
 {{ $versions = $versions_grouped }}
 
-<h2 id="{{ $.Category.id }}"><a class="anchor" href="#{{ $.Category.id }}"></a>{{ $.Category.name }}</h2>
+<h2 id="{{ $.Category.id }}"><a class="anchor" href="#{{ $.Category.id }}" aria-hidden="true" tabindex="-1"></a>{{ $.Category.name }}</h2>
 
 <div class="table-wrapper">
 <table class="tableblock frame-all grid-all stretch">
     <thead>
         <tr>
-            <th>Download</th>
-            <th>Signature and checksum</th>
+            <th scope="col">Download</th>
+            <th scope="col">Signature and checksum</th>
         </tr>
     </thead>
 

@@ -128,7 +128,13 @@ html.is-clipped--nav {
   }
 }
 
-.nav-menu h3.title {
+/* The menu is a scroll container, so a ring drawn outside an item would be
+   clipped at its edges; draw it inside instead. */
+.nav-menu :focus-visible {
+  outline-offset: -2px;
+}
+
+.nav-menu > .title {
   color: var(--nav-heading-font-color);
   font-family: var(--display-font-family);
   font-size: calc(14 / var(--rem-base) * 1rem);
@@ -173,7 +179,6 @@ html.is-clipped--nav {
 .nav-item-toggle {
   background: transparent url("../img/caret.svg") no-repeat center / calc(9 / var(--rem-base) * 1rem);
   border: none;
-  outline: none;
   line-height: inherit;
   position: absolute;
   height: calc(24 / var(--rem-base) * 1rem);

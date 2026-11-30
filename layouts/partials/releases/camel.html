@@ -1,4 +1,4 @@
-<h2 id="maven"><a class="anchor" href="#maven"></a>Getting the Binaries using Maven</h2>
+<h2 id="maven"><a class="anchor" href="#maven" aria-hidden="true" tabindex="-1"></a>Getting the Binaries using Maven</h2>
 <p>To use this release in your <a href="https://maven.apache.org">Apache Maven</a> <code>pom.xml</code>, import the Camel Bill of Materials (BOM) and then include the <code>camel-core</code> and any other components needed without specifying the version.</p>
 <aside aria-label="Note 1">
   <p>Replace the <code>COMPONENT</code> with the artifact outlined in the <a href="/components/next/">component documentation</a></p>
@@ -59,13 +59,13 @@
 
 {{ partial "releases/downloads.html" (dict "Category" (index (index $.Site.Data "release-categories") "camel") "Pages" $.Site.Pages "Version" .Params.version) }}
 
-<h2 id="git"><a class="anchor" href="#git"></a>Git tag checkout</h2>
+<h2 id="git"><a class="anchor" href="#git" aria-hidden="true" tabindex="-1"></a>Git tag checkout</h2>
 <p>Release is tagged with <code>camel-{{ .Params.version }}</code> in the Git, to fetch it use:</p>
 <pre>git clone https://github.com/apache/camel.git
 cd camel
 git checkout camel-{{ .Params.version }}</pre>
 
-<h2 id="resolved"><a class="anchor" href="#resolved"></a>Resolved issues</h2>
+<h2 id="resolved"><a class="anchor" href="#resolved" aria-hidden="true" tabindex="-1"></a>Resolved issues</h2>
 <p>Here is a list of all the issues that have been resolved for this release</p>
 {{ $issues_json := getJSON "https://issues.apache.org/jira/rest/api/latest/search?jql=fixVersion=" (string .Params.jiraVersionId) "&fields=issuetype,summary&maxResults=1000" }}
 {{ $issues := dict }}

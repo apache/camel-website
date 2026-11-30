@@ -51,7 +51,7 @@
             </div>
             <div class="footer-icons">
                 {{ range $chrome.social }}
-                <a href="{{ .url | relURL }}"{{ if .external }} rel="noopener noreferrer nofollow"{{ end }} title="{{ .title }}"><svg class="brand-icon" focusable="false"><use href="{{ path.Join "_" (index $.Site.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#{{ .icon }}" /></svg></a>
+                <a href="{{ .url | relURL }}"{{ if .external }} rel="noopener noreferrer nofollow"{{ end }} title="{{ .title }}" aria-label="{{ .title }}"><svg class="brand-icon" focusable="false" aria-hidden="true"><use href="{{ path.Join "_" (index $.Site.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#{{ .icon }}" /></svg></a>
                 {{ end }}
             </div>
         </div>
