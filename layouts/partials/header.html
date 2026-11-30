@@ -56,8 +56,8 @@
     <meta name="keywords" content="{{ delimit .Keywords "," }}">
     {{ end }}
     <link rel="preload" href="{{ "_/font/open-sans-latin-ext-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ path.Join "_" (index .Site.Data "rev-manifest" "css/vendor/docsearch.css") | relURL }}">
-    <link rel="stylesheet" href="{{ path.Join "_" (index .Site.Data "rev-manifest" "css/site.css") | relURL }}">
+    <link rel="stylesheet" href="{{ path.Join "_" (index hugo.Data "rev-manifest" "css/vendor/docsearch.css") | relURL }}">
+    <link rel="stylesheet" href="{{ path.Join "_" (index hugo.Data "rev-manifest" "css/site.css") | relURL }}">
 </head>
 
 <body class="{{ if .Page.IsHome }}homepage {{ end }}article">
@@ -68,7 +68,7 @@
         <nav class="navbar" aria-label="Main menu">
             <div class="navbar-inner">
                 <a class="navbar-brand" href="{{ .Site.BaseURL | relURL }}" title="{{ .Site.Title }}">
-                    <img class="navbar-logo" src="{{ path.Join "_" (index .Site.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="">
+                    <img class="navbar-logo" src="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="">
                     <span class="navbar-wordmark">Apache Camel</span>
                 </a>
                 <div id="topbar-nav" class="navbar-menu">
@@ -80,7 +80,7 @@
                     <div class="navbar-search">
                         <div id="docsearch"></div>
                     </div>
-                    <a class="navbar-github" rel="noopener noreferrer nofollow" href="https://github.com/apache/camel/" title="Collaborate on GitHub" aria-label="Collaborate on GitHub"><svg focusable="false" class="brand-icon" aria-hidden="true"><use href="{{ path.Join "_" (index .Site.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#github" /></svg></a>
+                    <a class="navbar-github" rel="noopener noreferrer nofollow" href="https://github.com/apache/camel/" title="Collaborate on GitHub" aria-label="Collaborate on GitHub"><svg focusable="false" class="brand-icon" aria-hidden="true"><use href="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#github" /></svg></a>
                     <a class="button dark navbar-cta" href="{{ $ctaURL | relURL }}">{{ $ctaLabel }}</a>
                 </div>
                 <button class="navbar-burger" data-target="topbar-nav" type="button" aria-label="Menu">

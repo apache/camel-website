@@ -1,5 +1,5 @@
 {{ partial "header.html" . }}
-{{- $data := .Site.Data.projects }}
+{{- $data := hugo.Data.projects }}
 
 <div class="body">
   <main id="main-content">
@@ -18,7 +18,7 @@
             {{- range $data.primary }}
             {{- $project := . }}
             <li class="project-card">
-              <img class="project-card-icon" alt="" src="{{ path.Join "_" (index site.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
+              <img class="project-card-icon" alt="" src="{{ path.Join "_" (index hugo.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
               <h3 class="project-card-title">{{ .name }}</h3>
               <p class="project-card-desc">{{ .description }}</p>
               <p class="project-card-stats">{{ .stats }}</p>
@@ -37,7 +37,7 @@
             {{- range $data.specialized }}
             {{- $project := . }}
             <li class="project-card project-card--row">
-              <img class="project-card-icon project-card-icon--lg" alt="" src="{{ path.Join "_" (index site.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
+              <img class="project-card-icon project-card-icon--lg" alt="" src="{{ path.Join "_" (index hugo.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
               <div class="project-card-body">
                 <h3 class="project-card-title">{{ .name }}</h3>
                 <p class="project-card-desc">{{ .description }}</p>

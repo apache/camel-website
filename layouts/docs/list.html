@@ -1,5 +1,5 @@
 {{ partial "header.html" . }}
-{{- $data := index site.Data "docs-projects" }}
+{{- $data := index hugo.Data "docs-projects" }}
 
 <div class="body">
   <main id="main-content">
@@ -48,7 +48,7 @@
           {{- $p := . }}
           <li class="card docs-project-card">
             <div class="docs-project-card-head">
-              <img class="docs-project-card-icon" alt="" src="{{ path.Join "_" (index site.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
+              <img class="docs-project-card-icon" alt="" src="{{ path.Join "_" (index hugo.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
               <h3 class="docs-project-card-title">{{ .name }}</h3>
             </div>
             <p class="docs-project-card-desc">{{ .desc }}</p>

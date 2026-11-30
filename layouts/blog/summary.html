@@ -16,13 +16,7 @@
         <p class="blog-post-summary">{{ with .Params.preview }}{{ . | truncate 180 }}{{ else }}{{ $.Summary | plainify | truncate 180 }}{{ end }}</p>
         <div class="blog-post-meta">
             <span>by
-                {{ $headers := dict }}
-                {{ with os.Getenv "GITHUB_TOKEN" }}
-                  {{ $headers = dict "Authorization" (printf "Bearer %s" .) }}
-                {{ else }}
-                  {{ $headers = dict "Authorization" (printf "Basic %s" (printf "%s:%s" $.Site.Params.GitHubUsername $.Site.Params.GitHubToken | base64Encode)) }}
-                {{ end }}
-                {{ range $idx, $author := .Params.authors }}{{ if gt $idx 0 }}, {{ end }}<span rel="author">{{ with getJSON "https://api.github.com/users/" $author $headers }}{{ .name | default .login }}{{ end }}</span>{{ end }}</span>
+                {{ range $idx, $author := .Params.authors }}{{ if gt $idx 0 }}, {{ end }}<span rel="author">{{ with partial "remote-json.html" (print "https://api.github.com/users/" $author) }}{{ .name | default .login }}{{ end }}</span>{{ end }}</span>
             {{/* Show the length up front so readers can pick a post that fits their time (#1870). */}}
             <span>{{ .ReadingTime }} min read</span>
         </div>

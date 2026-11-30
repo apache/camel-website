@@ -25,7 +25,7 @@
 
       <h2 class="section-label">Supported releases</h2>
 
-      {{ range sort (index site.Data "release-categories") "order" }}
+      {{ range sort (index hugo.Data "release-categories") "order" }}
         {{ if ne .supported false }}
         {{ partial "download/rows.html" (dict "Category" . "Pages" site.Pages) }}
         {{ end }}

@@ -2,7 +2,7 @@
      from data/blog-picks.yaml, categories (marking the current one on a
      category page) and the RSS link. Called with the page as context. */ -}}
 <aside class="blog-rail" aria-label="Blog navigation">
-  {{ with (index .Site.Data "blog-picks").picks }}
+  {{ with (index hugo.Data "blog-picks").picks }}
   <div class="blog-rail-eyebrow">Start here</div>
   <div class="blog-picks">
     {{ range . }}
@@ -17,13 +17,14 @@
   {{ end }}
   <div class="blog-rail-eyebrow">Categories</div>
   <div class="blog-categories">
+    {{/* .Page, not .Name: since Hugo 0.123 .Name is the normalised (lower-case) term, while the term pages keep their case (disablePathToLower). */}}
     {{ range .Site.Taxonomies.categories.Alphabetical }}
-    <a class="blog-category{{ if eq .Page.RelPermalink $.RelPermalink }} is-current{{ end }}" href="{{ "/categories/" | relURL }}{{ .Name | urlize }}/">
-      <span>{{ .Name }}</span><span class="blog-category-count">{{ .Count }}</span>
+    <a class="blog-category{{ if eq .Page.RelPermalink $.RelPermalink }} is-current{{ end }}" href="{{ .Page.RelPermalink }}">
+      <span>{{ .Page.Title }}</span><span class="blog-category-count">{{ .Count }}</span>
     </a>
     {{ end }}
   </div>
   <a class="blog-rss" href="{{ "blog/index.xml" | relURL }}" title="Subscribe to RSS Feed">
-    <svg focusable="false" class="brand-icon"><use href="{{ path.Join "_" (index .Site.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#rss" /></svg> RSS feed &rarr;
+    <svg focusable="false" class="brand-icon"><use href="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#rss" /></svg> RSS feed &rarr;
   </a>
 </aside>

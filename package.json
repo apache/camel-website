@@ -60,7 +60,7 @@
     "gulp-htmlmin": "~5.0",
     "gulp-inject": "^5.0.2",
     "html-validate": "^8.9.1",
-    "hugo-extended": "^0.121.2",
+    "hugo-extended": "^0.169.0",
     "js-yaml": "^4.3.1",
     "jsdom": "^27.1.0",
     "netlify-cli": "^27.20.1",
