@@ -1,3 +1,8 @@
 public/google*.html
 public/camel-k/latest/apis/camel.html
 public/camel-k/latest/apis/crds-html.html
+# The image macros in camel-diagram's diagram.adoc have unquoted alt texts with
+# commas, so Asciidoctor turns the text after the commas into width and height
+# (html-validate 9+ reports it as attribute-allowed-values). Remove this line
+# once apache/camel quotes them, e.g. image::ROOT:x.png["A route diagram: a, b"].
+public/components/*/others/diagram.html

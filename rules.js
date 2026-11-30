@@ -56,27 +56,18 @@ class StructuredData extends Rule {
     };
   }
 
+  // Reads the script body from the DOM. html-validate 9 removed the plugin
+  // `setup(source)` hook this used to slice the raw source with, after which
+  // the rule silently checked nothing.
   setup() {
-    let start = -1;
-
-    this.on('tag:open', event => {
-      if (event.target.nodeName === 'script') {
-        start = event.target.location.offset;
-      }
-    });
-
-    this.on('tag:close', async event => {
-      const tag = event.previous;
-      if (event.target.nodeName === 'script' && tag.hasAttribute('type') && tag.getAttribute('type').value === 'application/ld+json') {
-        const startIdx = data.indexOf('>', start) + 1;
-        const endIdx = event.target.location.offset - 1; // omit the opening tag angled bracket
-        const content = data.substring(startIdx, endIdx);
+    this.on("dom:ready", event => {
+      event.document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
         try {
-          JSON.parse(content);
+          JSON.parse(script.textContent);
         } catch (err) {
-          this.report(tag, `Unable to parse JSON-LD as JSON: ${err}`);
+          this.report(script, `Unable to parse JSON-LD as JSON: ${err}`);
         }
-      }
+      });
     });
   }
 }
@@ -150,12 +141,7 @@ class OpenGraphImage extends Rule {
   }
 }
 
-let data;
-
 module.exports = {
-  setup(source) {
-    data = source.data;
-  },
   rules: {
     "camel/title": HtmlTitle,
     "camel/relative-links": RelativeLinks,
