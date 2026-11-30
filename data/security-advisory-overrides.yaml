@@ -18,7 +18,7 @@
 #   fixed_versions   the releases that first contain the fix
 
 CVE-2026-88789:
-  components: [camel-quarkus-support-xalan]
+  components: [camel-quarkus-support-xalan, camel-quarkus-tika, camel-quarkus-xmlsecurity, camel-quarkus-xslt, camel-quarkus-xslt-saxon]
 CVE-2026-78164:
   components: [camel-http, camel-netty-http, camel-undertow, camel-vertx-http]
 CVE-2026-47323:
@@ -27,7 +27,7 @@ CVE-2026-47323:
     - {from: "3.18.0", before: "4.14.6"}
     - {from: "4.15.0", before: "4.18.2"}
 CVE-2026-43866:
-  components: [camel-activemq, camel-amqp, camel-jms, camel-sjms, camel-sjms2]
+  components: [camel-activemq, camel-activemq6, camel-amqp, camel-jms, camel-sjms, camel-sjms2]
 CVE-2026-42527:
   components: [camel-amqp, camel-cassandraql, camel-consul, camel-infinispan, camel-jms, camel-leveldb, camel-mina, camel-netty, camel-netty-http, camel-sjms, camel-sql, camel-vertx-http]
 CVE-2026-40860:
@@ -41,7 +41,7 @@ CVE-2026-27172:
 CVE-2025-66169:
   components: [camel-neo4j]
 CVE-2025-29891:
-  components: [camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
+  components: [camel-bean, camel-exec, camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
 CVE-2025-27636:
   components: [camel-bean, camel-jetty, camel-netty-http, camel-platform-http, camel-servlet, camel-undertow]
 CVE-2024-22371:
