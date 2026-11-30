@@ -15,6 +15,10 @@
 # versions of a kind should there be, disregarding the patch
 # version.
 #
+# Set `supported: false` on a category whose releases are no longer
+# supported: it is left out of the "Supported releases" list on the
+# downloads page, but its release notes and archive entries remain.
+#
 # Within each kind of download for a category, there could be
 # several release artifacts listed in the `downloads` key, `name`
 # will be featured next to the download, `path_format` and
@@ -73,6 +77,7 @@ camel-k-runtime:
   id: 'camel-k-runtime'
   name: 'Apache Camel-K Runtime'
   order: 7
+  supported: false
   kinds:
     - name: 'latest'
       filter: 'latest'
