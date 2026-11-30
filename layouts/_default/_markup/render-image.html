@@ -1,0 +1,22 @@
+{{- /* Markdown images. A raster image from the page bundle gets its intrinsic width and
+       height, so the browser reserves the space before the file arrives (no layout shift),
+       and every image after the first is lazy-loaded and decoded off the main thread. The
+       first image on a page is usually the lead image, near the top, so it loads eagerly.
+       Remote, site-absolute (/...) and SVG images keep the plain <img> Goldmark would emit.
+       The CSS already scales images with max-width: 100% and height: auto, so the width and
+       height attributes only set the aspect ratio.
+       NOTE .PlainText mixes typographer entities (&rsquo;) with raw characters (&), so it is
+       unescaped first and then escaped once by the template, never twice. */ -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- $u := urls.Parse .Destination -}}
+{{- if and (not $u.IsAbs) (not (strings.HasPrefix $u.Path "/")) -}}
+  {{- with .Page.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+    {{- if and (eq .ResourceType "image") (in (slice "png" "jpeg" "gif" "webp") .MediaType.SubType) -}}
+      {{- $width = .Width -}}
+      {{- $height = .Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText | htmlUnescape }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}{{ if gt .Ordinal 0 }} loading="lazy"{{ end }} decoding="async">
+{{- /**/ -}}

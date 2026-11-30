@@ -55,6 +55,7 @@
     {{ if .Keywords}}
     <meta name="keywords" content="{{ delimit .Keywords "," }}">
     {{ end }}
+    <link rel="preload" href="{{ "_/font/open-sans-latin-ext-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ path.Join "_" (index .Site.Data "rev-manifest" "css/vendor/docsearch.css") | relURL }}">
     <link rel="stylesheet" href="{{ path.Join "_" (index .Site.Data "rev-manifest" "css/site.css") | relURL }}">
 </head>

@@ -7,8 +7,7 @@
   src:
     local('Open Sans Light'),
     local('OpenSans-Light'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-300.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-300.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-300.woff2') format('woff2');
 }
 /* open-sans-300italic - latin-ext */
 @font-face {
@@ -19,8 +18,7 @@
   src:
     local('Open Sans Light Italic'),
     local('OpenSans-LightItalic'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-300-italic.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-300-italic.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-300-italic.woff2') format('woff2');
 }
 /* open-sans-400normal - latin-ext */
 @font-face {
@@ -31,8 +29,7 @@
   src:
     local('Open Sans Regular'),
     local('OpenSans-Regular'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-400.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-400.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-400.woff2') format('woff2');
 }
 /* open-sans-400italic - latin-ext */
 @font-face {
@@ -43,8 +40,7 @@
   src:
     local('Open Sans Italic'),
     local('OpenSans-Italic'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-400-italic.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-400-italic.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-400-italic.woff2') format('woff2');
 }
 /* open-sans-700normal - latin-ext */
 @font-face {
@@ -55,8 +51,7 @@
   src:
     local('Open Sans Bold'),
     local('OpenSans-Bold'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-700.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-700.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-700.woff2') format('woff2');
 }
 /* open-sans-700italic - latin-ext */
 @font-face {
@@ -67,8 +62,7 @@
   src:
     local('Open Sans Bold Italic'),
     local('OpenSans-BoldItalic'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-700-italic.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-700-italic.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-700-italic.woff2') format('woff2');
 }
 /* open-sans-800normal - latin-ext */
 @font-face {
@@ -79,8 +73,7 @@
   src:
     local('Open Sans ExtraBold'),
     local('OpenSans-ExtraBold'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-800.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-800.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-800.woff2') format('woff2');
 }
 /* open-sans-800italic - latin-ext */
 @font-face {
@@ -91,6 +84,5 @@
   src:
     local('Open Sans ExtraBold Italic'),
     local('OpenSans-ExtraBoldItalic'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-800-italic.woff2') format('woff2'),
-    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-800-italic.woff') format('woff');
+    url('~@openfonts/open-sans_latin-ext/files/open-sans-latin-ext-800-italic.woff2') format('woff2');
 }
