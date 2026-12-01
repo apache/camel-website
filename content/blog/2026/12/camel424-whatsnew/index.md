@@ -236,9 +236,9 @@ faults happen, instead of hoping they happen in a test.
 DST fakes the external system. To see what Camel does against the real one, we ran the most used components (SQL, JDBC, JPA, Kafka, JMS, RabbitMQ, HTTP, FTP, SFTP and MongoDB) against real databases, brokers and servers behind a network fault proxy that refuses or resets connections, freezes the backend, or silently drops every packet.
 What we found is fixed in 4.24:
 
-- **Stopping does not hang** -- the FTP, SFTP and MongoDB consumers and the JMS and RabbitMQ listener containers no longer wait without bound for a server that stopped answering, and the shutdown log names the consumer that holds it up.
-- **No half-done messages after a broken connection** -- a JPA producer gets a new `EntityManager` on redelivery, a JDBC or SQL `StreamList` that fails to read a row keeps failing, so a redelivered split does not succeed with part of the rows, and the JDBC producer gives a broken connection back to the pool.
-- **Starting while the broker is down** -- the RabbitMQ consumer starts, and declares its queues again on every new connection.
+- **Stopping does not hang:** the FTP, SFTP and MongoDB consumers and the JMS and RabbitMQ listener containers no longer wait without bound for a server that stopped answering, and the shutdown log names the consumer that holds it up.
+- **No half-done messages after a broken connection:** a JPA producer gets a new `EntityManager` on redelivery, a JDBC or SQL `StreamList` that fails to read a row keeps failing, so a redelivered split does not succeed with part of the rows, and the JDBC producer gives a broken connection back to the pool.
+- **Starting while the broker is down:** the RabbitMQ consumer starts, and declares its queues again on every new connection.
 
 The SQL, JDBC, HTTP, FTP and Spring RabbitMQ pages now say which timeouts to set so that a silent backend is noticed: by default, the PostgreSQL and MySQL drivers wait forever.
 
