@@ -9,7 +9,7 @@
   Context: an advisory page (type security-advisory)
 */}}
 {{- $data := dict -}}
-{{- with index site.Data "security-advisories" -}}
+{{- with index hugo.Data "security-advisories" -}}
   {{- with index . $.Params.cve -}}
     {{- $data = . -}}
   {{- end -}}

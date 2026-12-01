@@ -7,7 +7,7 @@
   An unknown key fails the build rather than printing nothing.
 */ -}}
 {{- $key := .Get 0 -}}
-{{- $stats := site.Data.home.stats -}}
+{{- $stats := hugo.Data.home.stats -}}
 {{- $num := "" -}}
 {{- if eq $key "users" -}}
   {{- $num = $stats.users.num -}}

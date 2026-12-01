@@ -1,0 +1,39 @@
+{{/*
+  Fetches a JSON document and returns it decoded. Used by the blog author
+  names (GitHub users API) and the release notes (GitHub issues and Jira
+  search APIs).
+
+  Usage: {{ $data := partial "remote-json.html" "https://api.github.com/users/octocat" }}
+
+  - GitHub API requests are authenticated with GITHUB_TOKEN, or with the
+    HUGO_PARAMS_GitHubUsername / HUGO_PARAMS_GitHubToken pair, see README.md.
+    Without either the requests are anonymous, limited to 60 per hour, which
+    a full build exceeds.
+  - Responses are cached in the getresource file cache (config.toml).
+  - A resource that does not exist (404) returns an empty dict, so callers can
+    use `with` / `range` on the result. Any other failure, such as a rate
+    limit, fails the build: a release note without its issue list or a post
+    without its authors must not be published silently.
+*/}}
+{{ $url := . }}
+{{ $opts := dict }}
+{{ if hasPrefix $url "https://api.github.com/" }}
+  {{ with os.Getenv "GITHUB_TOKEN" }}
+    {{ $opts = dict "headers" (dict "Authorization" (printf "Bearer %s" .)) }}
+  {{ else with site.Params.GitHubToken }}
+    {{ $opts = dict "headers" (dict "Authorization" (printf "Basic %s" (printf "%s:%s" site.Params.GitHubUsername . | base64Encode))) }}
+  {{ end }}
+{{ end }}
+{{ $data := dict }}
+{{ with try (resources.GetRemote $url $opts) }}
+  {{ with .Err }}
+    {{ if hasPrefix $url "https://api.github.com/" }}
+      {{ errorf "Unable to fetch %s: %s. Set GITHUB_TOKEN to a GitHub token for a higher API rate limit, see README.md." $url . }}
+    {{ else }}
+      {{ errorf "Unable to fetch %s: %s" $url . }}
+    {{ end }}
+  {{ else with .Value }}
+    {{ $data = . | transform.Unmarshal }}
+  {{ end }}
+{{ end }}
+{{ return $data }}

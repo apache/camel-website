@@ -20,7 +20,7 @@
 {{- $limit := 300 -}}
 {{- if and (not $description) (eq .Type "release-note") -}}
   {{- $product := "Apache Camel" -}}
-  {{- with index site.Data "release-categories" (.Params.category | default "camel") }}{{ $product = .name }}{{ end -}}
+  {{- with index hugo.Data "release-categories" (.Params.category | default "camel") }}{{ $product = .name }}{{ end -}}
   {{- $description = printf "Release notes for %s %s, released %s." $product .Params.version (.Date.Format "January 2, 2006") -}}
 {{- end -}}
 {{- if and (not $description) (eq .Kind "term") -}}

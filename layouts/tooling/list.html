@@ -1,5 +1,5 @@
 {{ partial "header.html" . }}
-{{- $data := site.Data.tooling }}
+{{- $data := hugo.Data.tooling }}
 {{- $tui := .Resources.GetMatch "camel-tui-overview.png" }}
 
 <div class="body">

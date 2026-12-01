@@ -1,0 +1,35 @@
+# Configuration of the weekly external link check, see
+# .github/workflows/link-check.yml and https://lychee.cli.rs/guides/config/
+#
+# Run it locally with: lychee --config lychee.toml 'content/**/*.md'
+
+# Only external links: relative links resolve to Hugo pages, not to files next
+# to the Markdown, and are checked on the built site by `yarn check:links`.
+scheme = ["https", "http"]
+# Resolves root-relative links such as /security/ to the site, which the
+# exclude list below then skips.
+base_url = "https://camel.apache.org/"
+
+# Links in code blocks are examples (localhost URLs, placeholders), not links.
+include_verbatim = false
+
+exclude = [
+  # Local and placeholder hosts used in examples
+  '^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)([:/]|$)',
+  '^https?://([a-z0-9-]+\.)*example\.(com|org|net)([:/]|$)',
+  # Placeholder hosts in examples and advisory texts: single-label hosts
+  # (http://backend/api, http://nexus/) and 1.2.3.4
+  '^https?://[a-z0-9-]+([:/]|$)',
+  '^https?://1\.2\.3\.4([:/]|$)',
+  # The site itself; its pages are checked by `yarn check:links`
+  '^https?://camel\.apache\.org([:/]|$)',
+]
+
+# 429 means rate limited, not missing. 403 is what sites behind bot protection
+# (developers.redhat.com, sap.com, ...) answer every CI runner, and 999 is
+# LinkedIn's answer to any client that is not a logged-in browser.
+accept = ["100..=103", "200..=299", "403", "429", "999"]
+
+max_concurrency = 16
+max_retries = 2
+timeout = 30

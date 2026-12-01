@@ -11,7 +11,7 @@
   screen emit a completely different row shape (flat rows, no <table>, no
   rowspan) around the same underlying data.
 
-  Params: Category (a value from site.Data.release-categories), Pages (site.Pages)
+  Params: Category (a value from hugo.Data.release-categories), Pages (site.Pages)
 */}}
 {{ $category := .Category }}
 {{ $pages := .Pages }}
@@ -111,7 +111,7 @@
       <div class="download-row">
         <div>
           <div class="download-row-project">{{ $category.name }}</div>
-          <div class="download-row-date">{{ ($release_note.Param "date").Format "Jan 2006" }}</div>
+          <div class="download-row-date">{{ $release_note.Date.Format "Jan 2006" }}</div>
         </div>
         <div class="download-row-version">
           <span class="download-row-version-num">{{ $v }}</span>

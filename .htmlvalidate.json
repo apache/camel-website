@@ -1,12 +1,21 @@
 {
   "extends": [
-    "htmlvalidate:recommended"
+    "html-validate:recommended"
   ],
   "plugins": [
     "./rules.js"
   ],
   "rules": {
+    "aria-label-misuse": [
+      "error",
+      {
+        "elements": {
+          "exclude": ["div"]
+        }
+      }
+    ],
     "attr-quotes": "off",
+    "attribute-allowed-values": "warn",
     "camel/meta-description": "error",
     "camel/og-image": "error",
     "camel/relative-links": "error",

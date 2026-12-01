@@ -1,5 +1,5 @@
 {{ partial "header.html" . }}
-{{- $home := .Site.Data.home }}
+{{- $home := hugo.Data.home }}
 
 <main id="main-content" class="home">
 
@@ -10,7 +10,7 @@
        the h1 already names the page. */}}
   {{- with $home.hero }}
   <div class="home-lead">
-    <img class="home-hero-art" src="{{ path.Join "_" (index site.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="" aria-hidden="true">
+    <img class="home-hero-art" src="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="" aria-hidden="true">
     <section class="home-hero" aria-label="Apache Camel">
       <p class="home-hero-badge">{{ .eyebrow }}</p>
       <h1>{{ .title }}</h1>
@@ -198,7 +198,7 @@
       <li class="home-card home-tile">
         <div class="home-tile-head">
           <img class="home-tile-icon" alt=""
-               src="{{ path.Join "_" (index site.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
+               src="{{ path.Join "_" (index hugo.Data "rev-manifest" (printf "img/%s.svg" .icon)) | relURL }}">
           <h3>{{ .name }}</h3>
         </div>
         <p>{{ .description }}</p>

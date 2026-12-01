@@ -6,7 +6,7 @@
       <aside class="releases-rail">
         <div class="releases-rail-heading">Projects</div>
         <nav class="releases-rail-links" aria-label="Projects">
-          {{ range $category := sort (index site.Data "release-categories") ".order" }}
+          {{ range $category := sort (index hugo.Data "release-categories") ".order" }}
           <a class="releases-rail-link" href="#{{ $category.id }}">{{ $category.name }}</a>
           {{ end }}
         </nav>
@@ -19,7 +19,7 @@
             Supported releases are on the <a href="{{ "download/" | relURL }}">Download</a> page.</p>
         </div>
 
-        {{ range $category := sort (index site.Data "release-categories") ".order" }}
+        {{ range $category := sort (index hugo.Data "release-categories") ".order" }}
         <section id="{{ $category.id }}" class="releases-group">
           <h2 class="releases-group-title">Releases of {{ $category.name }}</h2>
           {{ partial "releases/release-table.html" (where (where site.Pages "Section" "releases") ".Params.category" $category.id) }}

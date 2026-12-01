@@ -16,13 +16,7 @@
           <aside class="post-rail" aria-label="Post details">
             <div class="post-authors">
               {{ range $author := .Params.authors }}
-                {{ $headers := dict }}
-                {{ with os.Getenv "GITHUB_TOKEN" }}
-                  {{ $headers = dict "Authorization" (printf "Bearer %s" .) }}
-                {{ else }}
-                  {{ $headers = dict "Authorization" (printf "Basic %s" (printf "%s:%s" $.Site.Params.GitHubUsername $.Site.Params.GitHubToken | base64Encode)) }}
-                {{ end }}
-                {{ with getJSON "https://api.github.com/users/" $author $headers }}
+                {{ with partial "remote-json.html" (print "https://api.github.com/users/" $author) }}
                 <div class="post-author">
                   <img class="post-avatar" src="{{ .avatar_url }}" alt="">
                   <div class="post-author-name">{{ .name | default .login }}</div>

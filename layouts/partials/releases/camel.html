@@ -57,7 +57,7 @@
 </dependencies>
 ` .Params.version) }}</code></pre>
 
-{{ partial "releases/downloads.html" (dict "Category" (index (index $.Site.Data "release-categories") "camel") "Pages" $.Site.Pages "Version" .Params.version) }}
+{{ partial "releases/downloads.html" (dict "Category" (index (index hugo.Data "release-categories") "camel") "Pages" $.Site.Pages "Version" .Params.version) }}
 
 <h2 id="git"><a class="anchor" href="#git" aria-hidden="true" tabindex="-1"></a>Git tag checkout</h2>
 <p>Release is tagged with <code>camel-{{ .Params.version }}</code> in the Git, to fetch it use:</p>
@@ -67,7 +67,7 @@ git checkout camel-{{ .Params.version }}</pre>
 
 <h2 id="resolved"><a class="anchor" href="#resolved" aria-hidden="true" tabindex="-1"></a>Resolved issues</h2>
 <p>Here is a list of all the issues that have been resolved for this release</p>
-{{ $issues_json := getJSON "https://issues.apache.org/jira/rest/api/latest/search?jql=fixVersion=" (string .Params.jiraVersionId) "&fields=issuetype,summary&maxResults=1000" }}
+{{ $issues_json := partial "remote-json.html" (print "https://issues.apache.org/jira/rest/api/latest/search?jql=fixVersion=" (string .Params.jiraVersionId) "&fields=issuetype,summary&maxResults=1000") }}
 {{ $issues := dict }}
 {{ range $issues_json.issues }}
   {{ $issues_by_type := (or (index $issues .fields.issuetype.name) slice) | append (dict "issue" .key "summary" .fields.summary) }}

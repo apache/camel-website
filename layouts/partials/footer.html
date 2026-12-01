@@ -14,9 +14,9 @@
             <a href="#top" title="Reach the top of the page">Back to top</a>
         </div>
         <div class="footer">
-            {{ $chrome := .Site.Data.chrome }}
+            {{ $chrome := hugo.Data.chrome }}
             <div class="footer-brand">
-                <img class="footer-logo" src="{{ path.Join "_" (index .Site.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="Apache Camel Logo"
+                <img class="footer-logo" src="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="Apache Camel Logo"
                     aria-label="white silhouette of a camel in front of a sand dune">
                 <span class="footer-wordmark">{{ $chrome.brand.name }}</span>
                 <p class="footer-blurb">{{ $chrome.brand.blurb }}</p>
@@ -51,14 +51,14 @@
             </div>
             <div class="footer-icons">
                 {{ range $chrome.social }}
-                <a href="{{ .url | relURL }}"{{ if .external }} rel="noopener noreferrer nofollow"{{ end }} title="{{ .title }}" aria-label="{{ .title }}"><svg class="brand-icon" focusable="false" aria-hidden="true"><use href="{{ path.Join "_" (index $.Site.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#{{ .icon }}" /></svg></a>
+                <a href="{{ .url | relURL }}"{{ if .external }} rel="noopener noreferrer nofollow"{{ end }} title="{{ .title }}" aria-label="{{ .title }}"><svg class="brand-icon" focusable="false" aria-hidden="true"><use href="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#{{ .icon }}" /></svg></a>
                 {{ end }}
             </div>
         </div>
     </footer>
-    <script defer src="{{ path.Join "_" (index .Site.Data "rev-manifest" "js/vendor/docsearch.js") | relURL }}"></script>
-    <script src="{{ path.Join "_" (index .Site.Data "rev-manifest" "js/site.js") | relURL }}"></script>
-    <script async src="{{ path.Join "_" (index .Site.Data "rev-manifest" "js/vendor/highlight.js") | relURL }}"></script>
+    <script defer src="{{ path.Join "_" (index hugo.Data "rev-manifest" "js/vendor/docsearch.js") | relURL }}"></script>
+    <script src="{{ path.Join "_" (index hugo.Data "rev-manifest" "js/site.js") | relURL }}"></script>
+    <script async src="{{ path.Join "_" (index hugo.Data "rev-manifest" "js/vendor/highlight.js") | relURL }}"></script>
     {{ partial "seo/main" . }}
 
 </body>
