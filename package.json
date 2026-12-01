@@ -54,7 +54,7 @@
     "camel-website-util": "workspace:util",
     "chalk": "5.3.0",
     "escape-string-regexp": "~2.0",
-    "glob": "^13.0.6",
+    "glob": "^14.0.6",
     "gulp": "^5.0.1",
     "gulp-cheerio": "~1.0",
     "gulp-htmlmin": "~5.0",
