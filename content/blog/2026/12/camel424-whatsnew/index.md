@@ -387,6 +387,18 @@ The page has examples in Java, XML and YAML.
   serving without sessions, OAuth with protected resource metadata (RFC 9728), an Origin check, and resource templates.
 - The MCP server of the Camel CLI sends instructions to the agent in its `initialize` response: the rules an agent needs before its first call.
 
+### LangChain4j
+
+The new [LangChain4j Content Retriever](/components/next/others/langchain4j-content-retriever.html) is the read half
+of RAG that [LangChain4j Ingest](/components/next/langchain4j-ingest-component.html) began in Camel 4.23:
+`CamelContentRetriever` turns any Camel endpoint into a LangChain4j `ContentRetriever`, so an AI service retrieves
+from a REST API, a database, a JMS queue or a sink Kamelet, through a route governed like any other.
+
+`langchain4j-agent` takes a file, bytes or a stream as content, and `File`/`Path` and JSON, XML or YAML bodies. With
+`toolSearch=true`, a `searchable` `ai-tool` route stays out of the first model request and the model finds it by
+description, as on the OpenAI and Spring AI adapters. The embeddings components take bytes, streams, files and
+`TextSegment` bodies as they are, and `langchain4j-web-search` takes its search options on the component.
+
 ### GenAI Observability Levels
 
 The GenAI observability from Camel 4.23 can now record much more, for backends built around LLM traces such as Langfuse.
@@ -399,7 +411,6 @@ dev console, in the Camel TUI and through the MCP server.
 
 - `camel-openai` works without an API key, for local OpenAI-compatible servers such as Ollama, vLLM and LM Studio,
   and `jsonSchemaStrict=true` makes the model follow the JSON schema exactly.
-- `CamelContentRetriever` turns any Camel endpoint into a LangChain4j `ContentRetriever` for RAG.
 - `camel-ibm-watsonx-ai` has new `detectContext` and `detectGenerated` operations, and much more of the chat options of the SDK.
 - AI events have a common `AiEvent` API and their own event type in Camel core.
 - The Camel examples have an `AGENTS.md` that points coding agents to `llms.txt` and the Camel MCP server.
