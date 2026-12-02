@@ -1,8 +1,8 @@
 ---
 title: "Apache Camel 4.24 What's New"
-date: 2026-12-04
+date: 2026-12-03
 draft: false
-authors: [ davsclaus, croway, oscerd, allthingssecurity, luigidemasi, apupier ]
+authors: [ davsclaus, croway, oscerd, allthingssecurity, luigidemasi, apupier, gansheer ]
 categories: [ "Releases", "Camel" ]
 keywords: ["apache camel", "whats new", "camel 4", "release", "camel 4.24", "integration framework", "chaos", "testing", "security", "ai"]
 preview: "Camel 4.24 is about reliability: chaos testing, deterministic simulation tests, over 1200 bug fixes, a 10 times faster CLI and a CVE audit."
