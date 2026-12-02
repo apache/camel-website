@@ -34,7 +34,7 @@
     "browser-pack-flat": "~3.4",
     "browserify": "~17",
     "cssnano": "^8.0.5",
-    "eslint": "~9.26",
+    "eslint": "~9.39",
     "eslint-config-standard": "~14.1",
     "eslint-plugin-import": "~2.31",
     "eslint-plugin-node": "~11.1",
