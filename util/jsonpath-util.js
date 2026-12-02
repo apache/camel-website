@@ -42,7 +42,10 @@ module.exports = {
     // A trailing dot (header prefixes such as "CamelBox.") would end the id in "_", and
     // "_..._" inside the xref target is then rendered as emphasis, breaking the fragment.
     const idText = `_${idPrefix}_${text.split(/[*_`#~^]*/g).join('').split('.').join('_')}`.replace(/_+$/, '')
-    text = suffix ? `*${text}* (${suffix})` : `*${text}*`
+    // Show the name as literal text: a name with a trailing "_" (header prefixes such as
+    // "JMS_AMQP_MA_") would otherwise close an emphasis opened by the "_" of the anchor id,
+    // and the [[id]] anchor is then rendered as text instead of an <a id>.
+    text = suffix ? `*+${text}+* (${suffix})` : `*+${text}+*`
     return  `[[${idText}]]\nxref:#${idText}['',role=anchor]${text}`
   },
 
