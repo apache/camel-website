@@ -9,7 +9,7 @@ apiBreaking: ""
 knownIssues: ""
 jiraVersionId: 12357573
 category: camel
-jdk: [17,21,25]
+jdk: [21,25]
 ---
 
 This release is the new Camel 4.24.0 release.
