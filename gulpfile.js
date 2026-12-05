@@ -1,4 +1,3 @@
-const cheerio = require('gulp-cheerio');
 const env = process.env.CAMEL_ENV || 'development';
 const fs = require('fs/promises');
 const gulp = require('gulp');
@@ -51,14 +50,17 @@ gulp.task('minify', (done) => {
  * Sitemaps are used by search engines (Google, Algolia, ...) to help them crawl
  * and index the website.
  */
-gulp.task('sitemap', () => {
-  return gulp.src('public/sitemap.xml')
-    .pipe(cheerio(($, f) =>
-      $('sitemapindex').append(`<sitemap>
+gulp.task('sitemap', async () => {
+  const file = 'public/sitemap.xml';
+  const xml = await fs.readFile(file, 'utf8');
+  const end = xml.lastIndexOf('</sitemapindex>');
+  if (end === -1) {
+    throw new Error(`${file} has no closing </sitemapindex> tag`);
+  }
+  const entry = `<sitemap>
 <loc>https://camel.apache.org/sitemap-website.xml</loc>
-</sitemap>`)
-    ))
-    .pipe(gulp.dest('public'));
+</sitemap>`;
+  await fs.writeFile(file, xml.slice(0, end) + entry + xml.slice(end));
 });
 
 gulp.task('htaccess', () => {
