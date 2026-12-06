@@ -10,18 +10,17 @@ preview: "A YAML DSL pattern that retries a business transaction as a whole and 
 
 A Kafka event says a deal was won in the CRM. The integration has to find or create the customer in
 the ERP, create the invoice, then write the invoice number back on the deal. That is three HTTP calls
-to two systems, and each of them can go wrong in two very different ways.
+to two systems, and each call can go wrong in two ways that ask for opposite reactions.
 
 The ERP may refuse the request: a missing field, an unknown currency. Sending the same request again
 gets the same answer. Or the ERP may be unavailable or rate limiting us, and the same request will
 succeed a minute later.
 
-We wanted the route to treat the two cases differently, and we wanted that decision written in one
-place. This post shows the pattern we ended up with in the YAML DSL. It uses [route configurations](/manual/route-configuration.html),
+We wanted the route to treat the two cases differently and to keep that decision in a single file. This post shows the pattern we ended up with in the YAML DSL. It uses [route configurations](/manual/route-configuration.html),
 `noErrorHandler` and the `useOriginalMessage` option of the
 [exception clause](/manual/exception-clause.html).
 
-## Two exceptions, two meanings
+## Status codes become exception types
 
 Every HTTP call goes through a single `direct:http-call` route. That route looks at the status code
 and translates it into one of two exceptions:
@@ -57,7 +56,7 @@ turns error handling off:
 With no error handler of their own, the steps let the exception travel up to the route that consumes
 the [Kafka](/components/next/kafka-component.html) topic. A deal is therefore retried as a whole, from its first step.
 
-## One configuration decides
+## The consuming route decides what happens
 
 The consuming route points to the second route configuration, the only place where a decision is
 taken:
@@ -100,7 +99,7 @@ taken:
 
 A refusal goes to `direct:park-deal` at once. A failure is retried with a delay that doubles, up to a
 ceiling, and is parked only when the attempts run out. In both cases `useOriginalMessage` matters:
-by the time the invoice call fails, the body is an ERP request, not the event. The parked record is
+by the time the invoice call fails, the body holds an ERP request and the event is no longer in it. The parked record is
 the event as it was received, with the reason, so that someone can replay it once the cause is fixed.
 
 ## Retrying the whole deal has a price
@@ -124,6 +123,8 @@ the creation, as for the customer.
   whole failure policy in one file.
 - Read every delay and limit from a property. The values differ between a test ERP and production.
 
-We run this integration as a template on [Camel X](https://camelx.io), where new integrations start
-from it. How such templates also serve as a starting point for AI agents is the subject of
-[a longer article](https://blog.camelx.io/integration-templates-ai-agents/).
+The complete integration is published as a template,
+[Won CRM Deal to ERP Invoice](https://docs.camelx.io/projects/templates/deal-won-to-erp/), with its
+files, its properties and the cases it covers. How such templates also serve as a starting point for
+AI agents is the subject of
+[Apache Camel templates as a harness for AI agents](https://blog.camelx.io/integration-templates-ai-agents/).
