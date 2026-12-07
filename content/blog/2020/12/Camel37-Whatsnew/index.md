@@ -159,7 +159,7 @@ We have upgraded to Spring Boot 2.4.
 
 This release has a number of new components, data formats and languages:
 
-- AtlasMap: Transforms the message using an [AtlasMap](https://www.atlasmap.io/) transformation
+- AtlasMap: Transforms the message using an AtlasMap transformation (AtlasMap is no longer an active project, see the [Kaoto DataMapper](https://kaoto.io/docs/datamapper/) instead)
 - Kubernetes Custom Resources: Perform operations on Kubernetes Custom Resources and get notified on Deployment changes
 - Vert.X Kafka: Sent and receive messages to/from an Apache Kafka broker using vert.x Kafka client
 - JSON JSON-B: Marshal POJOs to JSON and back using JSON-B

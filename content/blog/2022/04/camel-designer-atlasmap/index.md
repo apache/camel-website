@@ -16,7 +16,9 @@ The latest release of the [VS Code Camel Designer](https://marketplace.visualstu
 
 \
 
-[*AtlasMap*](https://www.atlasmap.io/) is a great visual data mapping tool that enables users to define data transformations that *Camel* can process at runtime.
+*AtlasMap* is a great visual data mapping tool that enables users to define data transformations that *Camel* can process at runtime.
+
+_Note: AtlasMap is no longer an active project. For visual data mapping with Camel, use the [Kaoto DataMapper](https://kaoto.io/docs/datamapper/)._
 
 The [0.1.0 release of the *VSCode* extension for *AtlasMap*](/blog/2021/11/vscode-atlasmap-release-0.1.0/) introduced a series of improvements that allowed a better user experience when creating and editing *AtlasMap* definitions.
 
@@ -74,7 +76,6 @@ And that's it! Give it a try!
 
 - Read this [*Camel Designer* blog](https://brunonetid.github.io/2020/06/28/camel-designer.html) to understand how visualisation increases productivity
 - A good place to get started with *Camel Designer* is its [how-to guide in GitHub](https://github.com/designer-for-camel/camel-designer/blob/master/docs/how-to.md).
-- Explore [*AtlasMap*'s website](https://www.atlasmap.io/) to discover all its features.
 - Read [this blog](/blog/2021/11/vscode-atlasmap-release-0.1.0/) presenting the latest *VS Code AtlasMap* release
 - Find [*Camel Designer*](https://marketplace.visualstudio.com/items?itemName=brunoNetId.camel-designer) in *VS Code*'s marketplace
 - Find [*AtlasMap*](https://marketplace.visualstudio.com/items?itemName=redhat.atlasmap-viewer) in *VS Code*'s marketplace
