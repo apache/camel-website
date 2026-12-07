@@ -12,7 +12,7 @@ In Camel 4.24 a Camel CLI command takes about 100 ms, where 4.23 took more than 
 exit codes and output, and it has moved from picocli to a new command line library,
 [aesh](https://github.com/aeshell/aesh).
 
-Part of the reason is AI agents, which call the CLI 50 or 100 times for one task: 100 calls at 1.2 seconds is two
+Part of the reason is AI agents, which call the CLI again and again while they work: 100 calls at 1.2 seconds is two
 minutes of waiting, at 100 ms about 10 seconds. Scripts and people typing `camel ps` benefit the same way.
 
 ## Startup time
