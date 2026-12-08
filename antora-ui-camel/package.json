@@ -34,7 +34,7 @@
     "cssnano": "^8.0.5",
     "esbuild": "^0.28.2",
     "eslint": "~9.39",
-    "eslint-config-standard": "~14.1",
+    "eslint-config-standard": "~17.1",
     "eslint-plugin-import": "~2.31",
     "eslint-plugin-node": "~11.1",
     "eslint-plugin-promise": "~4.2",

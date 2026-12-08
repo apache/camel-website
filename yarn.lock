@@ -1602,7 +1602,7 @@ __metadata:
     cssnano: "npm:^8.0.5"
     esbuild: "npm:^0.28.2"
     eslint: "npm:~9.39"
-    eslint-config-standard: "npm:~14.1"
+    eslint-config-standard: "npm:~17.1"
     eslint-plugin-import: "npm:~2.31"
     eslint-plugin-node: "npm:~11.1"
     eslint-plugin-promise: "npm:~4.2"
@@ -4021,16 +4021,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-standard@npm:~14.1":
-  version: 14.1.1
-  resolution: "eslint-config-standard@npm:14.1.1"
+"eslint-config-standard@npm:~17.1":
+  version: 17.1.0
+  resolution: "eslint-config-standard@npm:17.1.0"
   peerDependencies:
-    eslint: ">=6.2.2"
-    eslint-plugin-import: ">=2.18.0"
-    eslint-plugin-node: ">=9.1.0"
-    eslint-plugin-promise: ">=4.2.1"
-    eslint-plugin-standard: ">=4.0.0"
-  checksum: 10/35829f5bd8c689ab9950713eee0cc01ff700b470017e2ad08cf6c0f8a32f959cc86e052aa5fdff58b63d12eb62ff34e07f0ee4d2632da795444b57da6c0cc59b
+    eslint: ^8.0.1
+    eslint-plugin-import: ^2.25.2
+    eslint-plugin-n: "^15.0.0 || ^16.0.0 "
+    eslint-plugin-promise: ^6.0.0
+  checksum: 10/1fb3f98a1badee85a8378e9a8df21ebfc3d6a0556fca309b7e9ddd60243cbeb2486e3d5706dafbf296b116b3b28b5aa3ff00536b2f3067092e98157074a95b1d
   languageName: node
   linkType: hard
 
