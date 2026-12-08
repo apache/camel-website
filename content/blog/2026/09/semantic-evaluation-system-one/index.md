@@ -3,7 +3,7 @@ title: "TypeSafe Jev meets Apache Camel: semantic decisions in Camel routes"
 date: 2026-09-24
 draft: false
 authors: [ luigidemasi ]
-categories: ["AI", "EIP"]
+categories: ["AI"]
 keywords: ["apache camel", "typesafe ai", "jev", "system one", "semantic evaluation", "yaml", "routing", "validation"]
 preview: "Use Camel's Semantic language with Jev to classify messages, score ticket severity, validate actions, group related feedback, and review outgoing messages in camel routes."
 ---

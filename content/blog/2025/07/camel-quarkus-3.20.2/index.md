@@ -5,7 +5,7 @@ draft: true
 authors: ["jiriondrusek"]
 categories: ["Releases"]
 preview: "Camel Quarkus 3.20.2 Released"
-summary: "Camel Quarkus 3.20.2 release"
+
 ---
 
 <sub><sup>Image by <a href="https://www.flickr.com/photos/lanzen/5984113332">Anders Lanzen</a> <a href="https://creativecommons.org/licenses/by-nc-sa/2.0">CC BY-NC-SA 2.0</a></sup></sub>

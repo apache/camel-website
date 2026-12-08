@@ -5,7 +5,7 @@ authors: ["oscerd"]
 categories: ["Camel"]
 keywords: ["apache camel", "aws s3", "streaming upload", "file transfer", "cloud storage"]
 preview: "AWS S3 Streaming upload"
-summary: "The S3 Streaming upload feature will arrive on Camel 3.10.0"
+
 ---
 
 In the last weeks I was focused on a particular feature for the Camel AWS S3 component: the streaming upload feature.

@@ -275,6 +275,15 @@ The final generated URL would be something like `https://camel.apache.org/blog/2
 
 Don't forget to remove `draft: true` to publish the blog post.
 
+The front matter is checked by `test/blog-front-matter-test.js` (part of `yarn test` and CI):
+
+- `title` and `preview` are set. `preview` is the meta description in search results and the text on the blog card,
+  so keep it to 160 characters at most (enforced for posts dated from 2026-12-09).
+- `date` is `YYYY-MM-DD`.
+- `authors` are lowercase GitHub handles, for example `[davsclaus, croway]`.
+- `categories` are taken from [data/blog-categories.yaml](data/blog-categories.yaml). To add a category, add it there
+  first.
+
 ##### Editorial bar
 
 You are welcome to write a post with AI, but a human must direct it. A post that is one-shot AI output published as-is will be sent back.
