@@ -32,7 +32,11 @@ const ASCIIDOC_ATTRIBUTES = { experimental: '', icons: 'font', sectanchors: '', 
 // 1.0.0-beta.3 build targets the Opal runtime of asciidoctor.js 2 and throws on require under the
 // @asciidoctor/core 3 this UI depends on. The site build is unaffected because Antora supplies its
 // own Asciidoctor, so tabs simply render as description lists in the preview.
-const ASCIIDOC_EXTENSIONS = [require('../../../extensions/table.js'), require('../../../extensions/inline-styles.js')]
+const ASCIIDOC_EXTENSIONS = [
+  require('../../../extensions/table.js'),
+  require('../../../extensions/anchor-links.js'),
+  require('../../../extensions/inline-styles.js'),
+]
 
 // NOTE @springio/antora-extensions ships the asciinema partials, helpers and player assets from an
 // Antora extension, which never runs here. The three functions below reproduce just enough of it for

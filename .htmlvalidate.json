@@ -32,7 +32,7 @@
     "no-inline-style": "off",
     "prefer-tbody": "off",
     "valid-id": "off",
-    "wcag/h30": "warn",
+    "wcag/h30": "error",
     "wcag/h63": "error"
   }
 }

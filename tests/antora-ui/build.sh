@@ -53,6 +53,7 @@ ui:
 asciidoc:
   extensions:
     - $REPO/extensions/table.js
+    - $REPO/extensions/anchor-links.js
     - $REPO/extensions/inline-styles.js
     - $REPO/node_modules/@asciidoctor/tabs
 output:

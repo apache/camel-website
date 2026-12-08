@@ -6,7 +6,7 @@
 */ -}}
 {{- $index := partialCached "security/fixes-by-release.html" "security-fixes-by-release" -}}
 {{- with index $index (printf "%s %s" .Params.category .Params.version) }}
-<h2 id="security_fixes"><a class="anchor" href="#security_fixes"></a>Security fixes in this release</h2>
+<h2 id="security_fixes"><a class="anchor" href="#security_fixes" aria-hidden="true" tabindex="-1"></a>Security fixes in this release</h2>
 <p>This release fixes the following {{ len . }} published {{ cond (eq (len .) 1) "vulnerability" "vulnerabilities" }}. See the <a href="{{ "security/" | relURL }}">security advisories</a> for all advisories.</p>
 <ul class="release-security-fixes">
   {{ range . }}
