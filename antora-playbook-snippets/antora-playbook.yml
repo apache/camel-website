@@ -101,6 +101,7 @@ asciidoc:
 #    sb-statistics: on
   extensions:
     - ./extensions/table.js
+    - ./extensions/anchor-links.js
     - ./extensions/inline-styles.js
     - "@asciidoctor/tabs"
 
