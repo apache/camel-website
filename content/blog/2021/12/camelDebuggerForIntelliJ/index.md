@@ -21,14 +21,14 @@ The first tech preview includes the following features:
   ![Message Body, Headers and Properties](./headersProperties.gif)
 
 - Camel expressions evaluator;
-  ![Expression Evaluator](./evaluateExpression.gif)
+  ![Expression Evaluator](./evaluateExpression.mp4)
 
 - Support for Simple and DataSonnet expression languages;
 
 - Message History and execution stack;
 
 - Step Over, Step Into and Step Out functionalities implemented;
-  ![Stepping Over, Into and Out](./stepOverIntoOut.gif)
+  ![Stepping Over, Into and Out](./stepOverIntoOut.mp4)
 
 - Run To Position implemented;
   ![Run to Position](./runToPosition.gif)

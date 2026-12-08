@@ -29,7 +29,7 @@ This blog post is covering changes made during multiple releases. Latest blog po
 
 The newly added command to create a Kamelet with YAML DSL provides developers starting point for designing and implementing Kamelets within their Camel projects.
 
-![Create a Kamelet with YAML DSL](new-kamelet.gif)
+![Create a Kamelet with YAML DSL](new-kamelet.mp4)
 
 ### Command to create a Custom Resource Pipe with YAML DSL
 

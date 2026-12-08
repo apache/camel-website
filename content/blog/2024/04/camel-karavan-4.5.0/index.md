@@ -17,7 +17,7 @@ While this release may seem modest, it introduces a series of subtle enhancement
 
 While the introduction of variable support across Apache Camel and Karavan stands as the most significant feature in this release, we've also added the ability to track variable changes within Karavan Traces. This means that when running your integration in developer mode, you gain access to detailed insights into how exchange properties, headers, message body, and variables evolve throughout the defined route history.
 
-![variables-traces](variables-traces.gif)
+![variables-traces](variables-traces.mp4)
 
 ## Component Headers
 
@@ -25,7 +25,7 @@ Apache Camel offers over 300 components. Traditionally, configuring these compon
 
 Karavan simplifies this process by providing comprehensive information on component headers for producers, consumers, and common types. This user-friendly interface allows developers to easily browse and directly copy the required headers in the Properties Panel within the user interface.
 
-![component-headers](component-headers.gif)
+![component-headers](component-headers.mp4)
 
 ## EIP Properties
 

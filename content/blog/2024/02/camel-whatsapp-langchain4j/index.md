@@ -174,4 +174,4 @@ In this example, we handle only `TextMessageRequest` objects, but camel-whatsapp
 
 
 This blog post shows how Apache Camel can be leveraged to integrate LLMs with bulletproof enterprise integration patterns, we just showed how few lines of code can implement such a complex use case. 
-![Demo](conversation.gif)
+![Demo](conversation.mp4)
