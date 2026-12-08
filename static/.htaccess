@@ -1078,6 +1078,11 @@ Redirect 301 /zip-file-dataformat.html /components/next/dataformats/zipfile-data
 Redirect 301 /zookeeper.html /components/next/zookeeper-component.html
 Redirect 301 /docs/getting-started /manual/getting-started.html
 
+# the Roadmap blog category was retired (#1881): its numbers posts moved to Community,
+# the Camel K release posts to Camel K and the Camel 3 end-of-life posts to Camel
+RedirectMatch 301 ^/categories/Roadmap/index\.xml$ /categories/Community/index.xml
+RedirectMatch 301 ^/categories/Roadmap(/.*)?$ /categories/Community/
+
 # old blog posts redirects to not break published links that do not conform with the new blog layout
 Redirect 301 /blog/release-2-24-0.html /releases/release-2.24.0/
 Redirect 301 /blog/ApacheConNA-2019/ /blog/2019/09/ApacheConNA-2019/

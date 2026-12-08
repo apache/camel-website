@@ -243,6 +243,11 @@ test "$BASE_URL/blog/release-3-0-0.html" 301 "$BASE_URL/releases/release-3.0.0/"
 test "$BASE_URL/blog/release-3-0-0-RC1.html" 301 "$BASE_URL/releases/release-3.0.0-RC1/"
 test "$BASE_URL/releases/release-3.0.0/" 200
 
+test "$BASE_URL/categories/Roadmap/" 301 "$BASE_URL/categories/Community/"
+test "$BASE_URL/categories/Roadmap/page/2/" 301 "$BASE_URL/categories/Community/"
+test "$BASE_URL/categories/Roadmap/index.xml" 301 "$BASE_URL/categories/Community/index.xml"
+test "$BASE_URL/categories/Community/" 200
+
 test "$BASE_URL/_/img/logo-d.svg" 301 "$BASE_URL/_/$(jq -r '."img/logo-d.svg"' documentation/_/data/rev-manifest.json)"
 test "$BASE_URL/_/$(jq -r '."img/logo-d.svg"' documentation/_/data/rev-manifest.json)" 200
 
