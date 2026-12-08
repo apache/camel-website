@@ -33,6 +33,6 @@
     "prefer-tbody": "off",
     "valid-id": "off",
     "wcag/h30": "warn",
-    "wcag/h63": "warn"
+    "wcag/h63": "error"
   }
 }
