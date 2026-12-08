@@ -28,6 +28,16 @@ updates:
     cooldown:
       default-days: 4
     open-pull-requests-limit: 5
+    # NOTE the lint tool chains only move as a whole: gulp-eslint bundles its own old ESLint
+    # (eslint-config-standard 17 needs ESLint 8+, #1944), and stylelint-config-standard needs
+    # the stylelint major it was made for (#1946). Their majors are upgraded by hand, together.
+    ignore:
+      - dependency-name: "eslint*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "stylelint*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       # minor and patch updates of the direct dependencies come in one pull request a month;
       # a major update still gets a pull request of its own
