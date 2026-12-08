@@ -1,5 +1,5 @@
 ---
-title: "RELEASE 4.8.7"
+title: "Apache Camel 4.8.7 (LTS) released"
 date: 2025-05-09
 draft: true
 authors: [gzurowski]
