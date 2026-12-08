@@ -66,7 +66,7 @@
     "require-directory": "~2.1",
     "require-from-string": "~2.0",
     "stylelint": "^15.11.0",
-    "stylelint-config-standard": "^34.0.0",
+    "stylelint-config-standard": "^41.1.0",
     "svgo": "^4.1.0",
     "toml": "^5.0.1",
     "undertaker": "^2.0.0",
