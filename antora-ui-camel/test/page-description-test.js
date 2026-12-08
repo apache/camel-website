@@ -46,3 +46,45 @@ test('returns nothing for pages without a usable paragraph', () => {
   assert.equal(pageDescription({}), undefined)
   assert.equal(pageDescription(undefined), undefined)
 })
+
+const preamble = (...paragraphs) => `<div id="preamble">\n<div class="sectionbody">\n${paragraphs.join('\n')}\n</div>\n</div>`
+const section = (...paragraphs) => `<div class="sect1">\n<h2 id="_s">Section</h2>\n<div class="sectionbody">\n${paragraphs.join('\n')}\n</div>\n</div>`
+
+test('a short summary in the preamble wins over the boilerplate of a Camel Quarkus extension page', () => {
+  const contents =
+    preamble(
+      paragraph('<span class="badge-key">JVM since</span><span class="badge-supported">1.1.0</span>'),
+      paragraph('Poll Atom RSS feeds.')
+    ) +
+    section(
+      paragraph('Please refer to the above link for usage and configuration details.'),
+      paragraph('Create a new project with this extension on <a href="https://code.quarkus.io">code.quarkus.io</a>')
+    )
+  assert.equal(pageDescription({ contents }), 'Poll Atom RSS feeds.')
+})
+
+test('the Kamelet summary wins over the bold provider lines and the run command line', () => {
+  const contents =
+    preamble(
+      paragraph('<strong>Provided by: "Apache Software Foundation"</strong>'),
+      paragraph('<strong>Support Level for this Kamelet is: "Stable"</strong>'),
+      paragraph('Receive data from an Amazon S3 Bucket.')
+    ) +
+    section(paragraph('The aws-s3-source Kamelet does not specify any configuration options.'))
+  assert.equal(pageDescription({ contents }), 'Receive data from an Amazon S3 Bucket.')
+})
+
+test('a short paragraph outside the preamble does not count', () => {
+  const contents = section(paragraph('getRecentReports'), paragraph('Gets up to 200 of the reports you most recently viewed.'))
+  assert.equal(pageDescription({ contents }), 'Gets up to 200 of the reports you most recently viewed.')
+})
+
+test('the boilerplate of generated pages is never the description', () => {
+  const contents =
+    preamble(paragraph('This page has moved to <a href="x.html">Consul Cluster Service</a>.')) +
+    section(
+      paragraph('Please refer to the above links for usage and configuration details.'),
+      paragraph('You can now run it directly through the following command')
+    )
+  assert.equal(pageDescription({ contents }), undefined)
+})
