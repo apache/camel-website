@@ -247,6 +247,10 @@ test "$BASE_URL/categories/Roadmap/" 301 "$BASE_URL/categories/Community/"
 test "$BASE_URL/categories/Roadmap/page/2/" 301 "$BASE_URL/categories/Community/"
 test "$BASE_URL/categories/Roadmap/index.xml" 301 "$BASE_URL/categories/Community/index.xml"
 test "$BASE_URL/categories/Community/" 200
+test "$BASE_URL/categories/Features/" 301 "$BASE_URL/categories/Camel/"
+test "$BASE_URL/categories/Features/index.xml" 301 "$BASE_URL/categories/Camel/index.xml"
+test "$BASE_URL/categories/EIP/" 301 "$BASE_URL/categories/AI/"
+test "$BASE_URL/categories/EIP/page/2/" 301 "$BASE_URL/categories/AI/"
 
 test "$BASE_URL/_/img/logo-d.svg" 301 "$BASE_URL/_/$(jq -r '."img/logo-d.svg"' documentation/_/data/rev-manifest.json)"
 test "$BASE_URL/_/$(jq -r '."img/logo-d.svg"' documentation/_/data/rev-manifest.json)" 200

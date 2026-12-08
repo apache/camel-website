@@ -1,6 +1,6 @@
 ---
 title: "Recordings from ApacheCon @Home 2020"
-date: 2020-10-19T11:27:14+02:00
+date: 2020-10-19
 draft: false
 authors: ["zregvart"]
 categories: ["Events"]

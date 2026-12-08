@@ -2,7 +2,7 @@
 title: "Extending Apache Camel Simple with Your Own Functions"
 date: 2026-09-20
 draft: false
-authors: [SiHartl]
+authors: [sihartl]
 categories: ["Howtos"]
 keywords: ["apache camel", "simple language", "YAML"]
 preview: "Apache Camel’s Simple language already covers much of the logic needed in integration routes. Functions can be composed directly in Simple, while custom Java functions provide a clean extension point for application-specific logic."

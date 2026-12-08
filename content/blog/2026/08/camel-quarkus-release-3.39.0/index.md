@@ -5,7 +5,7 @@ authors: ["jiriondrusek"]
 categories: ["Releases"]
 keywords: ["apache camel", "camel quarkus", "release", "quarkus", "3.39.0"]
 preview: "Camel Quarkus 3.39.0 aligns with the Camel 4.22.0 and Quarkus 3.39.0 releases."
-summary: "Camel Quarkus 3.39.0 release"
+
 ---
 
 <sub><sup>Image by <a href="https://www.flickr.com/photos/lanzen/5984113332">Anders Lanzen</a> <a href="https://creativecommons.org/licenses/by-nc-sa/2.0">CC BY-NC-SA 2.0</a></sup></sub>

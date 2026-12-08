@@ -2,7 +2,7 @@
 title: "Document Ingestion for RAG in Camel 4.23: From Folder to Vector Store"
 date: 2026-11-03
 draft: false
-authors: [JiriOndrusek]
+authors: [jiriondrusek]
 categories: ["AI", "Camel"]
 preview: "Camel 4.23 adds the langchain4j-ingest component and four ingestion Kamelets. Turn a folder, an S3 bucket or a Kafka topic into a RAG knowledge base of documents, images, audio or video, from Java, YAML or Camel JBang (with a small bean file): parse, filter, split, embed and store. Camel Quarkus 3.x ingests text from a few properties; 4.0.0 will do all of it."
 ---

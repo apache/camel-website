@@ -1082,6 +1082,12 @@ Redirect 301 /docs/getting-started /manual/getting-started.html
 # the Camel K release posts to Camel K and the Camel 3 end-of-life posts to Camel
 RedirectMatch 301 ^/categories/Roadmap/index\.xml$ /categories/Community/index.xml
 RedirectMatch 301 ^/categories/Roadmap(/.*)?$ /categories/Community/
+# the Features and EIP blog categories were retired (#1881): their posts moved to Camel,
+# Tooling, Community and AI (data/blog-categories.yaml lists the categories in use)
+RedirectMatch 301 ^/categories/Features/index\.xml$ /categories/Camel/index.xml
+RedirectMatch 301 ^/categories/Features(/.*)?$ /categories/Camel/
+RedirectMatch 301 ^/categories/EIP/index\.xml$ /categories/AI/index.xml
+RedirectMatch 301 ^/categories/EIP(/.*)?$ /categories/AI/
 
 # old blog posts redirects to not break published links that do not conform with the new blog layout
 Redirect 301 /blog/release-2-24-0.html /releases/release-2.24.0/

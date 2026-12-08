@@ -1,8 +1,10 @@
 ---
 title: "{{ .Name | title }}"
-date: {{ .Date }}
+date: {{ dateFormat "2006-01-02" .Date }}
 draft: true
-authors: ["YOUR GITHUB USERNAME"]
+# lowercase GitHub handles
+authors: ["your-github-username"]
+# one or more of the categories in data/blog-categories.yaml
 categories: ["CATEGORY FOR THE BLOG POST"]
 preview: ""
 ---

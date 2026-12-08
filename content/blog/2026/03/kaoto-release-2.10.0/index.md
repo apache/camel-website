@@ -2,7 +2,7 @@
 title: "Kaoto v2.10 release"
 date: 2026-03-25
 draft: false
-authors: [djelinek, PVinaches, igarashitm, lordrip]
+authors: [djelinek, pvinaches, igarashitm, lordrip]
 categories: ["Releases", "Tooling"]
 keywords: ["apache camel", "kaoto", "visual editor", "integration design"]
 preview: "Kaoto 2.10 has been released"

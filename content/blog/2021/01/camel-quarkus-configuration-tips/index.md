@@ -5,7 +5,7 @@ authors: ["aldettinger"]
 categories: ["Camel Quarkus"]
 keywords: ["apache camel", "camel quarkus", "configuration", "properties", "tips"]
 preview: "Camel Quarkus Configuration Tips"
-summary: "Some tips related to configuration in Camel Quarkus"
+
 ---
 
 Lately, I have exchanged with a member of the Camel community around configuration properties in Camel Quarkus.

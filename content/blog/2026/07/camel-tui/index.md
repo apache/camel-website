@@ -3,7 +3,7 @@ title: "Introducing Camel TUI — A Terminal Dashboard for Apache Camel"
 date: 2026-07-27
 draft: false
 authors: [davsclaus]
-categories: ["Features"]
+categories: ["Tooling"]
 keywords: ["apache camel", "TUI", "terminal user interface", "camel cli", "developer tools", "observability", "camel 4.21"]
 preview: "Camel TUI is an interactive terminal dashboard that gives you a live view of your Camel integrations — route topology, message tracing, error diagnosis, and AI agent integration, all from a single terminal window."
 ---
