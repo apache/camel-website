@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -56,19 +58,24 @@ jobs:
             });
             const fs = require('fs');
             fs.writeFileSync('${{github.workspace}}/website.zip', Buffer.from(download.data));
+      # NOTE the artifact comes from the pull request's build, so it is unpacked outside
+      # the checkout: nothing in it can replace a file of the checkout that runs below
       - name: Unzip website artifact
-        run: unzip -q website.zip
+        run: unzip -q website.zip -d "$RUNNER_TEMP/website"
       - name: Preview on Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          # Bump by hand (Dependabot does not see it); keep in step with preview:netlify in package.json
+          NETLIFY_CLI_VERSION: 27.23.0
         run: |
-          PR_NUMBER=$(head -1 pull_request/number)
+          PR_NUMBER=$(head -1 "$RUNNER_TEMP/website/pull_request/number")
           PR_NUMBER=${PR_NUMBER//[^0-9]/}
           PR_URL="https://github.com/apache/camel-website/pull/${PR_NUMBER}"
-          yarn install
           node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json','utf8'));delete p.workspaces;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
-          DEPLOY_OUTPUT=$(./node_modules/.bin/netlify deploy --no-build --dir public --site "$NETLIFY_SITE_ID" --alias="pr-${PR_NUMBER}" --message="Preview for ${PR_URL}" --json)
+          # NOTE netlify-cli is not a dependency of the site: yarn dlx fetches this exact version
+          # (subject to npmMinimalAgeGate in .yarnrc.yml) without installing the project
+          DEPLOY_OUTPUT=$(yarn dlx -q -p netlify-cli@${NETLIFY_CLI_VERSION} netlify deploy --no-build --dir "$RUNNER_TEMP/website/public" --site "$NETLIFY_SITE_ID" --alias="pr-${PR_NUMBER}" --message="Preview for ${PR_URL}" --json)
           echo "Deploy output: $DEPLOY_OUTPUT"
           DEPLOY_URL=$(echo "$DEPLOY_OUTPUT" | jq -r '.deploy_ssl_url // .deploy_url // .url // empty')
           echo "DEPLOY_URL=${DEPLOY_URL}" >> $GITHUB_ENV
