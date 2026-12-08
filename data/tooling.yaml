@@ -63,6 +63,13 @@ toolGroups:
         url: /manual/rest-dsl-openapi.html
         desc: Generates REST DSL routes and DTOs from OpenAPI v3 specification files for a contract-first approach.
 
+  - id: upgrading
+    title: Upgrading
+    items:
+      - name: Camel Upgrade Recipes
+        url: /manual/camel-upgrade-recipes-tool.html
+        desc: "OpenRewrite recipes that automate common steps of a Camel upgrade, to the latest release or the latest patch of an LTS line. Run them with the OpenRewrite Maven plugin or camel update run."
+
   - id: archetypes
     title: Maven Archetypes
     intro: >-

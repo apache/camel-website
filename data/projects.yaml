@@ -72,6 +72,12 @@ specialized:
     stats: See GitHub for current activity
     docs: /camel-kit/next/
     source: https://github.com/apache/camel-kit
+  - name: Camel Upgrade Recipes
+    icon: logo-d
+    description: OpenRewrite recipes that automate common steps of upgrading a Camel application to a newer release.
+    stats: See GitHub for current activity
+    docs: /manual/camel-upgrade-recipes-tool.html
+    source: https://github.com/apache/camel-upgrade-recipes
 
 footnote: >-
   Nothing has been removed; these projects remain fully supported and

@@ -311,6 +311,16 @@ The content of the created markdown file is added to the _New and Noteworthy_ se
 
 Make sure that you set the `draft: false` property to have the page published.
 
+##### Release announcement blog post
+
+Use the `release-post` archetype to create the announcement in the blog:
+
+    $ yarn run hugo new --kind release-post blog/YYYY/MM/RELEASE-x.y.z/index.md # replace YYYY/MM and x.y.z
+
+Its title follows the pattern "Apache Camel x.y.z released". For a release of an LTS line (`kind: lts` in the release
+note), make it "Apache Camel x.y.z (LTS) released". Fill in the number of new features and improvements and your name,
+and set `draft: false`.
+
 ##### Camel CLI installers and release manifests
 
 The web installers (`static/install.sh`, `static/install.ps1`) and `camel self-update` read the release manifests in

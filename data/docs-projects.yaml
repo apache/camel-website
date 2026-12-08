@@ -126,3 +126,12 @@ projects:
       interface, hiding the low-level connection details.
     docs: /camel-kamelets/latest/
     source: https://github.com/apache/camel-kamelets
+  - name: Camel Upgrade Recipes
+    icon: logo-d
+    desc: >-
+      OpenRewrite recipes that automate common steps of upgrading a Camel
+      application to a newer release, including the latest patch of an LTS
+      line. Run them with the OpenRewrite Maven plugin or camel update run;
+      the upgrade guides still list the manual steps.
+    docs: /manual/camel-upgrade-recipes-tool.html
+    source: https://github.com/apache/camel-upgrade-recipes
