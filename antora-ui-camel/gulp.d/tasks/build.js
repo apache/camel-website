@@ -1,11 +1,11 @@
 'use strict'
 
 const autoprefixer = require('autoprefixer')
-const browserify = require('browserify')
 const buffer = require('vinyl-buffer')
 const concat = require('gulp-concat')
 const cssnano = require('cssnano')
 const data = require('gulp-data')
+const esbuild = require('esbuild')
 const dropResolvedCustomProperties = require('../lib/drop-resolved-custom-properties')
 const fs = require('fs-extra')
 const map = require('../lib/map')
@@ -108,25 +108,37 @@ module.exports = (src, dest, preview) => async () => {
     vfs
       .src('js/vendor/*.js', { ...opts, read: false })
       .pipe(
-        // see https://gulpjs.org/recipes/browserify-multiple-destination.html
+        // NOTE esbuild bundles each *.bundle.js file for the browser; unlike browserify it does not
+        // pull in Node.js polyfills (crypto-browserify and the like), which these bundles never use
         map((file, enc, next) => {
           if (file.relative.endsWith('.bundle.js')) {
-            const mtimePromises = []
-            const bundlePath = file.path
-            browserify(file.relative, { basedir: src, detectGlobals: false })
-              .plugin('browser-pack-flat/plugin')
-              .on('file', (bundledPath) => {
-                if (bundledPath !== bundlePath) mtimePromises.push(fs.stat(bundledPath).then(({ mtime }) => mtime))
+            const workDir = ospath.resolve(src)
+            esbuild
+              .build({
+                absWorkingDir: workDir,
+                entryPoints: [file.path],
+                bundle: true,
+                format: 'iife',
+                platform: 'browser',
+                metafile: true,
+                write: false,
+                logLevel: 'silent',
               })
-              .bundle((bundleError, bundleBuffer) =>
-                Promise.all(mtimePromises).then((mtimes) => {
-                  const newestMtime = mtimes.reduce((max, curr) => (curr > max ? curr : max), file.stat.mtime)
-                  if (newestMtime > file.stat.mtime) file.stat.mtimeMs = +(file.stat.mtime = newestMtime)
-                  if (bundleBuffer !== undefined) file.contents = bundleBuffer
-                  file.path = file.path.slice(0, file.path.length - 10) + '.js'
-                  next(bundleError, file)
-                })
+              .then(({ outputFiles, metafile }) =>
+                Promise.all(
+                  Object.keys(metafile.inputs).map((input) =>
+                    fs.stat(ospath.resolve(workDir, input)).then(({ mtime }) => mtime)
+                  )
+                ).then((mtimes) => ({ contents: outputFiles[0].contents, mtimes }))
               )
+              .then(({ contents, mtimes }) => {
+                // NOTE give the bundle the mtime of the newest file it includes
+                const newestMtime = mtimes.reduce((max, curr) => (curr > max ? curr : max), file.stat.mtime)
+                if (newestMtime > file.stat.mtime) file.stat.mtimeMs = +(file.stat.mtime = newestMtime)
+                file.contents = Buffer.from(contents)
+                file.path = file.path.slice(0, file.path.length - 10) + '.js'
+                next(null, file)
+              }, next)
           } else {
             fs.readFile(file.path, 'UTF-8').then((contents) => {
               file.contents = Buffer.from(contents)
