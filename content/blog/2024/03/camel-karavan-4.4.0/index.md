@@ -26,7 +26,7 @@ Real integration projects with Apache Camel typically consist of dozens of route
 
 The Property Panel contains syntax tips for properties placeholder. Users can easily create new property values directly in the Properties panel.
 
-![set-property](set-property.gif)
+![set-property](set-property.mp4)
 
 ## Bean Wizard
 
@@ -38,7 +38,7 @@ Creating beans in Apache Camel has never been a straightforward task. In additio
 
 Karavan offers over 300 Camel Components and more than 100 Kamelets, some of which may overlap in functionality (e.g., SQL, JDBC) or vary in maturity levels. Integration developers now have the capability to specify which Components and Kamelets are accessible for their project. While these are still available in the Knowledgebase for learning purposes, they are excluded from the Selector during development.
 
-![configurable-kamelets-components.gif](configurable-kamelets-components.gif)
+![configurable-kamelets-components](configurable-kamelets-components.mp4)
 
 ## Simple installation
 

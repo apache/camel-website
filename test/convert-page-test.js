@@ -148,6 +148,17 @@ test('a blog post without the rail details still converts', () => {
   assert.equal(convertPage(html, createTurndownService()).markdown, '# Bare\n\nBody.')
 })
 
+test('a video that replaced an animated GIF becomes a link labelled with its aria-label', () => {
+  const html = '<!DOCTYPE html><html><head><title>t</title></head><body><main><article class="post blog doc">' +
+    '<h1 class="post-title">Clip</h1><div class="post-content"><p>Watch:</p>' +
+    '<video src="append-step.mp4" aria-label="Append step" poster="append-step.poster.jpg" width="800" height="450"' +
+    ' preload="none" muted loop playsinline controls data-autoplay></video>' +
+    '<video src="no-label.mp4" preload="none" muted loop playsinline controls data-autoplay></video></div></article></main></body></html>'
+
+  assert.equal(convertPage(html, createTurndownService()).markdown,
+    '# Clip\n\nWatch:\n\n[Append step](append-step.mp4)[Video](no-label.mp4)')
+})
+
 const { rewriteDirectoryLinks } = require('../gulp/helpers/convert-page')
 
 test('directory links to pages that have a Markdown mirror get index.md appended', () => {

@@ -46,7 +46,7 @@ Kaoto 2.8 brings improvements to XML Schema handling in the DataMapper:
 
 ### VS Code Extension Improvements
 - **What's new**: When opening the VS Code Kaoto extension a "What's New" dialog appears to inform users about the latest features and improvements
-![What's New dialog](what-is-new.gif)
+![What's New dialog](what-is-new.mp4)
 
 - **Walkthrough Tutorial**: A new interactive tutorial guides users through the main features of Kaoto within VS Code
 ![Walkthrough Tutorial](walkthrough-tutorial.png)
