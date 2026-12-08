@@ -44,3 +44,20 @@ test('markup shown in a code listing is not changed', () => {
   assert.match(html, /&lt;a class="anchor" href="#x"&gt;&lt;\/a&gt;/)
   assert.doesNotMatch(html, /aria-hidden/)
 })
+
+test('an icon-only link takes the icon title as its name', () => {
+  const registry = asciidoctor.Extensions.create()
+  extension.register(registry, {})
+  const html = asciidoctor.convert('See link:#duration-note[icon:question-circle[title=More information about the Duration format]].',
+    { extension_registry: registry, safe: 'safe', attributes: { icons: 'font' } })
+  assert.match(html, /<a href="#duration-note" aria-label="More information about the Duration format"><span class="icon"><i class="fa fa-question-circle" title="More information about the Duration format"><\/i><\/span><\/a>/)
+})
+
+test('a link with text or a label next to an icon is left alone', () => {
+  const unchanged = [
+    '<a href="#x"><span class="icon"><i class="fa fa-info" title="Info"></i></span> Read more</a>',
+    '<a href="#x" aria-label="Help"><span class="icon"><i class="fa fa-info" title="Info"></i></span></a>',
+    '<a href="#x"><span class="icon"><i class="fa fa-info"></i></span></a>',
+  ]
+  for (const html of unchanged) assert.equal(extension.labelIconLinks(html), html)
+})
