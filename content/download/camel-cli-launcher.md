@@ -18,12 +18,7 @@ or elevation.
 
 With no arguments the installer resolves and installs the latest published
 release, currently {{< cli-version "latest" >}}. The latest release is not always an LTS release: to
-install the current LTS release, {{< cli-version "lts" >}}, pass its exact version as shown below.
-
-The installers published here accept an exact `X.Y.Z` version. The `--version LTS`
-and `--version X.Y` selectors described in the
-[Camel CLI manual](/manual/camel-jbang-launcher-install.html) are not available
-in these installers yet.
+install the current LTS release, {{< cli-version "lts" >}}, pass `--version LTS` as shown below.
 
 ### macOS and Linux
 
@@ -37,17 +32,17 @@ curl -fsSL https://camel.apache.org/install.sh | sh
 irm https://camel.apache.org/install.ps1 | iex
 ```
 
-## Install a specific version, or inspect before running
+## Choose a version, or inspect before running
 
 If you prefer not to pipe a script straight into a shell, download it, read it,
-then run it. The same approach lets you pin an exact `X.Y.Z` version.
+then run it. The same approach lets you choose which version to install.
 
 ### macOS and Linux
 
 ```bash
 curl -fsSL https://camel.apache.org/install.sh -o install.sh
 less install.sh
-sh install.sh --version {{< cli-version "lts" >}}
+sh install.sh --version LTS
 ```
 
 ### Windows (PowerShell)
@@ -55,8 +50,21 @@ sh install.sh --version {{< cli-version "lts" >}}
 ```powershell
 irm https://camel.apache.org/install.ps1 -OutFile install.ps1
 notepad install.ps1
-./install.ps1 -Version {{< cli-version "lts" >}}
+./install.ps1 -Version LTS
 ```
+
+`--version` (`-Version` on Windows) accepts:
+
+| Value | Installs | `camel self-update` afterwards |
+| --- | --- | --- |
+| _(none)_ | The latest release, currently {{< cli-version "latest" >}}. | Moves to the latest release. |
+| `LTS` | The newest LTS release, currently {{< cli-version "lts" >}}. | Moves to newer LTS releases only. |
+| `X.Y` | The newest patch release of that line. | Stays on that line. |
+| `X.Y.Z` | That exact release. | Does not update: the install is pinned. |
+
+The installer remembers the value you passed, so a later `camel self-update`
+honours it. See the [Camel CLI manual](/manual/camel-jbang-launcher-install.html)
+for all the options.
 
 ## How the security works
 
