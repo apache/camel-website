@@ -60,7 +60,7 @@
     "postcss": "^8.5.26",
     "postcss-calc": "^10.1.1",
     "postcss-custom-properties": "^15.0.1",
-    "postcss-import": "^16.2.0",
+    "postcss-import": "^17.0.1",
     "postcss-url": "^10.1.4",
     "prettier-eslint": "~9.0",
     "require-directory": "~2.1",
