@@ -1,6 +1,6 @@
 {
   "css/site.css": "css/site-e3c76a07ca.css",
-  "css/vendor/docsearch.css": "css/vendor/docsearch-5db8a73adb.css",
+  "css/vendor/docsearch.css": "css/vendor/docsearch-b69d832eec.css",
   "img/algolia.svg": "img/algolia-10f93184fe.svg",
   "img/apache-kafka.svg": "img/apache-kafka-88809b7472.svg",
   "img/apache-karaf.svg": "img/apache-karaf-7bdb5ce2e3.svg",
@@ -35,7 +35,7 @@
   "img/tooling.svg": "img/tooling-e94e534b2d.svg",
   "img/user-stories.svg": "img/user-stories-cccc5f7c8f.svg",
   "js/site.js": "js/site-c4dd20800a.js",
-  "js/vendor/docsearch.js": "js/vendor/docsearch-5c0cf4ef3a.js",
+  "js/vendor/docsearch.js": "js/vendor/docsearch-5b17bfca1a.js",
   "js/vendor/highlight.js": "js/vendor/highlight-2b74b31558.js",
   "js/vendor/tabs.js": "js/vendor/tabs-523096cd56.js"
 }
