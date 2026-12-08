@@ -20,6 +20,7 @@ const postcssVar = require('postcss-custom-properties')
 const rename = require('gulp-rename')
 const rev = require('gulp-rev')
 const rewrite = require('gulp-rev-rewrite')
+const { optimize: optimizeSvg } = require('svgo')
 const template = require('gulp-template')
 const terser = require('gulp-terser')
 const vfs = require('vinyl-fs')
@@ -93,8 +94,6 @@ module.exports = (src, dest, preview) => async () => {
   // vendor JavaScript.
   const vendorCssPlugins = [autoprefixer, ...(preview ? [] : [cssnano({ preset: 'default' })])]
 
-  const imagemin = await import('gulp-imagemin')
-
   let manifest
 
   // NOTE merge-stream is a node-core PassThrough and silently drops files from the streamx
@@ -160,20 +159,21 @@ module.exports = (src, dest, preview) => async () => {
     // NOTE gulp 5 decodes contents as UTF-8 by default, which would corrupt binary assets
     vfs
       .src('img/**/*.{jpg,ico,png,svg}', { ...opts, encoding: false })
+      // NOTE the SVGs only get their ids shortened, which is all the gulp-imagemin setup this
+      // replaces did: an explicit plugin list replaces svgo's default preset, so viewBox, title,
+      // desc and the styles stay as written. The other images are copied unchanged; src/img holds
+      // only SVGs, and gulp-imagemin's binary optimizers pulled in unmaintained download code.
       .pipe(
-        imagemin.default([
-          imagemin.gifsicle(),
-          imagemin.mozjpeg(),
-          imagemin.optipng(),
-          imagemin.svgo({
-            plugins: [
-              { name: 'removeViewBox', active: false },
-              { name: 'cleanupIDs', params: { remove: false } },
-              { name: 'removeTitle', active: false },
-              { name: 'removeDesc', active: false },
-            ],
-          }),
-        ])
+        map((file, enc, next) => {
+          if (file.extname === '.svg') {
+            const svg = optimizeSvg(file.contents.toString(), {
+              path: file.path,
+              plugins: [{ name: 'cleanupIds', params: { remove: false } }],
+            })
+            file.contents = Buffer.from(svg.data)
+          }
+          next(null, file)
+        })
       )
       .pipe(rev()),
     vfs.src('helpers/*.js', opts),
