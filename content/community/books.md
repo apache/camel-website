@@ -8,7 +8,7 @@ If you happen to know a book which is not listed, then please contact us
 
 ## Recommended
 
-* [Enterprise Integration Patterns](http://www.enterpriseintegrationpatterns.com/)
+* [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/)
 * [Camel in Action 2nd edition](https://www.manning.com/books/camel-in-action-second-edition)
 * [Camel Design Patterns](https://leanpub.com/camel-design-patterns)
 
@@ -17,14 +17,14 @@ If you happen to know a book which is not listed, then please contact us
 * [Ultimate Apache Camel for Enterprise AI Integrations](https://www.amazon.com/Ultimate-Apache-Camel-Enterprise-Integrations/dp/8169646553)
 * [Cloud Native Integration with Apache Camel](https://www.apress.com/gp/book/9781484272107)
 * [Mastering Apache Camel](https://www.packtpub.com/application-development/mastering-apache-camel)
-* [Apache Camel Developer's Cookbook](http://www.packtpub.com/apache-camel-developers-cookbook/book)
-* [Camel in Action](http://www.manning.com/ibsen)
-* [Instant Apache Camel Message Routing](http://www.packtpub.com/apache-camel-message-routing/book)
-* [Instant Apache Camel Messaging System](http://www.packtpub.com/apache-camel-messaging-system/book)
+* [Apache Camel Developer's Cookbook](https://www.packtpub.com/apache-camel-developers-cookbook/book)
+* [Camel in Action](https://www.manning.com/ibsen)
+* [Instant Apache Camel Message Routing](https://www.packtpub.com/apache-camel-message-routing/book)
+* [Instant Apache Camel Messaging System](https://www.packtpub.com/apache-camel-messaging-system/book)
 
 ### Enterprise Integration Patterns
 
-[Enterprise Integration Patterns](http://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf. Published by Addison Wesley in October 2003.
+[Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf. Published by Addison Wesley in October 2003.
 
 ![Enterprise Integration Patterns book cover](/img/books/enterprise_integration_patterns.jpg)
 
@@ -34,7 +34,7 @@ This book provides a consistent vocabulary and visual notation framework to desc
 
 ### Camel in Action 2nd edition
 
-[Camel in Action 2nd edition](https://www.manning.com/books/camel-in-action-second-edition) by [Claus Ibsen](http://www.davsclaus.com/) and [Jonathan Anstey](http://janstey.blogspot.com/). Published by [Manning](http://www.manning.com/) in 2018.
+[Camel in Action 2nd edition](https://www.manning.com/books/camel-in-action-second-edition) by [Claus Ibsen](https://www.davsclaus.com/) and [Jonathan Anstey](https://janstey.blogspot.com/). Published by [Manning](https://www.manning.com/) in 2018.
 
 ![Camel in Action 2nd edition book cover](/img/books/camel_in_action_2nd.jpg)
 
@@ -42,7 +42,7 @@ This book provides a consistent vocabulary and visual notation framework to desc
 
 ### Camel Design Patterns
 
-[Camel Design Patterns](https://leanpub.com/camel-design-patterns) by [Bilgin Ibryam](http://www.ofbizian.com/). Published by [LeanPub](https://leanpub.com/) in start of 2016.
+[Camel Design Patterns](https://leanpub.com/camel-design-patterns) by [Bilgin Ibryam](https://www.ofbizian.com/). Published by [LeanPub](https://leanpub.com/) in start of 2016.
 
 ![Camel Design Patterns book cover](/img/books/camel_design_patterns.jpg)
 
@@ -70,7 +70,7 @@ You will learn to connect with databases, create REST APIs, transform data, conn
 
 ### Mastering Apache Camel
 
-[Mastering Apache Camel](https://www.packtpub.com/application-development/mastering-apache-camel) by [Jean-Baptiste Onofré](https://twitter.com/jbonofre). Published by [Packt publishing](http://www.packtpub.com/) in June 2015.
+[Mastering Apache Camel](https://www.packtpub.com/application-development/mastering-apache-camel) by [Jean-Baptiste Onofré](https://twitter.com/jbonofre). Published by [Packt publishing](https://www.packtpub.com/) in June 2015.
 
 ![Mastering Apache Camel book cover](/img/books/mastering_camel.jpg)
 
@@ -78,7 +78,7 @@ This book will provide you with the skills you need to efficiently create routes
 
 ### Apache Camel Developer's Cookbook
 
-[Apache Camel Developer's Cookbook](http://www.packtpub.com/apache-camel-developers-cookbook/book) by [Scott Cranton](http://twitter.com/scottcranton) and [Jakub Korab](http://jakubkorab.net). Published by [Packt publishing](http://www.packtpub.com/) in December 2013.
+[Apache Camel Developer's Cookbook](https://www.packtpub.com/apache-camel-developers-cookbook/book) by [Scott Cranton](https://twitter.com/scottcranton) and [Jakub Korab](https://jakubkorab.net). Published by [Packt publishing](https://www.packtpub.com/) in December 2013.
 
 ![Apache Camel Developer's Cookbook book cover](/img/books/camel_developers_cookbook.png)
 
@@ -86,7 +86,7 @@ A collection of over 100 how-to recipes for working with Apache Camel.
 
 ### Camel in Action
 
-[Camel in Action](http://www.manning.com/ibsen/) by [Claus Ibsen](http://www.davsclaus.com/) and [Jonathan Anstey](http://janstey.blogspot.com/). Published by [Manning](http://www.manning.com) in December 2010.
+[Camel in Action](https://www.manning.com/ibsen/) by [Claus Ibsen](https://www.davsclaus.com/) and [Jonathan Anstey](https://janstey.blogspot.com/). Published by [Manning](https://www.manning.com) in December 2010.
 
 ![Camel in Action book cover](/img/books/camel_in_action.jpg)
 
@@ -94,7 +94,7 @@ The first edition of Camel in Action. A Camel tutorial full of small examples sh
 
 ### Instant Apache Camel Message Routing
 
-[Instant Apache Camel Message Routing](http://www.packtpub.com/apache-camel-message-routing/book) by [Bilgin Ibryam](http://ofbizian.com/). Published by [Packt publishing](http://www.packtpub.com/) in August 2013.
+[Instant Apache Camel Message Routing](https://www.packtpub.com/apache-camel-message-routing/book) by [Bilgin Ibryam](https://ofbizian.com/). Published by [Packt publishing](https://www.packtpub.com/) in August 2013.
 
 ![Instant Apache Camel Message Routing book cover](/img/books/instant_camel_message_routing.jpg)
 
@@ -102,7 +102,7 @@ A short, focused and practical guide to Apache Camel that provides a high level 
 
 ### Instant Apache Camel Messaging System
 
-[Instant Apache Camel Messaging System](http://www.packtpub.com/apache-camel-messaging-system/book) by Evgeniy Sharapov. Published by [Packt publishing](http://www.packtpub.com/) in September 2013.
+[Instant Apache Camel Messaging System](https://www.packtpub.com/apache-camel-messaging-system/book) by Evgeniy Sharapov. Published by [Packt publishing](https://www.packtpub.com/) in September 2013.
 
 ![Instant Apache Camel Messaging System book cover](/img/books/instant_camel_messaging_system.jpg)
 

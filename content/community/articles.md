@@ -51,5 +51,5 @@ title: "Articles"
 
 *   [Apache Camel LinkedIn Group](https://www.linkedin.com/groups/2447439/) - The Apache Camel group on LinkedIn.
 *   [TrustRadius Apache Camel Reviews](https://www.trustradius.com/products/apache-camel/reviews) - Reviews and ratings from Camel end users on the TrustRadius website.
-*   [Apache Camel Reference Card at DZone](http://refcardz.dzone.com/refcardz/enterprise-integration) _by Claus Ibsen_
+*   [Apache Camel Reference Card at DZone](https://refcardz.dzone.com/refcardz/enterprise-integration) _by Claus Ibsen_
 *   There are several companies that provide extra documentation, examples, tutorials, etc... See the [Commercial Camel Offerings](../../manual/commercial-camel-offerings.html) page for more details.
