@@ -1628,7 +1628,7 @@ __metadata:
     postcss: "npm:^8.5.26"
     postcss-calc: "npm:^10.1.1"
     postcss-custom-properties: "npm:^15.0.1"
-    postcss-import: "npm:^16.2.0"
+    postcss-import: "npm:^17.0.1"
     postcss-url: "npm:^10.1.4"
     prettier-eslint: "npm:~9.0"
     require-directory: "npm:~2.1"
@@ -8236,16 +8236,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-import@npm:^16.2.0":
-  version: 16.2.0
-  resolution: "postcss-import@npm:16.2.0"
+"postcss-import@npm:^17.0.1":
+  version: 17.0.1
+  resolution: "postcss-import@npm:17.0.1"
   dependencies:
     postcss-value-parser: "npm:^4.0.0"
     read-cache: "npm:^1.0.0"
     resolve: "npm:^1.1.7"
   peerDependencies:
     postcss: ^8.0.0
-  checksum: 10/264ada79acbc9819c35465d94ad3bb024912564cc9459f8652c5d3011af2bd383f81e2b078e771be5535a81b1143e071b132aeee321cb04911fb09996b2bbf22
+  checksum: 10/7ecb1f8955a60f0bd63d3e816cf50164c5da0698321aeb8baf7c9dfe1052ca304688c3083991eb75f375ba7336ad173602a31129cd357ce22121951610749ab0
   languageName: node
   linkType: hard
 
