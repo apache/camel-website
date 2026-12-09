@@ -1689,7 +1689,7 @@ __metadata:
     hugo-extended: "npm:^0.169.0"
     js-yaml: "npm:^5.5.0"
     jsdom: "npm:^27.1.0"
-    node-html-parser: "npm:^7.0.1"
+    node-html-parser: "npm:^9.0.12"
     npm-run-all: "npm:~4"
     pino-pretty: "npm:^5.0.0"
     toml: "npm:~5.0"
@@ -5669,7 +5669,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"he@npm:1.2.0, he@npm:1.2.x":
+"he@npm:1.2.x":
   version: 1.2.0
   resolution: "he@npm:1.2.0"
   bin:
@@ -7423,13 +7423,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-html-parser@npm:^7.0.1":
-  version: 7.1.0
-  resolution: "node-html-parser@npm:7.1.0"
+"node-html-parser@npm:^9.0.12":
+  version: 9.0.12
+  resolution: "node-html-parser@npm:9.0.12"
   dependencies:
     css-select: "npm:^5.1.0"
-    he: "npm:1.2.0"
-  checksum: 10/370569dd329e56bc46883aa6f7123dd67c2f428325ec71788c167c1d216e1d45832fd75e068ce9f08be2750f692178e74391ea0921ad11fea6b990d58006bf6c
+    entities: "npm:^8.0.0"
+  checksum: 10/e1e35ff3e509779a7b5dc4653fd65b7718db85ef3e697a2ab32192103e593c5ab6641f55c4eac571ab802a65d91897f3846b6b2ec3ffc3029f776f56ec83c67f
   languageName: node
   linkType: hard
 
