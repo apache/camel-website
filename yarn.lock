@@ -1624,7 +1624,7 @@ __metadata:
     highlight.js: "npm:~11"
     js-yaml: "npm:^4.3.1"
     ordered-read-streams: "npm:^2.0.0"
-    plugin-error: "npm:~1.0"
+    plugin-error: "npm:~2.0"
     postcss: "npm:^8.5.34"
     postcss-calc: "npm:^10.1.1"
     postcss-custom-properties: "npm:^15.0.5"
@@ -8107,7 +8107,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"plugin-error@npm:^1.0.1, plugin-error@npm:~1.0":
+"plugin-error@npm:^1.0.1":
   version: 1.0.1
   resolution: "plugin-error@npm:1.0.1"
   dependencies:
@@ -8119,7 +8119,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"plugin-error@npm:^2.0.1":
+"plugin-error@npm:^2.0.1, plugin-error@npm:~2.0":
   version: 2.0.1
   resolution: "plugin-error@npm:2.0.1"
   dependencies:
