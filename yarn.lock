@@ -1184,6 +1184,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/expect@npm:^1.20.4":
+  version: 1.20.4
+  resolution: "@types/expect@npm:1.20.4"
+  checksum: 10/fa25b771c81fed431fdfe7c906ccdcb88af7aa4d06375a7798c317d8bcb2b3f78d132e358025d991ccd72083ffb743fd46e26427aa82dc69d7cdbc9b2e88ff3f
+  languageName: node
+  linkType: hard
+
 "@types/http-cache-semantics@npm:*":
   version: 4.2.0
   resolution: "@types/http-cache-semantics@npm:4.2.0"
@@ -1243,6 +1250,16 @@ __metadata:
   dependencies:
     "@types/node": "npm:*"
   checksum: 10/6ac4b35723429b11b117e813c7acc42c3af8b5554caaf1fc750404c1ae59f9b7376bc69b9e9e194a5a97357a597c2228b7173d317320f0360d617b6425212f58
+  languageName: node
+  linkType: hard
+
+"@types/vinyl@npm:^2.0.12, @types/vinyl@npm:^2.0.7":
+  version: 2.0.12
+  resolution: "@types/vinyl@npm:2.0.12"
+  dependencies:
+    "@types/expect": "npm:^1.20.4"
+    "@types/node": "npm:*"
+  checksum: 10/3fb407972a4f64dbb2b020bc6ca418793d66b321acb042c8712eec36cc115fc4b0e2d5eeb03efe48cda8942abd730ae13cd2fc31a2c614403e81b913a6bb38ba
   languageName: node
   linkType: hard
 
@@ -1609,7 +1626,7 @@ __metadata:
     gulp-eslint: "npm:~6.0"
     gulp-postcss: "npm:^10.0.0"
     gulp-rename: "npm:~2.1"
-    gulp-rev: "npm:~9.0"
+    gulp-rev: "npm:~12.0"
     gulp-rev-rewrite: "npm:^5.0.0"
     gulp-template: "npm:~5.0"
     gulp-terser: "npm:^2.1.0"
@@ -2620,6 +2637,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"chalk@npm:^5.3.0":
+  version: 5.6.2
+  resolution: "chalk@npm:5.6.2"
+  checksum: 10/1b2f48f6fba1370670d5610f9cd54c391d6ede28f4b7062dd38244ea5768777af72e5be6b74fb6c6d54cb84c4a2dff3f3afa9b7cb5948f7f022cfd3d087989e0
+  languageName: node
+  linkType: hard
+
 "chardet@npm:^0.7.0":
   version: 0.7.0
   resolution: "chardet@npm:0.7.0"
@@ -3606,6 +3630,13 @@ __metadata:
   dependencies:
     lodash: "npm:^4.17.10"
   checksum: 10/ca54e7eacc8ef010e10087a3e568693f4526da87f5ff8007706391aada3d5055fce80de13f0bffb452a6ec623f7965b8404977318fa3435a5504ee2aedae3851
+  languageName: node
+  linkType: hard
+
+"easy-transform-stream@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "easy-transform-stream@npm:1.0.1"
+  checksum: 10/3d783ad3ffa21690c9e84ee54a9993a882f07e86416f15fe8dfcfb2c93ea28ce79f10775c2e56d846bba6a9e85e64f9f867c085d5906031c06c97c5a5234be46
   languageName: node
   linkType: hard
 
@@ -4838,12 +4869,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"first-chunk-stream@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "first-chunk-stream@npm:2.0.0"
-  dependencies:
-    readable-stream: "npm:^2.0.2"
-  checksum: 10/2fa86f93a455eac09a9dd1339464f06510183fb4f1062b936d10605bce5728ec5c564a268318efd7f2b55a1ce3ff4dc795585a99fe5dd1940caf28afeb284b47
+"first-chunk-stream@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "first-chunk-stream@npm:5.0.0"
+  checksum: 10/78454db2f34ecea32b36216b758cfec8163b8c887ed1b708aed15c857bbe1ed7cf41a166ed064ab1a4fff54496b22f8eda2ad9b9ba90f09d289f8f514d452758
   languageName: node
   linkType: hard
 
@@ -5476,6 +5505,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"gulp-plugin-extras@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "gulp-plugin-extras@npm:1.1.0"
+  dependencies:
+    "@types/vinyl": "npm:^2.0.12"
+    chalk: "npm:^5.3.0"
+    easy-transform-stream: "npm:^1.0.1"
+  checksum: 10/8b4968efffa152c3b98bfe4778b20df103c3b922062e431ca4dfe074dff7fe4baa1918f817c82e0699030179fecde1bf7a7a4752fb14a0ad42e55c178cebb242
+  languageName: node
+  linkType: hard
+
 "gulp-postcss@npm:^10.0.0":
   version: 10.0.0
   resolution: "gulp-postcss@npm:10.0.0"
@@ -5508,19 +5548,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gulp-rev@npm:~9.0":
-  version: 9.0.0
-  resolution: "gulp-rev@npm:9.0.0"
+"gulp-rev@npm:~12.0":
+  version: 12.0.0
+  resolution: "gulp-rev@npm:12.0.0"
   dependencies:
-    modify-filename: "npm:^1.1.0"
-    plugin-error: "npm:^1.0.1"
-    rev-hash: "npm:^2.0.0"
-    rev-path: "npm:^2.0.0"
-    sort-keys: "npm:^2.0.0"
-    through2: "npm:^2.0.0"
-    vinyl: "npm:^2.1.0"
-    vinyl-file: "npm:^3.0.0"
-  checksum: 10/cf8c65b5cb214fe3f4f8e5b361df7bfcfe9c4d3da866c141d21ec05e1795b65321d6bd4a73ffb185bf3af172fa4c463bb82b47ffee3076278720e436e6e9b51f
+    gulp-plugin-extras: "npm:^1.1.0"
+    modify-filename: "npm:^2.0.0"
+    rev-hash: "npm:^4.1.0"
+    rev-path: "npm:^3.0.0"
+    sort-keys: "npm:^6.0.0"
+    vinyl: "npm:^3.0.1"
+    vinyl-file: "npm:^5.0.0"
+  peerDependencies:
+    gulp: ">=4"
+  peerDependenciesMeta:
+    gulp:
+      optional: true
+  checksum: 10/e944f2e9944c2cb6f68c49ac87205d63c85ea7d315f55626df222a3a1c53be2d984f070032d3480cc72e7a9e1914056145aa2b7821b380ed83862e85907ae119
   languageName: node
   linkType: hard
 
@@ -6304,10 +6348,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"is-plain-obj@npm:^1.0.0, is-plain-obj@npm:^1.1.0":
+"is-plain-obj@npm:^1.1.0":
   version: 1.1.0
   resolution: "is-plain-obj@npm:1.1.0"
   checksum: 10/0ee04807797aad50859652a7467481816cbb57e5cc97d813a7dcd8915da8195dc68c436010bf39d195226cde6a2d352f4b815f16f26b7bf486a5754290629931
+  languageName: node
+  linkType: hard
+
+"is-plain-obj@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "is-plain-obj@npm:4.1.0"
+  checksum: 10/6dc45da70d04a81f35c9310971e78a6a3c7a63547ef782e3a07ee3674695081b6ca4e977fbb8efc48dae3375e0b34558d2bcd722aec9bddfa2d7db5b041be8ce
   languageName: node
   linkType: hard
 
@@ -6431,7 +6482,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"is-utf8@npm:^0.2.0, is-utf8@npm:^0.2.1":
+"is-utf8@npm:^0.2.1":
   version: 0.2.1
   resolution: "is-utf8@npm:0.2.1"
   checksum: 10/167ccd2be869fc228cc62c1a28df4b78c6b5485d15a29027d3b5dceb09b383e86a3522008b56dcac14b592b22f0a224388718c2505027a994fd8471465de54b3
@@ -7280,10 +7331,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"modify-filename@npm:^1.0.0, modify-filename@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "modify-filename@npm:1.1.0"
-  checksum: 10/a1d104cf99ade063c05c79e4db47ef6263a116386568d7661ae4a00a390da72d5944070a64dba09867231a8eb6cbab57498ada99cb4b5ae0fded10831995079b
+"modify-filename@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "modify-filename@npm:2.0.0"
+  checksum: 10/867f5774b450da797a86e2b839272233d5163a9215fb7bd7fd3bd30e5f2c4beff9363dd01e2c5564887cbd9e06a533bc36b482f8acaa648a45e09b195cb178d3
   languageName: node
   linkType: hard
 
@@ -8796,7 +8847,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"readable-stream@npm:^2.0.2, readable-stream@npm:^2.0.5, readable-stream@npm:^2.3.0, readable-stream@npm:^2.3.5, readable-stream@npm:~2.3.6":
+"readable-stream@npm:^2.0.5, readable-stream@npm:^2.3.0, readable-stream@npm:^2.3.5, readable-stream@npm:~2.3.6":
   version: 2.3.8
   resolution: "readable-stream@npm:2.3.8"
   dependencies:
@@ -9128,19 +9179,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rev-hash@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "rev-hash@npm:2.0.0"
-  checksum: 10/1e0a455725742dcc715eb77b36acb741e4ad90080cc14488eaa403c80eecd1d9e69057795e06882f9ebb37f87785b1970d9ba1d3030b48cc2573c460502b9208
+"rev-hash@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "rev-hash@npm:4.1.0"
+  checksum: 10/3deb2525ba9356627325eaa1b75f725a065462a988ae05e2045487a8ca3cfaa5af5f494f1a4c2f82198c36a94ed9df2bfb9eddb6d443083ba4b94a3fba84bf07
   languageName: node
   linkType: hard
 
-"rev-path@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "rev-path@npm:2.0.0"
+"rev-path@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "rev-path@npm:3.0.0"
   dependencies:
-    modify-filename: "npm:^1.0.0"
-  checksum: 10/7f39deab5390a3222a25dbfad11bb2d5d663c433fb1b19858bbbbcff1c718e1b2fe503fdb4967ca3cf42ce5751992287e3cd087811d8eafb48950cef7f57afeb
+    modify-filename: "npm:^2.0.0"
+  checksum: 10/0c72f1d77a62fb67ef8704f4b95e3aacd0e436f29dccbb3a1d573265dbb3f118f510e2d57509e0ee7eef1685d33d9916d38a7876978acb2ec995b010c4277685
   languageName: node
   linkType: hard
 
@@ -9692,12 +9743,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sort-keys@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "sort-keys@npm:2.0.0"
+"sort-keys@npm:^6.0.0":
+  version: 6.0.1
+  resolution: "sort-keys@npm:6.0.1"
   dependencies:
-    is-plain-obj: "npm:^1.0.0"
-  checksum: 10/255f9fb393ef60a3db508e0cc5b18ef401127dbb2376b205ae27d168e245fc0d6b35267dde98fab6410dde684c9321f7fc8bf71f2b051761973231617753380d
+    is-plain-obj: "npm:^4.1.0"
+  checksum: 10/9417d805d78368fd2ed387d092b45ba36c0d47c1c8663e95ccd0b088a618fc4fed9bfbf8586f1fe89615d134d247c87096b63474c18ffb36dae5ec705839c4f2
   languageName: node
   linkType: hard
 
@@ -10042,31 +10093,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-bom-buf@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "strip-bom-buf@npm:1.0.0"
+"strip-bom-buf@npm:^3.0.0, strip-bom-buf@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "strip-bom-buf@npm:3.0.1"
   dependencies:
     is-utf8: "npm:^0.2.1"
-  checksum: 10/246665fa1c50eb0852ed174fdbd7da34edb444165e7dda2cd58e66b49a2900707d9f8d3f94bcc8542fe1f46ae7b4274a3411b8ab9e43cd1dcf1b77416e324cfb
+  checksum: 10/eeee3d7bfdeec5ad901b61675145d3f0b3c5df95dfb50c3cffd0e38afa897ded90ccbd61949cf66507ec4b56d747d90cd10874b39b63affe61310c48d4f47ebf
   languageName: node
   linkType: hard
 
-"strip-bom-stream@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "strip-bom-stream@npm:2.0.0"
+"strip-bom-stream@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "strip-bom-stream@npm:5.0.0"
   dependencies:
-    first-chunk-stream: "npm:^2.0.0"
-    strip-bom: "npm:^2.0.0"
-  checksum: 10/3e2ff494d9181537ceee35c7bb662fee9dfcebba0779f004e7c1455278f2616c0915b66d8d5432a6cb7e23c792c199717b4661a12e8fa2728a18961dd0203a2e
-  languageName: node
-  linkType: hard
-
-"strip-bom@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "strip-bom@npm:2.0.0"
-  dependencies:
-    is-utf8: "npm:^0.2.0"
-  checksum: 10/08efb746bc67b10814cd03d79eb31bac633393a782e3f35efbc1b61b5165d3806d03332a97f362822cf0d4dd14ba2e12707fcff44fe1c870c48a063a0c9e4944
+    first-chunk-stream: "npm:^5.0.0"
+    strip-bom-buf: "npm:^3.0.0"
+  checksum: 10/ce0099e832ab1587a6dc21bac15a8aa8da612d5565e496e8e2b86d134b3a05dec5c5480ad3d17dd78eaab58417d4c3b4bf611e07121f829377b793f119a69e5b
   languageName: node
   linkType: hard
 
@@ -10972,16 +11014,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vinyl-file@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "vinyl-file@npm:3.0.0"
+"vinyl-file@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "vinyl-file@npm:5.0.0"
   dependencies:
-    graceful-fs: "npm:^4.1.2"
-    pify: "npm:^2.3.0"
-    strip-bom-buf: "npm:^1.0.0"
-    strip-bom-stream: "npm:^2.0.0"
-    vinyl: "npm:^2.0.1"
-  checksum: 10/e187a74d41f45d22e8faa17b5552a795aca7c4084034dd9683086ace3752651f164c42aee1961081005f8299388b0a62ad1e3eea991a8d3747db58502f900ff4
+    "@types/vinyl": "npm:^2.0.7"
+    strip-bom-buf: "npm:^3.0.1"
+    strip-bom-stream: "npm:^5.0.0"
+    vinyl: "npm:^3.0.0"
+  checksum: 10/156eba602500be74e6ab920458db54dc01728699b8a3a6701b545aac5bb5e3fb8be21bcb7ba6872a87b101897bba67219ae2f91216dca1b676c5cb09cf61dcaf
   languageName: node
   linkType: hard
 
@@ -11030,7 +11071,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vinyl@npm:^2.0.0, vinyl@npm:^2.0.1, vinyl@npm:^2.0.2, vinyl@npm:^2.1.0, vinyl@npm:~2.2":
+"vinyl@npm:^2.0.0, vinyl@npm:^2.0.2, vinyl@npm:~2.2":
   version: 2.2.1
   resolution: "vinyl@npm:2.2.1"
   dependencies:
