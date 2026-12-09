@@ -38,7 +38,7 @@
   "devDependencies": {
     "@antora/cli": "^3.2.2",
     "@antora/site-generator": "^3.2.2",
-    "@asciidoctor/tabs": "^1.0.0-beta.3",
+    "@asciidoctor/tabs": "^1.0.0-beta.6",
     "@deadlinks/cargo-deadlinks": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-linux",
     "@deadlinks/cargo-deadlinks-macos": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-macos",
     "@deadlinks/cargo-deadlinks-windows": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-windows",

@@ -299,14 +299,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@asciidoctor/tabs@npm:1.0.0-beta.3":
-  version: 1.0.0-beta.3
-  resolution: "@asciidoctor/tabs@npm:1.0.0-beta.3"
-  checksum: 10/7b1da30c110be2ab59e26e6bbdd6fd5a7f6d9c0879355b2baba30cead0ee85304f08159021d4d924f338716a8e89ad6d716c538788664d7398916bf64e4d560d
-  languageName: node
-  linkType: hard
-
-"@asciidoctor/tabs@npm:^1.0.0-beta.3":
+"@asciidoctor/tabs@npm:1.0.0-beta.6, @asciidoctor/tabs@npm:^1.0.0-beta.6":
   version: 1.0.0-beta.6
   resolution: "@asciidoctor/tabs@npm:1.0.0-beta.6"
   checksum: 10/38dcf4d5e1bafba197f165cad7b9753c82e8d335501dd017f2be8960432ad2e0d3f487f1a5ba62d98e39cbee8e3e7314a316860f69dc07159ebef30605e92bdd
@@ -1590,7 +1583,7 @@ __metadata:
   resolution: "antora-ui-camel@workspace:antora-ui-camel"
   dependencies:
     "@asciidoctor/core": "npm:^3.0.2"
-    "@asciidoctor/tabs": "npm:1.0.0-beta.3"
+    "@asciidoctor/tabs": "npm:1.0.0-beta.6"
     "@docsearch/css": "npm:^5.2.0"
     "@docsearch/js": "npm:^5.2.0"
     "@fontsource/archivo": "npm:^5.3.0"
@@ -1673,7 +1666,7 @@ __metadata:
   dependencies:
     "@antora/cli": "npm:^3.2.2"
     "@antora/site-generator": "npm:^3.2.2"
-    "@asciidoctor/tabs": "npm:^1.0.0-beta.3"
+    "@asciidoctor/tabs": "npm:^1.0.0-beta.6"
     "@deadlinks/cargo-deadlinks": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-linux"
     "@deadlinks/cargo-deadlinks-macos": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-macos"
     "@deadlinks/cargo-deadlinks-windows": "github-release:deadlinks/cargo-deadlinks:0.8.1/deadlinks-windows"
