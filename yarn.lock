@@ -1598,8 +1598,8 @@ __metadata:
     eslint-config-standard: "npm:~14.1"
     eslint-plugin-import: "npm:~2.32"
     eslint-plugin-node: "npm:~11.1"
-    eslint-plugin-promise: "npm:~4.2"
-    eslint-plugin-standard: "npm:~4.0"
+    eslint-plugin-promise: "npm:~4.3"
+    eslint-plugin-standard: "npm:~4.1"
     fancy-log: "npm:~1.3"
     fs-extra: "npm:^11.4.1"
     gulp: "npm:^5.0.1"
@@ -4112,19 +4112,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-promise@npm:~4.2":
-  version: 4.2.1
-  resolution: "eslint-plugin-promise@npm:4.2.1"
-  checksum: 10/a62810e9fed0815e9b35e979feec4c12140e54a28ef1c7ae4b7cf93134a56a0bb29b20dd9144014108f73164d125f8ce1b705c8458a15b562e3605192f3ad1bd
+"eslint-plugin-promise@npm:~4.3":
+  version: 4.3.1
+  resolution: "eslint-plugin-promise@npm:4.3.1"
+  checksum: 10/f3638229c7422ac3f900af82b6d78e335ab1bda1e1f433119124e0b459cb1a8e522523c7091ed2a633104225cbb50619c1162f02f89d2210df6ca72f60e3f965
   languageName: node
   linkType: hard
 
-"eslint-plugin-standard@npm:~4.0":
-  version: 4.0.2
-  resolution: "eslint-plugin-standard@npm:4.0.2"
+"eslint-plugin-standard@npm:~4.1":
+  version: 4.1.0
+  resolution: "eslint-plugin-standard@npm:4.1.0"
   peerDependencies:
     eslint: ">=5.0.0"
-  checksum: 10/cb96216f1e38ed2ee00df28c25dee2118669aefb03261081e9850ae182c07541a7efc4de017eb8d0d8c499e2e62af01de7b9058f8d90ad1685d96ee5cc4f9063
+  checksum: 10/5fdfb731e742143c581d32b2be771fe712103d02b1c390df32212597190619d77b2d7e51433bf516fdd088f30534dd722ac85496fa41e7cc8b02f15889bab031
   languageName: node
   linkType: hard
 
