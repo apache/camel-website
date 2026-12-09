@@ -4,12 +4,12 @@ date: 2026-11-03
 draft: false
 authors: [jiriondrusek]
 categories: ["AI", "Camel"]
-preview: "Camel 4.23 adds the langchain4j-ingest component and four ingestion Kamelets. Turn a folder, an S3 bucket or a Kafka topic into a RAG knowledge base of documents, images, audio or video, from Java, YAML or Camel JBang (with a small bean file): parse, filter, split, embed and store. Camel Quarkus 3.x ingests text from a few properties; 4.0.0 will do all of it."
+preview: "Camel 4.23 adds the langchain4j-ingest component and four ingestion Kamelets. Turn a folder, an S3 bucket or a Kafka topic into a RAG knowledge base of documents, images, audio or video, from Java, YAML or Camel JBang (with a small bean file): parse, filter, split, embed and store. Camel Quarkus 3.x ingests text from a few properties; 4.0.0 does all of it."
 ---
 
 Camel 4.23 can turn a folder of documents into a knowledge base for retrieval-augmented generation (RAG). The new `camel-langchain4j-ingest` component splits a message body, embeds the segments and writes them to a LangChain4j `EmbeddingStore`. Four new Kamelets in `camel-kamelets` 4.23 add the rest of the pipeline: a directory source, two parsers and a sink.
 
-All of it runs from the Java DSL, the YAML DSL and Camel Main. Camel JBang runs it too, once you define the store and the model as beans in a small Java file ([how to define beans](/manual/camel-jbang-beans.html#_using_camel_dependency_injection)). Camel Quarkus declares a pipeline in a few properties: text only in 3.x, all of it in 4.0.0 (not released yet).
+All of it runs from the Java DSL, the YAML DSL and Camel Main. Camel JBang runs it too, once you define the store and the model as beans in a small Java file ([how to define beans](/manual/camel-jbang-beans.html#_using_camel_dependency_injection)). Camel Quarkus declares a pipeline in a few properties: text only in 3.x, all of it in 4.0.0.
 
 This post covers the component, the Kamelets and the Camel Quarkus extension.
 
@@ -270,7 +270,7 @@ The [`langchain4j-ingest-rag`](https://github.com/apache/camel-quarkus-examples/
 
 ## Camel Quarkus 4.x
 
-In Camel Quarkus 4.0.0, which is not released yet, the extension drives the component and composes each pipeline from the Kamelets. The 3.x properties and `@Ingest` stay. Batch size, `max-document-size` and a `document-splitter` bean are new properties. Still no route, no ingestion code. The full options are in the [extension reference](/camel-quarkus/next/reference/extensions/langchain4j-ingest.html).
+In Camel Quarkus 4.0.0 the extension drives the component and composes each pipeline from the Kamelets. The 3.x properties and `@Ingest` stay. Batch size, `max-document-size` and a `document-splitter` bean are new properties. Still no route, no ingestion code. The full options are in the [extension reference](/camel-quarkus/next/reference/extensions/langchain4j-ingest.html).
 
 A pipeline named `reports` runs as the route `langchain4j-ingest-reports` plus one route per Kamelet it uses, suffixed `-source`, `-parser` and `-sink`. To pause a directory pipeline, stop its `-source` route.
 
@@ -315,6 +315,6 @@ The component and the Kamelets ship in Apache Camel 4.23 and `camel-kamelets` 4.
 
 1. Add `camel-langchain4j-ingest` and bind an `EmbeddingModel` and an `EmbeddingStore` in the registry.
 2. Write the route in the DSL you prefer, with the Tika or Docling Kamelet if you parse.
-3. On Quarkus, add `camel-quarkus-langchain4j-ingest` and declare the pipeline in `application.properties`. Camel Quarkus 3.x ingests text, and 4.0.0 (not released yet) adds parsers, filters and media.
+3. On Quarkus, add `camel-quarkus-langchain4j-ingest` and declare the pipeline in `application.properties`. Camel Quarkus 3.x ingests text, and 4.0.0 adds parsers, filters and media.
 
 Your documents are now a knowledge base. Declare the pipeline, drop in the files.
