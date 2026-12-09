@@ -58,7 +58,7 @@
     "gulp": "^5.0.1",
     "gulp-htmlmin": "~5.0",
     "gulp-inject": "^5.0.2",
-    "html-validate": "~11.21.1",
+    "html-validate": "~11.25.0",
     "hugo-extended": "^0.169.0",
     "js-yaml": "^4.3.1",
     "jsdom": "^27.1.0",
@@ -67,7 +67,7 @@
     "opal-runtime": "1.0.11",
     "pino-pretty": "^5.0.0",
     "toml": "~5.0",
-    "turndown": "^7.2.2",
+    "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
     "xml2js": "^0.6.2"
   },
