@@ -51,7 +51,7 @@
     "gulp-rev": "~9.0",
     "gulp-rev-rewrite": "^5.0.0",
     "gulp-template": "~5.0",
-    "gulp-terser": "^1.2.0",
+    "gulp-terser": "^2.1.0",
     "handlebars": "^4.7.10",
     "highlight.js": "~11",
     "js-yaml": "^5.5.0",
