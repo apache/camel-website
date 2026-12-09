@@ -58,7 +58,7 @@
     "ordered-read-streams": "^2.0.0",
     "plugin-error": "~2.0",
     "postcss": "^8.5.34",
-    "postcss-calc": "^10.1.1",
+    "postcss-calc": "^11.3.0",
     "postcss-custom-properties": "^15.0.5",
     "postcss-import": "^17.0.1",
     "postcss-url": "^10.1.4",
