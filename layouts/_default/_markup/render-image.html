@@ -6,10 +6,30 @@
        The CSS already scales images with max-width: 100% and height: auto, so the width and
        height attributes only set the aspect ratio.
        NOTE .PlainText mixes typographer entities (&rsquo;) with raw characters (&), so it is
-       unescaped first and then escaped once by the template, never twice. */ -}}
+       unescaped first and then escaped once by the template, never twice.
+
+       A video destination (.mp4, .webm) renders as a muted, looping <video>, the replacement
+       for an animated GIF at a fraction of the size. It has no autoplay attribute and
+       preload="none": the UI script 12-autoplay-video.js plays it once it scrolls into view,
+       unless the reader prefers reduced motion. It keeps controls, so a reader can pause it
+       (WCAG 2.2.2), and the alt text becomes its aria-label. A sibling <name>.poster.jpg (the
+       first frame) is shown until the video plays and gives the width and height. */ -}}
 {{- $width := 0 -}}
 {{- $height := 0 -}}
 {{- $u := urls.Parse .Destination -}}
+{{- $ext := path.Ext $u.Path | lower -}}
+{{- if in (slice ".mp4" ".webm") $ext -}}
+  {{- $poster := "" -}}
+  {{- if and (not $u.IsAbs) (not (strings.HasPrefix $u.Path "/")) -}}
+    {{- $name := strings.TrimPrefix "./" $u.Path -}}
+    {{- with .Page.Resources.Get (printf "%s.poster.jpg" (strings.TrimSuffix $ext $name)) -}}
+      {{- $poster = .RelPermalink -}}
+      {{- $width = .Width -}}
+      {{- $height = .Height -}}
+    {{- end -}}
+  {{- end -}}
+<video src="{{ .Destination | safeURL }}" aria-label="{{ .PlainText | htmlUnescape }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $poster }} poster="{{ . }}"{{ end }}{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }} preload="none" muted loop playsinline controls data-autoplay></video>
+{{- else -}}
 {{- if and (not $u.IsAbs) (not (strings.HasPrefix $u.Path "/")) -}}
   {{- with .Page.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
     {{- if and (eq .ResourceType "image") (in (slice "png" "jpeg" "gif" "webp") .MediaType.SubType) -}}
@@ -19,4 +39,5 @@
   {{- end -}}
 {{- end -}}
 <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText | htmlUnescape }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}{{ if gt .Ordinal 0 }} loading="lazy"{{ end }} decoding="async">
+{{- end -}}
 {{- /**/ -}}

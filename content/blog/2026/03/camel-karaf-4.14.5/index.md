@@ -5,7 +5,7 @@ authors: ["jbonofre"]
 categories: ["Releases"]
 keywords: ["apache camel", "camel karaf", "release", "osgi", "4.14.5"]
 preview: "Camel Karaf 4.14.5 Released"
-summary: "Camel Karaf 4.14.5 release"
+
 ---
 
 We are pleased to announce the 4.14.5 release of Camel Karaf.

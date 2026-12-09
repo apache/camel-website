@@ -3,7 +3,7 @@ title: "Camel K 2.6.0"
 date: 2025-02-19
 draft: true
 authors: [squakez]
-categories: ["Releases", "Roadmap"]
+categories: ["Releases", "Camel K"]
 preview: "What's new in Camel K 2.6.0!"
 ---
 © rawpixel.com

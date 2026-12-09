@@ -91,6 +91,17 @@ function createTurndownService() {
     }
   });
 
+  // A <video> (an animated GIF converted to MP4, see render-image.html) becomes a link
+  // labelled with its aria-label, Turndown would drop it
+  turndownService.addRule('videoLink', {
+    filter: 'video',
+    replacement: function (content, node) {
+      const src = node.getAttribute('src');
+      if (!src) return '';
+      return `[${node.getAttribute('aria-label') || node.getAttribute('title') || 'Video'}](${src})`;
+    }
+  });
+
   return turndownService;
 }
 

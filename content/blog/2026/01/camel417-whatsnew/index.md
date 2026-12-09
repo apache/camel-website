@@ -2,7 +2,7 @@
 title: "Apache Camel 4.17 What's New"
 date: 2026-01-13
 draft: false
-authors: [ davsclaus, Croway, gzurowski ]
+authors: [ davsclaus, croway, gzurowski ]
 categories: [ "Releases", "Camel" ]
 keywords: ["apache camel", "whats new", "camel 4", "release", "camel 4.17", "integration framework"]
 preview: "Details of what we have done in the Camel 4.17 release."
@@ -31,7 +31,7 @@ For example, we made it easier to do remote debugging for Spring Boot or Quarkus
 Add the `camel-cli-debug` JAR as dependency to your project, and then run `mvn spring-boot:run` and the debugger
 will be activated, and prints the CLI command to execute to attach the Camel JBang debugger, as shown below:
 
-![Camel CLI Debug](./cli-remote-debug.gif)
+![Camel CLI Debug](./cli-remote-debug.mp4)
 
 Camel JBang now also comes automatic with history for the last message. This makes it very easy to see what happened.
 Suppose you build a Camel application and then try by sending a message into Camel or active something, and then want
@@ -39,7 +39,7 @@ to know exactly what happened at each step in the routes. The `camel get history
 
 In this release we improved this command, and also added the `--it` mode as shown below:
 
-![Camel Get History](./cli-get-history.gif)
+![Camel Get History](./cli-get-history.mp4)
 
 You can now also load new routes into existing running Camel JBang applications with the `camel cmd load` command:
 

@@ -292,7 +292,7 @@ The remaining slow shutdowns are mostly on the 1 second wait loop of `DefaultShu
 - Investigate build and test time of modules on critical paths. A [critical path analysis](https://issues.apache.org/jira/browse/CAMEL-24290?focusedId=18143592&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-18143592) based on Develocity build scans lists the most interesting candidates.
 - Investigate other Camel projects
 - Apply new recommendation policies for GitHub Workflows which are emerging in Apache community, for instance from discussions in Slack channel [#project-workflow-optimizations](https://the-asf.slack.com/archives/C0B835NQG6P) (ASF Slack, requires an Apache account or an invitation)
-- Leverage the new [CI usage dashboard](https://ci-test.apache.org/#/overview?) to monitor the usage of our jobs and to spot the ones consuming the most shared resources
+- Leverage the new CI usage dashboard to monitor the usage of our jobs and to spot the ones consuming the most shared resources
 
 ## Thanks
 

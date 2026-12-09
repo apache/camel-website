@@ -1,10 +1,10 @@
 ---
 title: "The Camel: mocking more than ever helped by Quarkus friend"
-date: 2020-10-31T17:02:10+02:00
+date: 2020-10-31
 authors: ["aldettinger"]
 categories: ["Howtos", "Camel Quarkus"]
 keywords: ["apache camel", "camel quarkus", "mocking", "testing", "cdi", "unit testing"]
-preview: ""
+preview: "How a Quarkus feature that plays nice with Camel helps to mock beans in tests."
 ---
 
 Even implementing a simple stateless micro-service, one could face situations where testing becomes hard.

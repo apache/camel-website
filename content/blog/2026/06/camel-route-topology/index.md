@@ -3,7 +3,7 @@ title: "See How Your Routes Connect: Route Topology Diagrams in Apache Camel"
 date: 2026-06-26
 draft: false
 authors: [davsclaus]
-categories: ["Features"]
+categories: ["Camel"]
 keywords: ["apache camel", "route diagram", "route topology", "dev console", "TUI", "observability", "camel cli", "camel 4.21"]
 preview: "Apache Camel 4.21 introduces route topology diagrams — a bird's-eye view of how your routes connect to each other and to external systems like Kafka, HTTP, and databases. Available in the developer console (browser) and the Camel TUI (terminal)."
 ---

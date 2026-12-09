@@ -1,0 +1,30 @@
+{{- /* Markdown tables: the same markup as Goldmark's own, plus scope="col" on
+     the header cells so screen readers tie each cell to its column header
+     (html-validate wcag/h63). Attributes set with {.class} are kept. */ -}}
+<table
+  {{- range $k, $v := .Attributes }}
+    {{- if $v }}{{ printf " %s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}
+  {{- end }}>
+{{ with .THead -}}
+<thead>
+{{ range . -}}
+<tr>
+{{ range . -}}
+<th scope="col"{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>
+{{ end -}}
+</tr>
+{{ end -}}
+</thead>
+{{ end -}}
+{{ with .TBody -}}
+<tbody>
+{{ range . -}}
+<tr>
+{{ range . -}}
+<td{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>
+{{ end -}}
+</tr>
+{{ end -}}
+</tbody>
+{{ end -}}
+</table>

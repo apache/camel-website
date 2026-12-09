@@ -5,7 +5,7 @@ authors: ["orpiske"]
 categories: ["Camel"]
 keywords: ["apache camel", "jbang", "camel jbang", "camel cli", "java scripting", "developer tools", "rapid prototyping"]
 preview: "Camel + JBang"
-summary: "Bringing the world of Java scripting to Camel"
+
 ---
 
 One of the new features we are introducing with Camel 3.12 is a command-line utility that leverages [JBang](https://www.jbang.dev/) in order to make it possible to benefit from the large set of Apache Camel features, without the need of writing a full blown application.

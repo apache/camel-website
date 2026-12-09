@@ -1,0 +1,16 @@
+# The blog categories a post may use (front matter `categories`).
+# test/blog-front-matter-test.js fails the build for any other value, so a
+# misspelling such as "Camel-K" or "How-to" cannot create a new category page.
+# To add a category, add it here; to remove one, move its posts and add a
+# redirect from /categories/<Name>/ in static/.htaccess.
+- AI
+- Camel
+- Camel K
+- Camel Quarkus
+- Community
+- Events
+- Howtos
+- Releases
+- Security
+- Tooling
+- Usecases

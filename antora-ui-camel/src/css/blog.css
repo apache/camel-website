@@ -526,8 +526,21 @@
   cursor: zoom-in;
 }
 
+/* A <video> that replaces an animated GIF is sized like a body image, but it
+   isn't zoomable: its controls take the clicks. */
+.blog .post-content video {
+  width: auto;
+  max-width: 800px;
+  height: auto;
+  max-height: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
 @media screen and (width <= 1024px) {
-  .blog .post-content img:not(.featured) {
+  .blog .post-content img:not(.featured),
+  .blog .post-content video {
     max-width: 100%;
     max-height: none;
   }

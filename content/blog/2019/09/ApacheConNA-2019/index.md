@@ -1,6 +1,6 @@
 ---
 title: "Camel at ApacheCon North America 2019"
-date: 2019-09-10T16:45:32+02:00
+date: 2019-09-10
 draft: false
 authors: [zregvart]
 categories: ["Events"]

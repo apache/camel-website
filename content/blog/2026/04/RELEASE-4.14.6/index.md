@@ -1,5 +1,5 @@
 ---
-title: "RELEASE 4.14.6"
+title: "Apache Camel 4.14.6 (LTS) released"
 date: 2026-04-18
 draft: false
 authors: [gzurowski]

@@ -3,7 +3,7 @@ title: "One request, several agents: semantic routing with Apache Camel and Jev"
 date: 2026-10-02
 draft: false
 authors: [ luigidemasi ]
-categories: ["AI", "EIP"]
+categories: ["AI"]
 keywords: ["apache camel", "semantic", "a2a", "switch", "split", "jev", "laya", "julia", "camel tui"]
 preview: "Bring agent coordination into small, readable Camel routes: semantic decisions, parallel A2A calls, and bounded retries using familiar EIPs."
 ---

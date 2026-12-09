@@ -1,5 +1,6 @@
 <meta name="application-name" content="Apache Camel">
-<meta property="og:title" content="{{page.title}}">
+{{! NOTE detag: a Kamelet title starts with its icon, an <img> in a <span> }}
+<meta property="og:title" content="{{detag page.title}}">
 <meta property="og:site_name" content="Apache Camel">
 <meta property="og:url" content="{{#if page.canonicalUrl}}{{{page.canonicalUrl}}}{{else}}{{{site.url}}}{{{page.url}}}{{/if}}">
 {{! NOTE keep the fallback in sync with organizationDescription in config.toml, test/seo-parity-test.js checks it }}

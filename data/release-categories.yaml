@@ -75,7 +75,7 @@ camel-k:
       filename_format: 'sbom.json'
 camel-k-runtime:
   id: 'camel-k-runtime'
-  name: 'Apache Camel-K Runtime'
+  name: 'Apache Camel K Runtime'
   order: 7
   supported: false
   kinds:

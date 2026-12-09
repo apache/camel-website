@@ -5,7 +5,7 @@ draft: true
 authors: ["jbonofre"]
 categories: ["Releases"]
 preview: "Camel Karaf 4.9.0 Released"
-summary: "Camel Karaf 4.9.0 release"
+
 ---
 
 We are pleased to announce the 4.9.0 release of Camel Karaf.

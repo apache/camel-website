@@ -1,6 +1,6 @@
 ---
 title: "Content Based Routing with Camel, Drools, Quarkus, Kogito, AtlasMap and Apache Kafka!"
-date: 2022-10-10T11:56:35+02:00
+date: 2022-10-10
 draft: false
 authors: ["tarilabs"]
 categories: ["Camel Quarkus", "Usecases"]
@@ -11,7 +11,9 @@ preview: "Content Based Routing using Quarkus as a development platform includin
 {{< youtube id="nXyKM-xds2M" class="video" >}}
 
 <br/>
-In this post I want to share with you how to implement a complete, end-to-end **Content Based Routing** solution using [Apache Camel](/#apache-camel-projects), [AtlasMap](https://www.atlasmap.io/) and [Quarkus](https://quarkus.io/) as a developer platform, including: [Drools DMN Engine](https://www.drools.org/learn/dmn.html), [Kogito](https://kogito.kie.org/). Apache Kafka is used in this solution as a message broker.
+In this post I want to share with you how to implement a complete, end-to-end **Content Based Routing** solution using [Apache Camel](/#apache-camel-projects), AtlasMap and [Quarkus](https://quarkus.io/) as a developer platform, including: [Drools DMN Engine](https://www.drools.org/learn/dmn.html), [Kogito](https://kogito.kie.org/). Apache Kafka is used in this solution as a message broker.
+
+_Note: AtlasMap is no longer an active project. For visual data mapping with Camel, use the [Kaoto DataMapper](https://kaoto.io/docs/datamapper/)._
 
 ## Content based routing overview
 
