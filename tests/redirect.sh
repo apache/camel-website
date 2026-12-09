@@ -252,6 +252,11 @@ test "$BASE_URL/categories/Features/index.xml" 301 "$BASE_URL/categories/Camel/i
 test "$BASE_URL/categories/EIP/" 301 "$BASE_URL/categories/AI/"
 test "$BASE_URL/categories/EIP/page/2/" 301 "$BASE_URL/categories/AI/"
 
+test "$BASE_URL/camel-spring-boot/next/jolokia.html" 301 "$BASE_URL/camel-spring-boot/next/starters/jolokia.html"
+test "$BASE_URL/camel-spring-boot/4.22.x/consul-cluster-service.html" 301 "$BASE_URL/camel-spring-boot/4.22.x/starters/consul-cluster-service.html"
+test "$BASE_URL/camel-spring-boot/next/jgroups-raft-cluster-service.html" 301 "$BASE_URL/camel-spring-boot/next/starters/jgroups-raft-cluster-service.html"
+test "$BASE_URL/camel-spring-boot/next/starters/jolokia.html" 200
+
 test "$BASE_URL/_/img/logo-d.svg" 301 "$BASE_URL/_/$(jq -r '."img/logo-d.svg"' documentation/_/data/rev-manifest.json)"
 test "$BASE_URL/_/$(jq -r '."img/logo-d.svg"' documentation/_/data/rev-manifest.json)" 200
 
