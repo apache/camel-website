@@ -1688,7 +1688,6 @@ __metadata:
     antora-ui-camel: "workspace:antora-ui-camel"
     camel-website-util: "workspace:util"
     chalk: "npm:5.3.0"
-    escape-string-regexp: "npm:~2.0"
     glob: "npm:^14.0.6"
     gulp: "npm:^5.0.1"
     gulp-htmlmin: "npm:~5.0"
@@ -1699,7 +1698,6 @@ __metadata:
     jsdom: "npm:^27.1.0"
     node-html-parser: "npm:^7.0.1"
     npm-run-all: "npm:~4"
-    opal-runtime: "npm:1.0.11"
     pino-pretty: "npm:^5.0.0"
     toml: "npm:~5.0"
     turndown: "npm:^7.2.5"
@@ -3989,7 +3987,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"escape-string-regexp@npm:^2.0.0, escape-string-regexp@npm:~2.0":
+"escape-string-regexp@npm:^2.0.0":
   version: 2.0.0
   resolution: "escape-string-regexp@npm:2.0.0"
   checksum: 10/9f8a2d5743677c16e85c810e3024d54f0c8dea6424fad3c79ef6666e81dd0846f7437f5e729dfcdac8981bc9e5294c39b4580814d114076b8d36318f46ae4395
@@ -5185,19 +5183,6 @@ __metadata:
     async-done: "npm:^2.0.0"
     chokidar: "npm:^3.5.3"
   checksum: 10/404c4be88d55b9f1a2f5ee49ec92d7fc70b1522411e2d8c94713a421ef983ef6b3c532ce990893eade70285c6b7ad25d33def7367560ce3d5b27f5905d2b6223
-  languageName: node
-  linkType: hard
-
-"glob@npm:6.0.4":
-  version: 6.0.4
-  resolution: "glob@npm:6.0.4"
-  dependencies:
-    inflight: "npm:^1.0.4"
-    inherits: "npm:2"
-    minimatch: "npm:2 || 3"
-    once: "npm:^1.3.0"
-    path-is-absolute: "npm:^1.0.0"
-  checksum: 10/b8fec415f772983ffbf7823c2c87aedd50aacf4f8db1868a11535db1023cf5180c9dd7487ce08f85bd64ed5cfd4268cea1a1c61c2772523d7d6194177d6d53a8
   languageName: node
   linkType: hard
 
@@ -7693,16 +7678,6 @@ __metadata:
   dependencies:
     mimic-fn: "npm:^2.1.0"
   checksum: 10/e9fd0695a01cf226652f0385bf16b7a24153dbbb2039f764c8ba6d2306a8506b0e4ce570de6ad99c7a6eb49520743afdb66edd95ee979c1a342554ed49a9aadd
-  languageName: node
-  linkType: hard
-
-"opal-runtime@npm:1.0.11":
-  version: 1.0.11
-  resolution: "opal-runtime@npm:1.0.11"
-  dependencies:
-    glob: "npm:6.0.4"
-    xmlhttprequest: "npm:1.8.0"
-  checksum: 10/213efe05690f4be50e2e3df500c474f2531707ac64673b959f145e95d0abc118cf7dcbb4399c615a936c560d619c503b1db83218681950fcbc2154d0c0c89f75
   languageName: node
   linkType: hard
 
@@ -11365,13 +11340,6 @@ __metadata:
   version: 2.1.2
   resolution: "xmlhttprequest-ssl@npm:2.1.2"
   checksum: 10/708a177fe41c6c8cd4ec7c04d965b4c01801d87f44383ec639be58bdc14418142969841659e0850db44feee8bec0a3d3e7d33fed22519415f3d0daab04d3f160
-  languageName: node
-  linkType: hard
-
-"xmlhttprequest@npm:1.8.0":
-  version: 1.8.0
-  resolution: "xmlhttprequest@npm:1.8.0"
-  checksum: 10/4f2cc2029f863d425ba8d6ef717de7ee44cd44ceae97df45c122343ecbcd4418559fbb8bdc3fa3678ea8cb24fb31a143ed0e8f7bb302c13185bc4486d81d8399
   languageName: node
   linkType: hard
 
