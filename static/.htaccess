@@ -1124,6 +1124,10 @@ Redirect 301 /blog/release-3-4-4.html /releases/release-3.4.4/
 Redirect 301 /blog/release-3-5-0.html /releases/release-3.5.0/
 Redirect 301 /blog/release-3-6-0.html /releases/release-3.6.0/
 
+# Camel Spring Boot: these pages only said "This page has moved to starters/..." since the
+# per-starter pages were generated (apache/camel-spring-boot#1821); 4.18.x never had them
+RedirectMatch 301 ^/camel-spring-boot/(next|4\.22\.x)/((consul|file|infinispan|jgroups-raft|kubernetes|zookeeper)-cluster-service|jolokia)\.html$ /camel-spring-boot/$1/starters/$2.html
+
 <!-- inject:htaccess:docs -->
 <!-- endinject -->
 
