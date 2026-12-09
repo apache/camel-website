@@ -38,6 +38,12 @@ updates:
       - dependency-name: "stylelint*"
         update-types:
           - "version-update:semver-major"
+      # Hugo 0.171.0 dropped its hugo_extended macOS asset, and hugo-extended before 0.171.2
+      # still downloads it, so yarn install fails on macOS
+      - dependency-name: "hugo-extended"
+        versions:
+          - "0.171.0"
+          - "0.171.1"
     groups:
       # minor and patch updates of the direct dependencies come in one pull request a month;
       # a major update still gets a pull request of its own
