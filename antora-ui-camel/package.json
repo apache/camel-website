@@ -62,7 +62,7 @@
     "postcss-custom-properties": "^15.0.5",
     "postcss-import": "^17.0.1",
     "postcss-url": "^10.1.4",
-    "prettier-eslint": "~9.0",
+    "prettier-eslint": "~17.1",
     "require-directory": "~2.1",
     "require-from-string": "~2.0",
     "stylelint": "^15.11.0",
