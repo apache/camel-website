@@ -3,9 +3,9 @@ title: "Kamelets 4.24: documented, tested, and with data types that fit together
 date: 2026-12-10
 draft: false
 authors: [ davsclaus ]
-categories: [ "Camel", "Kamelets" ]
+categories: [ "Camel" ]
 keywords: ["apache camel", "kamelets", "camel 4.24", "data types", "camel cli", "citrus", "upgrade"]
-preview: "Camel 4.24 overhauls the Kamelet catalog: every Kamelet documented, almost all tested, old ones removed, new ones added, and default data types that Camel core applies for you."
+preview: "Camel 4.24 overhauls the Kamelet catalog: every Kamelet documented, almost all tested, and default data types that Camel core applies for you."
 ---
 
 The Kamelet catalog in Camel 4.24 has its biggest overhaul since Kamelets were introduced. Here is a short tour, followed by an example of the new data type handling.
