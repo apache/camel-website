@@ -5,7 +5,7 @@ draft: false
 authors: [davsclaus]
 categories: ["AI", "Tooling"]
 keywords: ["apache camel", "AI", "local model", "ollama", "qwen", "coding agent", "MCP", "camel cli", "split", "camel 4.25"]
-preview: "The fifth round of our work to make Camel easy to use for any AI model. We switched the local model to Qwen4, which is faster but started lower than the model before it. One week of fix in the day, measure at night took it from 74 to 93 percent on our intermediate examples. Along the way we found Camel traps that people fall into too."
+preview: "A new local model started lower than the old one. One week of fixes in Camel took it from 74 to 93 percent, and found traps that people fall into too."
 ---
 
 This is the fifth post in a series about making Camel easy to use for any AI model: the frontier models in the cloud, and especially the models that are small enough to run on your own laptop or a mini PC. The [first](/blog/2026/09/camel-local-model-benchmark/), [second](/blog/2026/09/camel-local-model-benchmark-round-2/), [third](/blog/2026/10/camel-local-model-benchmark-round-3/) and [fourth](/blog/2026/10/camel-local-model-benchmark-round-4/) posts show how it works. A local model builds and changes Camel routes, with the [camel-jbang-mcp server](/manual/camel-jbang-mcp.html) as its tools. A frontier model reads every step that failed. We fix whatever in Camel made it fail, and run again.
