@@ -8,7 +8,9 @@
 // Camel CLI commands) open with a one-line summary such as "Poll Atom RSS feeds.", shorter than
 // the MIN_LENGTH a paragraph further down the page needs. A paragraph in the preamble (the part
 // before the first section) therefore counts from MIN_PREAMBLE_LENGTH; anywhere else it needs
-// MIN_LENGTH, which keeps out labels such as a lone "getRecentReports" in a section.
+// MIN_LENGTH, which keeps out labels such as a lone "getRecentReports" in a section. Asciidoctor
+// only wraps the preamble in its own element when the page has sections, so on a page without
+// sections the whole page counts as preamble.
 //
 // Never a description, wherever they are:
 // - paragraphs that only introduce a list or a code block (ending in a colon);
@@ -70,7 +72,7 @@ function firstSentence (html, minLength) {
 
 function preamble (html) {
   const start = html.indexOf(PREAMBLE_START)
-  if (start < 0) return ''
+  if (start < 0) return html.includes(SECTION_START) ? '' : html
   const end = html.indexOf(SECTION_START, start)
   return end < 0 ? html.slice(start) : html.slice(start, end)
 }

@@ -79,6 +79,11 @@ test('a short paragraph outside the preamble does not count', () => {
   assert.equal(pageDescription({ contents }), 'Gets up to 200 of the reports you most recently viewed.')
 })
 
+test('a page without sections counts as preamble, as Asciidoctor emits no preamble element for it', () => {
+  const contents = paragraph('There are 25 languages (3 deprecated, 3 JVM only)') + '<table class="tableblock"></table>'
+  assert.equal(pageDescription({ contents }), 'There are 25 languages (3 deprecated, 3 JVM only)')
+})
+
 test('the boilerplate of generated pages is never the description', () => {
   const contents =
     preamble(paragraph('This page has moved to <a href="x.html">Consul Cluster Service</a>.')) +
