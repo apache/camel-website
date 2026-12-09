@@ -5,7 +5,6 @@ authors: ["jamesnetherton"]
 categories: ["Releases"]
 keywords: ["apache camel", "camel quarkus", "release", "quarkus", "quarkus 4", "4.0.0"]
 preview: "The next major version of Camel Quarkus is here"
-summary: "Camel Quarkus 4.0.0 release"
 ---
 
 We're happy to announce the release of **Camel Quarkus 4.0.0**!
