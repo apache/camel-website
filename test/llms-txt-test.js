@@ -414,3 +414,14 @@ test('no llms source links GitHub main: links name a release, or next on the sit
     assert.doesNotMatch(text, /github\.com\/apache\/camel\/(blob|tree)\/main\//, `${name} links apache/camel main on GitHub`)
   }
 })
+
+test('every release since 4.18.0 has its schemas committed, as the routes guide says', () => {
+  const committed = fs.readdirSync(path.join(__dirname, '../static/schema/yaml-dsl'))
+  const since = (version, minor) => Number(version.split('.')[0]) > 4 || (version.startsWith('4.') && Number(version.split('.')[1]) >= minor)
+  for (const { version } of readCamelReleases().filter(r => since(r.version, 18))) {
+    assert.ok(committed.includes(`camelYamlDsl-${version}.json`), `camelYamlDsl-${version}.json is committed`)
+    if (since(version, 21)) {
+      assert.ok(committed.includes(`camelYamlDsl-canonical-${version}.json`), `camelYamlDsl-canonical-${version}.json is committed`)
+    }
+  }
+})

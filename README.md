@@ -599,8 +599,8 @@ The same versions are published as JSON at `/download/versions.json`, written by
 the two cannot disagree.
 
 The YAML DSL JSON Schemas of each release are committed in `static/schema/yaml-dsl/`, next to the
-XML Schemas, as `camelYamlDsl-<version>.json` and `camelYamlDsl-canonical-<version>.json` (Camel 4.18
-has no canonical schema). Like the XSDs they are added by `etc/scripts/release-website.sh` of
+XML Schemas, as `camelYamlDsl-<version>.json` and `camelYamlDsl-canonical-<version>.json`, for every
+release since 4.18.0 (the canonical schema exists since 4.21.0). Like the XSDs they are added by `etc/scripts/release-website.sh` of
 apache/camel, which takes them from the `camel-yaml-dsl` jar of the release, and they are never
 removed, so a URL with a version keeps working. `gulp/helpers/yaml-schema.js` links the schemas of
 the latest release and of the newest release of each LTS line, and those of `main` on GitHub for
