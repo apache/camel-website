@@ -142,13 +142,228 @@ Minimal, correct examples that can be run instantly with `camel run route.yaml` 
                 expression: "Hello ${header.name}!"
 ```
 
-### Java DSL equivalent (Timer → Log)
+## Java DSL in a Spring Boot application
+
+Spring Boot is the most used Camel runtime. Its routes are usually Java: a `RouteBuilder` that is a Spring bean. The EIPs, components and options are the same as in YAML. This is a complete application: a REST endpoint that takes an order as JSON, validates it with a Spring service, and sends large orders to review.
+
+```
+pom.xml
+src/main/java/com/example/orders/Application.java
+src/main/java/com/example/orders/Order.java
+src/main/java/com/example/orders/OrderService.java
+src/main/java/com/example/orders/OrderRoutes.java
+src/main/resources/application.properties
+src/test/java/com/example/orders/OrderRoutesTest.java
+```
+
+`pom.xml`: the parent is `spring-boot-starter-parent` at the Spring Boot version of the Camel release (`springBoot` in `https://camel.apache.org/download/versions.json`), and `camel-spring-boot-bom` is imported as shown in [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md). The dependencies, with no versions:
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>org.apache.camel.springboot</groupId>
+    <artifactId>camel-spring-boot-starter</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>org.apache.camel.springboot</groupId>
+    <artifactId>camel-platform-http-starter</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>org.apache.camel.springboot</groupId>
+    <artifactId>camel-jackson-starter</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+  </dependency>
+
+  <dependency>
+    <groupId>org.apache.camel</groupId>
+    <artifactId>camel-test-spring-junit6</artifactId>
+    <scope>test</scope>
+  </dependency>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+    <scope>test</scope>
+  </dependency>
+</dependencies>
+```
+
+`Application.java` is a plain Spring Boot application:
 
 ```java
-from("timer:tick?period=1000")
-    .setBody(constant("Hello from Camel!"))
-    .log("${body}");
+package com.example.orders;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class Application {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
 ```
+
+`Order.java` and `OrderService.java`: the JSON body becomes a record, and Simple reads its fields as `${body.amount}`:
+
+```java
+package com.example.orders;
+
+public record Order(String id, String customer, double amount) {
+}
+```
+
+```java
+package com.example.orders;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class OrderService {
+
+    public Order validate(Order order) {
+        if (order.amount() <= 0) {
+            throw new IllegalArgumentException("amount must be positive, was " + order.amount());
+        }
+        return order;
+    }
+}
+```
+
+`OrderRoutes.java`:
+
+```java
+package com.example.orders;
+
+import org.apache.camel.Exchange;
+import org.apache.camel.LoggingLevel;
+import org.apache.camel.builder.RouteBuilder;
+import org.apache.camel.model.rest.RestBindingMode;
+import org.springframework.stereotype.Component;
+
+// Spring Boot starts every RouteBuilder that is a Spring bean
+@Component
+public class OrderRoutes extends RouteBuilder {
+
+    private final OrderService orderService;
+
+    public OrderRoutes(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @Override
+    public void configure() {
+        // applies to every route in this RouteBuilder; declare it before the routes
+        onException(IllegalArgumentException.class)
+            .handled(true)
+            .setHeader(Exchange.HTTP_RESPONSE_CODE, constant(400))
+            .setBody(simple("Invalid order: ${exception.message}"));
+
+        // the REST DSL runs on the Spring Boot web server through camel-platform-http-starter.
+        // inlineRoutes(false) keeps direct:new-order a route of its own, so a test can call it;
+        // by default a direct route that only one REST service calls is inlined into that service
+        restConfiguration().bindingMode(RestBindingMode.json).inlineRoutes(false);
+
+        rest("/orders")
+            .post().type(Order.class).to("direct:new-order");
+
+        from("direct:new-order").routeId("new-order")
+            .bean(orderService, "validate")
+            .choice()
+                // {{...}} is a property placeholder, resolved from application.properties
+                .when(simple("${body.amount} > {{orders.review-threshold}}"))
+                    .to("direct:review")
+                .otherwise()
+                    .log("Order ${body.id} accepted")
+            .end()
+            .setBody(simple("Order ${body.id} received"));
+
+        from("direct:review").routeId("review")
+            .log(LoggingLevel.WARN, "Order ${body.id} of ${body.amount} needs review");
+    }
+}
+```
+
+`application.properties`:
+
+```properties
+# Camel options are camel.main.*, camel.component.<name>.* and so on; see the Spring Boot page of the docs
+camel.main.name = orders
+
+# read by the route as {{orders.review-threshold}}
+orders.review-threshold = 1000
+```
+
+`OrderRoutesTest.java`, with JUnit 6 and `camel-test-spring-junit6`:
+
+```java
+package com.example.orders;
+
+import org.apache.camel.EndpointInject;
+import org.apache.camel.ProducerTemplate;
+import org.apache.camel.component.mock.MockEndpoint;
+import org.apache.camel.test.spring.junit6.CamelSpringBootTest;
+import org.apache.camel.test.spring.junit6.MockEndpointsAndSkip;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@CamelSpringBootTest
+@SpringBootTest
+// replaces direct:review with mock:direct:review, so the test can assert on it
+@MockEndpointsAndSkip("direct:review")
+class OrderRoutesTest {
+
+    @Autowired
+    ProducerTemplate template;
+
+    @EndpointInject("mock:direct:review")
+    MockEndpoint review;
+
+    // the tests share one Spring context, and so one CamelContext and its mock endpoints
+    @BeforeEach
+    void resetMocks() {
+        review.reset();
+    }
+
+    @Test
+    void largeOrderGoesToReview() throws Exception {
+        review.expectedMessageCount(1);
+
+        String reply = template.requestBody("direct:new-order", new Order("A1", "acme", 5000), String.class);
+
+        assertEquals("Order A1 received", reply);
+        review.assertIsSatisfied();
+    }
+
+    @Test
+    void invalidOrderIsRejected() throws Exception {
+        review.expectedMessageCount(0);
+
+        String reply = template.requestBody("direct:new-order", new Order("A2", "acme", -1), String.class);
+
+        assertEquals("Invalid order: amount must be positive, was -1.0", reply);
+        review.assertIsSatisfied();
+    }
+}
+```
+
+Run it with `mvn spring-boot:run`, then `curl -X POST localhost:8080/orders -H 'Content-Type: application/json' -d '{"id":"A1","customer":"acme","amount":5000}'`. Things to get right:
+
+- A `RouteBuilder` runs only when it is a Spring bean (`@Component`). Inject Spring beans through its constructor and call them with `.bean(orderService, "validate")`.
+- `{{name}}` is a property placeholder, read from `application.properties`. `${...}` in a route is the Simple language, not a Spring property.
+- Camel options go in `application.properties`: `camel.main.*` for Camel itself and `camel.component.<name>.<option>` for a component, e.g. `camel.component.kafka.brokers`.
+- Without `spring-boot-starter-web` nothing keeps the application running: set `camel.main.run-controller = true`.
+- A `direct:` route that only one REST service calls is inlined into that service, and nothing else can call it, a test included. `restConfiguration().inlineRoutes(false)` keeps it a route of its own.
+- The tests of a class share one Spring context, so reset the mock endpoints before each test.
+- Use the JUnit 6 test modules, `camel-test-spring-junit6` here and `camel-test-junit6` without Spring Boot (packages `org.apache.camel.test.spring.junit6` and `org.apache.camel.test.junit6`). The JUnit 5 modules still exist, pinned to JUnit 5.
+- YAML routes work in Spring Boot too: add `camel-yaml-dsl-starter`, and the files in `src/main/resources/camel/` are loaded with no configuration, next to the Java routes.
 
 ## YAML DSL Guidance
 

@@ -44,7 +44,6 @@ Links in this file point to `next`. Before you rely on an option or a feature fo
 - Install the Camel CLI with the installer, the recommended way: `curl -fsSL https://camel.apache.org/install.sh | sh` (Windows: `irm https://camel.apache.org/install.ps1 | iex`). It needs Java 17+, and Java 21+ from Camel 4.24. JBang is not needed; if the user already uses JBang, `jbang app install camel@apache/camel` is an alternative
 - The Camel CLI is a complete development experience in the terminal, with zero project setup, no IDE and no Java compilation, so non-Java developers can build integrations in YAML: hot-reload with `camel dev`, live tracing, message sending, tests, and `camel export` to a Spring Boot or Quarkus project for production. The Camel TUI is its developer dashboard; it is not for monitoring integrations in production. See [Camel CLI and TUI](https://camel.apache.org/llms/cli.md)
 - Spring Boot is the most popular runtime (~55% of Camel usage), Quarkus is the cloud-native option
-- Camel is the runtime engine behind SAP Integration Suite (Gartner iPaaS Leader)
 - Zero vendor lock-in — switch runtimes, clouds, or vendors without rewriting routes
 - AI agent connectivity built into the route: expose any Camel route as an MCP (Model Context Protocol) tool (`camel-ai-tool` + `camel-mcp-server`) or as an A2A (Agent-to-Agent) agent, with workload identity, authorization policies and GenAI observability on every tool call
 - LangChain4j and OpenAI components for calling LLMs from Camel routes
