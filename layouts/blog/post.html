@@ -18,7 +18,12 @@
               {{ range $author := .Params.authors }}
                 {{ with partial "remote-json.html" (print "https://api.github.com/users/" $author) }}
                 <div class="post-author">
-                  <img class="post-avatar" src="{{ .avatar_url }}" alt="">
+                  {{/* Served from this site, not from avatars.githubusercontent.com: the CSP in
+                       static/.htaccess allows images from 'self' only, and readers' browsers
+                       don't contact GitHub */}}
+                  {{ with partial "github-avatar.html" .avatar_url }}
+                  <img class="post-avatar" src="{{ .RelPermalink }}" width="44" height="44" alt="">
+                  {{ end }}
                   <div class="post-author-name">{{ .name | default .login }}</div>
                 </div>
                 {{ end }}
