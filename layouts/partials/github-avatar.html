@@ -1,0 +1,32 @@
+{{/*
+  Fetches a GitHub avatar (the avatar_url of the GitHub users API) and returns
+  it cropped to 88x88, twice the 44px it is shown at, as a resource published
+  on this site. Returns false when there is no URL or the fetch fails, so the
+  caller can use `with` and leave the avatar out.
+
+  Usage: {{ with partial "github-avatar.html" .avatar_url }}<img src="{{ .RelPermalink }}">{{ end }}
+
+  The avatar is served from this site because the Content-Security-Policy in
+  static/.htaccess only allows images from 'self', and so that readers'
+  browsers don't contact GitHub. Responses are cached in the getresource file
+  cache (config.toml).
+*/}}
+{{ $url := . }}
+{{ $avatar := false }}
+{{ with $url }}
+  {{ with try (resources.GetRemote $url) }}
+    {{ with .Err }}
+      {{ warnf "Unable to fetch the avatar %s: %s" $url . }}
+    {{ else with .Value }}
+      {{ if eq .MediaType.MainType "image" }}
+        {{/* Published under /img/avatars/, named after the GitHub user id in the URL */}}
+        {{ $name := path.Base (index (split $url "?") 0) }}
+        {{ $copy := resources.Copy (printf "img/avatars/%s%s" $name .MediaType.FirstSuffix.FullSuffix) . }}
+        {{ $avatar = $copy.Fill "88x88 Center" }}
+      {{ else }}
+        {{ warnf "The avatar %s is not an image: %s" $url .MediaType }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $avatar }}
