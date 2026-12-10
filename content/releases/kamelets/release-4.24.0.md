@@ -7,5 +7,5 @@ title: "Kamelets 4.24.0"
 preview: ""
 changelog: ""
 category: "camel-kamelets"
-jdk: [17,21]
+jdk: [21,25]
 ---
