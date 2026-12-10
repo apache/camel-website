@@ -9,6 +9,11 @@ const BUNDLE_MARKER = '<!-- offline-bundles -->';
 const VERSIONS_MARKER = '<!-- current-versions -->';
 const STAT_MARKER = /<!-- stat:([a-z]+) -->/g;
 
+// The topic guides llms.txt links to, in the order llms-full.txt joins them. Each is
+// llms-txt-guides/<name>.md, published at /llms/<name>.md.
+const GUIDES = ['routes', 'cli', 'production', 'ai', 'whats-new', 'project'];
+const GUIDES_DIR = path.join(ROOT, 'llms-txt-guides');
+
 const BUNDLE_DOWNLOAD_BASE = 'https://github.com/apache/camel-website/releases/download';
 const SITE = 'https://camel.apache.org';
 
@@ -235,22 +240,56 @@ function renderLlmsTxt(template, docVersions, { versions, stats }) {
   const bundleList = docVersions
     .map(version => `- [Camel ${version}](${BUNDLE_DOWNLOAD_BASE}/docs-${version}/camel-docs-${version}.zip)`)
     .join('\n');
-  return template
+  const filled = template
     .replace(BUNDLE_MARKER, bundleList)
-    .replace(VERSIONS_MARKER, renderVersions(versions, docVersions))
-    .replace(STAT_MARKER, (marker, key) => {
-      if (!(key in stats)) {
-        throw new Error(`llms.txt template uses ${marker}, but data/home.yaml has no figure with key ${key}`);
-      }
-      return stats[key];
-    });
+    .replace(VERSIONS_MARKER, renderVersions(versions, docVersions));
+  return fillStats(filled, stats, 'llms.txt template');
 }
 
 /**
- * Generates the /llms.txt file as per https://llmstxt.org/ specification.
- * This file helps LLMs discover and understand the structure of the documentation.
- * Reads from llms-txt-template.md and fills in the offline bundle list from the built site, the
- * current versions from the release notes and the project figures from data/home.yaml.
+ * Fills a topic guide. Guides carry figures only: the versions and the bundle list belong to the
+ * index.
+ *
+ * @param {string} name - The guide's name, for error messages
+ * @param {string} guide - Content of llms-txt-guides/<name>.md
+ * @param {object} stats - As returned by readStats
+ * @returns {string} the guide as published at /llms/<name>.md
+ */
+function renderGuide(name, guide, stats) {
+  for (const marker of [BUNDLE_MARKER, VERSIONS_MARKER]) {
+    if (guide.includes(marker)) {
+      throw new Error(`llms-txt-guides/${name}.md has the ${marker} placeholder, which only llms-txt-template.md may use`);
+    }
+  }
+  return fillStats(guide, stats, `llms-txt-guides/${name}.md`);
+}
+
+/**
+ * Joins the index and every guide into llms-full.txt, for tools that read a single document.
+ *
+ * @param {string} llmsTxt - The rendered llms.txt
+ * @param {Array<string>} guides - The rendered guides, in GUIDES order
+ * @returns {string} the llms-full.txt content
+ */
+function renderLlmsFull(llmsTxt, guides) {
+  return [llmsTxt, ...guides].map(text => text.trim()).join('\n\n---\n\n') + '\n';
+}
+
+function fillStats(text, stats, source) {
+  return text.replace(STAT_MARKER, (marker, key) => {
+    if (!(key in stats)) {
+      throw new Error(`${source} uses ${marker}, but data/home.yaml has no figure with key ${key}`);
+    }
+    return stats[key];
+  });
+}
+
+/**
+ * Generates the /llms.txt file as per https://llmstxt.org/ specification, the topic guides it links
+ * to under /llms/, and /llms-full.txt with all of them in one file.
+ * Reads from llms-txt-template.md and llms-txt-guides/, and fills in the offline bundle list from
+ * the built site, the current versions from the release notes and the project figures from
+ * data/home.yaml.
  *
  * @param {Array<string>} pages - Array of page URLs that were converted to markdown
  */
@@ -263,12 +302,28 @@ function generateLlmsTxt(pages) {
     nextLts: categories.camel.next_lts
   });
 
-  fs.writeFileSync('public/llms.txt', renderLlmsTxt(template, bundleVersions(), { versions, stats: readStats() }), 'utf8');
-  console.log('Generated /llms.txt');
+  const stats = readStats();
+
+  const llmsTxt = renderLlmsTxt(template, bundleVersions(), { versions, stats });
+  fs.writeFileSync('public/llms.txt', llmsTxt, 'utf8');
+
+  fs.mkdirSync('public/llms', { recursive: true });
+  const guides = GUIDES.map(name => {
+    const guide = renderGuide(name, fs.readFileSync(path.join(GUIDES_DIR, `${name}.md`), 'utf8'), stats);
+    fs.writeFileSync(`public/llms/${name}.md`, guide, 'utf8');
+    return guide;
+  });
+
+  fs.writeFileSync('public/llms-full.txt', renderLlmsFull(llmsTxt, guides), 'utf8');
+  console.log(`Generated /llms.txt, /llms-full.txt and ${guides.length} guides under /llms/`);
 }
 
 module.exports = {
+  GUIDES,
+  GUIDES_DIR,
   generateLlmsTxt,
+  renderGuide,
+  renderLlmsFull,
   bundleVersions,
   readCamelReleases,
   currentVersions,

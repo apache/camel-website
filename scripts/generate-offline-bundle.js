@@ -125,9 +125,14 @@ function main() {
     process.exit(1);
   }
 
-  // always include llms.txt if present
-  if (fs.existsSync(path.join(PUBLIC_DIR, 'llms.txt'))) {
-    includePaths.push('llms.txt');
+  // always include llms.txt, llms-full.txt and the guides under llms/ if present
+  for (const file of ['llms.txt', 'llms-full.txt']) {
+    if (fs.existsSync(path.join(PUBLIC_DIR, file))) {
+      includePaths.push(file);
+    }
+  }
+  if (fs.existsSync(path.join(PUBLIC_DIR, 'llms'))) {
+    includePaths.push('llms/*');
   }
 
   // fetch catalog and YAML DSL schema from the camel repo
@@ -140,11 +145,11 @@ function main() {
     fs.unlinkSync(bundlePath);
   }
 
-  // build zip: include .md files from doc dirs, plus .json from catalog, plus llms.txt
+  // build zip: include .md files from doc dirs and llms/, plus .json from catalog, plus llms.txt and llms-full.txt
   const zipArgs = ['-r', '-q', bundleName, '.'];
   for (const p of includePaths) {
-    if (p === 'llms.txt') {
-      zipArgs.push('-i', 'llms.txt');
+    if (p.endsWith('.txt')) {
+      zipArgs.push('-i', p);
     } else if (p.startsWith('catalog/')) {
       zipArgs.push('-i', `${p}.json`);
     } else {

@@ -551,7 +551,7 @@ Or trigger it from the command line using the [GitHub CLI](https://cli.github.co
    - Collects version-specific `.md` files from `public/components/<version>.x/`, and the unversioned ones from `public/manual/`, the "Start here" website pages (`what-is-apache-camel`, `when-to-use`, `trust`, `camel-dna`), `public/community/` and every blog post under `public/blog/`
    - Fetches the Camel Catalog (JSON metadata for all connectors, data formats, languages, and EIPs) from the `camel-<version>.x` branch in [`apache/camel`](https://github.com/apache/camel) via the GitHub API
    - Fetches the YAML DSL canonical JSON Schema
-   - Includes `llms.txt` if present
+   - Includes `llms.txt`, `llms-full.txt` and the guides under `llms/` if present
    - Zips everything into `camel-docs-<version>.zip`
 3. Creates (or replaces) a GitHub Release tagged `docs-<version>` with the zip as an asset
 
@@ -575,6 +575,13 @@ per branch listed for the component docs in `antora-playbook-production.yml`. So
 branch is added to the playbook, run this workflow for that version too, otherwise `llms.txt`
 links to a bundle that does not exist yet. There is no bundle for `next`.
 
+`llms.txt` is an index, kept short on purpose (a test fails above 24 KB). The detailed guidance
+for AI tools lives in topic guides, `llms-txt-guides/<name>.md`, which the build publishes at
+`/llms/<name>.md`. `/llms-full.txt` joins the index and every guide into one file. To add a guide,
+add its file, add its name to `GUIDES` in `gulp/helpers/llms-txt.js` (the order of `llms-full.txt`)
+and link it from the Guides section of `llms-txt-template.md`. Guides link to each other by full
+URL, not by `#anchor`: an anchor does not reach another file.
+
 The other facts in `llms.txt` that change with each release are generated too:
 
 - `<!-- current-versions -->` becomes the latest release, the supported LTS lines (with their end of
@@ -582,7 +589,7 @@ The other facts in `llms.txt` that change with each release are generated too:
   `content/releases/`. The upcoming LTS release comes from `next_lts` in
   `data/release-categories.yaml`: update it when that LTS is released (until then the build logs a
   warning and leaves the sentence out).
-- `<!-- stat:<key> -->` becomes the figure with that key in `data/home.yaml` (`commits`,
+- `<!-- stat:<key> -->`, in the index and in the guides, becomes the figure with that key in `data/home.yaml` (`commits`,
   `contributors`, `components`, `releases`, and `users`), the same figures the home page shows.
 
 ## Search Indexing Configuration

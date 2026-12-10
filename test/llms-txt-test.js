@@ -7,6 +7,10 @@ const path = require('node:path')
 const test = require('node:test')
 
 const {
+  GUIDES,
+  GUIDES_DIR,
+  renderGuide,
+  renderLlmsFull,
   bundleVersions,
   readCamelReleases,
   currentVersions,
@@ -144,4 +148,63 @@ test('the real template fills every placeholder', () => {
   assert.match(rendered, /^- \[Camel 4\.22\]\(.*camel-docs-4\.22\.zip\)$/m)
   assert.match(rendered, /^- Latest release: \*\*Camel /m)
   assert.doesNotMatch(rendered, /<!-- /)
+})
+
+function renderRealIndex () {
+  const template = fs.readFileSync(path.join(__dirname, '../llms-txt-template.md'), 'utf8')
+  const versions = currentVersions(readCamelReleases(), { nextLts: '4.26' })
+  return renderLlmsTxt(template, ['4.22', '4.18'], { versions, stats: readStats() })
+}
+
+function readGuide (name) {
+  return fs.readFileSync(path.join(GUIDES_DIR, `${name}.md`), 'utf8')
+}
+
+test('every guide file is published, and every published guide has a file', () => {
+  const files = fs.readdirSync(GUIDES_DIR).filter(name => name.endsWith('.md')).map(name => name.replace(/\.md$/, ''))
+
+  assert.deepEqual([...files].sort(), [...GUIDES].sort())
+})
+
+test('llms.txt links every guide and llms-full.txt', () => {
+  const index = renderRealIndex()
+
+  for (const name of GUIDES) {
+    assert.ok(index.includes(`(https://camel.apache.org/llms/${name}.md)`), `llms.txt links /llms/${name}.md`)
+  }
+  assert.ok(index.includes('(https://camel.apache.org/llms-full.txt)'))
+})
+
+test('llms.txt stays an index: the detail belongs in the guides', () => {
+  // llmstxt.org intends a short index, and agent fetch tools truncate or summarize long files.
+  // Move a section that pushes past this into a guide rather than raising the limit.
+  const size = Buffer.byteLength(renderRealIndex())
+
+  assert.ok(size < 24 * 1024, `llms.txt is ${size} bytes`)
+})
+
+test('each guide has a title, points back to llms.txt and has its figures filled', () => {
+  const stats = readStats()
+
+  for (const name of GUIDES) {
+    const guide = renderGuide(name, readGuide(name), stats)
+    assert.match(guide, /^# \S/, `${name}.md starts with a title`)
+    assert.ok(guide.includes('https://camel.apache.org/llms.txt'), `${name}.md points back to llms.txt`)
+    assert.doesNotMatch(guide, /<!-- /, `${name}.md has no unfilled placeholder`)
+  }
+})
+
+test('no file links to an anchor on the same page, which does not survive the split into files', () => {
+  for (const [name, text] of [['llms-txt-template.md', renderRealIndex()], ...GUIDES.map(n => [`${n}.md`, readGuide(n)])]) {
+    assert.doesNotMatch(text, /\]\(#/, `${name} links to an anchor`)
+  }
+})
+
+test('a guide may not use the placeholders of the index', () => {
+  assert.throws(() => renderGuide('x', '# X\n<!-- current-versions -->', {}), /only llms-txt-template\.md/)
+  assert.throws(() => renderGuide('x', '# X\n<!-- stat:nope -->', {}), /llms-txt-guides\/x\.md uses <!-- stat:nope -->/)
+})
+
+test('llms-full.txt is the index followed by every guide', () => {
+  assert.equal(renderLlmsFull('# Index\n', ['# A\n\ntext\n', '# B\n']), '# Index\n\n---\n\n# A\n\ntext\n\n---\n\n# B\n')
 })
