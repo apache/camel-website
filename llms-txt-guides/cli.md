@@ -22,7 +22,7 @@ This is the recommended starting point for all developers, including those who a
 
 ## Camel CLI documentation pages
 
-- [Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md): install the CLI (installer script or JBang), create and run a first route, built-in examples
+- [Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md): install the CLI (the installer script is recommended; JBang is an alternative), create and run a first route, built-in examples
 - [Installation Options](https://camel.apache.org/manual/camel-jbang-installation.md), [Camel CLI Launcher](https://camel.apache.org/manual/camel-jbang-launcher-install.md) and [Container Image](https://camel.apache.org/manual/camel-jbang-container.md)
 - [Running Camel](https://camel.apache.org/manual/camel-jbang-running.md): dev mode, properties and profiles, dependencies and Maven repositories, Spring Boot / Quarkus / Camel Main runtimes, running a Maven project
 - [Dev Services](https://camel.apache.org/manual/camel-jbang-dev-services.md): start databases, brokers and other services locally with `camel infra`

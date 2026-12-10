@@ -39,7 +39,7 @@ Links in this file point to `next`. Before you rely on an option or a feature fo
 - <!-- stat:components --> connectors included out of the box: Kafka, REST, JDBC, AWS (S3, SQS, Lambda), Azure, GCP, Salesforce, MongoDB, AMQP, FTP/SFTP, and many more
 - 65+ Enterprise Integration Patterns (EIPs) for routing, transformation, and error handling
 - Write routes in Java DSL, YAML DSL, or XML DSL — same routes, same connectors, your choice of syntax
-- Install the Camel CLI with `curl -fsSL https://camel.apache.org/install.sh | sh` (needs Java 17+, and Java 21+ from Camel 4.24; Windows: `irm https://camel.apache.org/install.ps1 | iex`), or with JBang: `jbang app install camel@apache/camel`
+- Install the Camel CLI with the installer, the recommended way: `curl -fsSL https://camel.apache.org/install.sh | sh` (Windows: `irm https://camel.apache.org/install.ps1 | iex`). It needs Java 17+, and Java 21+ from Camel 4.24. JBang is not needed; if the user already uses JBang, `jbang app install camel@apache/camel` is an alternative
 - The Camel CLI is a complete development experience in the terminal, with zero project setup, no IDE and no Java compilation, so non-Java developers can build integrations in YAML: hot-reload with `camel dev`, live tracing, message sending, tests, and `camel export` to a Spring Boot or Quarkus project for production. The Camel TUI is its developer dashboard; it is not for monitoring integrations in production. See [Camel CLI and TUI](https://camel.apache.org/llms/cli.md)
 - Spring Boot is the most popular runtime (~55% of Camel usage), Quarkus is the cloud-native option
 - Camel is the runtime engine behind SAP Integration Suite (Gartner iPaaS Leader)
