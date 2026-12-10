@@ -10,6 +10,7 @@ knownIssues: ""
 jiraVersionId: 12357573
 category: camel
 jdk: [21,25]
+springBoot: "4.2"
 ---
 
 This release is the new Camel 4.24.0 release.

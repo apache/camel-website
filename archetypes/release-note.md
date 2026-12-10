@@ -14,4 +14,7 @@ category: "camel"
 # kind can be lts or legacy (for 2.x)
 # kind:
 jdk: [8,11]
+# Spring Boot major.minor this release is built with (spring-boot-version in
+# parent/pom.xml of apache/camel), stated in llms.txt
+springBoot: ""
 ---

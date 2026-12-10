@@ -54,6 +54,38 @@ This is the recommended starting point for all developers, including those who a
 - Since Camel 4.24 the CLI is built for an agent that calls it 50 or 100 times per task: a command takes about 125 ms instead of more than a second, and the [exit codes and output](https://camel.apache.org/manual/camel-jbang-exit-codes.md) are a contract an agent can act on. See [The Camel CLI in Camel 4.24](https://camel.apache.org/blog/2026/12/camel-cli-424/).
 - Projects created with `camel export` or the Camel Maven archetypes include an `AGENTS.md` file for AI coding assistants that points to this file, the Camel CLI and the Camel MCP server.
 
+## Setting up the Camel MCP server
+
+If the Camel MCP server is not connected, tell the user how to add it, then use its tools: catalog lookups, validated samples and validation are faster and more reliable than writing from memory. The server is part of the Camel CLI: `camel mcp` starts it, with the STDIO transport that AI tools use.
+
+Claude Code, as a plugin:
+
+```bash
+claude plugin marketplace add apache/camel
+claude plugin install camel-mcp@camel-marketplace
+```
+
+Any other MCP client, with the Camel CLI installed (`curl -fsSL https://camel.apache.org/install.sh | sh`). The configuration is the same for every tool; only the file differs:
+
+```json
+{
+  "mcpServers": {
+    "camel": {
+      "command": "camel",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+| Tool | Configuration file |
+|---|---|
+| Claude Code | `.mcp.json` in the project |
+| VS Code / GitHub Copilot | `.vscode/mcp.json`, with `"servers"` instead of `"mcpServers"` as the top-level key |
+| Other tools | their MCP configuration file |
+
+`camel mcp --http` serves it over HTTP instead. See [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) for the options, the tools and the prompts it offers.
+
 ## CLI Examples
 
 - [Camel CLI Examples](https://github.com/apache/camel-jbang-examples): Ready-to-run examples organised as a ladder of groups — run, transform, route, fail well, connect, contracts and security, AI and cloud — each with a README that says what you will see, how it works and how to build it step by step; most also have a Citrus test. Run one with `camel run --example=<name>`.
