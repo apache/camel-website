@@ -23,7 +23,7 @@ RewriteRule ^(.+)\.html$ $1.md [L]
     Header merge Vary Accept "expr=%{CONTENT_TYPE} =~ m#text/html#i"
 </IfModule>
 
-# The YAML DSL JSON Schemas (written by the build, see gulp/helpers/yaml-schema.js) are
+# The YAML DSL JSON Schemas (static/schema/yaml-dsl/, committed with each release) are
 # referenced from route files and loaded by editors and web-based tools, which may run on
 # another origin. raw.githubusercontent.com, where they were linked before, allows that too.
 <IfModule mod_headers.c>

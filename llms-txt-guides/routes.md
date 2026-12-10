@@ -221,7 +221,7 @@ These are the errors models make most often when writing Camel YAML, taken from 
 
 Always validate generated YAML routes against the YAML DSL JSON Schema of the user's Camel version. The [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) provides validation, component option lookup, and endpoint URI checking — use it to catch errors before running.
 
-camel.apache.org publishes the schemas of the latest release, of each supported LTS release, and of `next`:
+camel.apache.org has the schemas of each release, with the version in the file name: `https://camel.apache.org/schema/yaml-dsl/camelYamlDsl-canonical-<version>.json` and `camelYamlDsl-<version>.json`, for the releases below and every later one. The schemas of `next` change with every commit, so they are on GitHub:
 
 <!-- yaml-schemas -->
 

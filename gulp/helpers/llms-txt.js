@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
-const { SCHEMA_FILES, schemaTargets, publishYamlSchemas } = require('./yaml-schema');
+const { SCHEMA_FILES, yamlSchemas } = require('./yaml-schema');
 
 const ROOT = path.join(__dirname, '../..');
 
@@ -219,7 +219,7 @@ function renderVersions({ latest, lts, next, nextLts }, docVersions) {
  * @param {object} versions - As returned by currentVersions
  * @param {Array<string>} docVersions - The versions with their own documentation, as returned by
  *   bundleVersions
- * @param {Array<object>} schemas - The YAML DSL schemas, as returned by publishYamlSchemas
+ * @param {Array<object>} schemas - The YAML DSL schemas, as returned by yamlSchemas
  * @returns {string} JSON, ending with a newline
  */
 function renderVersionsJson({ latest, lts, next, nextLts }, docVersions, schemas = []) {
@@ -286,7 +286,7 @@ function readStats(homeData = path.join(ROOT, 'data/home.yaml')) {
  * @param {Array<string>} docVersions - Camel versions with versioned docs and an offline bundle, as
  *   returned by bundleVersions
  * @param {object} context - versions: as returned by currentVersions; stats: as returned by
- *   readStats; schemas: the YAML DSL schemas, as returned by publishYamlSchemas
+ *   readStats; schemas: the YAML DSL schemas, as returned by yamlSchemas
  * @returns {string} the llms.txt content
  */
 function renderLlmsTxt(template, docVersions, { versions, stats, schemas }) {
@@ -315,7 +315,7 @@ function renderLlmsTxt(template, docVersions, { versions, stats, schemas }) {
  * @param {string} name - The guide's name, for error messages
  * @param {string} guide - Content of llms-txt-guides/<name>.md
  * @param {object} context - stats: as returned by readStats; versions: as returned by
- *   currentVersions; schemas: the YAML DSL schemas, as returned by publishYamlSchemas
+ *   currentVersions; schemas: the YAML DSL schemas, as returned by yamlSchemas
  * @returns {string} the guide as published at /llms/<name>.md
  */
 function renderGuide(name, guide, { stats, versions, schemas }) {
@@ -384,17 +384,17 @@ function fillSchemas(text, schemas, source) {
 /**
  * Renders the YAML DSL schemas as a Markdown list, one line per version.
  *
- * @param {Array<object>} schemas - As returned by publishYamlSchemas
+ * @param {Array<object>} schemas - As returned by yamlSchemas
  * @returns {string} Markdown
  */
 function renderYamlSchemas(schemas) {
   return schemas.map(target => {
     const name = target.line === 'next'
-      ? `\`next\` (${target.version}, the unreleased main branch)`
+      ? `\`next\` (${target.version}, the unreleased main branch, on GitHub)`
       : `Camel ${target.version} (${target.label})`;
-    const links = Object.entries(SCHEMA_FILES)
-      .filter(([key]) => target[key])
-      .map(([key, file]) => `[${file}](${target[key]})`);
+    const links = Object.keys(SCHEMA_FILES)
+      .filter(key => target[key])
+      .map(key => `[${key}](${target[key]})`);
     const note = target.canonical ? '' : ', no canonical schema in this release';
     return `- ${name}: ${links.join(', ')}${note}`;
   }).join('\n');
@@ -414,12 +414,11 @@ function fillStats(text, stats, source) {
  * to under /llms/, and /llms-full.txt with all of them in one file.
  * Reads from llms-txt-template.md and llms-txt-guides/, and fills in the offline bundle list from
  * the built site, the current versions from the release notes and the project figures from
- * data/home.yaml. Publishes the YAML DSL schemas of the current versions under /schema/yaml-dsl/
- * first, so llms.txt, the guides and versions.json link them.
+ * data/home.yaml, and links the YAML DSL schemas of the current versions.
  *
  * @param {Array<string>} pages - Array of page URLs that were converted to markdown
  */
-async function generateLlmsTxt(pages) {
+function generateLlmsTxt(pages) {
   const template = fs.readFileSync(path.join(ROOT, 'llms-txt-template.md'), 'utf8');
   const categories = yaml.load(fs.readFileSync(path.join(ROOT, 'data/release-categories.yaml'), 'utf8'));
   const ltsKind = categories.camel.kinds.find(kind => kind.filter === 'lts');
@@ -429,7 +428,7 @@ async function generateLlmsTxt(pages) {
   });
 
   const stats = readStats();
-  const schemas = await publishYamlSchemas(schemaTargets(versions));
+  const schemas = yamlSchemas(versions);
 
   const docVersions = bundleVersions();
   const llmsTxt = renderLlmsTxt(template, docVersions, { versions, stats, schemas });
@@ -446,7 +445,7 @@ async function generateLlmsTxt(pages) {
 
   fs.mkdirSync('public/download', { recursive: true });
   fs.writeFileSync('public/download/versions.json', renderVersionsJson(versions, docVersions, schemas), 'utf8');
-  console.log(`Generated /llms.txt, /llms-full.txt, ${guides.length} guides under /llms/, /download/versions.json and the YAML DSL schemas of ${schemas.map(s => s.line).join(', ')}`);
+  console.log(`Generated /llms.txt, /llms-full.txt, ${guides.length} guides under /llms/ and /download/versions.json`);
 }
 
 module.exports = {

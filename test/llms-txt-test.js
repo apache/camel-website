@@ -20,7 +20,7 @@ const {
   readStats,
   renderLlmsTxt
 } = require('../gulp/helpers/llms-txt')
-const { schemaTargets, publishYamlSchemas } = require('../gulp/helpers/yaml-schema')
+const { schemaTargets, yamlSchemas } = require('../gulp/helpers/yaml-schema')
 
 function componentsDir (...names) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-txt-'))
@@ -45,13 +45,21 @@ const RELEASES = [
 
 const SCHEMA_SITE = 'https://camel.apache.org/schema/yaml-dsl'
 
-// The schemas as publishYamlSchemas returns them when every fetch worked: 4.18 has no canonical schema
+const SCHEMA_MAIN = 'https://raw.githubusercontent.com/apache/camel/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema'
+
+// A directory of committed schemas, as static/schema/yaml-dsl/
+function schemaDir (...names) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yaml-schema-'))
+  for (const name of names) fs.writeFileSync(path.join(dir, name), '{}')
+  return dir
+}
+
+// The schemas as yamlSchemas finds them when every release has its schemas committed: 4.18 has no canonical schema
 function publishedSchemas (versions) {
-  return schemaTargets(versions).map(target => ({
-    ...target,
-    ...(target.line === '4.18.x' ? {} : { canonical: `${SCHEMA_SITE}/${target.line}/camelYamlDsl-canonical.json` }),
-    classic: `${SCHEMA_SITE}/${target.line}/camelYamlDsl.json`
-  }))
+  const files = schemaTargets(versions).filter(t => t.line !== 'next').flatMap(t => t.line === '4.18.x'
+    ? [`camelYamlDsl-${t.version}.json`]
+    : [`camelYamlDsl-${t.version}.json`, `camelYamlDsl-canonical-${t.version}.json`])
+  return yamlSchemas(versions, { schemaDir: schemaDir(...files) })
 }
 
 const VERSIONS = currentVersions(RELEASES, { ltsLines: 2, nextLts: '4.26' })
@@ -157,8 +165,8 @@ test('versions.json holds the same versions as llms.txt', () => {
       releaseNotes: 'https://camel.apache.org/releases/release-4.24.0/',
       docs: 'https://camel.apache.org/components/next/',
       yamlSchema: {
-        canonical: `${SCHEMA_SITE}/4.24.x/camelYamlDsl-canonical.json`,
-        classic: `${SCHEMA_SITE}/4.24.x/camelYamlDsl.json`
+        canonical: `${SCHEMA_SITE}/camelYamlDsl-canonical-4.24.0.json`,
+        classic: `${SCHEMA_SITE}/camelYamlDsl-4.24.0.json`
       },
       lts: false
     },
@@ -173,8 +181,8 @@ test('versions.json holds the same versions as llms.txt', () => {
         releaseNotes: 'https://camel.apache.org/releases/release-4.22.3/',
         docs: 'https://camel.apache.org/components/4.22.x/',
         yamlSchema: {
-          canonical: `${SCHEMA_SITE}/4.22.x/camelYamlDsl-canonical.json`,
-          classic: `${SCHEMA_SITE}/4.22.x/camelYamlDsl.json`
+          canonical: `${SCHEMA_SITE}/camelYamlDsl-canonical-4.22.3.json`,
+          classic: `${SCHEMA_SITE}/camelYamlDsl-4.22.3.json`
         }
       },
       {
@@ -186,15 +194,15 @@ test('versions.json holds the same versions as llms.txt', () => {
         springBoot: '3.5',
         releaseNotes: 'https://camel.apache.org/releases/release-4.18.6/',
         docs: 'https://camel.apache.org/components/4.18.x/',
-        yamlSchema: { classic: `${SCHEMA_SITE}/4.18.x/camelYamlDsl.json` }
+        yamlSchema: { classic: `${SCHEMA_SITE}/camelYamlDsl-4.18.6.json` }
       }
     ],
     next: {
       version: '4.25',
       docs: 'https://camel.apache.org/components/next/',
       yamlSchema: {
-        canonical: `${SCHEMA_SITE}/next/camelYamlDsl-canonical.json`,
-        classic: `${SCHEMA_SITE}/next/camelYamlDsl.json`
+        canonical: `${SCHEMA_MAIN}/camelYamlDsl-canonical.json`,
+        classic: `${SCHEMA_MAIN}/camelYamlDsl.json`
       }
     },
     nextLts: '4.26',
@@ -313,16 +321,16 @@ test('llms-full.txt is the index followed by every guide', () => {
   assert.equal(renderLlmsFull('# Index\n', ['# A\n\ntext\n', '# B\n']), '# Index\n\n---\n\n# A\n\ntext\n\n---\n\n# B\n')
 })
 
-test('the YAML DSL schemas are published for the latest release, each LTS line and next', () => {
+test('the YAML DSL schemas are linked for the latest release, each LTS line and next', () => {
   assert.deepEqual(schemaTargets(VERSIONS), [
-    { line: '4.24.x', version: '4.24.0', ref: 'camel-4.24.0', label: 'latest' },
-    { line: '4.22.x', version: '4.22.3', ref: 'camel-4.22.3', label: 'LTS' },
-    { line: '4.18.x', version: '4.18.6', ref: 'camel-4.18.6', label: 'LTS' },
-    { line: 'next', version: '4.25', ref: 'main', label: 'next' }
+    { line: '4.24.x', version: '4.24.0', label: 'latest' },
+    { line: '4.22.x', version: '4.22.3', label: 'LTS' },
+    { line: '4.18.x', version: '4.18.6', label: 'LTS' },
+    { line: 'next', version: '4.25', label: 'next' }
   ])
 })
 
-test('a latest release that is an LTS release has its schema published once', () => {
+test('a latest release that is an LTS release has its schemas listed once', () => {
   const versions = currentVersions([
     { version: '4.26.0', date: '2027-03-01', kind: 'lts', jdk: [21, 25], slug: 'release-4.26.0' },
     { version: '4.22.3', date: '2026-11-20', kind: 'lts', jdk: [17, 21, 25], slug: 'release-4.22.3' }
@@ -331,53 +339,67 @@ test('a latest release that is an LTS release has its schema published once', ()
   assert.deepEqual(schemaTargets(versions).map(t => `${t.line} ${t.label}`), ['4.26.x latest, LTS', '4.22.x LTS', 'next next'])
 })
 
-test('publishing writes each schema the release has, and links GitHub when a fetch fails', async () => {
-  const publicDir = fs.mkdtempSync(path.join(os.tmpdir(), 'yaml-schema-'))
-  const requested = []
-  const fakeFetch = async url => {
-    requested.push(url)
-    if (url.includes('camel-4.18.6/') && url.endsWith('-canonical.json')) return { status: 404, ok: false }
-    if (url.includes('camel-4.22.3/') && url.endsWith('-canonical.json')) return { status: 503, ok: false }
-    if (url.includes('/main/') && url.endsWith('-canonical.json')) return { status: 200, ok: true, text: async () => '<html>' }
-    return { status: 200, ok: true, text: async () => `{"url": "${url}"}` }
-  }
+test('a release links its committed schemas, and GitHub at its tag until they are committed', () => {
+  const raw = 'https://raw.githubusercontent.com/apache/camel'
+  const schemaPath = 'dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema'
+  const versions = currentVersions([...RELEASES,
+    { version: '4.24.1', date: '2026-12-20', jdk: [21, 25], slug: 'release-4.24.1' },
+    { version: '4.18.7', date: '2026-12-20', kind: 'lts', jdk: [17, 21], slug: 'release-4.18.7' }
+  ], { ltsLines: 2 })
+  const dir = schemaDir('camelYamlDsl-4.24.0.json', 'camelYamlDsl-canonical-4.24.0.json', 'camelYamlDsl-4.22.3.json',
+    'camelYamlDsl-canonical-4.22.3.json', 'camelYamlDsl-4.18.6.json')
   const warn = console.warn
   const warnings = []
   console.warn = message => warnings.push(message)
   let schemas
   try {
-    schemas = await publishYamlSchemas(schemaTargets(VERSIONS), { publicDir, fetch: fakeFetch })
+    schemas = yamlSchemas(versions, { schemaDir: dir })
+  } finally {
+    console.warn = warn
+  }
+  const byLine = Object.fromEntries(schemas.map(s => [s.line, s]))
+
+  assert.equal(byLine['4.22.x'].canonical, `${SCHEMA_SITE}/camelYamlDsl-canonical-4.22.3.json`)
+  assert.equal(byLine['4.24.x'].canonical, `${raw}/camel-4.24.1/${schemaPath}/camelYamlDsl-canonical.json`, 'not committed: GitHub at the tag')
+  assert.equal(byLine['4.24.x'].classic, `${raw}/camel-4.24.1/${schemaPath}/camelYamlDsl.json`)
+  assert.equal(byLine['4.18.x'].classic, `${raw}/camel-4.18.7/${schemaPath}/camelYamlDsl.json`)
+  assert.equal('canonical' in byLine['4.18.x'], false, 'the committed 4.18 releases have no canonical schema')
+  assert.equal(byLine.next.canonical, `${SCHEMA_MAIN}/camelYamlDsl-canonical.json`)
+  assert.equal(warnings.length, 2)
+  assert.match(warnings[0], /Camel 4\.24\.1/)
+})
+
+test('the schemas of the current releases are committed', () => {
+  const versions = currentVersions(readCamelReleases(), { nextLts: '4.26' })
+  const dir = path.join(__dirname, '../static/schema/yaml-dsl')
+  const warn = console.warn
+  const warnings = []
+  console.warn = message => warnings.push(message)
+  try {
+    yamlSchemas(versions, { schemaDir: dir })
   } finally {
     console.warn = warn
   }
 
-  const raw = 'https://raw.githubusercontent.com/apache/camel'
-  const schemaPath = 'dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema'
-  assert.ok(requested.includes(`${raw}/camel-4.24.0/${schemaPath}/camelYamlDsl-canonical.json`), 'fetched from the release tag')
-  const byLine = Object.fromEntries(schemas.map(s => [s.line, s]))
-  assert.equal(byLine['4.24.x'].canonical, `${SCHEMA_SITE}/4.24.x/camelYamlDsl-canonical.json`)
-  assert.equal(JSON.parse(fs.readFileSync(path.join(publicDir, 'schema/yaml-dsl/4.24.x/camelYamlDsl.json'), 'utf8')).url,
-    `${raw}/camel-4.24.0/${schemaPath}/camelYamlDsl.json`)
-  assert.equal('canonical' in byLine['4.18.x'], false, 'a 404 means the release has no such schema')
-  assert.equal(byLine['4.18.x'].classic, `${SCHEMA_SITE}/4.18.x/camelYamlDsl.json`)
-  assert.equal(byLine['4.22.x'].canonical, `${raw}/camel-4.22.3/${schemaPath}/camelYamlDsl-canonical.json`, 'a failed fetch links GitHub')
-  assert.equal(byLine.next.canonical, `${raw}/main/${schemaPath}/camelYamlDsl-canonical.json`, 'something other than JSON links GitHub')
-  assert.equal(fs.existsSync(path.join(publicDir, 'schema/yaml-dsl/next/camelYamlDsl-canonical.json')), false)
-  assert.equal(warnings.length, 2)
+  assert.deepEqual(warnings, [], 'run etc/scripts/release-website.sh of apache/camel for the new release')
+  for (const file of fs.readdirSync(dir)) {
+    assert.match(file, /^camelYamlDsl(-canonical)?-\d+\.\d+\.\d+\.json$/, `${file} is named like the others`)
+    JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
+  }
 })
 
 test('the schema list has a line per version and says which has no canonical schema', () => {
   assert.equal(renderYamlSchemas(CONTEXT.schemas), [
-    `- Camel 4.24.0 (latest): [camelYamlDsl-canonical.json](${SCHEMA_SITE}/4.24.x/camelYamlDsl-canonical.json), [camelYamlDsl.json](${SCHEMA_SITE}/4.24.x/camelYamlDsl.json)`,
-    `- Camel 4.22.3 (LTS): [camelYamlDsl-canonical.json](${SCHEMA_SITE}/4.22.x/camelYamlDsl-canonical.json), [camelYamlDsl.json](${SCHEMA_SITE}/4.22.x/camelYamlDsl.json)`,
-    `- Camel 4.18.6 (LTS): [camelYamlDsl.json](${SCHEMA_SITE}/4.18.x/camelYamlDsl.json), no canonical schema in this release`,
-    `- \`next\` (4.25, the unreleased main branch): [camelYamlDsl-canonical.json](${SCHEMA_SITE}/next/camelYamlDsl-canonical.json), [camelYamlDsl.json](${SCHEMA_SITE}/next/camelYamlDsl.json)`
+    `- Camel 4.24.0 (latest): [canonical](${SCHEMA_SITE}/camelYamlDsl-canonical-4.24.0.json), [classic](${SCHEMA_SITE}/camelYamlDsl-4.24.0.json)`,
+    `- Camel 4.22.3 (LTS): [canonical](${SCHEMA_SITE}/camelYamlDsl-canonical-4.22.3.json), [classic](${SCHEMA_SITE}/camelYamlDsl-4.22.3.json)`,
+    `- Camel 4.18.6 (LTS): [classic](${SCHEMA_SITE}/camelYamlDsl-4.18.6.json), no canonical schema in this release`,
+    `- \`next\` (4.25, the unreleased main branch, on GitHub): [canonical](${SCHEMA_MAIN}/camelYamlDsl-canonical.json), [classic](${SCHEMA_MAIN}/camelYamlDsl.json)`
   ].join('\n'))
 })
 
 test('schema placeholders give the schemas of the latest release', () => {
   assert.equal(renderGuide('x', '<!-- schema:canonical --> <!-- schema:classic -->', CONTEXT),
-    `${SCHEMA_SITE}/4.24.x/camelYamlDsl-canonical.json ${SCHEMA_SITE}/4.24.x/camelYamlDsl.json`)
+    `${SCHEMA_SITE}/camelYamlDsl-canonical-4.24.0.json ${SCHEMA_SITE}/camelYamlDsl-4.24.0.json`)
   assert.match(renderGuide('x', 'Schemas:\n<!-- yaml-schemas -->', CONTEXT), /^Schemas:\n- Camel 4\.24\.0 \(latest\)/)
   assert.throws(() => renderGuide('x', '<!-- schema:nope -->', CONTEXT), /only <!-- schema:canonical --> and <!-- schema:classic --> exist/)
   assert.throws(() => renderGuide('x', '<!-- schema:canonical -->', { ...CONTEXT, schemas: [] }), /no schemas were published/)

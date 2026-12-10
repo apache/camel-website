@@ -598,13 +598,15 @@ The other facts in `llms.txt` that change with each release are generated too:
 The same versions are published as JSON at `/download/versions.json`, written by the same code, so
 the two cannot disagree.
 
-The YAML DSL JSON Schemas are published by the same step, under `/schema/yaml-dsl/<line>/`
-(the latest release's line such as `4.24.x`, the LTS lines, and `next`), next to the XML Schemas in `static/schema/`.
-`gulp/helpers/yaml-schema.js` fetches `camelYamlDsl.json` and `camelYamlDsl-canonical.json` from
-GitHub at the release tag of the latest release and of the newest release of each LTS line, and from
-`main` for `next`, so a new release is picked up with no further change. A schema a release does not
-have (4.18 has no canonical schema) is left out. A failed fetch only logs a warning, and the schema
-is then linked on GitHub instead. In the index and in the guides:
+The YAML DSL JSON Schemas of each release are committed in `static/schema/yaml-dsl/`, next to the
+XML Schemas, as `camelYamlDsl-<version>.json` and `camelYamlDsl-canonical-<version>.json` (Camel 4.18
+has no canonical schema). Like the XSDs they are added by `etc/scripts/release-website.sh` of
+apache/camel, which takes them from the `camel-yaml-dsl` jar of the release, and they are never
+removed, so a URL with a version keeps working. `gulp/helpers/yaml-schema.js` links the schemas of
+the latest release and of the newest release of each LTS line, and those of `main` on GitHub for
+`next`. When a release's schemas are not committed yet, the build warns and links GitHub at the
+release tag, and the test `the schemas of the current releases are committed` fails. In the index
+and in the guides:
 
 - `<!-- schema:canonical -->` and `<!-- schema:classic -->` become the URL of that schema of the
   latest release.

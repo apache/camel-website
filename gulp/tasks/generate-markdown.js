@@ -95,7 +95,7 @@ async function generateMarkdown() {
   }
 
   // Generate llms.txt file
-  await generateLlmsTxt(processedPages);
+  generateLlmsTxt(processedPages);
 
   // Generate toon format sitemaps
   await generateToonSitemaps();
