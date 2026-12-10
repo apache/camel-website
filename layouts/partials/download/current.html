@@ -1,0 +1,20 @@
+{{/*
+  The current Apache Camel releases, as the download page lists them: the
+  latest release and the newest LTS release (download/versions.html lists the
+  LTS lines newest first). Used by the home page hero and its JSON-LD.
+
+  Returns: a map with `latest` and `lts`, the version strings, and
+  `latest_page`, the release note page of the latest release
+*/}}
+{{ $category := index hugo.Data "release-categories" "camel" }}
+{{ $latest := "" }}
+{{ $lts := "" }}
+{{ range partial "download/versions.html" (dict "Category" $category "Pages" site.Pages) }}
+  {{ range $kind, $version := . }}
+    {{ if in $kind "latest" }}{{ $latest = $version }}{{ end }}
+    {{ if and (in $kind "LTS") (not $lts) }}{{ $lts = $version }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $releases := where (where site.Pages "Section" "releases") ".Params.category" $category.id }}
+{{ $latest_page := index (where $releases ".Params.version" $latest) 0 }}
+{{ return (dict "latest" $latest "lts" $lts "latest_page" $latest_page) }}

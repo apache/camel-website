@@ -1,0 +1,76 @@
+{{/*
+  Picks the releases of one category that the /download/ page lists: for each
+  kind in data/release-categories.yaml (latest, LTS, ...) the matching
+  versions. A version matched by two kinds (the latest is also the newest LTS)
+  is listed once, under both names.
+
+  Used by the download page (download/rows.html), its Markdown copy
+  (download/list.md) and the home page hero, so they always agree.
+
+  Params: Category (a value from hugo.Data.release-categories), Pages (site.Pages)
+  Returns: a slice of one-entry maps, kind name(s) -> version, e.g.
+    [{"LTS": "4.22.3"}, {"LTS": "4.18.6"}, {"latest": "4.24.0"}]
+*/}}
+{{ $category := .Category }}
+{{ $pages := .Pages }}
+{{ $category_releases := where (where $pages "Section" "releases") ".Params.category" $category.id }}
+
+{{ $versions := slice }}
+{{ $category_releases := where (where $pages "Section" "releases") ".Params.category" $category.id }}
+
+{{ range $kind := $category.kinds }}
+  {{ if eq $kind.filter "latest" }}
+    {{ $released_versions := partial "releases/version_sort.html" $category_releases }}
+    {{ $version := (index $released_versions 0).Param "version" }}
+    {{ $versions = $versions | append (dict $kind.name $version) }}
+  {{ else }}
+    {{ $released_versions := partial "releases/version_sort.html" $category_releases }}
+    {{ if $kind.last }}
+      {{ $last_major_minor := "" }}
+      {{ $no_last := 0 }}
+      {{ range $release := where $released_versions ".Params.kind" $kind.filter }}
+        {{ $version := $release.Param "version" }}
+        {{ $major_minor := replaceRE "\\.\\d+$" "" $version }}
+        {{ if (and (ne $last_major_minor $major_minor) (lt $no_last $kind.last)) }}
+          {{ $versions = $versions | append (dict $kind.name $version) }}
+          {{ $no_last = $no_last | add 1 }}
+        {{ end }}
+        {{ $last_major_minor = $major_minor }}
+      {{ end }}
+    {{ else }}
+      {{ $version := (index (where $released_versions ".Params.kind" $kind.filter) 0).Param "version" }}
+      {{ $versions = $versions | append (dict $kind.name $version) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* same version can be matched by two kinds (e.g. latest is also the newest LTS); merge */}}
+{{ $versions_grouped := slice }}
+{{ range $version1 := $versions }}
+  {{ $groupped := false }}
+  {{ range $k1, $v1 := $version1 }}
+    {{ range $version2 := $versions }}
+      {{ range $k2, $v2 := $version2 }}
+        {{ if and (eq $v1 $v2) (ne $k1 $k2) }}
+          {{ $groupped = true }}
+          {{ $kind := printf "%s, %s" $k1 $k2 }}
+          {{ $contained := false }}
+          {{ range $g := $versions_grouped }}
+            {{ range $x, $v := $g }}
+              {{ if eq $v $v1 }}
+                {{ $contained = true }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          {{ if not $contained }}
+            {{ $versions_grouped = $versions_grouped | append (dict $kind $v1) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if not $groupped }}
+    {{ $versions_grouped = $versions_grouped | append $version1 }}
+  {{ end }}
+{{ end }}
+{{ return $versions_grouped }}

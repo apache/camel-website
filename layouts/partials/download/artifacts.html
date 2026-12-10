@@ -1,0 +1,76 @@
+{{/*
+  The download links of one release, as listed on the /download/ page: the
+  source archive, SBOMs, ... from the category's `downloads` in
+  data/release-categories.yaml. Releases from before the SBOM cutoff have no
+  SBOM, and releases from before the SHA-1 cutoff have a .sha1 checksum
+  instead of .sha512.
+
+  Used by the download page (download/rows.html) and its Markdown copy
+  (download/list.md).
+
+  Params: Category (a value from hugo.Data.release-categories), Release (the
+  release note page), Version (its version)
+  Returns: a slice of maps with
+    label   - link text, e.g. "Source (zip)" or "SBOM (JSON)"
+    url     - the download link
+    primary - true for the source archive
+    signature, checksum - links to the .asc and checksum files; only for
+              artifacts mirrored by the ASF, not for `link` downloads
+*/}}
+{{ $category := .Category }}
+{{ $release_note := .Release }}
+{{ $v := .Version }}
+
+{{ $sha1_cutoff := time "2018-11-10" }}
+{{ $sbom_cutoff := time "2023-11-14" }}
+{{ $artifact_base_url := "https://www.apache.org/dyn/closer.lua/" }}
+{{ $meta_base_url := "https://downloads.apache.org/" }}
+
+{{ $hash_extension := ".sha512" }}
+{{ if le $release_note.Date $sha1_cutoff }}
+  {{ $hash_extension = ".sha1" }}
+{{ end }}
+
+{{ $downloads := $category.downloads }}
+{{ if lt $release_note.Date $sbom_cutoff }}
+  {{ $downloads = collections.Where $downloads "name" "not in" "SBOM, CycloneDX XML" }}
+  {{ $downloads = collections.Where $downloads "name" "not in" "SBOM, CycloneDX JSON" }}
+  {{ $downloads = collections.Where $downloads "name" "not in" "SBOM" }}
+{{ end }}
+
+{{ $artifacts := slice }}
+{{ range $download := $downloads }}
+  {{ $path := "" }}
+  {{ if $download.path_format }}
+    {{ $path = replace $download.path_format "{version}" $v }}
+  {{ end }}
+  {{ if $path }}
+    {{ $is_primary := eq $download.name "Sources" }}
+    {{ $label := $download.name }}
+    {{ if $is_primary }}
+      {{ $ext := "" }}
+      {{ if hasSuffix $path ".tar.gz" }}
+        {{ $ext = " (tar.gz)" }}
+      {{ else if hasSuffix $path ".zip" }}
+        {{ $ext = " (zip)" }}
+      {{ end }}
+      {{ $label = printf "Source%s" $ext }}
+    {{ else if hasPrefix $download.name "SBOM, CycloneDX " }}
+      {{ $label = printf "SBOM (%s)" (replace $download.name "SBOM, CycloneDX " "") }}
+    {{ end }}
+    {{ $artifacts = $artifacts | append (dict
+      "label" $label
+      "url" (print $artifact_base_url $path)
+      "primary" $is_primary
+      "signature" (print $meta_base_url $path ".asc")
+      "checksum" (print $meta_base_url $path $hash_extension)
+    ) }}
+  {{ else }}
+    {{ $artifacts = $artifacts | append (dict
+      "label" (replace $download.title "{version}" $v)
+      "url" $download.link
+      "primary" false
+    ) }}
+  {{ end }}
+{{ end }}
+{{ return $artifacts }}

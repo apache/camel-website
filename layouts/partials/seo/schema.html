@@ -1,3 +1,4 @@
 {{ partial "seo/structured/organization-microdata" . }}
+{{ if .IsHome }}{{ partial "seo/structured/software-microdata" . }}{{ end }}
 {{ partial "seo/structured/breadcrumbs-microdata" . }}
 {{ if and .IsPage (eq .Section "blog") }}{{ partial "seo/structured/blogposting" . }}{{ end }}

@@ -19,7 +19,10 @@
 # quote "100,000 commits" measured something else.
 
 hero:
-  eyebrow: "In production since 2007 · Apache License 2.0"
+  # `{latest}` and `{lts}` are replaced with the latest release and the newest
+  # LTS release, worked out from the release notes the same way as the
+  # download page (layouts/partials/download/versions.html).
+  eyebrow: "Latest {latest} · LTS {lts} · Apache License 2.0"
   title: Apache Camel
   tagline: The Open Source Integration Framework
   lead: >-

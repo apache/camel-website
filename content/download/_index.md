@@ -1,6 +1,9 @@
 ---
 title: "Downloads"
 description: "Download Apache Camel and its sub-projects: latest and LTS releases, the Camel CLI, source archives, SBOMs and verification instructions."
+# The Markdown copy (download/index.md, for AI tools) is rendered by
+# layouts/download/list.markdown.md
+outputs: [html, rss, markdown]
 cli_command: "curl -fsSL https://camel.apache.org/install.sh | sh"
 sbom_card_body: "Every release since 4.0.3 includes PGP-signed CycloneDX SBOMs (JSON and XML) listed alongside the source download above. Feed them into tools like [OWASP Dependency-Track](https://dependencytrack.org/) for automated vulnerability scanning, or see [Generating SBOMs](/manual/sbom.html) for your own application."
 verify_card_body: "You can verify your download by following these [procedures](http://www.apache.org/info/verification.html) and using these [KEYS](https://www.apache.org/dist/camel/KEYS)."

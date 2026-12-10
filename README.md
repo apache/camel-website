@@ -595,6 +595,17 @@ The other facts in `llms.txt` that change with each release are generated too:
 - `<!-- stat:<key> -->`, in the index and in the guides, becomes the figure with that key in `data/home.yaml` (`commits`,
   `contributors`, `components`, `releases`, and `users`), the same figures the home page shows.
 
+The same versions are published as JSON at `/download/versions.json`, written by the same code, so
+the two cannot disagree.
+
+The download page has a Markdown copy too, `/download/index.md`. The gulp task only converts pages
+with an `article.doc`, so this one is a Hugo output format (`markdown` in `config.toml`, opted in by
+`outputs` in `content/download/_index.md`) rendered by `layouts/download/list.markdown.md`. It lists
+the same releases and links as the HTML page: both use the partials in `layouts/partials/download/`
+(`versions.html`, `artifacts.html` and `note.html`). The home page takes its latest and LTS version
+(the `{latest}` and `{lts}` in `hero.eyebrow` of `data/home.yaml`) and its `SoftwareApplication`
+JSON-LD from them as well, through `download/current.html`.
+
 ## Search Indexing Configuration
 
 The website uses [Algolia DocSearch](https://docsearch.algolia.com/) to provide site-wide search functionality. The search configuration is defined in [`.docsearch.config.json`](.docsearch.config.json).

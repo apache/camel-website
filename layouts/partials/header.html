@@ -21,7 +21,15 @@
     {{ $description := partial "seo/description.html" . }}
     {{ $image := partial "seo/image.html" . }}
     {{ $isPost := and .IsPage (eq .Section "blog") }}
-    <meta property="og:title" content="{{ .Title }}">
+    {{/* The home page is titled after the project, not "Home" (content/_index.md), so search
+         results and AI tools that read the title see what Camel is */}}
+    {{ $title := .Title }}
+    {{ $fullTitle := printf "%s - %s" .Title .Site.Title }}
+    {{ if .IsHome }}{{ with hugo.Data.home.hero }}
+    {{ $title = printf "%s - %s" .title .tagline }}
+    {{ $fullTitle = $title }}
+    {{ end }}{{ end }}
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
     <meta property="og:url" content="{{ .Permalink }}">
     {{ with $description }}
@@ -45,10 +53,13 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-    <title>{{ block "title" . }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+    <title>{{ $fullTitle }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
     <link rel="alternate" type="application/rss+xml" title="Apache Camel Blog" href="{{ "blog/index.xml" | relURL }}">
     <link rel="alternate" type="text/plain" title="llms.txt: documentation index for AI tools" href="{{ "llms.txt" | relURL }}">
+    {{ with .OutputFormats.Get "markdown" }}
+    <link rel="alternate" type="text/markdown" title="This page in Markdown" href="{{ .RelPermalink }}">
+    {{ end }}
     {{ with $description }}
     <meta name="description" content="{{ . }}">
     {{ end }}

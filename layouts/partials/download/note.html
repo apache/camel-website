@@ -1,0 +1,15 @@
+{{/*
+  The note shown next to a release on the /download/ page, e.g.
+  "Supports Java 17 and 21, end of life Feb 2027", from the jdk and eol front
+  matter of its release note. Empty when the release note has neither.
+
+  Params: the release note page
+*/}}
+{{ $note := "" }}
+{{ with .Params.jdk }}
+  {{ $note = printf "Supports Java %s" (delimit . ", " " and ") }}
+{{ end }}
+{{ with .Params.eol }}
+  {{ $note = print $note (printf ", end of life %s" (dateFormat "Jan 2006" .)) }}
+{{ end }}
+{{ return $note }}
