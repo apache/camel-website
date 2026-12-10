@@ -56,16 +56,16 @@ This is the recommended starting point for all developers, including those who a
 
 ## Setting up the Camel MCP server
 
-If the Camel MCP server is not connected, tell the user how to add it, then use its tools: catalog lookups, validated samples and validation are faster and more reliable than writing from memory. The server is part of the Camel CLI: `camel mcp` starts it, with the STDIO transport that AI tools use.
+If the Camel MCP server is not connected, tell the user how to add it, then use its tools: catalog lookups, validated samples and validation are faster and more reliable than writing from memory. The server comes with the Camel CLI: `camel mcp` starts it, with the STDIO transport that AI tools use. For now, `camel mcp` runs the server with JBang, so [JBang](https://www.jbang.dev) must be installed as well ([CAMEL-28272](https://issues.apache.org/jira/browse/CAMEL-28272) tracks running it without JBang). Without JBang, start the server with `java -jar camel-jbang-mcp-<version>-runner.jar` instead, as described in the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) documentation.
 
-Claude Code, as a plugin:
+Claude Code, as a plugin (it needs JBang on the PATH):
 
 ```bash
 claude plugin marketplace add apache/camel
 claude plugin install camel-mcp@camel-marketplace
 ```
 
-Any other MCP client, with the Camel CLI installed (`curl -fsSL https://camel.apache.org/install.sh | sh`). The configuration is the same for every tool; only the file differs:
+Any other MCP client, with the Camel CLI (`curl -fsSL https://camel.apache.org/install.sh | sh`) and JBang installed. The configuration is the same for every tool; only the file differs:
 
 ```json
 {
