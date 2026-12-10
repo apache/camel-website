@@ -30,7 +30,7 @@ Links in this file point to `next`. Before you rely on an option or a feature fo
 - **Get dependencies from Camel, not from memory** — let `camel export` or `camel dependency list` write them, or import the BOM of the user's Camel version and leave the versions off. Spring Boot uses `org.apache.camel.springboot:camel-spring-boot-bom` and `camel-<name>-starter`; Quarkus uses the Quarkus platform BOMs and `camel-quarkus-<name>` extensions, never a Camel version. See [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md).
 - **Ask about constraints** — before giving deep advice, ask about message volume, latency requirements, error tolerance, and target runtime.
 - **Warn on version-specific features** — if a feature was introduced in a specific Camel version (e.g., variables in 4.4, route templates in 3.x), mention the version requirement.
-- **Validate generated routes** — use the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) or the [YAML DSL JSON Schema](https://github.com/apache/camel/blob/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema/camelYamlDsl-canonical.json) to verify generated YAML routes are structurally correct.
+- **Validate generated routes** — use the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) or the [YAML DSL JSON Schema](<!-- schema:canonical -->) (Camel <!-- version:latest -->; other versions in [Writing Camel routes](https://camel.apache.org/llms/routes.md)) to verify generated YAML routes are structurally correct.
 - **Start from a sample, not from memory** — the Camel MCP server's catalog returns a validated YAML sample for any EIP or component by name. Fetch it before writing an EIP you have not used in this session; it is faster than a refused write and a guess.
 - **Trust the exit code** — since Camel 4.24, Camel CLI commands follow the [exit codes and output](https://camel.apache.org/manual/camel-jbang-exit-codes.md) contract: act on the exit code, read stdout as data (one JSON document with `--json`), and pass `--timeout` to commands that talk to a running integration.
 - **Apply the error message literally** — since Camel 4.23, validator, Simple parser and runtime messages state the correct form (e.g. "Operators go outside the function: `${body} contains 'critical'`"). Write exactly what the message says rather than a variation of it, then re-validate. See Common mistakes in [Writing Camel routes](https://camel.apache.org/llms/routes.md).
@@ -85,10 +85,10 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Enterprise Integration Patterns (EIPs)](https://camel.apache.org/components/next/eips/enterprise-integration-patterns.md): 65+ message routing and transformation patterns.
 - [AI Patterns](https://camel.apache.org/components/next/eips/ai-patterns.md): Common AI and modern design pattern terms mapped to Camel EIPs — fan-out, scatter-gather, circuit breaker, retry, tokenize, and more.
 - [YAML DSL](https://camel.apache.org/components/next/others/yaml-dsl.md): Writing Camel routes in YAML — syntax, structure, and examples.
-- [YAML DSL Schema](https://github.com/apache/camel/blob/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema/camelYamlDsl-canonical.json): Complete JSON Schema for YAML DSL routes — the canonical spec for validating and generating Camel YAML.
+- [YAML DSL Schema](<!-- schema:canonical -->): canonical JSON Schema for YAML DSL routes in Camel <!-- version:latest --> — the spec for validating and generating Camel YAML. Other versions: Schema validation in [Writing Camel routes](https://camel.apache.org/llms/routes.md), or `yamlSchema` in versions.json.
 - [Languages](https://camel.apache.org/components/next/languages/index.md): Expression and predicate languages (Simple, XPath, JSONPath, etc.).
 - [Data Formats](https://camel.apache.org/components/next/dataformats/index.md): Data marshalling and unmarshalling formats.
-- [Camel Catalog (JSON)](https://github.com/apache/camel/tree/main/catalog/camel-catalog/src/generated/resources/org/apache/camel/catalog): Machine-readable JSON metadata for all components, EIPs, languages, and data formats. Same data served by the Camel MCP server.
+- Camel Catalog (JSON): machine-readable metadata for all components, EIPs, languages, and data formats. The Camel MCP server serves it; the JSON files are in an offline bundle's `catalog/` and in the [camel-catalog jar](https://repo1.maven.org/maven2/org/apache/camel/camel-catalog/<!-- version:latest -->/camel-catalog-<!-- version:latest -->.jar) (`org.apache.camel:camel-catalog` of the user's version, under `org/apache/camel/catalog/`); [browse it on GitHub](https://github.com/apache/camel/tree/camel-<!-- version:latest -->/catalog/camel-catalog/src/generated/resources/org/apache/camel/catalog).
 - [Other Components](https://camel.apache.org/components/next/others/index.md): Additional Camel components and utilities.
 
 ## Runtimes
@@ -143,7 +143,7 @@ catalog/
   models/                  — EIP model metadata (JSON)
   others/                  — other component metadata (JSON)
   schema/
-    camelYamlDsl-canonical.json — YAML DSL JSON Schema
+    camelYamlDsl-canonical.json — YAML DSL JSON Schema (not in the 4.18 bundle)
 llms.txt                   — this file
 llms-full.txt              — this file and every guide in one document
 llms/                      — the guides listed above

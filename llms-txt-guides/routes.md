@@ -219,7 +219,18 @@ These are the errors models make most often when writing Camel YAML, taken from 
 
 ### Schema validation
 
-Always validate generated YAML routes against the [canonical YAML DSL JSON Schema](https://github.com/apache/camel/blob/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema/camelYamlDsl-canonical.json). The [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) provides validation, component option lookup, and endpoint URI checking — use it to catch errors before running.
+Always validate generated YAML routes against the YAML DSL JSON Schema of the user's Camel version. The [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) provides validation, component option lookup, and endpoint URI checking — use it to catch errors before running.
+
+camel.apache.org publishes the schemas of the latest release, of each supported LTS release, and of `next`:
+
+<!-- yaml-schemas -->
+
+There are two variants, described under Schema Variants in [YAML DSL](https://camel.apache.org/components/next/others/yaml-dsl.md):
+
+- **Canonical** (`camelYamlDsl-canonical.json`): only the explicit form of each step, such as `log: {message: "${body}"}`, and no `oneOf` or `anyOf`. Generate and validate routes with this one: it is the canonical form described in Structure rules above. Camel 4.18 does not have it.
+- **Classic** (`camelYamlDsl.json`): also accepts the shorthands, such as `log: "${body}"`, which the runtime still loads. Use it to check routes a person wrote by hand.
+
+Name route files `*.camel.yaml`: editors with YAML schema support (VS Code with the Red Hat YAML extension, IntelliJ IDEA) then validate them with no setup, because [SchemaStore](https://www.schemastore.org) maps that name to the classic schema of the main branch. Do not add a `# yaml-language-server: $schema=...` line to route files; it is only needed to make an editor use the canonical schema or the schema of one release.
 
 ## Areas to understand in depth
 
