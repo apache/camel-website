@@ -28,6 +28,10 @@ camel:
   id: 'camel'
   name: 'Apache Camel'
   order: 1
+  # The major.minor of the upcoming LTS release, stated in llms.txt
+  # (gulp/helpers/llms-txt.js). Update it when that LTS is released; until
+  # then llms.txt leaves the sentence out and the build logs a warning.
+  next_lts: '4.26'
   kinds:
     - name: 'LTS'
       last: 2

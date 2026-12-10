@@ -575,6 +575,16 @@ per branch listed for the component docs in `antora-playbook-production.yml`. So
 branch is added to the playbook, run this workflow for that version too, otherwise `llms.txt`
 links to a bundle that does not exist yet. There is no bundle for `next`.
 
+The other facts in `llms.txt` that change with each release are generated too:
+
+- `<!-- current-versions -->` becomes the latest release, the supported LTS lines (with their end of
+  life and Java versions) and what `next` is, read from the Apache Camel release notes in
+  `content/releases/`. The upcoming LTS release comes from `next_lts` in
+  `data/release-categories.yaml`: update it when that LTS is released (until then the build logs a
+  warning and leaves the sentence out).
+- `<!-- stat:<key> -->` becomes the figure with that key in `data/home.yaml` (`commits`,
+  `contributors`, `components`, `releases`, and `users`), the same figures the home page shows.
+
 ## Search Indexing Configuration
 
 The website uses [Algolia DocSearch](https://docsearch.algolia.com/) to provide site-wide search functionality. The search configuration is defined in [`.docsearch.config.json`](.docsearch.config.json).
