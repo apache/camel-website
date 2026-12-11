@@ -15,6 +15,7 @@ const {
   readCamelReleases,
   currentVersions,
   renderVersions,
+  renderVersionsJson,
   readStats,
   renderLlmsTxt
 } = require('../gulp/helpers/llms-txt')
@@ -123,6 +124,58 @@ test('a latest release that is LTS is not sent to next', () => {
   assert.match(rendered, /Camel 4\.26\.0\*\* \(March 2027, Java 21 and 25\), .* It is an LTS release, listed below\./)
   assert.match(rendered, /Camel 4\.26\.0\*\* \(4\.26\.x LTS, end of life March 2028/)
   assert.doesNotMatch(rendered, /next LTS release/)
+})
+
+test('versions.json holds the same versions as llms.txt', () => {
+  assert.deepEqual(JSON.parse(renderVersionsJson(CONTEXT.versions, ['4.22', '4.18'])), {
+    project: 'Apache Camel',
+    latest: {
+      version: '4.24.0',
+      date: '2026-12-02',
+      java: ['21', '25'],
+      springBoot: '4.2',
+      releaseNotes: 'https://camel.apache.org/releases/release-4.24.0/',
+      docs: 'https://camel.apache.org/components/next/',
+      lts: false
+    },
+    lts: [
+      {
+        line: '4.22.x',
+        version: '4.22.3',
+        date: '2026-11-20',
+        eol: '2027-08-10',
+        java: ['17', '21', '25'],
+        springBoot: '4.1',
+        releaseNotes: 'https://camel.apache.org/releases/release-4.22.3/',
+        docs: 'https://camel.apache.org/components/4.22.x/'
+      },
+      {
+        line: '4.18.x',
+        version: '4.18.6',
+        date: '2026-11-15',
+        eol: '2027-02-16',
+        java: ['17', '21'],
+        springBoot: '3.5',
+        releaseNotes: 'https://camel.apache.org/releases/release-4.18.6/',
+        docs: 'https://camel.apache.org/components/4.18.x/'
+      }
+    ],
+    next: { version: '4.25', docs: 'https://camel.apache.org/components/next/' },
+    nextLts: '4.26',
+    download: 'https://camel.apache.org/download/'
+  })
+})
+
+test('versions.json leaves out what is not known', () => {
+  const versions = currentVersions([
+    { version: '4.26.0', date: '2027-03-01', kind: 'lts', jdk: [21, 25], slug: 'release-4.26.0' }
+  ], { nextLts: '4.26' })
+  const json = JSON.parse(renderVersionsJson(versions, []))
+  assert.equal(json.latest.lts, true)
+  assert.equal(json.latest.docs, 'https://camel.apache.org/components/next/', 'no versioned docs built: next')
+  assert.equal('eol' in json.lts[0], false)
+  assert.equal('springBoot' in json.lts[0], false)
+  assert.equal('nextLts' in json, false)
 })
 
 test('project figures come from data/home.yaml', () => {

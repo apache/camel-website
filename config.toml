@@ -18,7 +18,16 @@ defaultMarkdownHandler = "goldmark"
       noClasses = false
 
 [params]
-    socialProfiles = ["https://twitter.com/ApacheCamel"]
+    # The Organization sameAs in the JSON-LD, also on the docs pages
+    # (antora-ui-camel/src/partials/organization-microdata.hbs, kept in step by
+    # test/seo-parity-test.js). Wikidata Q616626 is the Apache Camel item.
+    socialProfiles = [
+      "https://x.com/ApacheCamel",
+      "https://github.com/apache/camel",
+      "https://www.linkedin.com/groups/2447439/",
+      "https://en.wikipedia.org/wiki/Apache_Camel",
+      "https://www.wikidata.org/wiki/Q616626"
+    ]
     organizationLogo = "https://camel.apache.org/img/logo-camel-512.png"
     organizationDescription = "Apache Camel is an open source integration framework with 350+ connectors for databases, APIs, message brokers, and cloud services. Write routes in Java, YAML, or XML. Run on Spring Boot, Quarkus, or standalone with the Camel CLI. In production since 2007. Apache License 2.0."
     GitHubUsername = ""
@@ -118,3 +127,14 @@ defaultMarkdownHandler = "goldmark"
 [outputFormats.TXT]
   mediaType = "text/plain"
   isPlainText = true
+
+# The Markdown copy of a list page that the gulp generate-markdown task cannot
+# convert from its HTML (it only converts pages with an article.doc). A page
+# opts in with `outputs: [html, rss, markdown]` and a list.markdown.md layout;
+# it is written next to the HTML as index.md, like every other Markdown copy,
+# so the content negotiation in static/.htaccess serves it as well.
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"

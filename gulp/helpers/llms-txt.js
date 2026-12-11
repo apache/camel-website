@@ -208,6 +208,43 @@ function renderVersions({ latest, lts, next, nextLts }, docVersions) {
 }
 
 /**
+ * Renders the current versions as JSON, published at /download/versions.json for tools that want
+ * the versions without parsing Markdown. It holds the same facts as the versions list in llms.txt.
+ *
+ * @param {object} versions - As returned by currentVersions
+ * @param {Array<string>} docVersions - The versions with their own documentation, as returned by
+ *   bundleVersions
+ * @returns {string} JSON, ending with a newline
+ */
+function renderVersionsJson({ latest, lts, next, nextLts }, docVersions) {
+  const docs = minor => docVersions.includes(minor) ? `${SITE}/components/${minor}.x/` : `${SITE}/components/next/`;
+  const release = r => {
+    const entry = { version: r.version, date: r.date };
+    if (r.eol) {
+      entry.eol = r.eol;
+    }
+    entry.java = r.jdk.map(String);
+    if (r.springBoot) {
+      entry.springBoot = r.springBoot;
+    }
+    entry.releaseNotes = `${SITE}/releases/${r.slug}/`;
+    entry.docs = docs(minorOf(r.version));
+    return entry;
+  };
+  const json = {
+    project: 'Apache Camel',
+    latest: { ...release(latest), lts: lts.some(line => line.version === latest.version) },
+    lts: lts.map(line => ({ line: `${line.minor}.x`, ...release(line) })),
+    next: { version: next, docs: `${SITE}/components/next/` }
+  };
+  if (nextLts) {
+    json.nextLts = nextLts;
+  }
+  json.download = `${SITE}/download/`;
+  return JSON.stringify(json, null, 2) + '\n';
+}
+
+/**
  * Reads the project figures from data/home.yaml, the single source the home page and the `stat`
  * shortcode use, so llms.txt cannot state different numbers.
  *
@@ -328,7 +365,8 @@ function generateLlmsTxt(pages) {
 
   const stats = readStats();
 
-  const llmsTxt = renderLlmsTxt(template, bundleVersions(), { versions, stats });
+  const docVersions = bundleVersions();
+  const llmsTxt = renderLlmsTxt(template, docVersions, { versions, stats });
   fs.writeFileSync('public/llms.txt', llmsTxt, 'utf8');
 
   fs.mkdirSync('public/llms', { recursive: true });
@@ -339,7 +377,10 @@ function generateLlmsTxt(pages) {
   });
 
   fs.writeFileSync('public/llms-full.txt', renderLlmsFull(llmsTxt, guides), 'utf8');
-  console.log(`Generated /llms.txt, /llms-full.txt and ${guides.length} guides under /llms/`);
+
+  fs.mkdirSync('public/download', { recursive: true });
+  fs.writeFileSync('public/download/versions.json', renderVersionsJson(versions, docVersions), 'utf8');
+  console.log(`Generated /llms.txt, /llms-full.txt, ${guides.length} guides under /llms/ and /download/versions.json`);
 }
 
 module.exports = {
@@ -352,6 +393,7 @@ module.exports = {
   readCamelReleases,
   currentVersions,
   renderVersions,
+  renderVersionsJson,
   readStats,
   renderLlmsTxt
 };

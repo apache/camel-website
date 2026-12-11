@@ -12,7 +12,8 @@
   <div class="home-lead">
     <img class="home-hero-art" src="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="" aria-hidden="true">
     <section class="home-hero" aria-label="Apache Camel">
-      <p class="home-hero-badge">{{ .eyebrow }}</p>
+      {{- $current := partialCached "download/current.html" . }}
+      <p class="home-hero-badge">{{ replace (replace .eyebrow "{latest}" $current.latest) "{lts}" $current.lts }}</p>
       <h1>{{ .title }}</h1>
       <p class="home-hero-tagline">{{ .tagline }}</p>
       <p class="home-hero-lead">{{ .lead }}</p>

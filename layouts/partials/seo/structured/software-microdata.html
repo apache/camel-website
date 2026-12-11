@@ -1,0 +1,34 @@
+{{- /*
+  Apache Camel as a SoftwareApplication, on the home page only: what search
+  engines and AI tools can read about the software itself (its current
+  version, license, source code and downloads), next to the Organization in
+  organization-microdata.html. The version is the latest release, worked out
+  from the release notes like the download page does.
+*/ -}}
+{{- $current := partialCached "download/current.html" . -}}
+{{- $app := dict
+  "@context" "https://schema.org"
+  "@type" "SoftwareApplication"
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "applicationCategory" "DeveloperApplication"
+  "operatingSystem" "Linux, macOS, Windows"
+  "license" "https://www.apache.org/licenses/LICENSE-2.0"
+  "isAccessibleForFree" true
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+  "downloadUrl" ("/download/" | absURL)
+  "installUrl" ("/download/camel-cli-launcher/" | absURL)
+  "sameAs" (slice "https://github.com/apache/camel")
+  "author" (dict "@type" "Organization" "name" .Site.Title "url" .Site.BaseURL)
+  "publisher" (dict "@type" "Organization" "name" "The Apache Software Foundation" "url" "https://www.apache.org/")
+-}}
+{{- with $current.latest }}{{ $app = merge $app (dict "softwareVersion" .) }}{{ end -}}
+{{- with $current.latest_page }}
+  {{- $app = merge $app (dict "releaseNotes" .Permalink "dateModified" (.Date.Format "2006-01-02")) }}
+  {{- with .Params.jdk }}{{ $app = merge $app (dict "softwareRequirements" (printf "Java %s" (delimit . ", " " or "))) }}{{ end }}
+{{- end -}}
+{{- with .Site.Params.organizationDescription }}{{ $app = merge $app (dict "description" .) }}{{ end -}}
+{{- with .Site.Params.organizationLogo }}{{ $app = merge $app (dict "image" .) }}{{ end -}}
+<script type="application/ld+json">
+{{ $app | jsonify | safeJS }}
+</script>

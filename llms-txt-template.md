@@ -7,13 +7,15 @@ For example:
 - HTML: `https://camel.apache.org/components/next/languages/simple-language.html`
 - Markdown: `https://camel.apache.org/components/next/languages/simple-language.md`
 
-Website content pages have URLs that end in `/`; append `index.md` to read one as Markdown (list pages, such as the home, download and community pages, have no Markdown version):
+Website content pages have URLs that end in `/`; append `index.md` to read one as Markdown (list pages, such as the home and community pages, have no Markdown version; the download page has, at `https://camel.apache.org/download/index.md`):
 - HTML: `https://camel.apache.org/what-is-apache-camel/`
 - Markdown: `https://camel.apache.org/what-is-apache-camel/index.md`
 
 ## Versions and documentation
 
 <!-- current-versions -->
+
+The same versions as JSON: `https://camel.apache.org/download/versions.json`. Download links, checksums and SBOMs for every supported release: [Downloads](https://camel.apache.org/download/index.md).
 
 Only LTS releases get documentation of their own, at `/components/<version>.x/` and the same path for Camel Spring Boot (`/camel-spring-boot/<version>.x/`). A release that is not LTS has none: use `next`, the documentation of the upcoming release, which has everything that release has plus what was added since. The user manual and the Camel CLI pages (`/manual/`) have no versions: they are built from the main branch.
 

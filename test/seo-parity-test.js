@@ -43,3 +43,13 @@ test('the docs og:image is the social card the Hugo pages fall back to', () => {
   assert.ok(headMeta.includes(`content="{{{site.url}}}/${card[1]}"`), 'head-meta.hbs og:image differs from the Hugo default card')
   assert.ok(fs.existsSync(path.join(root, 'static', card[1])), `static/${card[1]} is missing`)
 })
+
+test('the docs use the same Organization sameAs profiles as the Hugo pages', () => {
+  const list = read('config.toml').match(/^\s*socialProfiles\s*=\s*\[([^\]]*)\]/m)
+  assert.ok(list, 'expected socialProfiles in config.toml')
+  const profiles = [...list[1].matchAll(/"([^"]+)"/g)].map(m => m[1])
+  const sameAs = organization.match(/"sameAs": \[([^\]]*)\]/)
+  assert.ok(sameAs, 'expected sameAs in organization-microdata.hbs')
+  assert.deepEqual([...sameAs[1].matchAll(/"([^"]+)"/g)].map(m => m[1]), profiles,
+    'organization-microdata.hbs sameAs differs from socialProfiles in config.toml')
+})
