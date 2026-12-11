@@ -51,7 +51,7 @@ defaultMarkdownHandler = "goldmark"
     name = "Why Camel"
     identifier = "why"
     weight = 1
-    url = "/trust/"
+    url = "/why-camel/"
 
 [[menu.main]]
     name = "Docs"

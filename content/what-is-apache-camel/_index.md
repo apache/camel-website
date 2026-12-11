@@ -204,3 +204,5 @@ Or design visually: [Kaoto](https://kaoto.io) | [Karavan](https://github.com/apa
 Apache Camel is free and open source. Commercial support with SLAs is available from multiple vendors — you choose your vendor, you're never locked in.
 
 [See companies offering commercial Camel support →](/manual/commercial-camel-offerings.html)
+
+**Read next:** [When to use Apache Camel](/when-to-use/), the problems it fits and when another tool is better. One of four pages in [Why Camel](/why-camel/).
