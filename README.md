@@ -629,7 +629,10 @@ The website uses [Algolia DocSearch](https://docsearch.algolia.com/) to provide 
 ### What is indexed
 
 The configuration ensures that Algolia's crawler indexes:
-- All documentation versions (development `next`, latest, and release branches like `4.4.x`)
+- The documentation pages whose canonical is the page itself: a page in the latest version (e.g.
+  `4.22.x`), and a page that exists in no released version (only in `next`). With
+  `ignoreCanonicalTo: false` the crawler skips the same page in other versions, whose canonical
+  points at the latest version (see Sitemaps below)
 - Component specifications and tables (fixing issue #1209)
 - All heading levels and content blocks
 - Code blocks and inline code snippets
@@ -650,6 +653,19 @@ Key elements to be aware of:
 - **custom_settings** control search behavior and index settings
 
 For more details, see [`.docsearch.README.md`](.docsearch.README.md).
+
+### Sitemaps
+
+`sitemap.xml` is an index of the sitemaps Antora writes per docs component (`sitemap-components.xml`,
+`sitemap-camel-quarkus.xml`, ...) and of Hugo's `sitemap-website.xml` (the gulp `sitemap` task adds it).
+
+Antora lists every page of every docs version, with the build time as `lastmod`. The `sitemap` task
+(`gulp/helpers/sitemap.js`) keeps only the entries a search engine should index: a page whose
+`<link rel="canonical">` is the page itself, or that has none (Antora gives none to a page that exists
+only in `next`). The same page in another version, whose canonical points at the latest version, is
+left out, and so is `lastmod`, since it says nothing about when a page changed. This about halves the
+sitemaps, to one URL per page. The task runs before `build:markdown`, which converts the sitemaps to
+Markdown (`sitemap-*.md`).
 
 # Checks, publishing the website
 
