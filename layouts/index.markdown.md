@@ -64,9 +64,10 @@ Run it with `{{ .run }}`.
 {{ range .items }}
 - **{{ .title }}** ({{ .tag }}): {{ .body }}{{ with .url }} [Read more]({{ partial "markdown-url.html" . }}){{ end }}
 {{- end }}
-
-[{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
+{{ range .ctas }}
+[{{ trim (replace .label "→" "") " " }}]({{ partial "markdown-url.html" .url }})
 {{ end }}
+{{- end }}
 {{- with $home.tiles }}
 ## {{ .heading }}
 
