@@ -86,7 +86,9 @@ gulp.task('htaccess', () => {
           starttag:'<!-- inject:htaccess:docs -->',
           removeTags: true,
           transform: (filename, file) => {
-            return versionlessRedirects(file.contents.toString('utf8'))
+            const { eolRedirectFor } = require('./gulp/helpers/eol-redirects')
+            return versionlessRedirects(file.contents.toString('utf8'),
+              (component, version) => eolRedirectFor(component, version, 'documentation'))
           },
         }
       )
@@ -117,7 +119,15 @@ gulp.task('htaccess', () => {
 
 const REDIRECT_RX = /^Redirect 302 \/(?<component>c.*)\/latest \/\k<component>\/(?<version>.*)$/
 
-function versionlessRedirects (text) {
+/**
+ * Adds rules next to each `latest` redirect Antora writes: versionless URLs go to the latest
+ * version, and (with eolRedirect) the versions the build no longer publishes go to `latest`.
+ *
+ * @param {string} text Antora's .htaccess
+ * @param {(component: string, version: string) => string|null} [eolRedirect] the end-of-life
+ *   redirect rule of a component, given the version `latest` points to (gulp/helpers/eol-redirects.js)
+ */
+function versionlessRedirects (text, eolRedirect = () => null) {
   const lines = text.split('\n')
   const processed = lines.reduce((accum, line) => {
     accum.push(line)
@@ -130,6 +140,10 @@ function versionlessRedirects (text) {
       accum.push(`RedirectMatch 302 "^/${m.groups.component}/(?![0-9].*|next/)(.+)$" "/${m.groups.component}/${m.groups.version}/$1"`)
       // As an alternative, the following line works as long as no file names start with 'next'
       // accum.push(`RedirectMatch 302 "^/${m.groups.component}/(?![0-9].*|next)(.+)$" "/${m.groups.component}/${m.groups.version}/$1"`)
+      // The line above leaves out paths that start with a digit: a version the build no longer
+      // publishes (an end-of-life release line) goes to latest instead of a 404 (#1994)
+      const eol = eolRedirect(m.groups.component, m.groups.version)
+      if (eol) accum.push(eol)
     }
     return accum
   }, [])

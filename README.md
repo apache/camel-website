@@ -674,6 +674,25 @@ left out, and so is `lastmod`, since it says nothing about when a page changed. 
 sitemaps, to one URL per page. The task runs before `build:markdown`, which converts the sitemaps to
 Markdown (`sitemap-*.md`).
 
+### Redirects of docs versions
+
+Antora writes a `latest` redirect per docs component (`Redirect 302 /components/latest /components/4.22.x`)
+into `documentation/.htaccess`, and the gulp `htaccess` task (`versionlessRedirects` in `gulpfile.js`)
+adds rules next to each: a URL without a version goes to the latest version, and for `components`,
+`camel-spring-boot` and `camel-quarkus` a version the build no longer publishes, a release line that
+reached end of life, goes permanently (301) to the same page under `latest`
+(`gulp/helpers/eol-redirects.js`):
+
+```
+/components/3.20.x/kafka-component.html
+  → 301 /components/latest/kafka-component.html
+  → 302 /components/4.22.x/kafka-component.html
+```
+
+The published versions are read from the Antora output, so when an LTS line is removed from the
+playbook its URLs start redirecting with no hand edits. A page that no longer exists in the latest
+version still ends in a 404.
+
 # Checks, publishing the website
 
 The content of the website, as built by the [Camel.website](https://ci-builds.apache.org/job/Camel/job/Camel.website/job/main/)
