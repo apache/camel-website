@@ -14,7 +14,7 @@ This rule file contains build tools, commands, and code style constraints for th
   - A full build fetches every documentation repository and takes 10+ minutes; `NODE_OPTIONS="--max_old_space_size=4096"` if Node runs out of heap
   - `CAMEL_ENV=production` enables the HTML minification used for the live site (`development` is the default)
   - `yarn preview` serves `public/` on http://localhost:1313/ with live reload for Hugo content; Antora content and theme changes need a rebuild (see the README)
-  - The Markdown/`llms.txt` pipeline alone (`gulp/tasks/generate-markdown.js`, `gulp/helpers/*`, `llms-txt-template.md`) can be exercised against an existing `public/` with `yarn build:markdown`
+  - The Markdown/`llms.txt` pipeline alone (`gulp/tasks/generate-markdown.js`, `gulp/helpers/*`, `llms-txt-template.md`, `llms-txt-guides/`) can be exercised against an existing `public/` with `yarn build:markdown`
   - `yarn checks` runs the link, HTML and redirect checks that CI runs after the build
 - **Code style restrictions:**
   - Two content systems: Hugo owns the website pages (`content/`, `layouts/`, `data/`, `config.toml`, `static/`); Antora owns the documentation (user manual, components, sub-projects), whose AsciiDoc sources live in the upstream repositories listed in the Antora playbook — documentation content is fixed upstream, not here
