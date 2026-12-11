@@ -7,7 +7,7 @@ For example:
 - HTML: `https://camel.apache.org/components/next/languages/simple-language.html`
 - Markdown: `https://camel.apache.org/components/next/languages/simple-language.md`
 
-Website content pages have URLs that end in `/`; append `index.md` to read one as Markdown (list pages, such as the home and community pages, have no Markdown version; the download page has, at `https://camel.apache.org/download/index.md`):
+Website content pages have URLs that end in `/`; append `index.md` to read one as Markdown. Most list pages, such as the community and blog pages, have no Markdown version; the home, download and security pages have (`https://camel.apache.org/index.md`, `https://camel.apache.org/download/index.md`, `https://camel.apache.org/security/index.md`):
 - HTML: `https://camel.apache.org/what-is-apache-camel/`
 - Markdown: `https://camel.apache.org/what-is-apache-camel/index.md`
 
@@ -167,7 +167,7 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 - [Download](https://camel.apache.org/download/): Current versions, LTS releases, and which version to use.
 - [Releases](https://camel.apache.org/releases/index.md): Apache Camel releases and version history.
 - [Blog](https://camel.apache.org/blog/index.md): Index of every blog post with its date and summary; each post is available as Markdown at its URL plus `index.md`, for example `https://camel.apache.org/blog/2026/09/camel-local-model-benchmark/index.md`.
-- [Security](https://camel.apache.org/security/): Security advisories and vulnerability reports.
+- [Security](https://camel.apache.org/security/index.md): Security advisories (CVEs) with affected and fixed versions and the components they concern, the supported releases that get security fixes, the security model, and how to report a vulnerability.
 - [Security Model](https://camel.apache.org/manual/security-model.md): Apache Camel's built-in security model — route policy, payload validation, and how Camel protects against injection and untrusted input.
 - [Generating SBOMs](https://camel.apache.org/manual/sbom.html): How to generate Software Bill of Materials for Camel applications — Camel CLI, Spring Boot (built-in), and Quarkus. Every release since 4.0.3 ships with signed CycloneDX SBOMs.
 - [Migration and Upgrade Guides](https://camel.apache.org/manual/migration-and-upgrade.md): Apache Camel migration and upgrade guides.

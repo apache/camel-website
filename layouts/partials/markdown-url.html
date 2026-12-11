@@ -1,0 +1,16 @@
+{{- /*
+  The URL to link from a Markdown copy that Hugo renders (the *.markdown.md
+  layouts): absolute, as in llms.txt, and a docs page (/manual/x.html) as its
+  Markdown copy next to it (/manual/x.md), as the gulp generate-markdown task
+  does for the pages it converts. A website page stays a directory link
+  (/trust/); generate-markdown appends index.md where that page has a Markdown
+  copy. Other sites are left as they are.
+
+  Context: the URL, as written in data/home.yaml or front matter
+*/ -}}
+{{- $url := . -}}
+{{- if hasPrefix $url "/" -}}
+  {{- $url = printf "%s%s" (strings.TrimSuffix "/" site.BaseURL) $url -}}
+  {{- $url = replaceRE `^([^#]*)\.html(#.*)?$` "$1.md$2" $url -}}
+{{- end -}}
+{{- return $url -}}

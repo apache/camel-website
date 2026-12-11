@@ -2,6 +2,9 @@
 title: "Security"
 description: "Apache Camel security advisories (CVEs), the security model, and how to report a vulnerability to the Apache Camel PMC."
 lead: "Apache Camel security information."
+# The Markdown copy (security/index.md, for AI tools) is rendered by
+# layouts/security/list.markdown.md
+outputs: [html, rss, markdown]
 read_first:
   eyebrow: "Read first"
   title: "Security model and report scope"
