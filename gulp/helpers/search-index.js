@@ -1,0 +1,396 @@
+'use strict'
+
+const fs = require('fs')
+const path = require('path')
+const { JSDOM } = require('jsdom')
+const { parse, valid } = require('node-html-parser')
+// The tokenizer of the browser search, so the index and the queries split words the same way
+const { tokenize, shardOf } = require('../../antora-ui-camel/src/js/08-search')
+const phraseOf = (value) => tokenize(value, { parts: false }).join(' ')
+
+const SITE = 'https://camel.apache.org'
+
+// Field weights: a word in the title counts most, then the names a page is known by (catalog
+// names and synonyms), then the keywords of a blog post, then headings, then the meta description.
+// Page bodies are not indexed: the description is the summary of a page, and the body would make
+// the index many times larger.
+const WEIGHTS = { title: 8, keyword: 6, tag: 3, heading: 2, description: 1.5 }
+const FIELDS = Object.keys(WEIGHTS)
+// BM25 saturation and length normalisation, per field
+const K1 = 1.2
+const B = { title: 0.3, keyword: 0.3, tag: 0.5, heading: 0.75, description: 0.5 }
+// Keep the best postings of a term only: a result list shows ten pages, and a term found on most
+// pages (camel, component) would otherwise make its shard as large as the page list.
+const MAX_POSTINGS = 200
+// Scores are stored as integers with two significant digits (1234 is 1200): a small change
+// elsewhere in the site (one page more shifts every idf a little) then rarely changes a stored
+// score, so a deploy rewrites few shards. Two digits are enough to rank by.
+const SCORE_SCALE = 10
+const round2 = (x) => {
+  if (x < 10) return Math.round(x)
+  const unit = Math.pow(10, Math.floor(Math.log10(x)) - 1)
+  return Math.round(x / unit) * unit
+}
+// A shard larger than this is split by one more character of its terms, so that a query on a
+// common prefix ("ca": camel, camel-*, cache, ...) does not download a large file
+const MAX_SHARD = 24 * 1024
+const MAX_SHARD_KEY = 8
+
+/**
+ * How much a kind of page counts, whatever it matches. The reference docs of Camel come first;
+ * the docs of the sub-projects (Camel Quarkus, Spring Boot, Kamelets, ...) repeat the component
+ * names, so their pages rank below the component they configure. Upgrade guides have a heading per
+ * component and change, so without this every component name would find an upgrade guide first.
+ */
+const PRIORS = [
+  [/^\/manual\/camel-(\d+x-upgrade|\d+-migration)-guide/, 0.35],
+  [/^\/manual\/jbang-commands\//, 0.6],
+  // A language or data format of the same name as a component ranks below it ("file")
+  [/^\/components\/[^/]+\/(languages|dataformats)\//, 0.85],
+  [/^\/(components|manual|camel-core)\//, 1],
+  [/^\/blog\//, 0.75],
+  [/^\/security\//, 0.5],
+  [/^\/(camel-quarkus|camel-spring-boot|camel-kamelets|camel-k|camel-kafka-connector|camel-karaf|camel-kit)\//, 0.6],
+  [/^\//, 0.9]
+]
+
+/**
+ * The catalog pages, by URL: their name is a keyword that finds them first ("kafka", "split",
+ * "aws2-s3"). The kind is shown in the result.
+ */
+const CATALOG = [
+  [/^\/components\/[^/]+\/eips\/(.+?)(-eip)?\.html$/, 'EIP'],
+  [/^\/components\/[^/]+\/languages\/(.+)-language\.html$/, 'Language'],
+  [/^\/components\/[^/]+\/dataformats\/(.+)-dataformat\.html$/, 'Data format'],
+  [/^\/components\/[^/]+\/(.+)-component\.html$/, 'Component'],
+  [/^\/camel-kamelets\/[^/]+\/([^/]+-(source|sink|action))\.html$/, 'Kamelet']
+]
+
+/**
+ * Other names for a page, as phrases a reader may search for. A docs page is named without its
+ * version (`*`), so the entry outlives the next release.
+ */
+const SYNONYMS = {
+  '/components/*/eips/choice-eip.html': ['content based router'],
+  '/components/*/eips/split-eip.html': ['splitter'],
+  '/components/*/eips/aggregate-eip.html': ['aggregator'],
+  '/components/*/eips/enterprise-integration-patterns.html': ['eip', 'enterprise integration patterns'],
+  '/components/*/eips/dead-letter-channel.html': ['dead letter', 'dlq', 'dead letter queue'],
+  '/manual/error-handler.html': ['dead letter', 'error handling'],
+  '/manual/rest-dsl.html': ['rest', 'rest api'],
+  '/manual/camel-jbang.html': ['camel cli', 'jbang'],
+  '/manual/camel-jbang-mcp.html': ['mcp', 'mcp server'],
+  '/manual/health-check.html': ['health', 'health checks'],
+  '/manual/getting-started.html': ['getting started', 'tutorial'],
+  '/components/*/eips/recipientList-eip.html': ['recipient list'],
+  '/components/*/eips/idempotentConsumer-eip.html': ['idempotent'],
+  '/components/*/eips/circuitBreaker-eip.html': ['circuit breaker'],
+  '/camel-quarkus/*/index.html': ['quarkus', 'camel quarkus'],
+  '/camel-spring-boot/*/index.html': ['spring boot', 'camel spring boot'],
+  '/camel-kamelets/*/index.html': ['kamelets', 'kamelet catalog'],
+  '/camel-k/*/index.html': ['camel k', 'kubernetes operator'],
+  '/camel-kafka-connector/*/index.html': ['kafka connector', 'camel kafka connector'],
+  '/camel-karaf/*/index.html': ['karaf', 'camel karaf']
+}
+
+/** A docs URL without its version: /components/4.22.x/x.html is /components/x/x.html */
+const versionless = (url) => url.replace(/^\/([^/]+)\/(\d+\.\d+\.x|next|latest)\//, '/$1/*/')
+const synonymsOf = (url) => SYNONYMS[versionless(url)] || []
+
+/** FNV-1a, 32 bits, in base 36: a page keeps its id from build to build. */
+function pageId (url) {
+  let h = 0x811c9dc5
+  for (let i = 0; i < url.length; i++) {
+    h ^= url.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h.toString(36)
+}
+
+/** The URLs a search engine should index: the entries of the filtered sitemaps (sitemap.js). */
+function sitemapUrls (dir) {
+  const urls = []
+  for (const name of fs.readdirSync(dir).filter(n => /^sitemap-.+\.xml$/.test(n)).sort()) {
+    const xml = fs.readFileSync(path.join(dir, name), 'utf8')
+    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      if (m[1].startsWith(SITE + '/')) urls.push(m[1].slice(SITE.length))
+    }
+  }
+  return [...new Set(urls)].sort()
+}
+
+function fileOf (dir, url) {
+  const file = path.join(dir, decodeURI(url))
+  return url.endsWith('/') ? path.join(file, 'index.html') : file
+}
+
+const text = (el) => el.textContent.replace(/\s+/g, ' ').trim()
+const attr = (root, selector, name) => {
+  const el = root.querySelector(selector)
+  return el ? (el.getAttribute(name) || '').trim() : ''
+}
+
+/**
+ * Whether a blog post only announces a release ("Apache Camel 4.22 released", "Camel K 2.12.0"),
+ * which is left out of the index. The "What's New" posts are kept: they explain new features.
+ */
+function isReleaseAnnouncement (title, categories) {
+  if (!categories.includes('Releases')) return false
+  if (/what.?s new/i.test(title)) return false
+  return /\breleas(e|ed)\b/i.test(title) || /^[\w\s]+ v?\d+(\.\d+)+$/.test(title)
+}
+
+/**
+ * What the index takes from one built page, or the reason it is left out.
+ *
+ * @param {string} url the site path, e.g. /components/4.22.x/kafka-component.html
+ * @param {string} html the built page
+ * @returns {{page?: object, skip?: string}}
+ */
+function extractPage (url, html) {
+  if (/^\/(releases|categories|tags|sitemap)\//.test(url) || /^\/blog\/($|page\/|\d{4}\/(\d{2}\/)?$)/.test(url)) {
+    return { skip: 'list or release notes' }
+  }
+  // node-html-parser cannot repair mis-nested inline tags, see convert-page.js
+  const root = parse(valid(html) ? html : new JSDOM(html).serialize())
+  if (/noindex/i.test(attr(root, 'meta[name="robots"]', 'content'))) return { skip: 'noindex' }
+  // Antora and Hugo content pages have an article.doc; the other website pages (download,
+  // community, security advisories, the home page) have their own article, or only a <main>
+  const article = root.querySelector('article.doc') || root.querySelector('main article') || root.querySelector('main')
+  if (!article) return { skip: 'no article' }
+
+  article.querySelectorAll('aside.toc, nav, .post-related, .post-related-heading, a.anchor').forEach(el => el.remove())
+  const h1 = article.querySelector('h1.page, h1.post-title, h1') || root.querySelector('h1')
+  let title = h1 ? text(h1) : attr(root, 'meta[property="og:title"]', 'content')
+  title = title.replace(/\s*(::|\|)\s*Apache Camel$/, '')
+  const description = attr(root, 'meta[name="description"]', 'content')
+  const headings = []
+  // The headings of an advisory are the same on every one (Description, Mitigation, ...)
+  for (const h of url.startsWith('/security/') ? [] : article.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    if (h === h1) continue
+    const t = text(h)
+    if (t) headings.push([t, h.getAttribute('id') || ''])
+  }
+
+  let crumb
+  const keywords = []
+  const tags = []
+  if (url.startsWith('/blog/')) {
+    const categories = root.querySelectorAll('a[href*="categories/"]').map(text)
+    if (isReleaseAnnouncement(title, categories)) return { skip: 'release announcement' }
+    const date = attr(root, 'time[datetime]', 'datetime').slice(0, 10)
+    crumb = date ? `Blog · ${date}` : 'Blog'
+    const metaKeywords = attr(root, 'meta[name="keywords"]', 'content')
+    for (const k of metaKeywords.split(',')) {
+      if (k.trim() && k.trim().toLowerCase() !== 'apache camel') tags.push(k.trim())
+    }
+  } else if (url.startsWith('/security/')) {
+    crumb = 'Security'
+  } else {
+    const eyebrow = root.querySelector('.doc-eyebrow')
+    const version = root.querySelector('.page-versions .version-menu-toggle')
+    crumb = [eyebrow && text(eyebrow), version && text(version)].filter(Boolean).join(' · ') || 'Apache Camel'
+  }
+
+  let catalog = null
+  for (const [re, kind] of CATALOG) {
+    const m = url.match(re)
+    if (m) {
+      catalog = { name: m[1].toLowerCase(), kind }
+      keywords.push(m[1], title)
+      break
+    }
+  }
+  for (const s of synonymsOf(url)) keywords.push(s)
+
+  const prior = PRIORS.find(([re]) => re.test(url))[1]
+  return { page: { url, title, description, crumb, headings, keywords, tags, catalog, prior } }
+}
+
+/** Adds the terms of one field to `counts`, and returns the field's length in terms. */
+function countTerms (value, counts, bigrams) {
+  const terms = tokenize(value)
+  for (const t of terms) counts.set(t, (counts.get(t) || 0) + 1)
+  if (bigrams) {
+    const words = tokenize(value, { parts: false })
+    for (let i = 0; i + 1 < words.length; i++) {
+      const b = words[i] + ' ' + words[i + 1]
+      counts.set(b, (counts.get(b) || 0) + 1)
+    }
+  }
+  return terms.length
+}
+
+/**
+ * Builds the index from the extracted pages.
+ *
+ * @returns {{files: Map<string, string>, stats: object}} the files to write under /search/,
+ *   by name, and some numbers about them
+ */
+function buildIndex (pages) {
+  const ids = new Map()
+  for (const p of pages) {
+    p.id = pageId(p.url)
+    if (ids.has(p.id)) throw new Error(`search index: ${p.url} and ${ids.get(p.id)} have the same id ${p.id}`)
+    ids.set(p.id, p.url)
+  }
+
+  // Term counts per field, per page; a heading term also remembers its most specific heading
+  const fields = FIELDS
+  const df = new Map()
+  const totalLength = Object.fromEntries(fields.map(f => [f, 0]))
+  for (const p of pages) {
+    p.counts = {}
+    p.length = {}
+    p.headingOf = new Map()
+    p.counts.title = new Map()
+    p.length.title = countTerms(p.title, p.counts.title, true)
+    p.counts.keyword = new Map()
+    p.length.keyword = 0
+    for (const k of p.keywords) p.length.keyword += countTerms(k, p.counts.keyword, true)
+    p.counts.tag = new Map()
+    p.length.tag = 0
+    for (const k of p.tags) p.length.tag += countTerms(k, p.counts.tag, true)
+    p.counts.heading = new Map()
+    p.length.heading = 0
+    p.headings.forEach(([h], i) => {
+      const before = new Map(p.counts.heading)
+      const n = countTerms(h, p.counts.heading, true)
+      p.length.heading += n
+      for (const t of p.counts.heading.keys()) {
+        if (before.get(t) === p.counts.heading.get(t)) continue
+        const best = p.headingOf.get(t)
+        if (best === undefined || n < best[1]) p.headingOf.set(t, [i, n])
+      }
+    })
+    p.counts.description = new Map()
+    p.length.description = countTerms(p.description, p.counts.description, false)
+    const terms = new Set()
+    for (const f of fields) {
+      totalLength[f] += p.length[f]
+      for (const t of p.counts[f].keys()) terms.add(t)
+    }
+    for (const t of terms) df.set(t, (df.get(t) || 0) + 1)
+  }
+  const N = pages.length
+  const avg = Object.fromEntries(fields.map(f => [f, Math.max(1, totalLength[f] / N)]))
+
+  const postings = new Map()
+  for (const p of pages) {
+    p.usedHeadings = new Map()
+    const terms = new Set(fields.flatMap(f => [...p.counts[f].keys()]))
+    for (const t of terms) {
+      const idf = Math.log(1 + (N - df.get(t) + 0.5) / (df.get(t) + 0.5))
+      let s = 0
+      let best = null
+      for (const f of fields) {
+        const tf = p.counts[f].get(t)
+        if (!tf) continue
+        const norm = tf / (tf + K1 * (1 - B[f] + B[f] * p.length[f] / avg[f]))
+        const part = WEIGHTS[f] * norm
+        s += part
+        if (!best || part > best.part) best = { f, part }
+      }
+      const score = round2(idf * s * p.prior * SCORE_SCALE)
+      if (score <= 0) continue
+      const posting = [p.id, score]
+      // Link to the heading when the term is not in the title: the reader lands on the section
+      if (best.f === 'heading' && !p.counts.title.has(t) && p.headingOf.has(t)) {
+        const i = p.headingOf.get(t)[0]
+        if (!p.usedHeadings.has(i)) p.usedHeadings.set(i, p.usedHeadings.size)
+        posting.push(p.usedHeadings.get(i))
+      }
+      if (!postings.has(t)) postings.set(t, [])
+      postings.get(t).push(posting)
+    }
+  }
+
+  const files = new Map()
+  const lists = new Map()
+  for (const t of [...postings.keys()].sort()) {
+    lists.set(t, postings.get(t).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, MAX_POSTINGS))
+  }
+  // Shard by the first two characters of a term; a shard that is too large is split by one
+  // character more, and again, so that a query on a common prefix ("camel") stays small
+  const sizeOf = (terms) => terms.reduce((n, t) => n + t.length + JSON.stringify(lists.get(t)).length, 0)
+  const shards = new Map()
+  const place = (terms, n) => {
+    const out = new Map()
+    for (const t of terms) {
+      const k = shardOf(t, n)
+      if (!out.has(k)) out.set(k, [])
+      out.get(k).push(t)
+    }
+    for (const [k, group] of out) {
+      if (sizeOf(group) <= MAX_SHARD || n >= MAX_SHARD_KEY || group.length === 1) shards.set(k, group)
+      else place(group, n + 1)
+    }
+  }
+  place([...lists.keys()], 2)
+  for (const [s, terms] of [...shards].sort()) {
+    files.set(`t/${s}.json`, JSON.stringify(Object.fromEntries(terms.map(t => [t, lists.get(t)]))))
+  }
+
+  // The keyword list is loaded up front: the catalog names and synonyms, for name boosts,
+  // completion and typo tolerance
+  const keywords = []
+  for (const p of [...pages].sort((a, b) => a.url < b.url ? -1 : 1)) {
+    const names = new Set()
+    if (p.catalog) {
+      names.add(phraseOf(p.catalog.name))
+      names.add(phraseOf(p.title))
+    }
+    for (const s of synonymsOf(p.url)) names.add(phraseOf(s))
+    for (const n of names) if (n) keywords.push([n, p.id])
+  }
+  keywords.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1)
+  files.set('meta.json', JSON.stringify({ version: 1, shards: [...shards.keys()].sort(), keywords }))
+
+  for (const p of pages) {
+    const headings = []
+    for (const [i, j] of p.usedHeadings) headings[j] = p.headings[i]
+    const out = { u: p.url, t: p.title, d: p.description, c: p.catalog ? `${p.catalog.kind} · ${p.crumb}` : p.crumb }
+    if (headings.length) out.h = headings
+    files.set(`p/${p.id}.json`, JSON.stringify(out))
+  }
+
+  return { files, stats: { pages: N, terms: postings.size, shards: shards.size, keywords: keywords.length } }
+}
+
+/**
+ * Reads the built site in `dir` and writes the index under `dir/search/`.
+ */
+function generateSearchIndex (dir = 'public', log = console.log) {
+  const start = Date.now()
+  const pages = []
+  const skipped = {}
+  for (const url of sitemapUrls(dir)) {
+    let html
+    try {
+      html = fs.readFileSync(fileOf(dir, url), 'utf8')
+    } catch {
+      skipped['not built'] = (skipped['not built'] || 0) + 1
+      continue
+    }
+    const { page, skip } = extractPage(url, html)
+    if (page) pages.push(page)
+    else skipped[skip] = (skipped[skip] || 0) + 1
+  }
+  const read = Date.now()
+  const { files, stats } = buildIndex(pages)
+  const out = path.join(dir, 'search')
+  fs.rmSync(out, { recursive: true, force: true })
+  fs.mkdirSync(path.join(out, 't'), { recursive: true })
+  fs.mkdirSync(path.join(out, 'p'), { recursive: true })
+  let bytes = 0
+  for (const [name, content] of files) {
+    fs.writeFileSync(path.join(out, name), content)
+    bytes += content.length
+  }
+  log(`search: ${stats.pages} pages, ${stats.terms} terms in ${stats.shards} shards, ${stats.keywords} keywords, ` +
+    `${files.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MiB; left out: ${JSON.stringify(skipped)}; ` +
+    `${read - start} ms reading, ${Date.now() - read} ms indexing`)
+  return { stats, skipped, bytes, ms: Date.now() - start }
+}
+
+module.exports = { generateSearchIndex, extractPage, buildIndex, isReleaseAnnouncement, pageId, sitemapUrls }

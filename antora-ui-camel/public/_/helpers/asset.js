@@ -1,9 +1,7 @@
 'use strict'
 
 const manifest = {
-  "css/site.css": "css/site-ba2c6c94cb.css",
-  "css/vendor/docsearch.css": "css/vendor/docsearch-b69d832eec.css",
-  "img/algolia.svg": "img/algolia-10f93184fe.svg",
+  "css/site.css": "css/site-82e68f0682.css",
   "img/apache-kafka.svg": "img/apache-kafka-88809b7472.svg",
   "img/apache-karaf.svg": "img/apache-karaf-7bdb5ce2e3.svg",
   "img/back.svg": "img/back-e8d811f74c.svg",
@@ -36,8 +34,7 @@ const manifest = {
   "img/spring-boot.svg": "img/spring-boot-0a7cb95564.svg",
   "img/tooling.svg": "img/tooling-e94e534b2d.svg",
   "img/user-stories.svg": "img/user-stories-cccc5f7c8f.svg",
-  "js/site.js": "js/site-c4dd20800a.js",
-  "js/vendor/docsearch.js": "js/vendor/docsearch-5b17bfca1a.js",
+  "js/site.js": "js/site-1de8792e11.js",
   "js/vendor/highlight.js": "js/vendor/highlight-2b74b31558.js",
   "js/vendor/tabs.js": "js/vendor/tabs-a08d8a7bc2.js"
 }

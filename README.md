@@ -629,37 +629,48 @@ The download copy lists the same releases and links as the HTML page: both use t
 (the `{latest}` and `{lts}` in `hero.eyebrow` of `data/home.yaml`) and its `SoftwareApplication`
 JSON-LD from them as well, through `download/current.html`.
 
-## Search Indexing Configuration
+## Site search
 
-The website uses [Algolia DocSearch](https://docsearch.algolia.com/) to provide site-wide search functionality. The search configuration is defined in [`.docsearch.config.json`](.docsearch.config.json).
+The search box runs on our own index, built with the site: there is no external search
+service, and every query stays on camel.apache.org. The gulp `search-index` task
+(`gulp/helpers/search-index.js`, `yarn build:search`) writes it under `public/search/`, after the
+`sitemap` task. The search in the browser is `antora-ui-camel/src/js/08-search.js`, which is also
+the tokenizer the build uses, so the index and the queries split words the same way.
 
 ### What is indexed
 
-The configuration ensures that Algolia's crawler indexes:
-- The documentation pages whose canonical is the page itself: a page in the latest version (e.g.
-  `4.22.x`), and a page that exists in no released version (only in `next`). With
-  `ignoreCanonicalTo: false` the crawler skips the same page in other versions, whose canonical
-  points at the latest version (see Sitemaps below)
-- Component specifications and tables (fixing issue #1209)
-- All heading levels and content blocks
-- Code blocks and inline code snippets
+- The pages the filtered sitemaps list (see Sitemaps below): the docs pages whose canonical is the
+  page itself, and the website pages. A page with a `noindex` robots meta is left out, and so are
+  the release notes under `/releases/`, list pages, and the blog posts that only announce a
+  release. The "What's New" posts and every other post are indexed.
+- Of each page: its title, its headings and its meta description. Page bodies are not indexed.
+- Catalog names (components, EIPs, languages, data formats, Kamelets, from their URLs) and the
+  synonyms in `SYNONYMS` are boosted, so `kafka` finds the Kafka component first and `splitter`
+  the Split EIP. A blog post's `keywords` count too, at a lower weight.
 
-### Maintaining the search configuration
+The relevance scores (BM25) are computed at build time. Pages of some kinds rank lower on an
+equal match (`PRIORS`): upgrade guides, the sub-projects and the blog rank below the core docs.
 
-If you need to modify what gets indexed or how content is crawled:
+### The files
 
-1. Edit [`.docsearch.config.json`](.docsearch.config.json) to change selectors or crawling rules
-2. Review the detailed documentation in [`.docsearch.README.md`](.docsearch.README.md)
-3. Test your changes by building the site locally: `yarn build`
-4. Verify content is indexable by visiting the search functionality in the preview
+- `search/meta.json`: the shard names, and the catalog names and synonyms for name boosts and
+  typo tolerance; loaded once per visit, about 15 KB gzipped
+- `search/t/<prefix>.json`: the terms that start with a prefix, each with its best pages; a shard
+  over 24 KB is split by one more character
+- `search/p/<id>.json`: what a result shows: URL, title, description, breadcrumb and the headings
+  it can link to; the id is a hash of the URL
 
-Key elements to be aware of:
-- **Selectors** define what HTML elements are indexed (headings, paragraphs, tables, code)
-- **start_urls** control which parts of the site are crawled and their search priority
-- **selectors_exclude** specify elements to skip (navigation, sidebars, footers)
-- **custom_settings** control search behavior and index settings
+A query downloads about 10 KB gzipped. Two builds of the same site give the same files, and scores
+are stored rounded, so a deploy only rewrites the files whose pages changed (and some shards when
+pages are added).
 
-For more details, see [`.docsearch.README.md`](.docsearch.README.md).
+### Tuning the results
+
+Change the weights, priors or synonyms in `gulp/helpers/search-index.js`, or the query side in
+`08-search.js`, and check the result with `node --test test/search-index-test.js`. To see the
+results for a real site, run `generateSearchIndex(dir)` from `search-index.js` over a built site
+(or a checkout of `camel-website-pub`), and query it with `createSearch` from `08-search.js`, giving
+it a loader that reads the files.
 
 ### Sitemaps
 
