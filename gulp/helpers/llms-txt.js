@@ -8,10 +8,11 @@ const ROOT = path.join(__dirname, '../..');
 const BUNDLE_MARKER = '<!-- offline-bundles -->';
 const VERSIONS_MARKER = '<!-- current-versions -->';
 const STAT_MARKER = /<!-- stat:([a-z]+) -->/g;
+const VERSION_MARKER = /<!-- version:([a-z]+) -->/g;
 
 // The topic guides llms.txt links to, in the order llms-full.txt joins them. Each is
 // llms-txt-guides/<name>.md, published at /llms/<name>.md.
-const GUIDES = ['routes', 'cli', 'production', 'ai', 'whats-new', 'project'];
+const GUIDES = ['routes', 'dependencies', 'cli', 'production', 'ai', 'whats-new', 'project'];
 const GUIDES_DIR = path.join(ROOT, 'llms-txt-guides');
 
 const BUNDLE_DOWNLOAD_BASE = 'https://github.com/apache/camel-website/releases/download';
@@ -64,7 +65,7 @@ function minorOf(version) {
  * from.
  *
  * @param {string} releasesDir - Directory holding the release note Markdown files
- * @returns {Array<object>} {version, date, kind, eol, jdk, slug}, in no particular order
+ * @returns {Array<object>} {version, date, kind, eol, jdk, springBoot, slug}, in no particular order
  */
 function readCamelReleases(releasesDir = path.join(ROOT, 'content/releases')) {
   return fs.readdirSync(releasesDir)
@@ -81,6 +82,7 @@ function readCamelReleases(releasesDir = path.join(ROOT, 'content/releases')) {
       kind: release.kind,
       eol: release.eol ? String(release.eol) : undefined,
       jdk: release.jdk || [],
+      springBoot: release.springBoot ? String(release.springBoot) : undefined,
       slug: release.slug
     }));
 }
@@ -101,14 +103,16 @@ function currentVersions(releases, { ltsLines = 2, nextLts } = {}) {
   const newestFirst = [...releases].sort((a, b) => compareVersions(b.version, a.version));
   const latest = newestFirst[0];
 
-  // One entry per LTS line, its newest patch release. The end of life is set on most, but not
-  // necessarily all, releases of a line, so take it from the newest release that has one.
+  // One entry per LTS line, its newest patch release. The end of life and the Spring Boot version
+  // are set on some, but not necessarily all, releases of a line, so take each from the newest
+  // release that has one.
   const lts = [];
   for (const release of newestFirst.filter(r => r.kind === 'lts')) {
     const minor = minorOf(release.version);
     const line = lts.find(l => l.minor === minor);
     if (line) {
       line.eol = line.eol || release.eol;
+      line.springBoot = line.springBoot || release.springBoot;
     } else if (lts.length < ltsLines) {
       lts.push({ ...release, minor });
     }
@@ -143,6 +147,10 @@ function javaVersions(jdk) {
   return `, Java ${list}`;
 }
 
+function platform(release) {
+  return javaVersions(release.jdk) + (release.springBoot ? `, Spring Boot ${release.springBoot}` : '');
+}
+
 function releaseNotes(release) {
   return `[release notes](${SITE}/releases/${release.slug}/index.md)`;
 }
@@ -161,7 +169,7 @@ function renderVersions({ latest, lts, next, nextLts }, docVersions) {
   const latestIsLts = lts.some(line => line.version === latest.version);
 
   const lines = [];
-  let latestLine = `- Latest release: **Camel ${latest.version}** (${monthYear(latest.date)}${javaVersions(latest.jdk)}), ${releaseNotes(latest)}.`;
+  let latestLine = `- Latest release: **Camel ${latest.version}** (${monthYear(latest.date)}${platform(latest)}), ${releaseNotes(latest)}.`;
   if (latestIsLts) {
     latestLine += ' It is an LTS release, listed below.';
   } else if (!hasDocs(latestMinor)) {
@@ -174,7 +182,7 @@ function renderVersions({ latest, lts, next, nextLts }, docVersions) {
     lines.push('- LTS releases, with bug and security fixes for up to one year:');
     lts.forEach((line, i) => {
       const eol = line.eol ? `, end of life ${monthYear(line.eol)}` : '';
-      let entry = `  - **Camel ${line.version}** (${line.minor}.x LTS${eol}${javaVersions(line.jdk)}).`;
+      let entry = `  - **Camel ${line.version}** (${line.minor}.x LTS${eol}${platform(line)}).`;
       if (hasDocs(line.minor)) {
         entry += ` Documentation: \`${SITE}/components/${line.minor}.x/\``;
         entry += i === 0 ? ', which `latest` redirects to.' : '.';
@@ -243,7 +251,7 @@ function renderLlmsTxt(template, docVersions, { versions, stats }) {
   const filled = template
     .replace(BUNDLE_MARKER, bundleList)
     .replace(VERSIONS_MARKER, renderVersions(versions, docVersions));
-  return fillStats(filled, stats, 'llms.txt template');
+  return fillVersions(fillStats(filled, stats, 'llms.txt template'), versions, 'llms.txt template');
 }
 
 /**
@@ -252,16 +260,18 @@ function renderLlmsTxt(template, docVersions, { versions, stats }) {
  *
  * @param {string} name - The guide's name, for error messages
  * @param {string} guide - Content of llms-txt-guides/<name>.md
- * @param {object} stats - As returned by readStats
+ * @param {object} context - stats: as returned by readStats; versions: as returned by
+ *   currentVersions
  * @returns {string} the guide as published at /llms/<name>.md
  */
-function renderGuide(name, guide, stats) {
+function renderGuide(name, guide, { stats, versions }) {
   for (const marker of [BUNDLE_MARKER, VERSIONS_MARKER]) {
     if (guide.includes(marker)) {
       throw new Error(`llms-txt-guides/${name}.md has the ${marker} placeholder, which only llms-txt-template.md may use`);
     }
   }
-  return fillStats(guide, stats, `llms-txt-guides/${name}.md`);
+  const source = `llms-txt-guides/${name}.md`;
+  return fillVersions(fillStats(guide, stats, source), versions, source);
 }
 
 /**
@@ -273,6 +283,20 @@ function renderGuide(name, guide, stats) {
  */
 function renderLlmsFull(llmsTxt, guides) {
   return [llmsTxt, ...guides].map(text => text.trim()).join('\n\n---\n\n') + '\n';
+}
+
+/**
+ * Replaces <!-- version:latest --> with the latest release and <!-- version:lts --> with the newest
+ * LTS release, so a dependency snippet never names an old version.
+ */
+function fillVersions(text, { latest, lts }, source) {
+  const values = { latest: latest.version, lts: lts.length > 0 ? lts[0].version : undefined };
+  return text.replace(VERSION_MARKER, (marker, key) => {
+    if (!values[key]) {
+      throw new Error(`${source} uses ${marker}, but only <!-- version:latest --> and <!-- version:lts --> exist`);
+    }
+    return values[key];
+  });
 }
 
 function fillStats(text, stats, source) {
@@ -309,7 +333,7 @@ function generateLlmsTxt(pages) {
 
   fs.mkdirSync('public/llms', { recursive: true });
   const guides = GUIDES.map(name => {
-    const guide = renderGuide(name, fs.readFileSync(path.join(GUIDES_DIR, `${name}.md`), 'utf8'), stats);
+    const guide = renderGuide(name, fs.readFileSync(path.join(GUIDES_DIR, `${name}.md`), 'utf8'), { stats, versions });
     fs.writeFileSync(`public/llms/${name}.md`, guide, 'utf8');
     return guide;
   });

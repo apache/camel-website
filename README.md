@@ -585,8 +585,11 @@ URL, not by `#anchor`: an anchor does not reach another file.
 The other facts in `llms.txt` that change with each release are generated too:
 
 - `<!-- current-versions -->` becomes the latest release, the supported LTS lines (with their end of
-  life and Java versions) and what `next` is, read from the Apache Camel release notes in
-  `content/releases/`. The upcoming LTS release comes from `next_lts` in
+  life, Java and Spring Boot versions) and what `next` is, read from the Apache Camel release notes
+  in `content/releases/`. Set `springBoot` (major.minor) in the front matter of a new release note:
+  `llms.txt` takes it from the newest release of each line that has one.
+- `<!-- version:latest -->` and `<!-- version:lts -->`, in the index and in the guides, become the
+  latest release and the newest LTS release, so dependency snippets always name a current version. The upcoming LTS release comes from `next_lts` in
   `data/release-categories.yaml`: update it when that LTS is released (until then the build logs a
   warning and leaves the sentence out).
 - `<!-- stat:<key> -->`, in the index and in the guides, becomes the figure with that key in `data/home.yaml` (`commits`,

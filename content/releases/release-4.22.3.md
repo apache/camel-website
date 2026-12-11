@@ -12,6 +12,7 @@ jiraVersionId: 12357625
 category: camel
 kind: lts
 jdk: [17,21,25]
+springBoot: "4.1"
 ---
 
 This release is the new Camel 4.22.3 LTS release.

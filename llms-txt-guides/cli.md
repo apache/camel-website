@@ -22,7 +22,7 @@ This is the recommended starting point for all developers, including those who a
 
 ## Camel CLI documentation pages
 
-- [Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md): install the CLI (installer script or JBang), create and run a first route, built-in examples
+- [Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md): install the CLI (the installer script is recommended; JBang is an alternative), create and run a first route, built-in examples
 - [Installation Options](https://camel.apache.org/manual/camel-jbang-installation.md), [Camel CLI Launcher](https://camel.apache.org/manual/camel-jbang-launcher-install.md) and [Container Image](https://camel.apache.org/manual/camel-jbang-container.md)
 - [Running Camel](https://camel.apache.org/manual/camel-jbang-running.md): dev mode, properties and profiles, dependencies and Maven repositories, Spring Boot / Quarkus / Camel Main runtimes, running a Maven project
 - [Dev Services](https://camel.apache.org/manual/camel-jbang-dev-services.md): start databases, brokers and other services locally with `camel infra`
@@ -53,6 +53,38 @@ This is the recommended starting point for all developers, including those who a
 - Since Camel 4.23 every route example in the documentation (YAML, XML and Java, in the EIP, component, data format and language pages and the user manual) is checked at build time, so an example copied from the documentation is correct. The Camel MCP servers serve the same validated examples (`camel_catalog_sample`).
 - Since Camel 4.24 the CLI is built for an agent that calls it 50 or 100 times per task: a command takes about 125 ms instead of more than a second, and the [exit codes and output](https://camel.apache.org/manual/camel-jbang-exit-codes.md) are a contract an agent can act on. See [The Camel CLI in Camel 4.24](https://camel.apache.org/blog/2026/12/camel-cli-424/).
 - Projects created with `camel export` or the Camel Maven archetypes include an `AGENTS.md` file for AI coding assistants that points to this file, the Camel CLI and the Camel MCP server.
+
+## Setting up the Camel MCP server
+
+If the Camel MCP server is not connected, tell the user how to add it, then use its tools: catalog lookups, validated samples and validation are faster and more reliable than writing from memory. The server comes with the Camel CLI: `camel mcp` starts it, with the STDIO transport that AI tools use. For now, `camel mcp` runs the server with JBang, so [JBang](https://www.jbang.dev) must be installed as well ([CAMEL-28272](https://issues.apache.org/jira/browse/CAMEL-28272) tracks running it without JBang). Without JBang, start the server with `java -jar camel-jbang-mcp-<version>-runner.jar` instead, as described in the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) documentation.
+
+Claude Code, as a plugin (it needs JBang on the PATH):
+
+```bash
+claude plugin marketplace add apache/camel
+claude plugin install camel-mcp@camel-marketplace
+```
+
+Any other MCP client, with the Camel CLI (`curl -fsSL https://camel.apache.org/install.sh | sh`) and JBang installed. The configuration is the same for every tool; only the file differs:
+
+```json
+{
+  "mcpServers": {
+    "camel": {
+      "command": "camel",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+| Tool | Configuration file |
+|---|---|
+| Claude Code | `.mcp.json` in the project |
+| VS Code / GitHub Copilot | `.vscode/mcp.json`, with `"servers"` instead of `"mcpServers"` as the top-level key |
+| Other tools | their MCP configuration file |
+
+`camel mcp --http` serves it over HTTP instead. See [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) for the options, the tools and the prompts it offers.
 
 ## CLI Examples
 

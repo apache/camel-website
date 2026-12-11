@@ -25,14 +25,18 @@ function componentsDir (...names) {
   return dir
 }
 
+// The placeholders the build fills in; other <!-- --> comments are XML in code examples
+const PLACEHOLDER = /<!-- (stat:|version:|current-versions|offline-bundles)/
+
 const TEMPLATE = 'Bundles:\n<!-- offline-bundles -->\n\nUnzip it.\n<!-- current-versions -->\n'
 
 const RELEASES = [
-  { version: '4.24.0', date: '2026-12-02', jdk: [21, 25], slug: 'release-4.24.0' },
+  { version: '4.24.0', date: '2026-12-02', jdk: [21, 25], springBoot: '4.2', slug: 'release-4.24.0' },
   { version: '4.23.0', date: '2026-10-15', jdk: [17, 21, 25], slug: 'release-4.23.0' },
-  { version: '4.22.3', date: '2026-11-20', kind: 'lts', jdk: [17, 21, 25], slug: 'release-4.22.3' },
+  { version: '4.22.3', date: '2026-11-20', kind: 'lts', jdk: [17, 21, 25], springBoot: '4.1', slug: 'release-4.22.3' },
   { version: '4.22.2', date: '2026-10-22', kind: 'lts', eol: '2027-08-10', jdk: [17, 21, 25], slug: 'release-4.22.2' },
-  { version: '4.18.5', date: '2026-10-11', kind: 'lts', eol: '2027-02-16', jdk: [17, 21], slug: 'release-4.18.5' },
+  { version: '4.18.6', date: '2026-11-15', kind: 'lts', jdk: [17, 21], slug: 'release-4.18.6' },
+  { version: '4.18.5', date: '2026-10-11', kind: 'lts', eol: '2027-02-16', jdk: [17, 21], springBoot: '3.5', slug: 'release-4.18.5' },
   { version: '4.14.9', date: '2026-06-01', kind: 'lts', eol: '2026-09-01', jdk: [17, 21], slug: 'release-4.14.9' }
 ]
 
@@ -72,9 +76,9 @@ test('the latest release, the supported LTS lines and next come from the release
   const { latest, lts, next, nextLts } = CONTEXT.versions
 
   assert.equal(latest.version, '4.24.0')
-  assert.deepEqual(lts.map(line => [line.version, line.minor, line.eol]), [
-    ['4.22.3', '4.22', '2027-08-10'],
-    ['4.18.5', '4.18', '2027-02-16']
+  assert.deepEqual(lts.map(line => [line.version, line.minor, line.eol, line.springBoot]), [
+    ['4.22.3', '4.22', '2027-08-10', '4.1'],
+    ['4.18.6', '4.18', '2027-02-16', '3.5']
   ])
   assert.equal(next, '4.25')
   assert.equal(nextLts, '4.26')
@@ -98,11 +102,11 @@ test('a next LTS that has been released is left out', () => {
 
 test('a latest release that is not LTS points at next and its upgrade guide', () => {
   assert.equal(renderVersions(CONTEXT.versions, ['4.22', '4.18']), `\
-- Latest release: **Camel 4.24.0** (December 2026, Java 21 and 25), [release notes](https://camel.apache.org/releases/release-4.24.0/index.md). \
+- Latest release: **Camel 4.24.0** (December 2026, Java 21 and 25, Spring Boot 4.2), [release notes](https://camel.apache.org/releases/release-4.24.0/index.md). \
 It is not an LTS release, so it has no documentation of its own: read \`next\`, and the [4.24 upgrade guide](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_24.md) for what changed in it.
 - LTS releases, with bug and security fixes for up to one year:
-  - **Camel 4.22.3** (4.22.x LTS, end of life August 2027, Java 17, 21 and 25). Documentation: \`https://camel.apache.org/components/4.22.x/\`, which \`latest\` redirects to.
-  - **Camel 4.18.5** (4.18.x LTS, end of life February 2027, Java 17 and 21). Documentation: \`https://camel.apache.org/components/4.18.x/\`.
+  - **Camel 4.22.3** (4.22.x LTS, end of life August 2027, Java 17, 21 and 25, Spring Boot 4.1). Documentation: \`https://camel.apache.org/components/4.22.x/\`, which \`latest\` redirects to.
+  - **Camel 4.18.6** (4.18.x LTS, end of life February 2027, Java 17 and 21, Spring Boot 3.5). Documentation: \`https://camel.apache.org/components/4.18.x/\`.
 - \`next\` (\`https://camel.apache.org/components/next/\`) is built from the main branch, which becomes Camel 4.25. The next LTS release is Camel 4.26.
 
 To read a page for an LTS release, replace \`next\` with its version: \`https://camel.apache.org/components/next/languages/simple-language.md\` becomes \`https://camel.apache.org/components/4.22.x/languages/simple-language.md\`.`)
@@ -147,7 +151,7 @@ test('the real template fills every placeholder', () => {
 
   assert.match(rendered, /^- \[Camel 4\.22\]\(.*camel-docs-4\.22\.zip\)$/m)
   assert.match(rendered, /^- Latest release: \*\*Camel /m)
-  assert.doesNotMatch(rendered, /<!-- /)
+  assert.doesNotMatch(rendered, PLACEHOLDER)
 })
 
 function renderRealIndex () {
@@ -187,10 +191,10 @@ test('each guide has a title, points back to llms.txt and has its figures filled
   const stats = readStats()
 
   for (const name of GUIDES) {
-    const guide = renderGuide(name, readGuide(name), stats)
+    const guide = renderGuide(name, readGuide(name), { stats, versions: currentVersions(readCamelReleases()) })
     assert.match(guide, /^# \S/, `${name}.md starts with a title`)
     assert.ok(guide.includes('https://camel.apache.org/llms.txt'), `${name}.md points back to llms.txt`)
-    assert.doesNotMatch(guide, /<!-- /, `${name}.md has no unfilled placeholder`)
+    assert.doesNotMatch(guide, PLACEHOLDER, `${name}.md has no unfilled placeholder`)
   }
 })
 
@@ -201,8 +205,20 @@ test('no file links to an anchor on the same page, which does not survive the sp
 })
 
 test('a guide may not use the placeholders of the index', () => {
-  assert.throws(() => renderGuide('x', '# X\n<!-- current-versions -->', {}), /only llms-txt-template\.md/)
-  assert.throws(() => renderGuide('x', '# X\n<!-- stat:nope -->', {}), /llms-txt-guides\/x\.md uses <!-- stat:nope -->/)
+  const context = { stats: {}, versions: CONTEXT.versions }
+  assert.throws(() => renderGuide('x', '# X\n<!-- current-versions -->', context), /only llms-txt-template\.md/)
+  assert.throws(() => renderGuide('x', '# X\n<!-- stat:nope -->', context), /llms-txt-guides\/x\.md uses <!-- stat:nope -->/)
+  assert.throws(() => renderGuide('x', '# X\n<!-- version:nope -->', context), /only <!-- version:latest --> and <!-- version:lts --> exist/)
+})
+
+test('version placeholders give the latest and the newest LTS release', () => {
+  const guide = renderGuide('x', '<version><!-- version:latest --></version> or <!-- version:lts -->', CONTEXT)
+
+  assert.equal(guide, '<version>4.24.0</version> or 4.22.3')
+})
+
+test('XML comments in a guide are content, not placeholders', () => {
+  assert.equal(renderGuide('x', '<!-- one starter per component -->', CONTEXT), '<!-- one starter per component -->')
 })
 
 test('llms-full.txt is the index followed by every guide', () => {
