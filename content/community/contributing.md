@@ -6,15 +6,16 @@ Thank you for expressing your interest in contributing to Apache Camel, a versat
 Apache Camel consists of various subprojects, each with its own specific contribution guidelines. 
 To ensure a smooth and effective contribution process,
 it is important to familiarize yourself with the guidelines specific to the subproject you intend to contribute to.
-Check the pages for each of the subprojects for details about how to contribute:
+Check the contributing guide of each subproject for details about how to contribute.
+The links go to the `next` version of the docs, which documents the main branch you contribute to:
 
 * [Camel Core](/camel-core/contributing/)
-* [Camel K](/camel-k/latest/)
-* [Camel Kafka Connector](/camel-kafka-connector/latest/)
-* [Camel Karaf](/camel-karaf/latest/)
+* [Camel K](/camel-k/next/contributing/developers.html)
+* [Camel Kafka Connector](/camel-kafka-connector/next/contributor-guide/index.html)
+* [Camel Karaf](/camel-karaf/latest/) (no contributing guide of its own: follow the Camel Core one)
 * [Camel Kit](/camel-kit/next/contributing.html)
-* [Camel Quarkus](/camel-quarkus/latest)
-* [Camel Spring Boot](/camel-spring-boot/latest)
+* [Camel Quarkus](/camel-quarkus/next/contributor-guide/index.html)
+* [Camel Spring Boot](/camel-spring-boot/next/contributing.html)
 
 If in doubt about where to start, check the contributing guide from [Camel Core](/camel-core/contributing/index.html), which provides the overall guidelines for the project and contains comprehensive documentation that may apply for the subprojects.
 
