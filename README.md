@@ -598,6 +598,22 @@ The other facts in `llms.txt` that change with each release are generated too:
 The same versions are published as JSON at `/download/versions.json`, written by the same code, so
 the two cannot disagree.
 
+The YAML DSL JSON Schemas of each release are committed in `static/schema/yaml-dsl/`, next to the
+XML Schemas, as `camelYamlDsl-<version>.json` and `camelYamlDsl-canonical-<version>.json`, for every
+release since 4.18.0 (the canonical schema exists since 4.21.0). Like the XSDs they are added by `etc/scripts/release-website.sh` of
+apache/camel, which takes them from the `camel-yaml-dsl` jar of the release, and they are never
+removed, so a URL with a version keeps working. `gulp/helpers/yaml-schema.js` links the schemas of
+the latest release and of the newest release of each LTS line, and those of `main` on GitHub for
+`next`. When a release's schemas are not committed yet, the build warns and links GitHub at the
+release tag, and the test `the schemas of the current releases are committed` fails. In the index
+and in the guides:
+
+- `<!-- schema:canonical -->` and `<!-- schema:classic -->` become the URL of that schema of the
+  latest release.
+- `<!-- yaml-schemas -->` becomes the list of every published schema, one line per version.
+
+`versions.json` lists them too, as `yamlSchema` of each release.
+
 The download page has a Markdown copy too, `/download/index.md`. The gulp task only converts pages
 with an `article.doc`, so this one is a Hugo output format (`markdown` in `config.toml`, opted in by
 `outputs` in `content/download/_index.md`) rendered by `layouts/download/list.markdown.md`. It lists

@@ -23,6 +23,15 @@ RewriteRule ^(.+)\.html$ $1.md [L]
     Header merge Vary Accept "expr=%{CONTENT_TYPE} =~ m#text/html#i"
 </IfModule>
 
+# The YAML DSL JSON Schemas (static/schema/yaml-dsl/, committed with each release) are
+# referenced from route files and loaded by editors and web-based tools, which may run on
+# another origin. raw.githubusercontent.com, where they were linked before, allows that too.
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/schema/yaml-dsl/#">
+        Header set Access-Control-Allow-Origin "*"
+    </If>
+</IfModule>
+
 RewriteRule "^security-advisories.data/(.+)$" "security/$1" [R=permanent,L]
 
 # Customize what Apache returns to the client in case of an error.
