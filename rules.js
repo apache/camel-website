@@ -97,15 +97,19 @@ class MetaDescription extends Rule {
   setup() {
     this.on("dom:ready", event => {
       const document = event.document;
-      // NOTE Antora pages fall back to the first paragraph of the page, which a
-      // page without any paragraph does not have; they are checked once a full
-      // build shows none of them is left without a description.
-      if (!isIndexablePage(document) || isAntoraPage(document)) {
+      // Antora docs pages are checked too: their description is the page's
+      // :description: or, failing that, a paragraph of the page
+      // (antora-ui-camel/src/helpers/page_description.js). A docs page without
+      // either needs a :description: in its docs repo.
+      if (!isIndexablePage(document)) {
         return;
       }
       const meta = document.querySelector('meta[name="description"]');
       if (meta === null) {
-        this.report(document.querySelector('html'), 'Missing <meta name="description">, add `description` (or `preview` for blog posts) to the front matter');
+        const fix = isAntoraPage(document)
+          ? 'add a `:description:` to the page in its docs repo'
+          : 'add `description` (or `preview` for blog posts) to the front matter';
+        this.report(document.querySelector('html'), `Missing <meta name="description">, ${fix}`);
       } else if (!meta.hasAttribute('content') || meta.getAttribute('content').value.trim().length === 0) {
         this.report(meta, "Empty <meta name=\"description\">");
       }
