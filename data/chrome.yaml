@@ -49,7 +49,7 @@ columns:
 social:
   - { name: GitHub, icon: github, url: 'https://github.com/apache/camel/', title: Collaborate on GitHub, external: true }
   - { name: Zulip, icon: zulip, url: 'https://camel.zulipchat.com', title: Chat on Zulip, external: true }
-  - { name: Twitter, icon: twitter, url: 'https://twitter.com/ApacheCamel', title: Follow Apache Camel on Twitter, external: true }
+  - { name: X, icon: x, url: 'https://x.com/ApacheCamel', title: Follow Apache Camel on X, external: true }
   - { name: LinkedIn, icon: linkedin, url: 'https://www.linkedin.com/groups/2447439/', title: Apache Camel group on Linkedin, external: true }
   - { name: RSS, icon: rss, url: /blog/index.xml, title: Subscribe to RSS Feed }
 
