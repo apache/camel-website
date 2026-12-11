@@ -19,7 +19,8 @@ const { generateAllIndexes } = require('../helpers/html-index');
  * Hugo renders every website page as <page>/index.html, so an index.html is converted too
  * when it is a content page (has an article.doc): the .md then sits next to it as
  * <page>/index.md, which keeps the page's relative links valid. List and section pages
- * (home, download, community, ...) have no article.doc and are skipped. Blog posts are
+ * (home, download, community, ...) have no article.doc and are skipped; Hugo renders the
+ * Markdown copy of some of them itself (home, download, security). Blog posts are
  * content pages too and are reduced to their title, byline and body, see trimBlogPost.
  */
 async function generateMarkdown() {
@@ -37,6 +38,10 @@ async function generateMarkdown() {
       'public/releases/**/index.html' // release pages are converted by generateAllIndexes below
     ]
   });
+
+  // The Markdown copies Hugo renders itself, of list pages the conversion below skips: the
+  // home, download and security pages (`outputs: [..., markdown]` in their front matter)
+  const renderedPages = glob.sync('public/**/index.md').map(f => f.slice('public'.length));
 
   let processedCount = 0;
   const totalFiles = htmlFiles.length;
@@ -83,9 +88,12 @@ async function generateMarkdown() {
   console.log(`\nSuccessfully generated ${processedCount} Markdown files`);
 
   // Website pages and blog posts link to each other by directory; now that every mirror is
-  // written, point such links at the mirror where there is one
-  const mirrors = new Set(processedPages);
-  for (const urlPath of processedPages.filter(p => p.endsWith('/index.md'))) {
+  // written, point such links at the mirror where there is one, in the converted pages and
+  // in the copies Hugo rendered
+  const converted = new Set(processedPages);
+  const rendered = renderedPages.filter(p => !converted.has(p));
+  const mirrors = new Set([...processedPages, ...rendered]);
+  for (const urlPath of [...processedPages.filter(p => p.endsWith('/index.md')), ...rendered]) {
     const mdFile = `public${urlPath}`;
     const markdown = fs.readFileSync(mdFile, 'utf8');
     const rewritten = rewriteDirectoryLinks(markdown, urlPath, p => mirrors.has(p));

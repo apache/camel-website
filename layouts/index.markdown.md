@@ -1,0 +1,106 @@
+{{- /*
+  The Markdown copy of the home page, for AI tools: /index.md.
+  The gulp generate-markdown task converts content pages from their HTML, but
+  not the home page, so it is rendered here from the same data as
+  layouts/index.html (data/home.yaml). The links are absolute, as in llms.txt,
+  and point to the Markdown copy of a page where the site has one.
+  An agent that asks for the home page with Accept: text/markdown gets llms.txt
+  (static/.htaccess); this copy is what /index.md serves.
+*/ -}}
+{{- $site := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $home := hugo.Data.home -}}
+{{- $current := partialCached "download/current.html" . -}}
+{{- with $home.hero -}}
+# {{ .title }}: {{ .tagline }}
+
+{{ replace (replace .eyebrow "{latest}" $current.latest) "{lts}" $current.lts }}
+
+{{ .lead }}
+
+For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation and its Markdown copies, and [/download/versions.json]({{ $site }}/download/versions.json) lists the current releases.
+
+- [{{ trim (replace .primary_cta.label "→" "") " " }}]({{ partial "markdown-url.html" .primary_cta.url }})
+- [{{ .secondary_cta.label }}]({{ partial "markdown-url.html" .secondary_cta.url }})
+{{- end }}
+{{ with $home.get_started }}
+## {{ .eyebrow }}
+{{ range .items }}
+### {{ .name }}
+
+{{ .description }}
+
+```sh
+{{ trim .code "\n" }}
+```
+
+[Start with {{ .name }}]({{ partial "markdown-url.html" .url }})
+{{ end }}
+{{- end }}
+{{- with $home.stats }}
+## Project activity
+
+{{ $label := .label }}{{ with .users }}{{ $label = replace $label "{users}" .num }}{{ end -}}
+[{{ $label }}]({{ partial "markdown-url.html" .url }}).
+{{ range .items }}
+- {{ .num }} {{ .label }}
+{{- end }}
+{{ end }}
+{{- with $home.example }}
+## {{ .heading }}
+
+{{ .subhead }}
+{{ range .tabs }}
+### {{ .label }}
+
+```{{ .id }}
+{{ trim .code "\n" }}
+```
+
+Run it with `{{ .run }}`.
+{{ end }}
+{{- end }}
+{{- with $home.features }}
+## {{ .heading }}
+{{ range .items }}
+- **{{ .title }}** ({{ .tag }}): {{ .body }}{{ with .url }} [Read more]({{ partial "markdown-url.html" . }}){{ end }}
+{{- end }}
+
+[{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
+{{ end }}
+{{- with $home.tiles }}
+## {{ .heading }}
+
+{{ .subhead }}
+{{ range .items }}
+- [{{ .name }}]({{ partial "markdown-url.html" .url }}): {{ .description }}
+{{- end }}
+
+[{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
+{{ end }}
+{{- with $home.news }}
+## {{ .heading }}
+{{/* the same posts as the home page: the newest six, with at most one release announcement */}}
+{{- $news := slice }}
+{{- $release := false }}
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+  {{- if ge (len $news) 6 }}{{ break }}{{ end }}
+  {{- $isRelease := in (default slice .Params.categories) "Releases" }}
+  {{- if not (and $isRelease $release) }}
+    {{- $news = $news | append . }}
+    {{- if $isRelease }}{{ $release = true }}{{ end }}
+  {{- end }}
+{{- end }}
+{{ range $news }}
+- {{ .Date.Format "2 January 2006" }}: [{{ .Title }}]({{ .Permalink }}index.md)
+{{- end }}
+
+[{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
+{{ end }}
+{{- with $home.closing }}
+## {{ .heading }}
+
+{{ .body }}
+
+- [{{ .primary_cta.label }}]({{ partial "markdown-url.html" .primary_cta.url }})
+- [{{ .secondary_cta.label }}]({{ partial "markdown-url.html" .secondary_cta.url }})
+{{ end }}

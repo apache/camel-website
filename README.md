@@ -614,11 +614,18 @@ and in the guides:
 
 `versions.json` lists them too, as `yamlSchema` of each release.
 
-The download page has a Markdown copy too, `/download/index.md`. The gulp task only converts pages
-with an `article.doc`, so this one is a Hugo output format (`markdown` in `config.toml`, opted in by
-`outputs` in `content/download/_index.md`) rendered by `layouts/download/list.markdown.md`. It lists
-the same releases and links as the HTML page: both use the partials in `layouts/partials/download/`
-(`versions.html`, `artifacts.html` and `note.html`). The home page takes its latest and LTS version
+The home, download and security pages have a Markdown copy too: `/index.md`, `/download/index.md`
+and `/security/index.md`. The gulp task only converts pages with an `article.doc`, so these are a
+Hugo output format (`markdown` in `config.toml`, opted in by `outputs` in the page's `_index.md`)
+rendered by `layouts/index.markdown.md`, `layouts/download/list.markdown.md` and
+`layouts/security/list.markdown.md`, from the same data as the HTML page (`data/home.yaml`, the
+download partials, the advisory front matter and `security/advisory-data.html`). Their links are
+absolute; `partials/markdown-url.html` turns a docs link into its `.md` copy, and the gulp task
+appends `index.md` to a directory link where that page has a Markdown copy, as it does in the pages
+it converts. An agent that asks for the home page with `Accept: text/markdown` still gets `llms.txt`.
+
+The download copy lists the same releases and links as the HTML page: both use the partials in
+`layouts/partials/download/` (`versions.html`, `artifacts.html` and `note.html`). The home page takes its latest and LTS version
 (the `{latest}` and `{lts}` in `hero.eyebrow` of `data/home.yaml`) and its `SoftwareApplication`
 JSON-LD from them as well, through `download/current.html`.
 
