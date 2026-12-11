@@ -118,7 +118,6 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Camel K](https://camel.apache.org/camel-k/next/index.md): Lightweight integration framework for Kubernetes.
 - [Camel Kamelets](https://camel.apache.org/camel-kamelets/next/index.md): Pre-built route snippets for common integration scenarios.
 - [Camel Kafka Connector](https://camel.apache.org/camel-kafka-connector/next/index.md): Kafka Connect connectors based on Camel.
-- [Camel Karaf](https://camel.apache.org/camel-karaf/latest/): Camel on the Apache Karaf OSGi container.
 - [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents that take a Camel integration from requirements to generated, verified routes.
 
 ## Offline documentation bundles
