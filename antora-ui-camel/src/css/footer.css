@@ -16,7 +16,8 @@ body > footer {
 
 footer .footer {
   display: grid;
-  grid-template-columns: 1.4fr repeat(4, 1fr);
+  /* the brand, then one column per entry of columns in data/chrome.yaml */
+  grid-template-columns: 1.4fr repeat(5, 1fr);
   gap: calc(40 / var(--rem-base) * 1rem);
   width: 100%;
   max-width: var(--static-max-width--desktop);

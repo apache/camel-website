@@ -1,5 +1,5 @@
 ---
-title: "Why Apache Camel"
+title: "Why teams trust Apache Camel"
 description: "Why teams trust Apache Camel in production: a predictable, near-monthly release cadence with long term support, security vulnerabilities fixed proactively and disclosed openly through the Apache process, and a vendor-neutral community. In production since 2007 at UPS, CERN, SAP, banks, governments, and healthcare providers worldwide."
 keywords:
 - apache camel
@@ -356,3 +356,5 @@ hard for humans to spot.
 
 Trust is not a feeling. It is a record. Camel's is public and unbroken: every release, every
 advisory, and every line of code is out in the open for you to check.
+
+**Read next:** [Camel DNA](/camel-dna/), the first route ever written and the idea that has not changed since. One of four pages in [Why Camel](/why-camel/).

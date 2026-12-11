@@ -1,0 +1,32 @@
+{{ partial "header.html" . }}
+{{- /* The "Why Camel" hub (#1972): one card per explainer page, in reading order.
+  The cards are in the front matter of content/why-camel/_index.md. It reuses the
+  community page's card styles. */ -}}
+
+<div class="body">
+  <main id="main-content">
+    <div class="content">
+      <article class="community" aria-labelledby="why-camel-title">
+
+        <header class="community-hero">
+          <h1 id="why-camel-title" class="page-hero-title">{{ .Title }}</h1>
+          <p class="page-hero-lead">{{ .Params.lead }}</p>
+        </header>
+
+        <ul class="card-grid card-grid--2 community-grid">
+          {{- range .Params.cards }}
+          <li class="card community-card">
+            <span class="community-card-tag">{{ .tag }}</span>
+            <h2 class="community-card-title">{{ .title }}</h2>
+            <p class="community-card-body">{{ .body }}</p>
+            <a class="community-card-link" href="{{ .url | relURL }}" aria-label="Read {{ .title }}">Read &rarr;</a>
+          </li>
+          {{- end }}
+        </ul>
+
+      </article>
+    </div>
+  </main>
+</div>
+
+{{ partial "footer.html" . }}
