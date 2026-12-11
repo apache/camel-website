@@ -216,40 +216,18 @@ body {
 /* The call to action's size (a.button.navbar-cta) is set in frontpage.css,
    next to the shared a.button rule it overrides; see the note there. */
 
-/* Site search is the DocSearch v5 launcher (main, PR #1729): a button that
-   opens a modal, mounted in #docsearch on both renderers. docsearch.css themes
-   the button, the modal and the key hints through --docsearch-* properties.
-
-   NOTE the vendor stylesheet is unlayered and opens its button rule with
-   all: unset, and an unlayered declaration outranks every layered one
-   whatever its specificity. So nothing here can restyle the button itself;
-   only what the vendor leaves alone (the wrapper, the icon size) is set
-   below. */
+/* Site search (js/08-search.js) mounts its launcher button in #site-search on
+   both renderers; search.css styles the button and the dialog it opens. */
 .header .navbar-search {
   display: flex;
   align-items: center;
   padding: 0;
 }
 
-/* The vendor sheet has no focus style, and its all: unset removes the
-   browser's, so keyboard focus showed no ring at all. !important is the one
-   way a layered declaration beats an unlayered one. --color-orange-glow is
-   7.6:1 on the bar over the cream pages and 8.4:1 over the home page's dark
-   band. */
-.header .navbar-search .DocSearch-Button:focus-visible {
-  outline: 2px solid var(--color-orange-glow) !important;
-  outline-offset: 2px !important;
-}
-
-.header .navbar-search .DocSearch-Search-Icon {
-  width: calc(14 / var(--rem-base) * 1rem);
-  height: calc(14 / var(--rem-base) * 1rem);
-}
-
 /* Styling for mobile use */
 @media (width <= 1024px) {
-  /* Lets the launcher shrink with the bar; below 768px the vendor sheet
-     drops its label and key hints, leaving the icon. */
+  /* Lets the launcher shrink with the bar; below 768px search.css drops its
+     label and key hints, leaving the icon. */
   .header .navbar-search {
     min-width: 0;
   }

@@ -39,5 +39,5 @@
 @import url('catalog.css') layer(pages);
 @import url('sharingbuttons.css') layer(pages);
 @import url('security.css') layer(pages);
-@import url('docsearch.css') layer(pages);
+@import url('search.css') layer(pages);
 @import url('print.css') layer(print);

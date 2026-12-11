@@ -568,20 +568,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@docsearch/css@npm:^5.2.0":
-  version: 5.2.0
-  resolution: "@docsearch/css@npm:5.2.0"
-  checksum: 10/d590f851b0c81530cf18029e8be9bad39f9e3529eeb28dcb7b3150a263a06eca0fa9bbe9dec53b16b680aa7e1843a4129cfa8d87d625584e06f1f1783215aa88
-  languageName: node
-  linkType: hard
-
-"@docsearch/js@npm:^5.2.0":
-  version: 5.2.0
-  resolution: "@docsearch/js@npm:5.2.0"
-  checksum: 10/66b68eb459ca2cc3979b4ac2dbff3b167bbc613c51c647fadc5f7206096367496fcda1f1970204bd66f2eeb103a136910f79d37bc7d65b73ea0c569e925e48de
-  languageName: node
-  linkType: hard
-
 "@esbuild/aix-ppc64@npm:0.28.2":
   version: 0.28.2
   resolution: "@esbuild/aix-ppc64@npm:0.28.2"
@@ -1584,8 +1570,6 @@ __metadata:
   dependencies:
     "@asciidoctor/core": "npm:^3.0.2"
     "@asciidoctor/tabs": "npm:1.0.0-beta.6"
-    "@docsearch/css": "npm:^5.2.0"
-    "@docsearch/js": "npm:^5.2.0"
     "@fontsource/archivo": "npm:^5.3.0"
     "@fontsource/jetbrains-mono": "npm:^5.3.0"
     "@openfonts/open-sans_latin-ext": "npm:^1.44.0"

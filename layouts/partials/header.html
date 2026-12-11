@@ -67,7 +67,6 @@
     <meta name="keywords" content="{{ delimit .Keywords "," }}">
     {{ end }}
     <link rel="preload" href="{{ "_/font/open-sans-latin-ext-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ path.Join "_" (index hugo.Data "rev-manifest" "css/vendor/docsearch.css") | relURL }}">
     <link rel="stylesheet" href="{{ path.Join "_" (index hugo.Data "rev-manifest" "css/site.css") | relURL }}">
 </head>
 
@@ -89,7 +88,7 @@
                 </div>
                 <div class="navbar-actions">
                     <div class="navbar-search">
-                        <div id="docsearch"></div>
+                        <div id="site-search"></div>
                     </div>
                     <a class="navbar-github" rel="noopener noreferrer nofollow" href="https://github.com/apache/camel/" title="Collaborate on GitHub" aria-label="Collaborate on GitHub"><svg focusable="false" class="brand-icon" aria-hidden="true"><use href="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/brand-logos.svg") | relURL }}#github" /></svg></a>
                     <a class="button dark navbar-cta" href="{{ $ctaURL | relURL }}">{{ $ctaLabel }}</a>
