@@ -110,18 +110,51 @@ Minimal, correct examples that can be run instantly with `camel run route.yaml` 
             uri: http:order-service/api/process
 ```
 
-### REST API endpoint
+### REST API from an OpenAPI contract (contract first)
+
+The API is defined by its OpenAPI contract, `api.yaml`:
 
 ```yaml
-- rest:
-    path: /api
+openapi: 3.0.3
+info:
+  title: Hello API
+  version: 1.0.0
+paths:
+  /api/hello:
     get:
-      - path: /hello
-        to:
-          uri: direct:hello
-      - path: /hello/{name}
-        to:
-          uri: direct:hello-name
+      operationId: hello
+      responses:
+        "200":
+          description: A greeting
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/hello/{name}:
+    get:
+      operationId: helloName
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A greeting for name
+          content:
+            text/plain:
+              schema:
+                type: string
+```
+
+and `hello.camel.yaml` implements each operation as the route `direct:<operationId>`:
+
+```yaml
+# The REST API is the OpenAPI contract in api.yaml: each operation calls the route direct:<operationId>
+- rest:
+    openApi:
+      specification: api.yaml
 
 - route:
     from:
@@ -134,13 +167,15 @@ Minimal, correct examples that can be run instantly with `camel run route.yaml` 
 
 - route:
     from:
-      uri: direct:hello-name
+      uri: direct:helloName
       steps:
         - setBody:
             expression:
               simple:
                 expression: "Hello ${header.name}!"
 ```
+
+Run both with `camel run hello.camel.yaml api.yaml`, then `curl localhost:8080/api/hello/Claus` answers `Hello Claus!`. Camel serves only the paths in the contract. An operation without a route fails the startup (`missingOperation`, default `fail`), except in developer mode, which includes `camel run`: there it answers 204 until you write its route. `camel run --open-api=api.yaml` serves the contract alone, before any route exists. The REST DSL can also define an API in code (`rest:` with `get:`, `post:`), but start from the contract when there is one.
 
 ## One integration, three ways
 
