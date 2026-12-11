@@ -31,7 +31,7 @@ content:
       branches:
         - main
         - release-2.11.x
-        - release-2.10.x
+        - release-2.12.x
       start_path: docs
 
     - url: https://github.com/apache/camel-kamelets.git
