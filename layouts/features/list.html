@@ -1,0 +1,52 @@
+{{ partial "header.html" . }}
+{{- /* The top 50 Camel features (#1871). The features are in data/features.yaml;
+  the intro is the content of content/features/_index.md. Plain headings, lists
+  and links, so the Markdown copy (gulp generate-markdown) reads the same. */ -}}
+{{- $data := hugo.Data.features -}}
+{{- $audienceLabel := dict -}}
+{{- range $data.audiences }}{{ $audienceLabel = merge $audienceLabel (dict .key .label) }}{{ end -}}
+{{- $relevanceLabel := dict -}}
+{{- range $data.relevance }}{{ $relevanceLabel = merge $relevanceLabel (dict .key .label) }}{{ end -}}
+{{- $all := slice -}}
+{{- range $data.categories }}{{ range .features }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+
+    <main id="main-content">
+    <article class="static doc features">
+
+        <h1>{{ .Title }}</h1>
+
+        {{ .Content }}
+
+        <h2 id="by-audience">Find what matters to you</h2>
+        <ul>
+        {{- range $data.audiences }}
+          {{- $key := .key }}
+          <li><strong>{{ .label }}:</strong>
+            {{- $links := slice }}
+            {{- range $all }}{{ if in .audiences $key }}{{ $links = $links | append (printf `<a href="#%s">%s</a>` (anchorize .name) .name) }}{{ end }}{{ end }}
+            {{ delimit $links ", " | safeHTML }}</li>
+        {{- end }}
+          <li><strong>New in Camel 4:</strong>
+            {{- $links := slice }}
+            {{- range $f := $all }}{{ with $f.since }}{{ $links = $links | append (printf `<a href="#%s">%s</a> (%s)` (anchorize $f.name) $f.name .) }}{{ end }}{{ end }}
+            {{ delimit $links ", " | safeHTML }}</li>
+        </ul>
+
+        {{- range $data.categories }}
+
+        <h2 id="{{ .name | anchorize }}">{{ .name }}</h2>
+        {{- range .features }}
+
+        <h3 id="{{ .name | anchorize }}"><a href="{{ .url | relURL }}">{{ .name }}</a></h3>
+        <p>{{ .summary }}{{ with .also }} See also: {{ range $i, $link := . }}{{ if $i }}, {{ end }}<a href="{{ $link.url | relURL }}">{{ $link.name }}</a>{{ end }}.{{ end }}</p>
+        <p><em>{{ index $relevanceLabel .relevance }}
+          {{- $who := slice }}{{ range .audiences }}{{ $who = $who | append (index $audienceLabel .) }}{{ end }}
+          · {{ delimit $who ", " }}
+          {{- with .since }} · New in Camel {{ . }}{{ end }}</em></p>
+        {{- end }}
+        {{- end }}
+
+    </article>
+    </main>
+
+{{ partial "footer.html" . }}
