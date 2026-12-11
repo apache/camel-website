@@ -49,8 +49,22 @@ gulp.task('minify', (done) => {
  *
  * Sitemaps are used by search engines (Google, Algolia, ...) to help them crawl
  * and index the website.
+ *
+ * Antora lists every page of every docs version, with the build time as
+ * `lastmod`. Each Antora sitemap keeps only the pages a search engine should
+ * index: the page whose canonical is itself, or that has none (a page only in
+ * `next`), and loses `lastmod` (see gulp/helpers/sitemap.js).
  */
 gulp.task('sitemap', async () => {
+  const { filterSitemap, canonicalReader } = require('./gulp/helpers/sitemap');
+  const canonicalFor = canonicalReader('public');
+  for (const name of (await fs.readdir('public')).filter(n => /^sitemap-.+\.xml$/.test(n) && n !== 'sitemap-website.xml')) {
+    const sitemap = `public/${name}`;
+    const { xml, kept, dropped } = filterSitemap(await fs.readFile(sitemap, 'utf8'), canonicalFor);
+    await fs.writeFile(sitemap, xml);
+    console.log(`${sitemap}: ${kept} pages, ${dropped} left out (canonical elsewhere)`);
+  }
+
   const file = 'public/sitemap.xml';
   const xml = await fs.readFile(file, 'utf8');
   const end = xml.lastIndexOf('</sitemapindex>');
