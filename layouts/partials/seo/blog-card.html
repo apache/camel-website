@@ -1,0 +1,55 @@
+{{- /*
+  The 1200x630 social card of a blog post without a featured image (#1998): the
+  post's title, date and authors on the background of the site card
+  (static/img/social-card.png), with the logo and "Apache Camel Blog".
+
+  Input: the post page. Returns the image resource, published as social-card.png
+  in the post's directory. Hugo caches processed
+  images in resources/_gen, so a card is drawn once per title, date and authors.
+
+  images.Text reads TrueType only, so the Archivo weights it uses are in
+  assets/fonts/archivo/ as .ttf (the pages use .woff2).
+*/ -}}
+{{- $bold := resources.Get "fonts/archivo/archivo-700.ttf" -}}
+{{- $medium := resources.Get "fonts/archivo/archivo-500.ttf" -}}
+{{- $dark := "#211C17" -}}
+{{- $grey := "#555555" -}}
+
+{{- /* images.Text wraps at the right edge of the image it draws on, minus 20px,
+  so the title is drawn on a transparent area 1060px wide and laid over the
+  card, which keeps the same 80px margin on both sides. Words are split at any
+  whitespace, a no-break space included, so an em dash between spaces is closed
+  up to keep it from starting a line. Shorter titles are drawn larger; the
+  longest are cut at a word so they fit in four lines. */ -}}
+{{- $title := .Title | replaceRE ` — ` "—" -}}
+{{- $size := 58 -}}
+{{- if le (len $title) 56 }}{{ $size = 68 }}{{ end -}}
+{{- if le (len $title) 22 }}{{ $size = 80 }}{{ end -}}
+{{- if gt (len $title) 130 -}}
+  {{- $title = print (substr $title 0 128 | replaceRE `\s+\S*$` "" | strings.TrimRight ",.:;-—–") "…" -}}
+{{- end -}}
+{{- $titleArea := (resources.Get "img/blog-card/text-area.png").Filter (images.Text $title (dict
+  "font" $bold "size" $size "color" $dark "linespacing" 10 "x" 0 "y" 0)) -}}
+
+{{- /* Date and authors, with the names the post page shows; more than three
+  authors become the first two and "N others". */ -}}
+{{- $names := slice -}}
+{{- range .Params.authors -}}
+  {{- with partial "remote-json.html" (print "https://api.github.com/users/" .) -}}
+    {{- $names = $names | append (.name | default .login) -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $names) 3 -}}
+  {{- $names = first 2 $names | append (printf "%d others" (sub (len $names) 2)) -}}
+{{- end -}}
+{{- $meta := .PublishDate.Format "2 January 2006" -}}
+{{- with $names }}{{ $meta = print $meta "  ·  " (delimit . ", " " and ") }}{{ end -}}
+
+{{- $card := (resources.Get "img/blog-card/background.png").Filter
+  (images.Overlay (resources.Get "img/blog-card/logo.png") 80 60)
+  (images.Text "Apache Camel Blog" (dict "font" $bold "size" 34 "color" $dark "x" 176 "y" 80))
+  (images.Overlay $titleArea 80 190)
+  (images.Text $meta (dict "font" $medium "size" 28 "color" $grey "x" 80 "y" 536))
+-}}
+{{- /* Published next to the post, e.g. /blog/2026/12/camel424-whatsnew/social-card.png */ -}}
+{{- return resources.Copy (path.Join .RelPermalink "social-card.png") $card -}}
