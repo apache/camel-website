@@ -15,7 +15,7 @@ Camel provides multiple levels of error handling. Understanding when to use each
 ## Testing
 
 - **[Testing Overview](https://camel.apache.org/manual/testing.md)** — how to test Camel routes: unit tests, integration tests, and the camel-test framework.
-- **[CamelTestSupport](https://camel.apache.org/manual/testing.md)** — base class for JUnit 5 tests. Provides a `CamelContext`, `ProducerTemplate`, and `MockEndpoint` setup out of the box.
+- **[CamelTestSupport](https://camel.apache.org/manual/testing.md)** — base class for JUnit 6 tests, in `camel-test-junit6` (`org.apache.camel.test.junit6`). Provides a `CamelContext`, `ProducerTemplate`, and `MockEndpoint` setup out of the box. On Spring Boot, use `@CamelSpringBootTest` from `camel-test-spring-junit6` instead: see One integration, three ways in [Writing Camel routes](https://camel.apache.org/llms/routes.md).
 - **[Mock Component](https://camel.apache.org/components/next/mock-component.md)** — assert that endpoints receive the expected number of messages with the expected content. Use `getMockEndpoint("mock:result").expectedMessageCount(1)`.
 - **[AdviceWith](https://camel.apache.org/manual/advice-with.md)** — modify routes for testing without changing production code. Replace endpoints, add interceptors, or simulate errors. Essential for testing routes that talk to external systems.
 - **[`camel test`](https://camel.apache.org/manual/camel-jbang-test.md)** — integration tests from the Camel CLI with the Citrus test framework, written in YAML, with infrastructure services started for the test. See [Fast and easy integration testing with the Camel CLI Test Plugin](https://camel.apache.org/blog/2026/10/camel-yaml-dsl-testing/).

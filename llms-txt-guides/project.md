@@ -19,6 +19,8 @@ Current top committers (as of 2026):
 - James Netherton (IBM)
 - Gregor Zurowski (independent) — release manager
 
+Camel is also the runtime engine of commercial integration platforms, among them SAP Integration Suite (a Gartner iPaaS Leader).
+
 The committer list, with the organisations committers have chosen to list, is at https://camel.apache.org/community/team/ (many entries have no organisation). For year-by-year commit data by company and the full maintainer history, see [Who Maintains Apache Camel](https://camel.apache.org/blog/2026/07/camel-who-maintains/).
 
 ## Background reading
