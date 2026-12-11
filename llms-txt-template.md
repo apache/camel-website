@@ -1,6 +1,6 @@
 # Apache Camel
 
-> Apache Camel is an open source integration framework with 350+ connectors for databases, APIs, message brokers, and cloud services. Write routes in Java, YAML, or XML. Develop with instant hot-reload, live message tracing, and a terminal dashboard — no IDE or Java knowledge required. Deploy on Spring Boot, Quarkus, or standalone. In production since 2007, used by thousands of companies worldwide. 83,000+ commits, 1,500+ contributors, median 1-day bug fix time. Apache License 2.0 — zero license fees.
+> Apache Camel is an open source integration framework with <!-- stat:components --> connectors for databases, APIs, message brokers, and cloud services. Write routes in Java, YAML, or XML. Develop with instant hot-reload, live message tracing, and a terminal dashboard — no IDE or Java knowledge required. Deploy on Spring Boot, Quarkus, or standalone. In production since 2007, at <!-- stat:users --> known organizations. <!-- stat:commits --> commits, <!-- stat:contributors --> contributors, median 1-day bug fix time. Apache License 2.0 — zero license fees.
 
 All Apache Camel documentation pages are available in LLM-friendly Markdown format by replacing `.html` with `.md` in any URL.
 For example:
@@ -11,6 +11,14 @@ Website content pages have URLs that end in `/`; append `index.md` to read one a
 - HTML: `https://camel.apache.org/what-is-apache-camel/`
 - Markdown: `https://camel.apache.org/what-is-apache-camel/index.md`
 
+## Versions and documentation
+
+<!-- current-versions -->
+
+Only LTS releases get documentation of their own, at `/components/<version>.x/` and the same path for Camel Spring Boot (`/camel-spring-boot/<version>.x/`). A release that is not LTS has none: use `next`, the documentation of the upcoming release, which has everything that release has plus what was added since. The user manual and the Camel CLI pages (`/manual/`) have no versions: they are built from the main branch.
+
+Links in this file point to `next`. Before you rely on an option or a feature for a user on an LTS release, check the page for their version; when a feature is newer than their release, say so. The [upgrade guides](https://camel.apache.org/manual/migration-and-upgrade.md) list what changed in each release.
+
 ## Offline documentation bundles
 
 For agents or environments with no or restricted internet access, versioned offline documentation bundles are available as zip archives of all Markdown files, one per documented Camel version:
@@ -19,14 +27,14 @@ For agents or environments with no or restricted internet access, versioned offl
 Download the zip matching your Camel version, unzip it locally, and read the files from there. There is no bundle for `next` (the unreleased main branch): that documentation changes daily, read it online under `https://camel.apache.org/components/next/`. Each bundle contains:
 
 ```
-components/<version>/      — 350+ connector/component docs (Markdown)
+components/<version>/      — <!-- stat:components --> connector/component docs (Markdown)
 manual/                    — user manual (Markdown)
 what-is-apache-camel/, when-to-use/, trust/, camel-dna/
                            — the "Start here" website pages, as index.md
 community/                 — team, support, user stories, articles, books (index.md per page)
 blog/                      — every blog post as <year>/<month>/<post>/index.md; blog/index.md lists them
 catalog/
-  components/              — 350+ connector/component metadata (JSON)
+  components/              — <!-- stat:components --> connector/component metadata (JSON)
   dataformats/             — data format metadata (JSON)
   languages/               — expression language metadata (JSON)
   models/                  — EIP model metadata (JSON)
@@ -41,7 +49,7 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 ## Key facts
 
 - Apache Camel is a **library**, not a platform — it embeds in your existing Spring Boot or Quarkus application
-- 350+ connectors included out of the box: Kafka, REST, JDBC, AWS (S3, SQS, Lambda), Azure, GCP, Salesforce, MongoDB, AMQP, FTP/SFTP, and many more
+- <!-- stat:components --> connectors included out of the box: Kafka, REST, JDBC, AWS (S3, SQS, Lambda), Azure, GCP, Salesforce, MongoDB, AMQP, FTP/SFTP, and many more
 - 65+ Enterprise Integration Patterns (EIPs) for routing, transformation, and error handling
 - Write routes in Java DSL, YAML DSL, or XML DSL — same routes, same connectors, your choice of syntax
 - Install the Camel CLI with `curl -fsSL https://camel.apache.org/install.sh | sh` (needs Java 17+, and Java 21+ from Camel 4.24; Windows: `irm https://camel.apache.org/install.ps1 | iex`), or with JBang: `jbang app install camel@apache/camel`
@@ -359,7 +367,7 @@ This is the recommended starting point for all developers, including those who a
 
 ### AI-Assisted Development
 
-- [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md): Model Context Protocol server for AI coding assistants (Claude Code, GitHub Copilot, Cursor, Gemini CLI). The MCP server gives AI agents access to the full Camel catalog — 350+ component schemas, EIP metadata, and YAML validation — so AI can generate correct, validated Camel routes.
+- [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md): Model Context Protocol server for AI coding assistants (Claude Code, GitHub Copilot, Cursor, Gemini CLI). The MCP server gives AI agents access to the full Camel catalog — <!-- stat:components --> component schemas, EIP metadata, and YAML validation — so AI can generate correct, validated Camel routes.
 - Bring your own coding agent: the [Camel TUI](https://camel.apache.org/manual/camel-jbang-tui-ai-agents.md) drives ACP coding agents (Claude Code, Codex, Qwen Code, OpenCode, or any other ACP agent) next to the running integration, and its AI panel works with hosted models or a local model via Ollama — see [AI Providers and Local Models](https://camel.apache.org/manual/camel-jbang-ai-providers.md).
 - The CLI and TUI are designed for AI pair programming. An AI coding agent can generate a YAML route, the developer runs it with `camel dev`, traces messages with `camel trace`, sends test messages with `camel cmd send` — all in the terminal, all in the same workflow. The MCP server connects the AI agent to the Camel catalog so generated routes use correct syntax and valid options.
 - The tooling is benchmarked against real models, and Camel is what gets fixed when a model fails. In [the local model benchmark series](https://camel.apache.org/blog/2026/10/camel-local-model-benchmark-round-4/), every message a small local model could not act on became a fix in Camel, and the fixes help humans just the same: parser, loader and runtime messages that say what to write instead of only what was wrong; Java, XSLT and XML files compiled or parsed at write time; a validator that runs the runtime's checks, so no tool says "valid" about a file the runtime rejects; catalog tools that return a validated sample for any EIP, component, data format or language; and a YAML schema that requires the expressions the runtime requires.
@@ -382,7 +390,7 @@ The Camel CLI and TUI are designed for all developers, not just Java experts:
 
 ## Runtimes
 
-- [Camel Spring Boot](https://camel.apache.org/camel-spring-boot/next/index.md): Camel on Spring Boot with starters for 350+ connectors. The most popular way to run Camel in production.
+- [Camel Spring Boot](https://camel.apache.org/camel-spring-boot/next/index.md): Camel on Spring Boot with starters for <!-- stat:components --> connectors. The most popular way to run Camel in production.
 - [Camel Quarkus](https://camel.apache.org/camel-quarkus/next/index.md): Cloud-native Camel with Quarkus extensions. Fast startup, low memory, native compilation.
 
 ## Error Handling
@@ -442,7 +450,7 @@ Both runtimes use the same Camel routes, components, and EIPs — only the depen
 - Health checks (`/observe/health/ready`, `/observe/health/live` with camel-observability-services) integrate with Kubernetes probes out of the box; `camel kubernetes` configures the probes
 ## Components and Patterns
 
-- [Components Index](https://camel.apache.org/components/next/index.md): Complete list of all Camel connectors (350+).
+- [Components Index](https://camel.apache.org/components/next/index.md): Complete list of all Camel connectors (<!-- stat:components -->).
 - [Enterprise Integration Patterns (EIPs)](https://camel.apache.org/components/next/eips/enterprise-integration-patterns.md): 65+ message routing and transformation patterns.
 - [AI Patterns](https://camel.apache.org/components/next/eips/ai-patterns.md): Common AI and modern design pattern terms mapped to Camel EIPs — fan-out, scatter-gather, circuit breaker, retry, tokenize, and more.
 - [YAML DSL](https://camel.apache.org/components/next/others/yaml-dsl.md): Writing Camel routes in YAML — syntax, structure, and examples.
@@ -452,9 +460,23 @@ Both runtimes use the same Camel routes, components, and EIPs — only the depen
 - [Camel Catalog (JSON)](https://github.com/apache/camel/tree/main/catalog/camel-catalog/src/generated/resources/org/apache/camel/catalog): Machine-readable JSON metadata for all components, EIPs, languages, and data formats. Same data served by the Camel MCP server.
 - [Other Components](https://camel.apache.org/components/next/others/index.md): Additional Camel components and utilities.
 
+### New in Camel 4.24
+
+Camel 4.24 is not an LTS release. See [Apache Camel 4.24 What's New](https://camel.apache.org/blog/2026/12/camel424-whatsnew/) for the full overview, and the [4.24 upgrade guide](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_24.md) before upgrading.
+
+- **Java 21** is the minimum runtime version; Java 17 is no longer supported. Camel is upgraded to Spring Boot 4.2 and Spring AI 2.1.
+- **Camel CLI**: about 10 times faster per command, now built on aesh instead of picocli, with [exit codes and output](https://camel.apache.org/manual/camel-jbang-exit-codes.md) as a contract, `camel status`, `camel get timeline`, and `camel cmd reload --wait --json`. See [The Camel CLI in Camel 4.24](https://camel.apache.org/blog/2026/12/camel-cli-424/).
+- **CVE audit**: [`camel dependency audit`](https://camel.apache.org/manual/jbang-commands/camel-jbang-dependency-audit.md) tells which version fixes a vulnerable JAR, how it got onto the classpath, and whether the routes use it.
+- **Chaos and simulation testing**: [Chaos](https://camel.apache.org/components/next/others/chaos.md), [Test DST](https://camel.apache.org/components/next/others/test-dst.md) and [Sanitizer](https://camel.apache.org/components/next/others/sanitizer.md).
+- **SOAP without generated classes**: the [XSD JSON](https://camel.apache.org/components/next/dataformats/xsdJson-dataformat.md) data format maps XML to JSON and back with an XML Schema or WSDL, and `camel generate wsdl` scaffolds a route from a WSDL.
+- **Kafka**: exactly-once Kafka-to-Kafka routes (`exactlyOnce=true`), see [Kafka](https://camel.apache.org/components/next/kafka-component.md).
+- **AI**: [AI Prompt](https://camel.apache.org/components/next/ai-prompt-component.md) (a route as an MCP prompt template), [Cedar](https://camel.apache.org/components/next/cedar-component.md) (embedded authorization policies), the [OpenAI decisions expert](https://camel.apache.org/components/next/others/semantic-openai.md) and [Semantic Micrometer](https://camel.apache.org/components/next/others/semantic-micrometer.md) for the Semantic language.
+- **Connectors**: [Apicurio Registry](https://camel.apache.org/components/next/apicurio-registry-component.md), [AWS Parameter Store](https://camel.apache.org/components/next/aws-parameter-store-component.md), [Azure Event Grid](https://camel.apache.org/components/next/azure-eventgrid-component.md), [Azure IoT Hub](https://camel.apache.org/components/next/azure-iothub-component.md), [Hibernate](https://camel.apache.org/components/next/hibernate-component.md), [MTConnect](https://camel.apache.org/components/next/mtconnect-component.md), [Vert.x MQTT](https://camel.apache.org/components/next/vertx-mqtt-component.md) and [Citrus](https://camel.apache.org/components/next/citrus-component.md).
+- **Removed**: the OGNL and WASM languages. `camel-observability-services` and `camel-lra` are promoted to Stable; `camel-openstack` is deprecated.
+
 ### New in Camel 4.23
 
-See [Apache Camel 4.23 What's New](https://camel.apache.org/blog/2026/10/camel423-whatsnew/) for the full overview.
+Camel 4.23 is not an LTS release. See [Apache Camel 4.23 What's New](https://camel.apache.org/blog/2026/10/camel423-whatsnew/) for the full overview.
 
 - [Switch EIP](https://camel.apache.org/components/next/eips/switch-eip.md): evaluates a selector once and dispatches to a fixed endpoint by literal value — a decision table, simpler than `choice` when every branch compares the same value.
 - [Cache EIP](https://camel.apache.org/components/next/eips/cache-eip.md): read-through caching of a block of steps; on a cache hit the block is skipped and the body comes from the cache.
@@ -463,17 +485,6 @@ See [Apache Camel 4.23 What's New](https://camel.apache.org/blog/2026/10/camel42
 - Security for agents and services: [OPA](https://camel.apache.org/components/next/opa-component.md) (Rego policies), [OpenFGA](https://camel.apache.org/components/next/openfga-component.md) (relationship-based authorization), [SPIFFE](https://camel.apache.org/components/next/spiffe-component.md) (workload identity and rotating mutual TLS) — see [Authorizing what an AI agent may do](https://camel.apache.org/blog/2026/09/securing-ai-agent-tools/) and [Workload identity with SPIFFE](https://camel.apache.org/blog/2026/09/camel-spiffe-workload-identity/).
 - Connectors: [OData](https://camel.apache.org/components/next/odata-component.md), [HiveMQ](https://camel.apache.org/components/next/hivemq-component.md), [State Store](https://camel.apache.org/components/next/state-store-component.md) (pluggable key-value store), [REST Postman](https://camel.apache.org/components/next/rest-postman-component.md) (a Postman collection as REST contract), and Alibaba Cloud (OSS, MNS, FC, SMS, KMS, EventBridge, SLS, Tablestore).
 - Languages and data formats: [Python 3](https://camel.apache.org/components/next/languages/python3-language.md), [QuickJS](https://camel.apache.org/components/next/languages/quickjs-language.md) (JavaScript), [TOON](https://camel.apache.org/components/next/dataformats/toon-dataformat.md) (Token-Oriented Object Notation), [UBL](https://camel.apache.org/components/next/dataformats/ubl-dataformat.md) (UBL 2.1 business documents).
-
-### Coming in Camel 4.24 (in development)
-
-The `next` documentation is the main branch, which becomes Camel 4.24. Check the [4.24 upgrade guide](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_24.md) before relying on these in a released version.
-
-- **Java 21** is the minimum runtime version; Java 17 is no longer supported.
-- **Camel CLI**: about 10 times faster per command, now built on aesh instead of picocli, with [exit codes and output](https://camel.apache.org/manual/camel-jbang-exit-codes.md) as a contract, `camel status`, `camel get timeline`, and `camel cmd reload --wait --json`. See [The Camel CLI in Camel 4.24](https://camel.apache.org/blog/2026/12/camel-cli-424/).
-- **Chaos and simulation testing**: [Chaos](https://camel.apache.org/components/next/others/chaos.md), [Test DST](https://camel.apache.org/components/next/others/test-dst.md) and [Sanitizer](https://camel.apache.org/components/next/others/sanitizer.md).
-- **AI**: [AI Prompt](https://camel.apache.org/components/next/ai-prompt-component.md) (a route as an MCP prompt template), [Cedar](https://camel.apache.org/components/next/cedar-component.md) (embedded authorization policies), the [OpenAI decisions expert](https://camel.apache.org/components/next/others/semantic-openai.md) and [Semantic Micrometer](https://camel.apache.org/components/next/others/semantic-micrometer.md) for the Semantic language.
-- **Connectors**: [Apicurio Registry](https://camel.apache.org/components/next/apicurio-registry-component.md), [AWS Parameter Store](https://camel.apache.org/components/next/aws-parameter-store-component.md), [Azure Event Grid](https://camel.apache.org/components/next/azure-eventgrid-component.md), [Azure IoT Hub](https://camel.apache.org/components/next/azure-iothub-component.md), [Hibernate](https://camel.apache.org/components/next/hibernate-component.md), [MTConnect](https://camel.apache.org/components/next/mtconnect-component.md), [Vert.x MQTT](https://camel.apache.org/components/next/vertx-mqtt-component.md) and [Citrus](https://camel.apache.org/components/next/citrus-component.md).
-- **Removed**: the OGNL and WASM languages. `camel-observability-services` and `camel-lra` are promoted to Stable; `camel-openstack` is deprecated.
 
 ## AI Integration
 
@@ -484,7 +495,7 @@ Camel routes connect to AI agents directly: the route itself exposes, identifies
 Expose Camel routes as AI agent tools directly from the Camel process — one command, zero infrastructure. This is the fastest way to make an integration AI-accessible.
 
 - [AI Tool](https://camel.apache.org/components/next/ai-tool-component.md) and [MCP Server component](https://camel.apache.org/components/next/others/mcp-server.md): define a tool once as a Camel route (`from: ai-tool:...`) and it works with LangChain4j, Spring AI and OpenAI; tag it and the built-in MCP server (Stable since Camel 4.22, configured with `camel.server.mcp-*` properties) exposes it to any MCP client. A tool can return structured output (`outputSchema`), and the [AI Resource](https://camel.apache.org/components/next/ai-resource-component.md) component exposes a route as a read-only MCP resource, and from Camel 4.24 the [AI Prompt](https://camel.apache.org/components/next/ai-prompt-component.md) component exposes a route as an MCP prompt template. On Spring Boot, `camel-mcp-server-starter` serves the same tools on Spring AI's MCP server, next to `@McpTool` beans. See [Camel Routes as AI Tools](https://camel.apache.org/blog/2026/08/camel-ai-tools-mcp-422/).
-- [Camel MCP Server for coding assistants](https://camel.apache.org/manual/camel-jbang-mcp.md): a different MCP server, in the Camel CLI (`camel mcp`), for building integrations: it serves the Camel catalog — 350+ component schemas, EIP metadata, validated samples and YAML validation — so AI coding assistants (Claude Code, GitHub Copilot, Cursor, Gemini CLI) can generate correct, validated Camel routes.
+- [Camel MCP Server for coding assistants](https://camel.apache.org/manual/camel-jbang-mcp.md): a different MCP server, in the Camel CLI (`camel mcp`), for building integrations: it serves the Camel catalog — <!-- stat:components --> component schemas, EIP metadata, validated samples and YAML validation — so AI coding assistants (Claude Code, GitHub Copilot, Cursor, Gemini CLI) can generate correct, validated Camel routes.
 - [Camel A2A](https://camel.apache.org/components/next/a2a-component.md): Agent-to-Agent (A2A) protocol component — expose Camel routes as A2A agents or call remote A2A agents. Supports HTTP+JSON and JSONRPC bindings, OAuth/OIDC/API-key auth, and SSE streaming.
 
 ### Governed and secured AI agents, in the route
@@ -501,7 +512,7 @@ The model is not a security boundary, so the decision about what an agent may do
 - [AI Patterns](https://camel.apache.org/components/next/eips/ai-patterns.md): Common AI and modern design pattern terms mapped to Camel EIPs — fan-out, scatter-gather, circuit breaker, retry, tokenize, and more.
 - [Camel LangChain4j](https://camel.apache.org/components/next/langchain4j-chat-component.md): LLM integration via LangChain4j — connect Camel routes to large language models. The [LangChain4j Agent](https://camel.apache.org/components/next/langchain4j-agent-component.md) component adds tool calling, moderation and tool-calling limits. Models can be configured with properties only, for example `camel.component.langchain4j-agent.provider=ollama` with `modelName` and `baseUrl`.
 - [LLM (OpenAI-compatible)](https://camel.apache.org/components/next/openai-component.md): the `llm:` component (with `openai:` as an alias) for OpenAI and any OpenAI-compatible API, such as OpenRouter, Ollama, vLLM and LM Studio. It also covers moderation (block a flagged message before it reaches the model), the [Batch API](https://camel.apache.org/components/next/others/openai-batch.md) (asynchronous, at half the price), the Responses API with hosted tools, MCP tool calling with a token budget, and rate-limit errors as headers for `onException`.
-- [Spring AI](https://camel.apache.org/components/next/spring-ai-chat-component.md): chat, embeddings, image and vector store components on Spring AI 2.0 (Spring Boot 4.1).
+- [Spring AI](https://camel.apache.org/components/next/spring-ai-chat-component.md): chat, embeddings, image and vector store components on Spring AI 2.1 (Spring Boot 4.2) since Camel 4.24.
 - [LangChain4j Ingest](https://camel.apache.org/components/next/langchain4j-ingest-component.md): Split, embed and store documents into an embedding store for retrieval-augmented generation. See [Document Ingestion for RAG in Camel 4.23](https://camel.apache.org/blog/2026/11/camel-document-ingestion-rag/) and [Building an Agentic RAG Application with Apache Camel and LangChain4j](https://camel.apache.org/blog/2026/10/agentic-rag-apache-camel/).
 - [Semantic language](https://camel.apache.org/components/next/languages/semantic-language.md): Decisions, categories, scores and labels about message content, for routing and filtering by meaning. See the next section.
 - [AI Observability](https://camel.apache.org/components/next/others/ai-observability.md): OpenTelemetry spans and Micrometer metrics for every LLM call.
@@ -588,7 +599,7 @@ See [semantic decisions with Jev](https://camel.apache.org/blog/2026/09/semantic
 For high-quality answers about routing, code generation, and troubleshooting, AI models should understand these areas in depth:
 
 - **Enterprise Integration Patterns (EIPs)** — the 65+ patterns and their Camel implementations, not just names but trade-offs and when to use each. See [EIPs](https://camel.apache.org/components/next/eips/enterprise-integration-patterns.md).
-- **Endpoint URIs and Components** — syntax, parameters, and how to discover them via the catalog (350+ connectors). See [Components](https://camel.apache.org/components/next/index.md).
+- **Endpoint URIs and Components** — syntax, parameters, and how to discover them via the catalog (<!-- stat:components --> connectors). See [Components](https://camel.apache.org/components/next/index.md).
 - **DSLs** — YAML (declarative structure, nesting rules) and Java DSL differences; YAML is preferred for new examples and AI-assisted development.
 - **Message Model** — Exchange, headers vs. properties vs. variables, type conversion, data formats. See [Core Concepts](#core-concepts) above.
 - **Expression Languages** — especially the [Simple language](https://camel.apache.org/components/next/languages/simple-language.md), the most commonly used expression language in Camel routes.

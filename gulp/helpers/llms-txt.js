@@ -1,9 +1,19 @@
 const fs = require('fs');
 const path = require('path');
+const yaml = require('js-yaml');
 
-// Placeholder in llms-txt-template.md that the generated bundle list replaces
+const ROOT = path.join(__dirname, '../..');
+
+// Placeholders in llms-txt-template.md that the build fills in
 const BUNDLE_MARKER = '<!-- offline-bundles -->';
+const VERSIONS_MARKER = '<!-- current-versions -->';
+const STAT_MARKER = /<!-- stat:([a-z]+) -->/g;
+
 const BUNDLE_DOWNLOAD_BASE = 'https://github.com/apache/camel-website/releases/download';
+const SITE = 'https://camel.apache.org';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+  'October', 'November', 'December'];
 
 /**
  * Lists the Camel versions that have versioned documentation built into the site, newest first.
@@ -21,51 +31,248 @@ function bundleVersions(componentsDir = 'public/components') {
   return fs.readdirSync(componentsDir)
     .filter(name => /^\d+\.\d+\.x$/.test(name))
     .map(name => name.replace(/\.x$/, ''))
-    .sort((a, b) => {
-      const [aMajor, aMinor] = a.split('.').map(Number);
-      const [bMajor, bMinor] = b.split('.').map(Number);
-      return bMajor - aMajor || bMinor - aMinor;
-    });
+    .sort(compareVersions)
+    .reverse();
 }
 
 /**
- * Fills the template with the offline bundle list.
+ * Compares dotted version numbers numerically, so 4.10 sorts after 4.9.
+ */
+function compareVersions(a, b) {
+  const aParts = a.split('.').map(Number);
+  const bParts = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
+    const diff = (aParts[i] || 0) - (bParts[i] || 0);
+    if (diff !== 0) {
+      return diff;
+    }
+  }
+  return 0;
+}
+
+function minorOf(version) {
+  return version.split('.').slice(0, 2).join('.');
+}
+
+/**
+ * Reads the Apache Camel (core) release notes, the same pages the download page lists releases
+ * from.
+ *
+ * @param {string} releasesDir - Directory holding the release note Markdown files
+ * @returns {Array<object>} {version, date, kind, eol, jdk, slug}, in no particular order
+ */
+function readCamelReleases(releasesDir = path.join(ROOT, 'content/releases')) {
+  return fs.readdirSync(releasesDir)
+    .filter(name => name.endsWith('.md'))
+    .map(name => {
+      const source = fs.readFileSync(path.join(releasesDir, name), 'utf8');
+      const frontMatter = source.match(/^---\n([\s\S]*?)\n---/);
+      return frontMatter ? { slug: name.replace(/\.md$/, ''), ...yaml.load(frontMatter[1]) } : null;
+    })
+    .filter(release => release && release.category === 'camel' && !release.draft && release.version)
+    .map(release => ({
+      version: String(release.version),
+      date: String(release.date),
+      kind: release.kind,
+      eol: release.eol ? String(release.eol) : undefined,
+      jdk: release.jdk || [],
+      slug: release.slug
+    }));
+}
+
+/**
+ * Works out what an AI agent needs to know about Camel versions: the latest release, the supported
+ * LTS lines and what the `next` documentation is.
+ *
+ * @param {Array<object>} releases - As returned by readCamelReleases
+ * @param {object} options - ltsLines: how many LTS lines are supported (the `last` of the LTS kind
+ *   in data/release-categories.yaml); nextLts: the major.minor of the upcoming LTS release, if known
+ * @returns {object} {latest, lts, next, nextLts}
+ */
+function currentVersions(releases, { ltsLines = 2, nextLts } = {}) {
+  if (releases.length === 0) {
+    throw new Error('No Apache Camel release notes found, cannot list the current versions');
+  }
+  const newestFirst = [...releases].sort((a, b) => compareVersions(b.version, a.version));
+  const latest = newestFirst[0];
+
+  // One entry per LTS line, its newest patch release. The end of life is set on most, but not
+  // necessarily all, releases of a line, so take it from the newest release that has one.
+  const lts = [];
+  for (const release of newestFirst.filter(r => r.kind === 'lts')) {
+    const minor = minorOf(release.version);
+    const line = lts.find(l => l.minor === minor);
+    if (line) {
+      line.eol = line.eol || release.eol;
+    } else if (lts.length < ltsLines) {
+      lts.push({ ...release, minor });
+    }
+  }
+
+  // main always becomes the minor release after the newest one
+  const [major, minor] = minorOf(latest.version).split('.').map(Number);
+  const next = `${major}.${minor + 1}`;
+
+  // A next LTS at or below the newest LTS line has been released: leave it out rather than state
+  // something stale
+  const upcomingLts = nextLts && (lts.length === 0 || compareVersions(String(nextLts), lts[0].minor) > 0)
+    ? String(nextLts)
+    : undefined;
+  if (nextLts && !upcomingLts) {
+    console.warn(`next_lts ${nextLts} in data/release-categories.yaml is already released; update it`);
+  }
+
+  return { latest, lts, next, nextLts: upcomingLts };
+}
+
+function monthYear(date) {
+  const [year, month] = date.split('-').map(Number);
+  return `${MONTHS[month - 1]} ${year}`;
+}
+
+function javaVersions(jdk) {
+  if (jdk.length === 0) {
+    return '';
+  }
+  const list = jdk.length === 1 ? `${jdk[0]}` : `${jdk.slice(0, -1).join(', ')} and ${jdk[jdk.length - 1]}`;
+  return `, Java ${list}`;
+}
+
+function releaseNotes(release) {
+  return `[release notes](${SITE}/releases/${release.slug}/index.md)`;
+}
+
+/**
+ * Renders the current versions as the Markdown list that replaces the versions placeholder.
+ *
+ * @param {object} versions - As returned by currentVersions
+ * @param {Array<string>} docVersions - The versions with their own documentation, as returned by
+ *   bundleVersions
+ * @returns {string} Markdown
+ */
+function renderVersions({ latest, lts, next, nextLts }, docVersions) {
+  const hasDocs = minor => docVersions.includes(minor);
+  const latestMinor = minorOf(latest.version);
+  const latestIsLts = lts.some(line => line.version === latest.version);
+
+  const lines = [];
+  let latestLine = `- Latest release: **Camel ${latest.version}** (${monthYear(latest.date)}${javaVersions(latest.jdk)}), ${releaseNotes(latest)}.`;
+  if (latestIsLts) {
+    latestLine += ' It is an LTS release, listed below.';
+  } else if (!hasDocs(latestMinor)) {
+    const upgradeGuide = `camel-${latestMinor.split('.')[0]}x-upgrade-guide-${latestMinor.replace('.', '_')}.md`;
+    latestLine += ` It is not an LTS release, so it has no documentation of its own: read \`next\`, and the [${latestMinor} upgrade guide](${SITE}/manual/${upgradeGuide}) for what changed in it.`;
+  }
+  lines.push(latestLine);
+
+  if (lts.length > 0) {
+    lines.push('- LTS releases, with bug and security fixes for up to one year:');
+    lts.forEach((line, i) => {
+      const eol = line.eol ? `, end of life ${monthYear(line.eol)}` : '';
+      let entry = `  - **Camel ${line.version}** (${line.minor}.x LTS${eol}${javaVersions(line.jdk)}).`;
+      if (hasDocs(line.minor)) {
+        entry += ` Documentation: \`${SITE}/components/${line.minor}.x/\``;
+        entry += i === 0 ? ', which `latest` redirects to.' : '.';
+      } else {
+        entry += ' No versioned documentation.';
+      }
+      lines.push(entry);
+    });
+  }
+
+  let nextLine = `- \`next\` (\`${SITE}/components/next/\`) is built from the main branch, which becomes Camel ${next}.`;
+  if (nextLts) {
+    nextLine += ` The next LTS release is Camel ${nextLts}.`;
+  }
+  lines.push(nextLine);
+
+  const example = lts.find(line => hasDocs(line.minor));
+  if (example) {
+    lines.push('');
+    lines.push(`To read a page for an LTS release, replace \`next\` with its version: \`${SITE}/components/next/languages/simple-language.md\` becomes \`${SITE}/components/${example.minor}.x/languages/simple-language.md\`.`);
+  }
+  return lines.join('\n');
+}
+
+/**
+ * Reads the project figures from data/home.yaml, the single source the home page and the `stat`
+ * shortcode use, so llms.txt cannot state different numbers.
+ *
+ * @param {string} homeData - Path of data/home.yaml
+ * @returns {object} figure by key, e.g. {commits: '88,000+', users: '100+'}
+ */
+function readStats(homeData = path.join(ROOT, 'data/home.yaml')) {
+  const { stats } = yaml.load(fs.readFileSync(homeData, 'utf8'));
+  const figures = {};
+  for (const item of stats.items) {
+    figures[item.key] = item.num;
+  }
+  if (stats.users) {
+    figures.users = stats.users.num;
+  }
+  return figures;
+}
+
+/**
+ * Fills the template with the offline bundle list, the current versions and the project figures.
  *
  * @param {string} template - Content of llms-txt-template.md
- * @param {Array<string>} versions - Camel versions with an offline bundle, as returned by bundleVersions
+ * @param {Array<string>} docVersions - Camel versions with versioned docs and an offline bundle, as
+ *   returned by bundleVersions
+ * @param {object} context - versions: as returned by currentVersions; stats: as returned by
+ *   readStats
  * @returns {string} the llms.txt content
  */
-function renderLlmsTxt(template, versions) {
-  if (!template.includes(BUNDLE_MARKER)) {
-    throw new Error(`llms.txt template has no ${BUNDLE_MARKER} placeholder for the offline bundle list`);
+function renderLlmsTxt(template, docVersions, { versions, stats }) {
+  for (const marker of [BUNDLE_MARKER, VERSIONS_MARKER]) {
+    if (!template.includes(marker)) {
+      throw new Error(`llms.txt template has no ${marker} placeholder`);
+    }
   }
-  if (versions.length === 0) {
+  if (docVersions.length === 0) {
     throw new Error('No versioned component docs found, cannot list the offline documentation bundles');
   }
-  const bundleList = versions
+  const bundleList = docVersions
     .map(version => `- [Camel ${version}](${BUNDLE_DOWNLOAD_BASE}/docs-${version}/camel-docs-${version}.zip)`)
     .join('\n');
-  return template.replace(BUNDLE_MARKER, bundleList);
+  return template
+    .replace(BUNDLE_MARKER, bundleList)
+    .replace(VERSIONS_MARKER, renderVersions(versions, docVersions))
+    .replace(STAT_MARKER, (marker, key) => {
+      if (!(key in stats)) {
+        throw new Error(`llms.txt template uses ${marker}, but data/home.yaml has no figure with key ${key}`);
+      }
+      return stats[key];
+    });
 }
 
 /**
  * Generates the /llms.txt file as per https://llmstxt.org/ specification.
  * This file helps LLMs discover and understand the structure of the documentation.
- * Reads from llms-txt-template.md and fills in the offline bundle list from the built site.
+ * Reads from llms-txt-template.md and fills in the offline bundle list from the built site, the
+ * current versions from the release notes and the project figures from data/home.yaml.
  *
  * @param {Array<string>} pages - Array of page URLs that were converted to markdown
  */
 function generateLlmsTxt(pages) {
-  // Read the template file
-  const templatePath = path.join(__dirname, '../../llms-txt-template.md');
-  const template = fs.readFileSync(templatePath, 'utf8');
+  const template = fs.readFileSync(path.join(ROOT, 'llms-txt-template.md'), 'utf8');
+  const categories = yaml.load(fs.readFileSync(path.join(ROOT, 'data/release-categories.yaml'), 'utf8'));
+  const ltsKind = categories.camel.kinds.find(kind => kind.filter === 'lts');
+  const versions = currentVersions(readCamelReleases(), {
+    ltsLines: ltsKind && ltsKind.last,
+    nextLts: categories.camel.next_lts
+  });
 
-  fs.writeFileSync('public/llms.txt', renderLlmsTxt(template, bundleVersions()), 'utf8');
+  fs.writeFileSync('public/llms.txt', renderLlmsTxt(template, bundleVersions(), { versions, stats: readStats() }), 'utf8');
   console.log('Generated /llms.txt');
 }
 
 module.exports = {
   generateLlmsTxt,
   bundleVersions,
+  readCamelReleases,
+  currentVersions,
+  renderVersions,
+  readStats,
   renderLlmsTxt
 };

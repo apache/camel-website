@@ -2,8 +2,10 @@
 #
 # `stats` is the single source for the project figures on the site: the home
 # page renders it here, and content pages use the `stat` shortcode
-# ({{< stat "commits" >}}), so a figure is updated in one place only. Blog posts
-# keep the figures of the day they were written and do not use the shortcode.
+# ({{< stat "commits" >}}) and llms.txt is filled from it at build time
+# (<!-- stat:commits --> in llms-txt-template.md), so a figure is updated in
+# one place only. Blog posts keep the figures of the day they were written
+# and do not use the shortcode.
 #
 # Commits rechecked on 2026-11-29 (88,051), releases on 2026-11-29 (285); the
 # other figures were measured on 2026-09-04 and still hold. Recheck with:
