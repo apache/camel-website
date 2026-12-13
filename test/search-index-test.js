@@ -6,8 +6,9 @@ const test = require('node:test')
 const { extractPage, buildIndex, isReleaseAnnouncement, pageId } = require('../gulp/helpers/search-index')
 const { tokenize, shardOf, createSearch, distance } = require('../antora-ui-camel/src/js/08-search')
 
-const docsPage = ({ title, description = '', headings = [], eyebrow = 'Camel Components', version = '4.22.x (LTS)' }) => `<!doctype html>
-<html><head><title>${title} :: Apache Camel</title><meta name="description" content="${description}"></head>
+const docsPage = ({ title, description = '', headings = [], eyebrow = 'Camel Components', version = '4.22.x (LTS)', keywords = '', generator = 'Antora 3.2.3' }) => `<!doctype html>
+<html><head><title>${title} :: Apache Camel</title><meta name="description" content="${description}">
+<meta name="generator" content="${generator}">${keywords ? `<meta name="keywords" content="${keywords}">` : ''}</head>
 <body><div class="page-versions"><button class="version-menu-toggle">${version}</button></div>
 <main><article class="doc"><div class="doc-eyebrow">${eyebrow}</div><h1 class="page">${title}</h1>
 ${headings.map(([h, id]) => `<h2 id="${id}"><a class="anchor" href="#${id}"></a>${h}</h2><p>text</p>`).join('\n')}
@@ -166,6 +167,40 @@ test('a match in a heading links to its section', async () => {
   const results = await search.search('transaction', { complete: true })
   assert.equal(results[0].url, '/components/4.22.x/kafka-component.html#_kafka_transaction')
   assert.equal(results[0].heading, 'Kafka Transaction')
+})
+
+test('an alias beats a catalog name, and an exact title beats a match in other titles', async () => {
+  const manual = { eyebrow: 'User manual', version: '' }
+  const pages = [
+    ['/manual/variables.html', { title: 'Variables', keywords: 'variables', description: 'How to use variables.', ...manual }],
+    ['/components/4.22.x/languages/variable-language.html', { title: 'Variable', description: 'Gets the value of a variable.' }],
+    ['/components/4.22.x/eips/setVariable-eip.html', { title: 'Set Variable', description: 'Sets a variable.' }],
+    ['/manual/routes.html', { title: 'Routes', description: 'What a route is.', ...manual }],
+    ['/manual/route-policy.html', { title: 'RoutePolicy', description: 'Routes and their policy: start and stop routes.', ...manual }],
+    ['/manual/route-reload.html', { title: 'Route Reload', description: 'Reload routes, live routes.', ...manual }]
+  ].map(([url, p]) => extractPage(url, docsPage(p)).page)
+  const search = searchOver(buildIndex(pages).files)
+  for (const query of ['variables', 'variable']) {
+    const results = await search.search(query, { complete: true })
+    assert.deepEqual(results.slice(0, 2).map(r => r.url), ['/manual/variables.html', '/components/4.22.x/languages/variable-language.html'], query)
+  }
+  assert.equal((await search.search('routes', { complete: true }))[0].url, '/manual/routes.html')
+})
+
+test('a title shared by two pages names the one that counts most, and only the keywords of a docs page are aliases', () => {
+  const pages = [
+    extractPage('/manual/camel-jbang-tui.html', docsPage({ title: 'Camel TUI' })).page,
+    extractPage('/manual/jbang-commands/camel-jbang-tui.html', docsPage({ title: 'camel tui' })).page,
+    extractPage('/manual/spring.html', docsPage({ title: 'Spring' })).page,
+    extractPage('/components/4.22.x/spring-summary.html', docsPage({ title: 'Spring' })).page
+  ]
+  const { keywords } = JSON.parse(buildIndex(pages).files.get('meta.json'))
+  assert.deepEqual(keywords.filter(k => k[0] === 'camel tui'), [['camel tui', pageId('/manual/camel-jbang-tui.html'), 0.5]])
+  assert.deepEqual(keywords.filter(k => k[0] === 'spring'), [])
+  const home = extractPage('/', docsPage({ title: 'Home', keywords: 'kafka, spring boot', generator: 'Hugo 0.169.0' })).page
+  assert.deepEqual(home.aliases, [])
+  assert.deepEqual(extractPage('/manual/variables.html', docsPage({ title: 'Variables', keywords: 'variables, exchange variables' })).page.aliases,
+    ['variables', 'exchange variables'])
 })
 
 test('a result carries the title, breadcrumb and description to show', async () => {

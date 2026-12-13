@@ -649,9 +649,20 @@ the tokenizer the build uses, so the index and the queries split words the same 
   native mode, limitations): the docs of a component are on its core component page. The guides of
   Camel Quarkus, Camel Spring Boot and the Kamelets are indexed.
 - Of each page: its title, its headings and its meta description. Page bodies are not indexed.
-- Catalog names (components, EIPs, languages, data formats, Kamelets, from their URLs) and the
-  synonyms in `SYNONYMS` are boosted, so `kafka` finds the Kafka component first and `splitter`
-  the Split EIP. A blog post's `keywords` count too, at a lower weight.
+- The names a page is known by put it first when a query is exactly that name, strongest first
+  (`NAME_WEIGHTS`):
+  - **aliases**: the go-to page for a topic, so `variables` finds the Variables page of the user
+    manual before the Variable language. They come from the `SYNONYMS` table, and from the
+    `:keywords:` attribute in the AsciiDoc header of a docs page (comma separated), which Antora
+    writes to `<meta name="keywords">`. The keywords of the website pages built by Hugo are for
+    search engines and are not aliases.
+  - **catalog names** (components, EIPs, languages, data formats, Kamelets, from their URLs), so
+    `kafka` finds the Kafka component first.
+  - **exact titles** of up to four words, so `routes` finds the page titled Routes before
+    RoutePolicy. When pages share a title, it names the one that counts most (`PRIORS`), or none
+    on a tie. Blog posts, advisories, and Quarkus extension and Spring Boot starter pages have no
+    title name.
+- A blog post's `keywords` count too, at a lower weight, as words but not as names.
 
 The relevance scores (BM25) are computed at build time. Pages of some kinds rank lower on an
 equal match (`PRIORS`): upgrade guides, the Kamelets and the blog rank below the core docs, and
@@ -659,8 +670,8 @@ Camel Quarkus and Camel Spring Boot rank further below.
 
 ### The files
 
-- `search/meta.json`: the shard names, and the catalog names and synonyms for name boosts and
-  typo tolerance; loaded once per visit, about 15 KB gzipped
+- `search/meta.json`: the shard names, and the names of the pages (aliases, catalog names, titles)
+  for name boosts and typo tolerance; loaded once per visit, about 22 KB gzipped
 - `search/t/<prefix>.json`: the terms that start with a prefix, each with its best pages; a shard
   over 24 KB is split by one more character
 - `search/p/<id>.json`: what a result shows: URL, title, description, breadcrumb and the headings
@@ -672,7 +683,9 @@ pages are added).
 
 ### Tuning the results
 
-Change the weights, priors or synonyms in `gulp/helpers/search-index.js`, or the query side in
+To make a page the first result for a word, give it an alias: add `:keywords: variables` to the
+header of its AsciiDoc page in the docs repository, or an entry to `SYNONYMS`. Change the weights,
+priors or synonyms in `gulp/helpers/search-index.js`, or the query side in
 `08-search.js`, and check the result with `node --test test/search-index-test.js`. To see the
 results for a real site, run `generateSearchIndex(dir)` from `search-index.js` over a built site
 (or a checkout of `camel-website-pub`), and query it with `createSearch` from `08-search.js`, giving

@@ -116,8 +116,9 @@
   var TYPO_WEIGHT = 0.7
   var MAX_TYPO_TERMS = 3
   var BIGRAM_WEIGHT = 1
-  // An exact catalog name or synonym puts its page first; a name being typed, or one a typo away,
-  // ranks it high
+  // An exact name of a page (an alias, a catalog name or its title) puts it first; a name being
+  // typed, or one a typo away, ranks it high. Each boost is multiplied by the weight of the name,
+  // the third item of its keyword entry: 1.5 for an alias, 0.5 for a title, 1 when missing.
   var KEYWORD_BOOST = 2000
   var KEYWORD_PREFIX_BOOST = 300
   var KEYWORD_TYPO_BOOST = 600
@@ -230,6 +231,7 @@
               boost = KEYWORD_PREFIX_BOOST / (1 + name.length - phrase.length)
             }
             if (boost) {
+              boost *= k[2] || 1
               var p = pages[k[1]] || (pages[k[1]] = { id: k[1], score: 0, words: {}, headings: {} })
               p.score += boost
               p.headings = {}
@@ -242,7 +244,7 @@
               var d = distance(phrase, k[0], max)
               if (d > 0 && d <= max) {
                 var p = pages[k[1]] || (pages[k[1]] = { id: k[1], score: 0, words: {}, headings: {} })
-                p.score += KEYWORD_TYPO_BOOST / d
+                p.score += KEYWORD_TYPO_BOOST * (k[2] || 1) / d
               }
             })
           }

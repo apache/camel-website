@@ -85,8 +85,20 @@ const CATALOG = [
 ]
 
 /**
- * Other names for a page, as phrases a reader may search for. A docs page is named without its
- * version (`*`), so the entry outlives the next release.
+ * How strongly a name a page is known by puts it first, as a factor of the browser's name boost.
+ * An alias is a name chosen for a page: the go-to page for a topic ("variables" finds the
+ * Variables page of the user manual, not the Variable language). A catalog name comes next, then
+ * the exact title of a page, so that "routes" finds the page titled Routes, not RoutePolicy.
+ */
+const NAME_WEIGHTS = { alias: 1.5, catalog: 1, title: 0.5 }
+// An exact title counts as a name when it is short; a reader types the name of a page, not a sentence
+const MAX_TITLE_TERMS = 4
+
+/**
+ * Aliases of a page, as phrases a reader may search for. A docs page is named without its version
+ * (`*`), so the entry outlives the next release. A docs page can also carry its aliases itself,
+ * in the `:keywords:` attribute of its AsciiDoc header, which Antora writes to
+ * `<meta name="keywords">`.
  */
 const SYNONYMS = {
   '/components/*/eips/choice-eip.html': ['content based router'],
@@ -99,6 +111,7 @@ const SYNONYMS = {
   '/manual/camel-jbang.html': ['camel cli', 'jbang'],
   '/manual/camel-jbang-mcp.html': ['mcp', 'mcp server'],
   '/manual/health-check.html': ['health', 'health checks'],
+  '/manual/variables.html': ['variables'],
   '/manual/getting-started.html': ['getting started', 'tutorial'],
   '/components/*/eips/recipientList-eip.html': ['recipient list'],
   '/components/*/eips/idempotentConsumer-eip.html': ['idempotent'],
@@ -197,6 +210,7 @@ function extractPage (url, html) {
 
   let crumb
   const keywords = []
+  const aliases = []
   const tags = []
   if (url.startsWith('/blog/')) {
     const categories = root.querySelectorAll('a[href*="categories/"]').map(text)
@@ -210,6 +224,13 @@ function extractPage (url, html) {
   } else if (url.startsWith('/security/')) {
     crumb = 'Security'
   } else {
+    // The keywords of a docs page are its aliases. The website pages built by Hugo have keywords
+    // for search engines (the home page lists kafka, spring boot, ...), which are not aliases.
+    if (/^Antora\b/.test(attr(root, 'meta[name="generator"]', 'content'))) {
+      for (const k of attr(root, 'meta[name="keywords"]', 'content').split(',')) {
+        if (k.trim()) aliases.push(k.trim())
+      }
+    }
     const eyebrow = root.querySelector('.doc-eyebrow')
     const version = root.querySelector('.page-versions .version-menu-toggle')
     crumb = [eyebrow && text(eyebrow), version && text(version)].filter(Boolean).join(' · ') || 'Apache Camel'
@@ -224,10 +245,11 @@ function extractPage (url, html) {
       break
     }
   }
-  for (const s of synonymsOf(url)) keywords.push(s)
+  for (const s of synonymsOf(url)) if (!aliases.includes(s)) aliases.push(s)
+  keywords.push(...aliases)
 
   const prior = PRIORS.find(([re]) => re.test(url))[1]
-  return { page: { url, title, description, crumb, headings, keywords, tags, catalog, prior } }
+  return { page: { url, title, description, crumb, headings, keywords, aliases, tags, catalog, prior } }
 }
 
 /** Adds the terms of one field to `counts`, and returns the field's length in terms. */
@@ -354,17 +376,37 @@ function buildIndex (pages) {
     files.set(`t/${s}.json`, JSON.stringify(Object.fromEntries(terms.map(t => [t, lists.get(t)]))))
   }
 
-  // The keyword list is loaded up front: the catalog names and synonyms, for name boosts,
-  // completion and typo tolerance
+  // The keyword list is loaded up front: the names pages are known by, for name boosts,
+  // completion and typo tolerance. An entry is [name, page id], with the weight of the name third
+  // when it is not a catalog name (NAME_WEIGHTS).
+  // A Quarkus extension or Spring Boot starter page counts by its own sections only, not its title
+  const titleOf = (p) => /^\/(blog|security)\//.test(p.url) || RUNTIME_COMPONENT_PAGES.test(p.url) || p.catalog
+    ? ''
+    : phraseOf(p.title)
+  // A title is a name of the page that has it; of pages with the same title, of the one that counts
+  // most (PRIORS), when only one does: "Camel TUI" names the guide, not the command reference
+  const titles = new Map()
+  for (const p of pages) {
+    const t = titleOf(p)
+    if (!t) continue
+    const best = titles.get(t)
+    if (!best || p.prior > best.prior) titles.set(t, { prior: p.prior, url: p.url })
+    else if (p.prior === best.prior) best.url = null
+  }
   const keywords = []
   for (const p of [...pages].sort((a, b) => a.url < b.url ? -1 : 1)) {
-    const names = new Set()
-    if (p.catalog) {
-      names.add(phraseOf(p.catalog.name))
-      names.add(phraseOf(p.title))
+    const names = new Map()
+    const name = (n, kind) => {
+      if (n && (!names.has(n) || NAME_WEIGHTS[kind] > NAME_WEIGHTS[names.get(n)])) names.set(n, kind)
     }
-    for (const s of synonymsOf(p.url)) names.add(phraseOf(s))
-    for (const n of names) if (n) keywords.push([n, p.id])
+    const title = titleOf(p)
+    if (title && titles.get(title).url === p.url && title.split(' ').length <= MAX_TITLE_TERMS) name(title, 'title')
+    if (p.catalog) {
+      name(phraseOf(p.catalog.name), 'catalog')
+      name(phraseOf(p.title), 'catalog')
+    }
+    for (const a of p.aliases || []) name(phraseOf(a), 'alias')
+    for (const [n, kind] of names) keywords.push(kind === 'catalog' ? [n, p.id] : [n, p.id, NAME_WEIGHTS[kind]])
   }
   keywords.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1)
   files.set('meta.json', JSON.stringify({ version: 1, shards: [...shards.keys()].sort(), keywords }))
