@@ -213,6 +213,22 @@ function renderVersions({ latest, lts, next, nextLts }, docVersions) {
 }
 
 /**
+ * The current versions, from the Camel release notes and the number of supported LTS lines and the
+ * next LTS in data/release-categories.yaml: what llms.txt, /download/versions.json and the site
+ * search offer.
+ *
+ * @returns {object} as returned by currentVersions
+ */
+function readCurrentVersions() {
+  const categories = yaml.load(fs.readFileSync(path.join(ROOT, 'data/release-categories.yaml'), 'utf8'));
+  const ltsKind = categories.camel.kinds.find(kind => kind.filter === 'lts');
+  return currentVersions(readCamelReleases(), {
+    ltsLines: ltsKind && ltsKind.last,
+    nextLts: categories.camel.next_lts
+  });
+}
+
+/**
  * Renders the current versions as JSON, published at /download/versions.json for tools that want
  * the versions without parsing Markdown. It holds the same facts as the versions list in llms.txt.
  *
@@ -420,12 +436,7 @@ function fillStats(text, stats, source) {
  */
 function generateLlmsTxt(pages) {
   const template = fs.readFileSync(path.join(ROOT, 'llms-txt-template.md'), 'utf8');
-  const categories = yaml.load(fs.readFileSync(path.join(ROOT, 'data/release-categories.yaml'), 'utf8'));
-  const ltsKind = categories.camel.kinds.find(kind => kind.filter === 'lts');
-  const versions = currentVersions(readCamelReleases(), {
-    ltsLines: ltsKind && ltsKind.last,
-    nextLts: categories.camel.next_lts
-  });
+  const versions = readCurrentVersions();
 
   const stats = readStats();
   const schemas = yamlSchemas(versions);
@@ -455,8 +466,10 @@ module.exports = {
   renderGuide,
   renderLlmsFull,
   bundleVersions,
+  compareVersions,
   readCamelReleases,
   currentVersions,
+  readCurrentVersions,
   renderVersions,
   renderVersionsJson,
   renderYamlSchemas,

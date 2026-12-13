@@ -109,6 +109,46 @@
   outline: none;
 }
 
+.search-version {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+}
+
+.search-version[hidden] {
+  display: none;
+}
+
+.search-version select {
+  max-width: 10.5rem;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-white);
+  color: var(--color-ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.search-version select:focus-visible {
+  outline: 2px solid var(--color-camel-orange);
+  outline-offset: 1px;
+}
+
+/* On a narrow screen the select says which version it is on its own */
+@media (width <= 480px) {
+  .search-version-label {
+    display: none;
+  }
+
+  .search-version select {
+    max-width: 7rem;
+  }
+}
+
 .search-close {
   padding: 0.1rem 0.45rem;
   border: 1px solid var(--color-line);

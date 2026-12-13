@@ -1,10 +1,13 @@
 'use strict'
 
 const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
 const test = require('node:test')
 
-const { extractPage, buildIndex, isReleaseAnnouncement, pageId } = require('../gulp/helpers/search-index')
-const { tokenize, shardOf, createSearch, distance } = require('../antora-ui-camel/src/js/08-search')
+const { extractPage, buildIndex, isReleaseAnnouncement, pageId, searchVersions, generateSearchIndex } = require('../gulp/helpers/search-index')
+const { tokenize, shardOf, createSearch, distance, versionOf } = require('../antora-ui-camel/src/js/08-search')
 
 const docsPage = ({ title, description = '', headings = [], eyebrow = 'Camel Components', version = '4.22.x (LTS)', keywords = '', generator = 'Antora 3.2.3' }) => `<!doctype html>
 <html><head><title>${title} :: Apache Camel</title><meta name="description" content="${description}">
@@ -256,4 +259,118 @@ test('a result carries the title, breadcrumb and description to show', async () 
   assert.equal(kafka.title, 'Kafka')
   assert.equal(kafka.crumb, 'Component · Camel Components · 4.22.x (LTS)')
   assert.equal(kafka.description, 'Send and receive messages to/from an Apache Kafka broker.')
+})
+
+// The supported LTS lines, as currentVersions gives them
+const current = { lts: [{ minor: '4.22', eol: '2027-08-31' }, { minor: '4.18', eol: '2027-02-16' }] }
+
+test('the search offers next, the newest docs version and the supported LTS lines', () => {
+  const versions = searchVersions(['4.22', '4.18', '4.14'], true, current, '2026-12-13')
+  assert.equal(versions.default, '4.22.x')
+  assert.deepEqual(versions.lines, [
+    { line: 'next', label: 'next' },
+    { line: '4.22.x', label: '4.22.x (LTS)' },
+    { line: '4.18.x', label: '4.18.x (LTS)' }
+  ])
+})
+
+test('a line leaves the picker at its end of life, the newest docs version stays', () => {
+  const lines = (today) => searchVersions(['4.22', '4.18'], true, current, today).lines.map(l => l.line)
+  assert.deepEqual(lines('2027-02-16'), ['next', '4.22.x', '4.18.x'])
+  assert.deepEqual(lines('2027-02-17'), ['next', '4.22.x'])
+  assert.deepEqual(lines('2028-01-01'), ['next', '4.22.x'])
+  assert.deepEqual(searchVersions([], false, current, '2026-12-13').lines, [])
+})
+
+test('the search defaults to the docs version of the page, and to the newest elsewhere', () => {
+  const info = {
+    default: '4.22.x',
+    versions: [{ line: 'next' }, { line: '4.22.x' }, { line: '4.18.x' }],
+    pages: { 'components/4.18.x': '4.18.x', 'components/next': 'next', 'camel-quarkus/3.33.x': '4.18.x', 'components/4.22.x': '4.22.x' }
+  }
+  assert.equal(versionOf('/components/4.18.x/kafka-component.html', info), '4.18.x')
+  assert.equal(versionOf('/components/next/eips/split-eip.html', info), 'next')
+  assert.equal(versionOf('/camel-quarkus/3.33.x/reference/extensions/kafka.html', info), '4.18.x')
+  assert.equal(versionOf('/components/4.22.x/kafka-component.html', info), '4.22.x')
+  // A version that is no longer offered, a sub-project, a website page
+  assert.equal(versionOf('/components/4.14.x/kafka-component.html', info), '4.22.x')
+  assert.equal(versionOf('/camel-k/next/index.html', info), '4.22.x')
+  assert.equal(versionOf('/manual/rest-dsl.html', info), '4.22.x')
+  assert.equal(versionOf('/', info), '4.22.x')
+})
+
+test('the shared index and a version index are searched together', async () => {
+  const pages = site()
+  const old = [
+    ['/components/4.18.x/kafka-component.html', { title: 'Kafka', description: 'Send and receive messages to/from an Apache Kafka broker.', version: '4.18.x (LTS)' }],
+    ['/components/4.18.x/eips/split-eip.html', { title: 'Split', description: 'Splits a single message into many sub-messages.', version: '4.18.x (LTS)' }]
+  ].map(([url, p]) => extractPage(url, docsPage(p)).page)
+  const versioned = (p) => p.url.startsWith('/components/')
+  const shared = pages.filter(p => !versioned(p))
+  const files = new Map()
+  for (const [name, content] of buildIndex(pages, { emit: p => !versioned(p) }).files) files.set('shared/' + name, content)
+  for (const [name, content] of buildIndex([...shared, ...old], { emit: versioned }).files) files.set('v/4.18.x/' + name, content)
+  assert.ok(![...files.keys()].some(n => n.startsWith('shared/') && n.endsWith('.json') && files.get(n).includes('/components/')))
+
+  const search = searchOver(files)
+  const indexes = ['shared/', 'v/4.18.x/']
+  const [kafka] = await search.search('kafka', { complete: true, indexes })
+  assert.equal(kafka.url, '/components/4.18.x/kafka-component.html')
+  assert.equal(kafka.crumb, 'Component · Camel Components · 4.18.x (LTS)')
+  // A word found in both indexes merges their pages: the EIP of 4.18.x and the guide of the manual
+  const split = await search.search('split', { complete: true, indexes })
+  assert.deepEqual(split.map(r => r.url), ['/components/4.18.x/eips/split-eip.html', '/manual/camel-4x-upgrade-guide-4_22.html#_split_eip'])
+  const [rest] = await search.search('rest dsl', { complete: true, indexes })
+  assert.equal(rest.url, '/manual/rest-dsl.html')
+  // Not available when one of the indexes is missing
+  await assert.rejects(search.search('kafka', { complete: true, indexes: ['shared/', 'v/4.14.x/'] }), /not available/)
+})
+
+test('the build writes an index per supported version and the versions file', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'search-index-'))
+  const write = (url, html) => {
+    fs.mkdirSync(path.dirname(path.join(dir, url)), { recursive: true })
+    fs.writeFileSync(path.join(dir, url), html)
+  }
+  const kafka = (version, label) => write(`/components/${version}/kafka-component.html`,
+    docsPage({ title: 'Kafka', description: `Kafka in ${version}.`, version: label }))
+  kafka('4.22.x', '4.22.x (LTS)')
+  kafka('4.18.x', '4.18.x (LTS)')
+  kafka('4.14.x', '4.14.x (LTS)')
+  kafka('next', 'Next (Pre-release)')
+  for (const [v, label] of [['4.22.x', '4.22.x (LTS)'], ['4.18.x', '4.18.x (LTS)'], ['4.14.x', '4.14.x (LTS)'], ['next', 'Next (Pre-release)']]) {
+    write(`/components/${v}/index.html`, docsPage({ title: 'Components', version: label }))
+  }
+  // Camel Quarkus 3.33.x goes with Camel 4.18.x: its extension pages link there
+  const usage = [['Kafka usage', 'extensions-kafka-usage']]
+  write('/camel-quarkus/3.33.x/reference/extensions/kafka.html',
+    docsPage({ title: 'Kafka', headings: usage, version: '3.33.x' }).replace('</article>', '<a href="../../../../components/4.18.x/kafka-component.html">Kafka</a></article>'))
+  write('/manual/rest-dsl.html', docsPage({ title: 'REST DSL', eyebrow: 'User manual', version: '' }))
+  write('/sitemap-components.xml', '<urlset><url><loc>https://camel.apache.org/components/4.22.x/kafka-component.html</loc></url></urlset>')
+  write('/sitemap-manual.xml', '<urlset><url><loc>https://camel.apache.org/manual/rest-dsl.html</loc></url></urlset>')
+
+  const { versions } = generateSearchIndex(dir, () => {}, { today: '2026-12-13', current })
+  const out = path.join(dir, 'search')
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, 'versions.json'), 'utf8')), versions)
+  assert.equal(versions.default, '4.22.x')
+  // 4.14 is not one of the supported LTS lines
+  assert.deepEqual(versions.versions, [
+    { line: 'next', label: 'Next (Pre-release)', indexes: ['shared/', 'v/next/'] },
+    { line: '4.22.x', label: '4.22.x (LTS)', indexes: [''] },
+    { line: '4.18.x', label: '4.18.x (LTS)', indexes: ['shared/', 'v/4.18.x/'] }
+  ])
+  assert.equal(versions.pages['camel-quarkus/3.33.x'], '4.18.x')
+  assert.equal(versions.pages['components/4.14.x'], undefined)
+  assert.ok(!fs.existsSync(path.join(out, 'v', '4.14.x')))
+
+  const search = createSearch(async (p) => JSON.parse(fs.readFileSync(path.join(out, p), 'utf8')))
+  const urls = async (query, line) => (await search.search(query, {
+    complete: true,
+    indexes: versions.versions.find(v => v.line === line).indexes
+  })).map(r => r.url)
+  assert.deepEqual(await urls('kafka', '4.22.x'), ['/components/4.22.x/kafka-component.html'])
+  assert.deepEqual(await urls('kafka', '4.18.x'), ['/components/4.18.x/kafka-component.html', '/camel-quarkus/3.33.x/reference/extensions/kafka.html#extensions-kafka-usage'])
+  assert.deepEqual(await urls('kafka', 'next'), ['/components/next/kafka-component.html'])
+  assert.deepEqual(await urls('rest', '4.18.x'), ['/manual/rest-dsl.html'])
+  fs.rmSync(dir, { recursive: true, force: true })
 })

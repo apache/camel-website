@@ -8,6 +8,10 @@
  * - search/meta.json: the shard names and the names of the pages: [[name, pageId, weight?]]
  * - search/t/<xy>.json: the terms that start with "xy", each with its best pages: [[pageId, score, heading?]]
  * - search/p/<pageId>.json: what a result shows: url, title, description, breadcrumb, headings
+ *
+ * The main index holds the docs of the newest version. Each other docs version offered has an
+ * index of its own docs pages under search/v/<line>/, searched together with search/shared/, the
+ * pages without a version; search/versions.json lists the versions and their indexes.
  */
 ;(function () {
   'use strict'
@@ -155,30 +159,62 @@
       return cache[path]
     }
 
+    /**
+     * @param {string} query what the reader typed
+     * @param {{limit?: number, complete?: boolean, indexes?: string[]}} [options] limit: the most
+     *   results (10); complete: the last word is typed to its end; indexes: the indexes to search
+     *   together, as paths under /search/ (the main index, [''])
+     */
     function search (query, options) {
       var limit = (options && options.limit) || 10
       var typing = !(options && options.complete) && !/\s$/.test(query)
+      var indexes = (options && options.indexes) || ['']
       var words = tokenize(query, { parts: false })
       if (!words.length) words = tokenize(query, { parts: false, stopwords: true })
       if (!words.length) return Promise.resolve([])
       var name = nameOf(query)
 
-      return get('meta.json').then(function (meta) {
+      return Promise.all(indexes.map(function (base) { return get(base + 'meta.json') })).then(function (metas) {
         // Without the index there is no search, which is not the same as no results
-        if (!meta) throw new Error('search index not available')
-        var needed = Object.create(null)
-        words.forEach(function (w, i) {
-          shardsFor(w, meta.shards, typing && i === words.length - 1).forEach(function (s) { needed[s] = true })
-          // A pair of words is a term of its own ("rest dsl"), in the shard of its first word or
-          // in a shard split off from that one
-          if (i > 0) shardsFor(words[i - 1] + ' ' + w, meta.shards, false).forEach(function (s) { needed[s] = true })
+        if (metas.some(function (m) { return !m })) throw new Error('search index not available')
+        var paths = []
+        metas.forEach(function (meta, m) {
+          var needed = Object.create(null)
+          words.forEach(function (w, i) {
+            shardsFor(w, meta.shards, typing && i === words.length - 1).forEach(function (s) { needed[s] = true })
+            // A pair of words is a term of its own ("rest dsl"), in the shard of its first word or
+            // in a shard split off from that one
+            if (i > 0) shardsFor(words[i - 1] + ' ' + w, meta.shards, false).forEach(function (s) { needed[s] = true })
+          })
+          Object.keys(needed).forEach(function (s) { paths.push([indexes[m], 't/' + s + '.json']) })
         })
-        var names = Object.keys(needed)
-        return Promise.all(names.map(function (s) { return get('t/' + s + '.json') })).then(function (loaded) {
-          // Every term of the loaded shards, by term
+        // The index each page is in, for its result file
+        var baseOf = Object.create(null)
+        var keywords = []
+        metas.forEach(function (meta, m) {
+          meta.keywords.forEach(function (k) {
+            baseOf[k[1]] = indexes[m]
+            keywords.push(k)
+          })
+        })
+        return Promise.all(paths.map(function (p) { return get(p[0] + p[1]) })).then(function (loaded) {
+          // Every term of the loaded shards, by term, with the postings of the indexes merged
           var terms = Object.create(null)
-          loaded.forEach(function (shard) {
-            Object.keys(shard || {}).forEach(function (t) { terms[t] = shard[t] })
+          var merged = Object.create(null)
+          loaded.forEach(function (shard, i) {
+            Object.keys(shard || {}).forEach(function (t) {
+              shard[t].forEach(function (posting) { baseOf[posting[0]] = paths[i][0] })
+              if (terms[t]) {
+                terms[t] = terms[t].concat(shard[t])
+                merged[t] = true
+              } else {
+                terms[t] = shard[t]
+              }
+            })
+          })
+          // Best first, as in a shard
+          Object.keys(merged).forEach(function (t) {
+            terms[t].sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1) })
           })
           var pages = Object.create(null)
           function page (id) {
@@ -240,7 +276,7 @@
           })
 
           var exact = false
-          meta.keywords.forEach(function (k) {
+          keywords.forEach(function (k) {
             var boost = 0
             if (k[0] === name) {
               boost = KEYWORD_BOOST
@@ -256,7 +292,7 @@
           })
           if (!exact && name.length >= 4) {
             var max = name.length >= 8 ? 2 : 1
-            meta.keywords.forEach(function (k) {
+            keywords.forEach(function (k) {
               if (k[0].charAt(0) !== name.charAt(0) && max === 1) return
               var d = distance(name, k[0], max)
               if (d > 0 && d <= max) page(k[1]).score += KEYWORD_TYPO_BOOST * (k[2] || 1) / d
@@ -268,7 +304,8 @@
             .filter(function (p) { return p.score > 0 })
             .sort(function (a, b) { return b.score - a.score || (a.id < b.id ? -1 : 1) })
             .slice(0, limit)
-          return Promise.all(ranked.map(function (p) { return get('p/' + p.id + '.json') })).then(function (docs) {
+          var files = ranked.map(function (p) { return get(baseOf[p.id] + 'p/' + p.id + '.json') })
+          return Promise.all(files).then(function (docs) {
             return ranked.map(function (p, i) {
               var doc = docs[i]
               if (!doc) return null
@@ -291,7 +328,30 @@
       })
     }
 
-    return { search: search, prefetch: function () { return get('meta.json') } }
+    return {
+      search: search,
+      prefetch: function (indexes) {
+        return Promise.all((indexes || ['']).map(function (base) { return get(base + 'meta.json') }))
+      },
+      // The docs versions offered, or null when there is no versions.json
+      versions: function () { return get('versions.json') },
+    }
+  }
+
+  /**
+   * The docs version a page defaults the search to: the version of the docs it is in
+   * (/components/4.18.x/..., /camel-quarkus/3.33.x/... for the Camel version it goes with), or
+   * the default version on any other page, or a page of a version that is not offered.
+   *
+   * @param {string} pathname the path of the page, e.g. /components/4.18.x/kafka-component.html
+   * @param {{default: string, pages: object}} versions as in versions.json
+   * @returns {string} the line, e.g. 4.18.x
+   */
+  function versionOf (pathname, versions) {
+    var m = String(pathname || '').match(/^\/([^/]+)\/([^/]+)\//)
+    var line = m && versions.pages ? versions.pages[m[1] + '/' + m[2]] : null
+    var offered = (versions.versions || []).some(function (v) { return v.line === line })
+    return offered ? line : versions.default
   }
 
   var api = {
@@ -302,6 +362,7 @@
     nameOf: nameOf,
     createSearch: createSearch,
     distance: distance,
+    versionOf: versionOf,
   }
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api
@@ -397,6 +458,15 @@
     input.setAttribute('aria-autocomplete', 'list')
     input.setAttribute('aria-label', 'Search')
     form.appendChild(input)
+    // The docs version the search covers, shown once versions.json says there is more than one
+    var picker = element('label', 'search-version')
+    picker.hidden = true
+    picker.appendChild(element('span', 'search-version-label', 'Version'))
+    var select = element('select')
+    select.id = 'search-version'
+    select.setAttribute('aria-label', 'Docs version to search')
+    picker.appendChild(select)
+    form.appendChild(picker)
     var close = element('button', 'search-close', 'Esc')
     close.type = 'button'
     close.setAttribute('aria-label', 'Close search')
@@ -423,6 +493,11 @@
     var active = -1
     var seq = 0
     var timer
+    // The versions offered (versions.json), and the indexes of the version chosen. The choice
+    // lasts while the page is open: a version kept across visits would silently hide newer docs.
+    var versions = null
+    var info = null
+    var indexes = ['']
     // The query the listed results are for, and whether Enter was pressed before they came
     var shown = ''
     var openFirst = false
@@ -469,12 +544,45 @@
       if (results.length) setActive(0)
     }
 
+    // Loads versions.json on the first open and fills the picker, with the version of the
+    // current page chosen; without it the main index is searched
+    function loadVersions () {
+      if (versions) return versions
+      versions = engine.versions().then(function (data) {
+        var line = null
+        if (data && data.versions && data.versions.length > 1) {
+          info = data
+          line = versionOf(window.location.pathname, info)
+          info.versions.forEach(function (v) {
+            var option = element('option', null, v.label)
+            option.value = v.line
+            option.selected = v.line === line
+            select.appendChild(option)
+          })
+          picker.hidden = false
+        }
+        choose(line)
+      })
+      return versions
+    }
+
+    function choose (line) {
+      var v = info && info.versions.filter(function (x) { return x.line === line })[0]
+      indexes = v ? v.indexes : ['']
+      engine.prefetch(indexes)
+    }
+
     function run () {
       var query = input.value
       var mine = ++seq
       if (!query.trim()) return render('', [])
-      engine.search(query, { limit: 10 }).then(function (results) {
+      // The page's version is known before the first query runs
+      loadVersions().then(function () {
         if (mine !== seq) return
+        return engine.search(query, { limit: 10, indexes: indexes })
+      }).then(function (results) {
+        // Another query, or another version, came in the meantime
+        if (!results || mine !== seq) return
         render(query, results)
         if (openFirst && results.length) go(options()[0].querySelector('a'))
         openFirst = false
@@ -492,13 +600,20 @@
 
     function open () {
       if (dialog.open) return
-      engine.prefetch()
+      loadVersions()
       dialog.showModal()
       input.select()
     }
 
     button.addEventListener('click', open)
-    button.addEventListener('mouseenter', function () { engine.prefetch() })
+    button.addEventListener('mouseenter', function () { loadVersions() })
+    select.addEventListener('change', function () {
+      choose(select.value)
+      seq++
+      openFirst = false
+      clearTimeout(timer)
+      run()
+    })
     close.addEventListener('click', function () { dialog.close() })
     // A click on the backdrop is a click on the dialog itself
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close() })
