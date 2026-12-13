@@ -96,7 +96,7 @@ agents:
       body: >-
         Expose a route as an agent, and call remote agents with the Agent2Agent protocol.
         Coordinate several agents with patterns you know: split, aggregate, retry.
-      url: /components/latest/a2a-component.html
+      url: /components/next/a2a-component.html
       link: Read more
     - title: RAG ingestion
       status: Preview · since 4.23

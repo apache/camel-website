@@ -269,7 +269,7 @@ ai:
           url: /blog/2026/08/camel-ai-tools-mcp-422/
         - name: Agent to agent (A2A)
           status: Preview
-          url: /components/latest/a2a-component.html
+          url: /components/next/a2a-component.html
         - name: RAG ingestion
           status: Preview
           url: /blog/2026/11/camel-document-ingestion-rag/
