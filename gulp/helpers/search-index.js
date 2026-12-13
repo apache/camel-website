@@ -7,6 +7,7 @@ const { JSDOM } = require('jsdom')
 const { parse, valid } = require('node-html-parser')
 // The tokenizer of the browser search, so the index and the queries split words the same way
 const { tokenize, shardOf, nameOf, MAX_SHARD_KEY } = require('../../antora-ui-camel/src/js/08-search')
+const { bundleVersions, compareVersions, readCurrentVersions } = require('./llms-txt')
 
 const SITE = 'https://camel.apache.org'
 
@@ -274,10 +275,17 @@ function countTerms (value, counts, bigrams) {
 /**
  * Builds the index from the extracted pages.
  *
+ * The term statistics (idf, average field lengths) and the title names are worked out over all
+ * the pages, and the index holds the pages `emit` keeps: the index of a docs version holds that
+ * version's pages, scored together with the pages without a version, so that the browser can
+ * merge it with the shared index and compare the scores.
+ *
+ * @param {object[]} pages the pages, as extractPage gives them
+ * @param {{emit?: (page: object) => boolean}} [options] emit: the pages to put in the index (all)
  * @returns {{files: Map<string, string>, stats: object}} the files to write under /search/,
  *   by name, and some numbers about them
  */
-function buildIndex (pages) {
+function buildIndex (pages, { emit = () => true } = {}) {
   const ids = new Map()
   for (const p of pages) {
     p.id = pageId(p.url)
@@ -324,9 +332,10 @@ function buildIndex (pages) {
   }
   const N = pages.length
   const avg = Object.fromEntries(fields.map(f => [f, Math.max(1, totalLength[f] / N)]))
+  const emitted = pages.filter(emit)
 
   const postings = new Map()
-  for (const p of pages) {
+  for (const p of emitted) {
     p.usedHeadings = new Map()
     const terms = new Set(fields.flatMap(f => [...p.counts[f].keys()]))
     for (const t of terms) {
@@ -400,7 +409,7 @@ function buildIndex (pages) {
     else if (p.prior === best.prior) best.url = null
   }
   const keywords = []
-  for (const p of [...pages].sort((a, b) => a.url < b.url ? -1 : 1)) {
+  for (const p of [...emitted].sort((a, b) => a.url < b.url ? -1 : 1)) {
     const names = new Map()
     const name = (n, kind) => {
       if (n && (!names.has(n) || NAME_WEIGHTS[kind] > NAME_WEIGHTS[names.get(n)])) names.set(n, kind)
@@ -417,7 +426,7 @@ function buildIndex (pages) {
   keywords.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1)
   files.set('meta.json', JSON.stringify({ version: 1, shards: [...shards.keys()].sort(), keywords }))
 
-  for (const p of pages) {
+  for (const p of emitted) {
     const headings = []
     for (const [i, j] of p.usedHeadings) headings[j] = p.headings[i]
     const out = { u: p.url, t: p.title, d: p.description, c: p.catalog ? `${p.catalog.kind} · ${p.crumb}` : p.crumb }
@@ -425,43 +434,209 @@ function buildIndex (pages) {
     files.set(`p/${p.id}.json`, JSON.stringify(out))
   }
 
-  return { files, stats: { pages: N, terms: postings.size, shards: shards.size, keywords: keywords.length } }
+  return { files, stats: { pages: emitted.length, terms: postings.size, shards: shards.size, keywords: keywords.length } }
 }
 
 /**
- * Reads the built site in `dir` and writes the index under `dir/search/`.
+ * The docs components whose pages exist per Camel version, and so have an index per version. The
+ * Camel Spring Boot and Kamelets versions are named after the Camel version they go with; a Camel
+ * Quarkus version goes with the Camel version its pages link to (versionLinkedTo).
  */
-function generateSearchIndex (dir = 'public', log = console.log) {
-  const start = Date.now()
-  const pages = []
-  const skipped = {}
-  for (const url of sitemapUrls(dir)) {
-    let html
-    try {
-      html = fs.readFileSync(fileOf(dir, url), 'utf8')
-    } catch {
-      skipped['not built'] = (skipped['not built'] || 0) + 1
-      continue
+const VERSIONED = /^\/(components|camel-spring-boot|camel-kamelets|camel-quarkus)\/(\d+\.\d+\.x|next)\//
+const SAME_VERSION = ['components', 'camel-spring-boot', 'camel-kamelets']
+const LINKED_VERSION = ['camel-quarkus']
+const isVersioned = (p) => VERSIONED.test(p.url)
+const isDocsLine = (name) => /^(\d+\.\d+\.x|next)$/.test(name)
+
+/** The built HTML pages under `dir/rel`, as site paths, without Antora's `_images` and the like. */
+function htmlPages (dir, rel) {
+  const out = []
+  const walk = (sub) => {
+    for (const e of fs.readdirSync(path.join(dir, sub), { withFileTypes: true })) {
+      if (e.name.startsWith('_') || e.name.startsWith('.')) continue
+      const name = `${sub}/${e.name}`
+      if (e.isDirectory()) walk(name)
+      else if (e.name.endsWith('.html')) out.push('/' + name)
     }
-    const { page, skip } = extractPage(url, html)
-    if (page) pages.push(page)
-    else skipped[skip] = (skipped[skip] || 0) + 1
   }
-  const read = Date.now()
-  const { files, stats } = buildIndex(pages)
-  const out = path.join(dir, 'search')
-  fs.rmSync(out, { recursive: true, force: true })
-  fs.mkdirSync(path.join(out, 't'), { recursive: true })
-  fs.mkdirSync(path.join(out, 'p'), { recursive: true })
+  if (fs.existsSync(path.join(dir, rel))) walk(rel)
+  return out.sort()
+}
+
+/**
+ * The Camel docs version that the pages under `dir/rel` link to most, when they link to Camel
+ * component pages: the Camel Quarkus 3.33.x extension pages link to the components in 4.18.x.
+ */
+function versionLinkedTo (dir, rel) {
+  const counts = new Map()
+  for (const url of htmlPages(dir, rel)) {
+    const html = fs.readFileSync(path.join(dir, url), 'utf8')
+    for (const m of html.matchAll(/\/components\/(\d+\.\d+\.x|next)\/[^"'/#]+-component\.html/g)) {
+      counts.set(m[1], (counts.get(m[1]) || 0) + 1)
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0]
+}
+
+/**
+ * The docs versions the search offers: the newest Camel docs version, whose pages are in the main
+ * index; `next`; and the other LTS lines with docs that are still supported. A line leaves when its
+ * end of life is past, or when it is no longer one of the supported LTS lines.
+ *
+ * @param {string[]} docLines the Camel docs versions built, e.g. ['4.22', '4.18'] (bundleVersions)
+ * @param {boolean} hasNext whether `next` docs are built
+ * @param {{lts: object[]}} current the supported LTS lines (currentVersions)
+ * @param {string} today the date of the build, YYYY-MM-DD
+ * @returns {{default: string, lines: {line: string, label: string}[]}} the lines, newest first
+ */
+function searchVersions (docLines, hasNext, current, today) {
+  if (!docLines.length) return { default: null, lines: [] }
+  const supported = current.lts.filter(l => !l.eol || l.eol >= today).map(l => l.minor)
+  const lts = new Set(current.lts.map(l => l.minor))
+  const lines = []
+  if (hasNext) lines.push({ line: 'next', label: 'next' })
+  docLines.forEach((minor, i) => {
+    if (i > 0 && !supported.includes(minor)) return
+    lines.push({ line: `${minor}.x`, label: lts.has(minor) ? `${minor}.x (LTS)` : `${minor}.x` })
+  })
+  return { default: `${docLines[0]}.x`, lines }
+}
+
+/**
+ * Which docs directories belong to which of the offered lines, e.g. {'camel-quarkus/3.33.x':
+ * '4.18.x'}. Of the Camel Quarkus versions that go with the same Camel version, the newest is
+ * indexed, and the pages of each lead to that line.
+ *
+ * @returns {{pages: object, dirs: Map<string, string[]>}} pages: the line of each directory, for
+ *   the browser; dirs: the directories to index for each line
+ */
+function versionDirs (dir, lines) {
+  const offered = new Set(lines.map(l => l.line))
+  const pages = {}
+  const dirs = new Map([...offered].map(l => [l, []]))
+  for (const component of [...SAME_VERSION, ...LINKED_VERSION]) {
+    const root = path.join(dir, component)
+    if (!fs.existsSync(root)) continue
+    const versions = fs.readdirSync(root).filter(isDocsLine)
+      .sort((a, b) => a === 'next' ? -1 : b === 'next' ? 1 : compareVersions(b.slice(0, -2), a.slice(0, -2)))
+    const indexed = new Set()
+    for (const v of versions) {
+      const line = SAME_VERSION.includes(component) ? v : versionLinkedTo(dir, `${component}/${v}`)
+      if (!offered.has(line)) continue
+      pages[`${component}/${v}`] = line
+      if (indexed.has(line)) continue
+      indexed.add(line)
+      dirs.get(line).push(`${component}/${v}`)
+    }
+  }
+  return { pages, dirs }
+}
+
+function readPage (dir, url, skipped) {
+  let html
+  try {
+    html = fs.readFileSync(fileOf(dir, url), 'utf8')
+  } catch {
+    skipped['not built'] = (skipped['not built'] || 0) + 1
+    return null
+  }
+  const { page, skip } = extractPage(url, html)
+  if (!page) skipped[skip] = (skipped[skip] || 0) + 1
+  return page || null
+}
+
+function writeIndex (out, files) {
   let bytes = 0
   for (const [name, content] of files) {
+    fs.mkdirSync(path.dirname(path.join(out, name)), { recursive: true })
     fs.writeFileSync(path.join(out, name), content)
     bytes += content.length
   }
+  return bytes
+}
+
+/**
+ * Reads the built site in `dir` and writes the index under `dir/search/`:
+ * - the main index, of the pages the filtered sitemaps list: the website, the manual, the blog,
+ *   and the docs pages of the newest version (or of `next` for a page that exists only there);
+ * - when other docs versions are offered, `shared/`: the pages of the main index without a
+ *   version, and `v/<line>/` per version: its docs pages, scored over them and the shared pages;
+ * - `versions.json`: the versions offered, the indexes to search for each, and the version of
+ *   each docs directory, for the default version of a page.
+ *
+ * @param {string} [dir] the built site
+ * @param {Function} [log]
+ * @param {{out?: string, today?: string, current?: object}} [options] out: where to write
+ *   (`dir/search`); today: the date the end of life of a line is compared with (today);
+ *   current: the supported versions (from the release notes, readCurrentVersions)
+ */
+function generateSearchIndex (dir = 'public', log = console.log, options = {}) {
+  const start = Date.now()
+  const out = options.out || path.join(dir, 'search')
+  const today = options.today || new Date().toISOString().slice(0, 10)
+  const skipped = {}
+  const pages = sitemapUrls(dir).map(url => readPage(dir, url, skipped)).filter(Boolean)
+  const read = Date.now()
+  const { files, stats } = buildIndex(pages)
+  fs.rmSync(out, { recursive: true, force: true })
+  fs.mkdirSync(path.join(out, 't'), { recursive: true })
+  fs.mkdirSync(path.join(out, 'p'), { recursive: true })
+  let bytes = writeIndex(out, files)
   log(`search: ${stats.pages} pages, ${stats.terms} terms in ${stats.shards} shards, ${stats.keywords} keywords, ` +
     `${files.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MiB; left out: ${JSON.stringify(skipped)}; ` +
     `${read - start} ms reading, ${Date.now() - read} ms indexing`)
-  return { stats, skipped, bytes, ms: Date.now() - start }
+
+  const current = options.current || readCurrentVersions()
+  const versions = searchVersions(bundleVersions(path.join(dir, 'components')),
+    fs.existsSync(path.join(dir, 'components', 'next')), current, today)
+  // The name Antora gives a version, as on its version menu and in the breadcrumbs of the results
+  for (const v of versions.lines) {
+    try {
+      const html = fs.readFileSync(path.join(dir, 'components', v.line, 'index.html'), 'utf8')
+      const m = html.match(/class="version-menu-toggle"[^>]*>([^<]+)</)
+      if (m && m[1].trim()) v.label = m[1].trim()
+    } catch {}
+  }
+  const { pages: dirs, dirs: indexed } = versionDirs(dir, versions.lines)
+  const others = versions.lines.filter(l => l.line !== versions.default)
+  if (others.length) {
+    const shared = pages.filter(p => !isVersioned(p))
+    const sharedIndex = buildIndex(pages, { emit: p => !isVersioned(p) })
+    const sharedBytes = writeIndex(path.join(out, 'shared'), sharedIndex.files)
+    bytes += sharedBytes
+    log(`search shared/: ${sharedIndex.stats.pages} pages, ${(sharedBytes / 1024 / 1024).toFixed(1)} MiB`)
+    for (const { line } of others) {
+      const lineSkipped = {}
+      const own = indexed.get(line).flatMap(rel => htmlPages(dir, rel)).map(url => readPage(dir, url, lineSkipped)).filter(Boolean)
+      const ids = new Set(own)
+      const index = buildIndex([...shared, ...own], { emit: p => ids.has(p) })
+      const lineBytes = writeIndex(path.join(out, 'v', line), index.files)
+      bytes += lineBytes
+      log(`search v/${line}/ (${indexed.get(line).join(', ')}): ${index.stats.pages} pages, ` +
+        `${(lineBytes / 1024 / 1024).toFixed(1)} MiB; left out: ${JSON.stringify(lineSkipped)}`)
+    }
+  }
+  const info = {
+    default: versions.default,
+    versions: versions.lines.map(({ line, label }) => ({
+      line,
+      label,
+      indexes: line === versions.default ? [''] : ['shared/', `v/${line}/`]
+    })),
+    pages: dirs
+  }
+  fs.writeFileSync(path.join(out, 'versions.json'), JSON.stringify(info))
+  log(`search: ${info.versions.map(v => v.line).join(', ')} offered, ${(bytes / 1024 / 1024).toFixed(1)} MiB in all, ${Date.now() - start} ms`)
+  return { stats, skipped, bytes, versions: info, ms: Date.now() - start }
 }
 
-module.exports = { generateSearchIndex, extractPage, buildIndex, isReleaseAnnouncement, pageId, sitemapUrls }
+module.exports = {
+  generateSearchIndex,
+  extractPage,
+  buildIndex,
+  isReleaseAnnouncement,
+  pageId,
+  sitemapUrls,
+  searchVersions,
+  versionDirs
+}

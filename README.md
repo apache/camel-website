@@ -675,6 +675,35 @@ The relevance scores (BM25) are computed at build time. Pages of some kinds rank
 equal match (`PRIORS`): upgrade guides, the Kamelets and the blog rank below the core docs, and
 Camel Quarkus and Camel Spring Boot rank further below.
 
+### Docs versions
+
+The main index has one copy of each docs page: the canonical one, in the newest docs version
+(4.22.x), or in `next` for a page that exists only there. A version picker in the search dialog
+searches another docs version instead:
+
+- **The versions offered**: the newest docs version, `next`, and the other LTS lines with docs that
+  are still supported, from the Camel release notes, as `/download/versions.json` has them
+  (`readCurrentVersions` in `gulp/helpers/llms-txt.js`). A line leaves the picker when its `eol`
+  date is past, or when it is no longer one of the `last` LTS lines in
+  `data/release-categories.yaml`, without a change here. The picker shows the names Antora gives
+  the versions (`4.18.x (LTS)`, `Next (Pre-release)`).
+- **The default**: on a page of a docs version (`/components/4.18.x/...`,
+  `/camel-spring-boot/4.18.x/...`, `/camel-quarkus/3.33.x/...`), the search covers that version;
+  everywhere else the newest. The choice is not remembered across pages and visits, so a forgotten
+  old version cannot hide the newer docs.
+- **One choice for every docs component**: Camel Spring Boot and the Kamelets have the Camel version
+  names; a Camel Quarkus version goes with the Camel version its extension pages link to (3.33.x
+  links to the components in 4.18.x). Of several Quarkus versions with the same Camel version, the
+  newest is indexed.
+- **The files**: the main index under `search/` stays the index of the newest version. Each other
+  version has `search/v/<line>/` with its own docs pages only (components, EIPs, languages, data
+  formats, and the Spring Boot, Quarkus and Kamelets pages), and `search/shared/` holds the pages
+  without a version (the manual, the blog, the website). The browser loads the shards of both and
+  merges the postings. A version index is scored over its pages and the shared pages together, so
+  their scores compare; the shared index is scored over the pages of the main index.
+  `search/versions.json` lists the versions, the indexes of each, and the version of each docs
+  directory.
+
 ### The files
 
 - `search/meta.json`: the shard names, and the names of the pages (aliases, catalog names, titles)
@@ -683,6 +712,9 @@ Camel Quarkus and Camel Spring Boot rank further below.
   over 24 KB is split by one more character, up to 16
 - `search/p/<id>.json`: what a result shows: URL, title, description, breadcrumb and the headings
   it can link to; the id is the first 60 bits of the SHA-1 of the URL
+
+The search files are about 10 MiB in all: 3.8 MiB for the main index, 1.7 MiB for `shared/`, and
+about 2 MiB for each other version.
 
 A query downloads about 10 KB gzipped. Two builds of the same site give the same files, and scores
 are stored rounded, so a deploy only rewrites the files whose pages changed (and some shards when
