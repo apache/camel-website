@@ -28,12 +28,16 @@ For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation
 ### {{ .name }}
 
 {{ .description }}
+{{ if eq .kind "prompt" }}
+Prompt:
 
+> {{ replace (trim .code "\n") "\n" " " }}
+{{ else }}
 ```sh
 {{ trim .code "\n" }}
 ```
-
-[Start with {{ .name }}]({{ partial "markdown-url.html" .url }})
+{{ end }}
+[{{ with .link_label }}{{ . }}{{ else }}Start with {{ .name }}{{ end }}]({{ partial "markdown-url.html" .url }})
 {{ end }}
 {{- end }}
 {{- with $home.stats }}
@@ -41,9 +45,9 @@ For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation
 
 {{ $label := .label }}{{ with .users }}{{ $label = replace $label "{users}" .num }}{{ end -}}
 [{{ $label }}]({{ partial "markdown-url.html" .url }}).
-{{ range .items }}
+{{ range .items }}{{ if ne .home false }}
 - {{ .num }} {{ .label }}
-{{- end }}
+{{- end }}{{ end }}
 {{ end }}
 {{- with $home.example }}
 ## {{ .heading }}

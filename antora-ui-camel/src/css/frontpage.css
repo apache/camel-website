@@ -310,6 +310,17 @@ a.button.ink:hover {
   text-transform: uppercase;
 }
 
+/* A figure that links to the page that proves it. */
+.home-stat-link {
+  color: inherit;
+  display: block;
+}
+
+.home-stat-link:hover .home-stat-label {
+  color: var(--link_hover-font-color);
+  text-decoration: underline;
+}
+
 /* Shared by the projects and news grids. */
 
 .home-grid--three {
@@ -330,7 +341,7 @@ a.button.ink:hover {
 .home-paths-tabs {
   display: grid;
   gap: calc(16 / var(--rem-base) * 1rem);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .home-path {
@@ -472,6 +483,15 @@ a.button.ink:hover {
 .home-path-prompt {
   color: var(--color-prompt);
   user-select: none;
+}
+
+/* A prompt for an AI assistant: one paragraph of text that wraps, where the
+   shell commands of the other tabs keep their lines and scroll. */
+.home-path-code--prompt {
+  font-family: var(--monospace-font-family);
+  max-width: 80ch;
+  text-wrap: pretty;
+  white-space: normal;
 }
 
 .home-path-link {
@@ -848,6 +868,16 @@ a.button.ink:hover {
 
   .home-section-head h2 {
     font-size: calc(30 / var(--rem-base) * 1rem);
+  }
+
+  /* Four tiles in two rows: the notch of a tile in the top row would point at
+     the tile below it, not at the terminal, so the ring alone marks it. */
+  .home-paths-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-path[aria-selected='true']::after {
+    display: none;
   }
 
   .home-grid--three,
