@@ -50,6 +50,9 @@ test('release announcements are left out, What\'s New posts and articles are kep
   assert.equal(isReleaseAnnouncement('Apache Camel 4.22 What\'s New', ['Releases', 'Camel']), false)
   assert.equal(isReleaseAnnouncement('Camel 4 on Camel K', ['Releases', 'Camel K']), false)
   assert.equal(isReleaseAnnouncement('Kaoto release notes explained', ['Tooling']), false)
+  // A release post that explains what is new is kept
+  assert.equal(isReleaseAnnouncement('Kaoto v2.3 release', ['Releases', 'Tooling']), false)
+  assert.equal(isReleaseAnnouncement('Hawtio v3 release and Camel CLI', ['Releases']), false)
 
   assert.equal(extractPage('/blog/2026/08/camel-4-22-released/', blogPost({ title: 'Apache Camel 4.22 released', categories: ['Releases'] })).skip, 'release announcement')
   assert.ok(extractPage('/blog/2026/08/camel422-whatsnew/', blogPost({ title: 'Apache Camel 4.22 What\'s New', categories: ['Releases'] })).page)
@@ -140,6 +143,7 @@ test('the index is the same for the same pages, whatever their order', () => {
 
 test('page ids are stable and two pages cannot share one', () => {
   assert.equal(pageId('/components/4.22.x/kafka-component.html'), pageId('/components/4.22.x/kafka-component.html'))
+  assert.match(pageId('/components/4.22.x/kafka-component.html'), /^[0-9a-z]{6,12}$/)
   const pages = site()
   pages[1].url = pages[0].url
   assert.throws(() => buildIndex(pages), /same id/)
@@ -172,7 +176,7 @@ test('a match in a heading links to its section', async () => {
 test('an alias beats a catalog name, and an exact title beats a match in other titles', async () => {
   const manual = { eyebrow: 'User manual', version: '' }
   const pages = [
-    ['/manual/variables.html', { title: 'Variables', keywords: 'variables', description: 'How to use variables.', ...manual }],
+    ['/manual/variables.html', { title: 'Variables', keywords: 'variables, variable', description: 'How to use variables.', ...manual }],
     ['/components/4.22.x/languages/variable-language.html', { title: 'Variable', description: 'Gets the value of a variable.' }],
     ['/components/4.22.x/eips/setVariable-eip.html', { title: 'Set Variable', description: 'Sets a variable.' }],
     ['/manual/routes.html', { title: 'Routes', description: 'What a route is.', ...manual }],
@@ -180,10 +184,9 @@ test('an alias beats a catalog name, and an exact title beats a match in other t
     ['/manual/route-reload.html', { title: 'Route Reload', description: 'Reload routes, live routes.', ...manual }]
   ].map(([url, p]) => extractPage(url, docsPage(p)).page)
   const search = searchOver(buildIndex(pages).files)
-  for (const query of ['variables', 'variable']) {
-    const results = await search.search(query, { complete: true })
-    assert.deepEqual(results.slice(0, 2).map(r => r.url), ['/manual/variables.html', '/components/4.22.x/languages/variable-language.html'], query)
-  }
+  assert.equal((await search.search('variables', { complete: true }))[0].url, '/manual/variables.html')
+  const results = await search.search('variable', { complete: true })
+  assert.deepEqual(results.slice(0, 2).map(r => r.url), ['/manual/variables.html', '/components/4.22.x/languages/variable-language.html'])
   assert.equal((await search.search('routes', { complete: true }))[0].url, '/manual/routes.html')
 })
 
@@ -200,7 +203,51 @@ test('a title shared by two pages names the one that counts most, and only the k
   const home = extractPage('/', docsPage({ title: 'Home', keywords: 'kafka, spring boot', generator: 'Hugo 0.169.0' })).page
   assert.deepEqual(home.aliases, [])
   assert.deepEqual(extractPage('/manual/variables.html', docsPage({ title: 'Variables', keywords: 'variables, exchange variables' })).page.aliases,
-    ['variables', 'exchange variables'])
+    ['variables', 'exchange variables', 'variable'])
+})
+
+test('names keep stop words, one-letter words and plurals', async () => {
+  const pages = [
+    ['/components/4.22.x/eips/to-eip.html', { title: 'To', description: 'Sends the message to an endpoint.' }],
+    ['/components/4.22.x/eips/from-eip.html', { title: 'From', description: 'Consumes messages from an endpoint.' }],
+    ['/components/4.22.x/eips/setHeader-eip.html', { title: 'Set Header', description: 'Sets a header.' }],
+    ['/components/4.22.x/eips/setHeaders-eip.html', { title: 'Set Headers', description: 'Sets many headers.' }],
+    ['/manual/camel-jbang.html', { title: 'Camel CLI', description: 'The camel command.', eyebrow: 'User manual', version: '' }],
+    ['/projects/', { title: 'Camel Projects', description: 'The Camel sub-projects.', generator: 'Hugo 0.169.0' }]
+  ].map(([url, p]) => extractPage(url, docsPage(p)).page)
+  const search = searchOver(buildIndex(pages).files)
+  const first = async (query) => (await search.search(query, { complete: true }))[0]?.url
+  assert.equal(await first('to'), '/components/4.22.x/eips/to-eip.html')
+  assert.equal(await first('from'), '/components/4.22.x/eips/from-eip.html')
+  assert.equal(await first('setHeaders'), '/components/4.22.x/eips/setHeaders-eip.html')
+  assert.equal(await first('setHeader'), '/components/4.22.x/eips/setHeader-eip.html')
+  assert.equal(await first('camel k'), '/projects/')
+  // "camel k" is not the name "camel"
+  const camel = await search.search('camel', { complete: true })
+  assert.ok(camel.every(r => r.score < 1000), JSON.stringify(camel))
+})
+
+test('a word that is a property of plain objects is searched like any other', async () => {
+  assert.deepEqual(tokenize('the constructor of a bean'), ['constructor', 'bean'])
+  const pages = [extractPage('/manual/bean-binding.html', docsPage({ title: 'Bean Binding', description: 'Calls the constructor of a bean.' })).page]
+  const search = searchOver(buildIndex(pages).files)
+  assert.equal((await search.search('constructor', { complete: true }))[0].url, '/manual/bean-binding.html')
+  assert.deepEqual(await search.search('hasOwnProperty', { complete: true }), [])
+})
+
+test('a search without its index fails, rather than finding nothing', async () => {
+  const search = createSearch(async () => { throw new Error('404') })
+  await assert.rejects(search.search('kafka', { complete: true }), /not available/)
+})
+
+test('a Quarkus extension page does not score on its title and description', async () => {
+  const usage = [['Quarkus Kafka Dev Services', 'extensions-kafka-usage-quarkus-kafka-dev-services']]
+  const quarkus = extractPage('/camel-quarkus/next/reference/extensions/kafka.html', docsPage({ title: 'Kafka', description: 'Kafka for Quarkus.', headings: usage })).page
+  const search = searchOver(buildIndex([quarkus, ...site()]).files)
+  const kafka = await search.search('kafka', { complete: true })
+  assert.equal(kafka[0].url, '/components/4.22.x/kafka-component.html')
+  const quarkusResult = kafka.find(r => r.url.startsWith('/camel-quarkus/'))
+  assert.equal(quarkusResult.heading, 'Quarkus Kafka Dev Services')
 })
 
 test('a result carries the title, breadcrumb and description to show', async () => {

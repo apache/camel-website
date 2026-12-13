@@ -642,11 +642,14 @@ the tokenizer the build uses, so the index and the queries split words the same 
 - The pages the filtered sitemaps list (see Sitemaps below): the docs pages whose canonical is the
   page itself, and the website pages. A page with a `noindex` robots meta is left out, and so are
   the release notes under `/releases/`, list pages, and the blog posts that only announce a
-  release. The "What's New" posts and every other post are indexed.
+  release ("Apache Camel 4.22.0 (LTS) released", "Camel K 2.12.0"). A release post with its own
+  content, such as "Kaoto v2.3 release", is kept. The "What's New" posts and every other post
+  are indexed.
 - The docs of Camel K, Camel Kafka Connector, Camel Karaf and Camel Kit are left out
   (`MINOR_PROJECTS`); the projects page finds them by name. The Camel Quarkus extension and Camel
   Spring Boot starter pages are left out too, unless they have a section of their own (usage,
-  native mode, limitations): the docs of a component are on its core component page. The guides of
+  native mode, limitations), and then only those sections count, not the title or description:
+  the docs of a component are on its core component page. The guides of
   Camel Quarkus, Camel Spring Boot and the Kamelets are indexed.
 - Of each page: its title, its headings and its meta description. Page bodies are not indexed.
 - The names a page is known by put it first when a query is exactly that name, strongest first
@@ -662,6 +665,10 @@ the tokenizer the build uses, so the index and the queries split words the same 
     RoutePolicy. When pages share a title, it names the one that counts most (`PRIORS`), or none
     on a tie. Blog posts, advisories, and Quarkus extension and Spring Boot starter pages have no
     title name.
+- A name is matched as written, lowercased and with punctuation as a space: `aws2-s3` and
+  `aws2 s3` are the same name, but stop words, one-letter words and plurals are kept (`to`,
+  `camel k`, `setHeaders`). An alias that should also match its singular or plural lists both
+  (`variables`, `variable`).
 - A blog post's `keywords` count too, at a lower weight, as words but not as names.
 
 The relevance scores (BM25) are computed at build time. Pages of some kinds rank lower on an
@@ -671,11 +678,11 @@ Camel Quarkus and Camel Spring Boot rank further below.
 ### The files
 
 - `search/meta.json`: the shard names, and the names of the pages (aliases, catalog names, titles)
-  for name boosts and typo tolerance; loaded once per visit, about 22 KB gzipped
+  for name boosts and typo tolerance; loaded once per visit, about 25 KB gzipped
 - `search/t/<prefix>.json`: the terms that start with a prefix, each with its best pages; a shard
-  over 24 KB is split by one more character
+  over 24 KB is split by one more character, up to 16
 - `search/p/<id>.json`: what a result shows: URL, title, description, breadcrumb and the headings
-  it can link to; the id is a hash of the URL
+  it can link to; the id is the first 60 bits of the SHA-1 of the URL
 
 A query downloads about 10 KB gzipped. Two builds of the same site give the same files, and scores
 are stored rounded, so a deploy only rewrites the files whose pages changed (and some shards when

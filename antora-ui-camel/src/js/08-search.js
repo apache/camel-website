@@ -5,19 +5,30 @@
  * is part of site.js. Everything is fetched from the site itself.
  *
  * The index:
- * - search/meta.json: the shard names and the keyword list (catalog names and synonyms)
+ * - search/meta.json: the shard names and the names of the pages: [[name, pageId, weight?]]
  * - search/t/<xy>.json: the terms that start with "xy", each with its best pages: [[pageId, score, heading?]]
  * - search/p/<pageId>.json: what a result shows: url, title, description, breadcrumb, headings
  */
 ;(function () {
   'use strict'
 
-  var STOPWORDS = {}
+  // Maps keyed by words are created without a prototype, so a word like "constructor" is not found
+  // in them unless it was put there
+  var STOPWORDS = Object.create(null)
   'a an and are as at be by for from how i in into is it of on or the to with what when where which'
     .split(' ').forEach(function (w) { STOPWORDS[w] = true })
 
   function normalize (value) {
     return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim()
+  }
+
+  /**
+   * A name as it is matched (catalog name, alias, title): lowercased, with anything but letters and
+   * digits as a single space. Unlike tokenize, it keeps stop words ("to"), one-letter words
+   * ("camel k") and plurals ("setheaders").
+   */
+  function nameOf (value) {
+    return String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
   }
 
   // Plural to singular, the only stemming: technical terms do not stem well
@@ -66,11 +77,14 @@
     return key
   }
 
+  // The longest shard key: a shard is split by one more character up to this length
+  var MAX_SHARD_KEY = 16
+
   // The shard that holds a term: the one with the longest key the term starts with. While the term
   // is being typed (three characters or more), also the shards of the longer terms it starts.
   function shardsFor (term, shards, typing) {
     var out = []
-    for (var n = 8; n >= 2; n--) {
+    for (var n = MAX_SHARD_KEY; n >= 2; n--) {
       if (shards.indexOf(shardOf(term, n)) !== -1) {
         out.push(shardOf(term, n))
         break
@@ -130,7 +144,7 @@
    *   under /search/
    */
   function createSearch (load) {
-    var cache = {}
+    var cache = Object.create(null)
     function get (path) {
       if (!cache[path]) {
         cache[path] = load(path).catch(function () {
@@ -147,11 +161,12 @@
       var words = tokenize(query, { parts: false })
       if (!words.length) words = tokenize(query, { parts: false, stopwords: true })
       if (!words.length) return Promise.resolve([])
-      var phrase = words.join(' ')
+      var name = nameOf(query)
 
       return get('meta.json').then(function (meta) {
-        if (!meta) return []
-        var needed = {}
+        // Without the index there is no search, which is not the same as no results
+        if (!meta) throw new Error('search index not available')
+        var needed = Object.create(null)
         words.forEach(function (w, i) {
           shardsFor(w, meta.shards, typing && i === words.length - 1).forEach(function (s) { needed[s] = true })
           // A pair of words is a term of its own ("rest dsl"), in the shard of its first word or
@@ -161,13 +176,17 @@
         var names = Object.keys(needed)
         return Promise.all(names.map(function (s) { return get('t/' + s + '.json') })).then(function (loaded) {
           // Every term of the loaded shards, by term
-          var terms = {}
+          var terms = Object.create(null)
           loaded.forEach(function (shard) {
             Object.keys(shard || {}).forEach(function (t) { terms[t] = shard[t] })
           })
-          var pages = {}
+          var pages = Object.create(null)
+          function page (id) {
+            if (!pages[id]) pages[id] = { id: id, score: 0, words: Object.create(null), headings: Object.create(null) }
+            return pages[id]
+          }
           function add (id, score, heading, word) {
-            var p = pages[id] || (pages[id] = { id: id, score: 0, words: {}, headings: {} })
+            var p = page(id)
             if ((p.words[word] || 0) >= score) return
             p.score += score - (p.words[word] || 0)
             p.words[word] = score
@@ -222,30 +241,25 @@
 
           var exact = false
           meta.keywords.forEach(function (k) {
-            var name = k[0]
             var boost = 0
-            if (name === phrase) {
+            if (k[0] === name) {
               boost = KEYWORD_BOOST
               exact = true
-            } else if (typing && phrase.length >= 2 && name.indexOf(phrase) === 0 && name.indexOf(' ') === -1) {
-              boost = KEYWORD_PREFIX_BOOST / (1 + name.length - phrase.length)
+            } else if (typing && name.length >= 2 && k[0].indexOf(name) === 0 && k[0].indexOf(' ') === -1) {
+              boost = KEYWORD_PREFIX_BOOST / (1 + k[0].length - name.length)
             }
             if (boost) {
-              boost *= k[2] || 1
-              var p = pages[k[1]] || (pages[k[1]] = { id: k[1], score: 0, words: {}, headings: {} })
-              p.score += boost
-              p.headings = {}
+              var p = page(k[1])
+              p.score += boost * (k[2] || 1)
+              p.headings = Object.create(null)
             }
           })
-          if (!exact && phrase.length >= 4) {
-            var max = phrase.length >= 8 ? 2 : 1
+          if (!exact && name.length >= 4) {
+            var max = name.length >= 8 ? 2 : 1
             meta.keywords.forEach(function (k) {
-              if (k[0].charAt(0) !== phrase.charAt(0) && max === 1) return
-              var d = distance(phrase, k[0], max)
-              if (d > 0 && d <= max) {
-                var p = pages[k[1]] || (pages[k[1]] = { id: k[1], score: 0, words: {}, headings: {} })
-                p.score += KEYWORD_TYPO_BOOST * (k[2] || 1) / d
-              }
+              if (k[0].charAt(0) !== name.charAt(0) && max === 1) return
+              var d = distance(name, k[0], max)
+              if (d > 0 && d <= max) page(k[1]).score += KEYWORD_TYPO_BOOST * (k[2] || 1) / d
             })
           }
 
@@ -284,6 +298,8 @@
     tokenize: tokenize,
     normalize: normalize,
     shardOf: shardOf,
+    MAX_SHARD_KEY: MAX_SHARD_KEY,
+    nameOf: nameOf,
     createSearch: createSearch,
     distance: distance,
   }
@@ -349,6 +365,8 @@
     var button = element('button', 'search-button')
     button.type = 'button'
     button.setAttribute('aria-haspopup', 'dialog')
+    // The label is hidden on narrow screens, where only the icon shows
+    button.setAttribute('aria-label', 'Search')
     button.setAttribute('aria-keyshortcuts', mac ? 'Meta+K' : 'Control+K')
     button.appendChild(magnifier())
     button.appendChild(element('span', 'search-button-label', 'Search'))
@@ -405,6 +423,9 @@
     var active = -1
     var seq = 0
     var timer
+    // The query the listed results are for, and whether Enter was pressed before they came
+    var shown = ''
+    var openFirst = false
 
     function options () { return list.querySelectorAll('[role="option"]') }
 
@@ -419,6 +440,7 @@
 
     function render (query, results) {
       var words = tokenize(query, { parts: false })
+      shown = query
       list.textContent = ''
       active = -1
       input.removeAttribute('aria-activedescendant')
@@ -452,10 +474,20 @@
       var mine = ++seq
       if (!query.trim()) return render('', [])
       engine.search(query, { limit: 10 }).then(function (results) {
-        if (mine === seq) render(query, results)
+        if (mine !== seq) return
+        render(query, results)
+        if (openFirst && results.length) go(options()[0].querySelector('a'))
+        openFirst = false
       }, function () {
+        openFirst = false
         if (mine === seq) status.textContent = 'Search is not available right now'
       })
+    }
+
+    // A result on the current page only scrolls to its section: close the dialog in any case
+    function go (a) {
+      dialog.close()
+      window.location.href = a.href
     }
 
     function open () {
@@ -471,23 +503,42 @@
     // A click on the backdrop is a click on the dialog itself
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close() })
     form.addEventListener('submit', function (e) { e.preventDefault() })
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest('a')
+      if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+        e.preventDefault()
+        go(a)
+      }
+    })
     input.addEventListener('input', function () {
+      // The listed results are for the previous query until the new ones come
+      seq++
+      openFirst = false
       clearTimeout(timer)
       timer = setTimeout(run, DEBOUNCE_MS)
     })
     input.addEventListener('keydown', function (e) {
+      // Keys that confirm a word being composed (IME) are not for the search
+      if (e.isComposing || e.keyCode === 229) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
         setActive(active + (e.key === 'ArrowDown' ? 1 : -1))
       } else if (e.key === 'Enter') {
         e.preventDefault()
+        if (shown !== input.value) {
+          // Open the first result of this query when it comes, not one of the previous query
+          openFirst = true
+          clearTimeout(timer)
+          run()
+          return
+        }
         var item = options()[active]
-        if (item) window.location.href = item.querySelector('a').href
+        if (item) go(item.querySelector('a'))
       }
     })
     document.addEventListener('keydown', function (e) {
       var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable
-      if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) {
+      if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
         e.preventDefault()
         dialog.open ? dialog.close() : open()
       } else if (e.key === '/' && !typing && !dialog.open) {

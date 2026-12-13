@@ -1,12 +1,12 @@
 'use strict'
 
+const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
 const { JSDOM } = require('jsdom')
 const { parse, valid } = require('node-html-parser')
 // The tokenizer of the browser search, so the index and the queries split words the same way
-const { tokenize, shardOf } = require('../../antora-ui-camel/src/js/08-search')
-const phraseOf = (value) => tokenize(value, { parts: false }).join(' ')
+const { tokenize, shardOf, nameOf, MAX_SHARD_KEY } = require('../../antora-ui-camel/src/js/08-search')
 
 const SITE = 'https://camel.apache.org'
 
@@ -34,7 +34,6 @@ const round2 = (x) => {
 // A shard larger than this is split by one more character of its terms, so that a query on a
 // common prefix ("ca": camel, camel-*, cache, ...) does not download a large file
 const MAX_SHARD = 24 * 1024
-const MAX_SHARD_KEY = 8
 
 /**
  * The sub-projects whose docs are left out of the index: Camel K, Camel Kafka Connector, Camel
@@ -104,24 +103,24 @@ const SYNONYMS = {
   '/components/*/eips/choice-eip.html': ['content based router'],
   '/components/*/eips/split-eip.html': ['splitter'],
   '/components/*/eips/aggregate-eip.html': ['aggregator'],
-  '/components/*/eips/enterprise-integration-patterns.html': ['eip', 'enterprise integration patterns'],
+  '/components/*/eips/enterprise-integration-patterns.html': ['eip', 'eips', 'enterprise integration patterns'],
   '/components/*/eips/dead-letter-channel.html': ['dead letter', 'dlq', 'dead letter queue'],
   '/manual/error-handler.html': ['dead letter', 'error handling'],
   '/manual/rest-dsl.html': ['rest', 'rest api'],
   '/manual/camel-jbang.html': ['camel cli', 'jbang'],
   '/manual/camel-jbang-mcp.html': ['mcp', 'mcp server'],
-  '/manual/health-check.html': ['health', 'health checks'],
-  '/manual/variables.html': ['variables'],
+  '/manual/health-check.html': ['health', 'health check', 'health checks'],
+  '/manual/variables.html': ['variables', 'variable'],
   '/manual/jmx.html': ['jmx', 'jmx management'],
-  '/components/*/languages/index.html': ['languages', 'expression languages'],
-  '/components/*/dataformats/index.html': ['data formats', 'dataformats'],
+  '/components/*/languages/index.html': ['languages', 'language', 'expression languages', 'expression language'],
+  '/components/*/dataformats/index.html': ['data formats', 'data format', 'dataformats', 'dataformat'],
   '/manual/getting-started.html': ['getting started', 'tutorial'],
   '/components/*/eips/recipientList-eip.html': ['recipient list'],
   '/components/*/eips/idempotentConsumer-eip.html': ['idempotent'],
   '/components/*/eips/circuitBreaker-eip.html': ['circuit breaker'],
   '/camel-quarkus/*/index.html': ['quarkus', 'camel quarkus'],
   '/camel-spring-boot/*/index.html': ['spring boot', 'camel spring boot'],
-  '/camel-kamelets/*/index.html': ['kamelets', 'kamelet catalog'],
+  '/camel-kamelets/*/index.html': ['kamelets', 'kamelet', 'kamelet catalog'],
   // The sub-projects whose docs are not indexed (MINOR_PROJECTS) are found on the projects page
   '/projects/': ['camel k', 'camel kafka connector', 'kafka connector', 'camel karaf', 'karaf', 'camel kit']
 }
@@ -130,14 +129,12 @@ const SYNONYMS = {
 const versionless = (url) => url.replace(/^\/([^/]+)\/(\d+\.\d+\.x|next|latest)\//, '/$1/*/')
 const synonymsOf = (url) => SYNONYMS[versionless(url)] || []
 
-/** FNV-1a, 32 bits, in base 36: a page keeps its id from build to build. */
+/**
+ * The first 60 bits of the SHA-1 of the URL, in base 36: a page keeps its id from build to build,
+ * and two pages of the site sharing one, which fails the build, is very unlikely.
+ */
 function pageId (url) {
-  let h = 0x811c9dc5
-  for (let i = 0; i < url.length; i++) {
-    h ^= url.charCodeAt(i)
-    h = Math.imul(h, 0x01000193) >>> 0
-  }
-  return h.toString(36)
+  return BigInt('0x' + crypto.createHash('sha1').update(url).digest('hex').slice(0, 15)).toString(36)
 }
 
 /** The URLs a search engine should index: the entries of the filtered sitemaps (sitemap.js). */
@@ -170,7 +167,9 @@ const attr = (root, selector, name) => {
 function isReleaseAnnouncement (title, categories) {
   if (!categories.includes('Releases')) return false
   if (/what.?s new/i.test(title)) return false
-  return /\breleas(e|ed)\b/i.test(title) || /^[\w\s]+ v?\d+(\.\d+)+$/.test(title)
+  // "Apache Camel 4.22.0 (LTS) released", "Camel K 2.12.0"; not "Kaoto v2.3 release", whose
+  // posts explain what is new
+  return /\breleased\b/i.test(title) || /^[\w\s]+ v?\d+(\.\d+)+$/.test(title)
 }
 
 /**
@@ -199,6 +198,8 @@ function extractPage (url, html) {
   title = title.replace(/\s*(::|\|)\s*Apache Camel$/, '')
   const description = attr(root, 'meta[name="description"]', 'content')
   const headings = []
+  // Whether only the headings count, not the title and description (RUNTIME_COMPONENT_PAGES)
+  let sectionsOnly = false
   // The headings of an advisory are the same on every one (Description, Mitigation, ...)
   for (const h of url.startsWith('/security/') ? [] : article.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
     if (h === h1) continue
@@ -209,6 +210,7 @@ function extractPage (url, html) {
     const own = headings.filter(([, id]) => !BOILERPLATE_SECTION.test(id))
     if (!own.length) return { skip: 'runtime page without docs of its own' }
     headings.splice(0, headings.length, ...own)
+    sectionsOnly = true
   }
 
   let crumb
@@ -252,7 +254,7 @@ function extractPage (url, html) {
   keywords.push(...aliases)
 
   const prior = PRIORS.find(([re]) => re.test(url))[1]
-  return { page: { url, title, description, crumb, headings, keywords, aliases, tags, catalog, prior } }
+  return { page: { url, title, description, crumb, headings, keywords, aliases, tags, catalog, prior, sectionsOnly } }
 }
 
 /** Adds the terms of one field to `counts`, and returns the field's length in terms. */
@@ -292,7 +294,7 @@ function buildIndex (pages) {
     p.length = {}
     p.headingOf = new Map()
     p.counts.title = new Map()
-    p.length.title = countTerms(p.title, p.counts.title, true)
+    p.length.title = p.sectionsOnly ? 0 : countTerms(p.title, p.counts.title, true)
     p.counts.keyword = new Map()
     p.length.keyword = 0
     for (const k of p.keywords) p.length.keyword += countTerms(k, p.counts.keyword, true)
@@ -312,7 +314,7 @@ function buildIndex (pages) {
       }
     })
     p.counts.description = new Map()
-    p.length.description = countTerms(p.description, p.counts.description, false)
+    p.length.description = p.sectionsOnly ? 0 : countTerms(p.description, p.counts.description, false)
     const terms = new Set()
     for (const f of fields) {
       totalLength[f] += p.length[f]
@@ -360,7 +362,8 @@ function buildIndex (pages) {
   }
   // Shard by the first two characters of a term; a shard that is too large is split by one
   // character more, and again, so that a query on a common prefix ("camel") stays small
-  const sizeOf = (terms) => terms.reduce((n, t) => n + t.length + JSON.stringify(lists.get(t)).length, 0)
+  // The size of the shard file, in bytes
+  const sizeOf = (terms) => Buffer.byteLength(JSON.stringify(Object.fromEntries(terms.map(t => [t, lists.get(t)]))))
   const shards = new Map()
   const place = (terms, n) => {
     const out = new Map()
@@ -385,7 +388,7 @@ function buildIndex (pages) {
   // A Quarkus extension or Spring Boot starter page counts by its own sections only, not its title
   const titleOf = (p) => /^\/(blog|security)\//.test(p.url) || RUNTIME_COMPONENT_PAGES.test(p.url) || p.catalog
     ? ''
-    : phraseOf(p.title)
+    : nameOf(p.title)
   // A title is a name of the page that has it; of pages with the same title, of the one that counts
   // most (PRIORS), when only one does: "Camel TUI" names the guide, not the command reference
   const titles = new Map()
@@ -405,10 +408,10 @@ function buildIndex (pages) {
     const title = titleOf(p)
     if (title && titles.get(title).url === p.url && title.split(' ').length <= MAX_TITLE_TERMS) name(title, 'title')
     if (p.catalog) {
-      name(phraseOf(p.catalog.name), 'catalog')
-      name(phraseOf(p.title), 'catalog')
+      name(nameOf(p.catalog.name), 'catalog')
+      name(nameOf(p.title), 'catalog')
     }
-    for (const a of p.aliases || []) name(phraseOf(a), 'alias')
+    for (const a of p.aliases || []) name(nameOf(a), 'alias')
     for (const [n, kind] of names) keywords.push(kind === 'catalog' ? [n, p.id] : [n, p.id, NAME_WEIGHTS[kind]])
   }
   keywords.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1)
