@@ -73,10 +73,6 @@
     "vinyl-buffer": "~1.0",
     "vinyl-fs": "^4.0.2"
   },
-  "dependencies": {
-    "@docsearch/css": "^5.2.0",
-    "@docsearch/js": "^5.2.0"
-  },
   "resolutions": {
     "http-cache-semantics": "4.1.1",
     "nth-check": "2.1.1",

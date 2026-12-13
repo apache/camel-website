@@ -30,17 +30,6 @@ const { pipeline } = require('stream/promises')
 module.exports = (src, dest, preview) => async () => {
   const opts = { base: src, cwd: src }
   const sourcemaps = preview || process.env.SOURCEMAPS === 'true'
-  // NOTE @docsearch/js only exports its ESM entry points, so the UMD bundle the browser loads
-  // has to be located relative to one of them; check it up front because vinyl-fs would
-  // otherwise fail deep in the pipeline with an opaque singular glob error.
-  const docsearchUmdPath = ospath.resolve(
-    ospath.dirname(require.resolve('@docsearch/js/docsearch')),
-    '../umd/docsearch.js'
-  )
-  if (!fs.pathExistsSync(docsearchUmdPath)) {
-    throw new Error(`@docsearch/js UMD bundle not found at ${docsearchUmdPath}; check the installed package layout`)
-  }
-  const docsearchCssPath = require.resolve('@docsearch/css/dist/style.css')
   // NOTE these are PostCSS 8 visitor plugins; the bare `(css, result) => ...` form these
   // used to take is the PostCSS 7 API and is no longer invoked.
   const trackImportMtimes = {
@@ -87,12 +76,6 @@ module.exports = (src, dest, preview) => async () => {
     autoprefixer,
     ...(preview ? [] : [cssnano({ preset: 'default' }), pseudoElementFixer]),
   ]
-
-  // NOTE @docsearch/css resolves its custom properties in the browser, so its responsive and
-  // theme overrides only work if they survive the build. Keep it out of the postcssVar pass
-  // above and ship it as a vendor stylesheet, the way the DocSearch UMD bundle is shipped as
-  // vendor JavaScript.
-  const vendorCssPlugins = [autoprefixer, ...(preview ? [] : [cssnano({ preset: 'default' })])]
 
   let manifest
 
@@ -151,16 +134,6 @@ module.exports = (src, dest, preview) => async () => {
       .pipe(terser())
       // NOTE use this statement to bundle a JavaScript library that cannot be browserified, like jQuery
       //vfs.src(require.resolve('<package-name-or-require-path>'), opts).pipe(concat('js/vendor/<library-name>.js')),
-      .pipe(rev()),
-    vfs
-      .src(docsearchUmdPath)
-      .pipe(rename({ dirname: 'js/vendor', basename: 'docsearch', extname: '.js' }))
-      .pipe(terser())
-      .pipe(rev()),
-    vfs
-      .src(docsearchCssPath)
-      .pipe(postcss(vendorCssPlugins))
-      .pipe(rename({ dirname: 'css/vendor', basename: 'docsearch', extname: '.css' }))
       .pipe(rev()),
     vfs
       .src('css/site.css', { ...opts, sourcemaps })

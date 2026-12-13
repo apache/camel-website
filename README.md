@@ -629,37 +629,74 @@ The download copy lists the same releases and links as the HTML page: both use t
 (the `{latest}` and `{lts}` in `hero.eyebrow` of `data/home.yaml`) and its `SoftwareApplication`
 JSON-LD from them as well, through `download/current.html`.
 
-## Search Indexing Configuration
+## Site search
 
-The website uses [Algolia DocSearch](https://docsearch.algolia.com/) to provide site-wide search functionality. The search configuration is defined in [`.docsearch.config.json`](.docsearch.config.json).
+The search box runs on our own index, built with the site: there is no external search
+service, and every query stays on camel.apache.org. The gulp `search-index` task
+(`gulp/helpers/search-index.js`, `yarn build:search`) writes it under `public/search/`, after the
+`sitemap` task. The search in the browser is `antora-ui-camel/src/js/08-search.js`, which is also
+the tokenizer the build uses, so the index and the queries split words the same way.
 
 ### What is indexed
 
-The configuration ensures that Algolia's crawler indexes:
-- The documentation pages whose canonical is the page itself: a page in the latest version (e.g.
-  `4.22.x`), and a page that exists in no released version (only in `next`). With
-  `ignoreCanonicalTo: false` the crawler skips the same page in other versions, whose canonical
-  points at the latest version (see Sitemaps below)
-- Component specifications and tables (fixing issue #1209)
-- All heading levels and content blocks
-- Code blocks and inline code snippets
+- The pages the filtered sitemaps list (see Sitemaps below): the docs pages whose canonical is the
+  page itself, and the website pages. A page with a `noindex` robots meta is left out, and so are
+  the release notes under `/releases/`, list pages, and the blog posts that only announce a
+  release ("Apache Camel 4.22.0 (LTS) released", "Camel K 2.12.0"). A release post with its own
+  content, such as "Kaoto v2.3 release", is kept. The "What's New" posts and every other post
+  are indexed.
+- The docs of Camel K, Camel Kafka Connector, Camel Karaf and Camel Kit are left out
+  (`MINOR_PROJECTS`); the projects page finds them by name. The Camel Quarkus extension and Camel
+  Spring Boot starter pages are left out too, unless they have a section of their own (usage,
+  native mode, limitations), and then only those sections count, not the title or description:
+  the docs of a component are on its core component page. The guides of
+  Camel Quarkus, Camel Spring Boot and the Kamelets are indexed.
+- Of each page: its title, its headings and its meta description. Page bodies are not indexed.
+- The names a page is known by put it first when a query is exactly that name, strongest first
+  (`NAME_WEIGHTS`):
+  - **aliases**: the go-to page for a topic, so `variables` finds the Variables page of the user
+    manual before the Variable language. They come from the `SYNONYMS` table, and from the
+    `:keywords:` attribute in the AsciiDoc header of a docs page (comma separated), which Antora
+    writes to `<meta name="keywords">`. The keywords of the website pages built by Hugo are for
+    search engines and are not aliases.
+  - **catalog names** (components, EIPs, languages, data formats, Kamelets, from their URLs), so
+    `kafka` finds the Kafka component first.
+  - **exact titles** of up to four words, so `routes` finds the page titled Routes before
+    RoutePolicy. When pages share a title, it names the one that counts most (`PRIORS`), or none
+    on a tie. Blog posts, advisories, and Quarkus extension and Spring Boot starter pages have no
+    title name.
+- A name is matched as written, lowercased and with punctuation as a space: `aws2-s3` and
+  `aws2 s3` are the same name, but stop words, one-letter words and plurals are kept (`to`,
+  `camel k`, `setHeaders`). An alias that should also match its singular or plural lists both
+  (`variables`, `variable`).
+- A blog post's `keywords` count too, at a lower weight, as words but not as names.
 
-### Maintaining the search configuration
+The relevance scores (BM25) are computed at build time. Pages of some kinds rank lower on an
+equal match (`PRIORS`): upgrade guides, the Kamelets and the blog rank below the core docs, and
+Camel Quarkus and Camel Spring Boot rank further below.
 
-If you need to modify what gets indexed or how content is crawled:
+### The files
 
-1. Edit [`.docsearch.config.json`](.docsearch.config.json) to change selectors or crawling rules
-2. Review the detailed documentation in [`.docsearch.README.md`](.docsearch.README.md)
-3. Test your changes by building the site locally: `yarn build`
-4. Verify content is indexable by visiting the search functionality in the preview
+- `search/meta.json`: the shard names, and the names of the pages (aliases, catalog names, titles)
+  for name boosts and typo tolerance; loaded once per visit, about 25 KB gzipped
+- `search/t/<prefix>.json`: the terms that start with a prefix, each with its best pages; a shard
+  over 24 KB is split by one more character, up to 16
+- `search/p/<id>.json`: what a result shows: URL, title, description, breadcrumb and the headings
+  it can link to; the id is the first 60 bits of the SHA-1 of the URL
 
-Key elements to be aware of:
-- **Selectors** define what HTML elements are indexed (headings, paragraphs, tables, code)
-- **start_urls** control which parts of the site are crawled and their search priority
-- **selectors_exclude** specify elements to skip (navigation, sidebars, footers)
-- **custom_settings** control search behavior and index settings
+A query downloads about 10 KB gzipped. Two builds of the same site give the same files, and scores
+are stored rounded, so a deploy only rewrites the files whose pages changed (and some shards when
+pages are added).
 
-For more details, see [`.docsearch.README.md`](.docsearch.README.md).
+### Tuning the results
+
+To make a page the first result for a word, give it an alias: add `:keywords: variables` to the
+header of its AsciiDoc page in the docs repository, or an entry to `SYNONYMS`. Change the weights,
+priors or synonyms in `gulp/helpers/search-index.js`, or the query side in
+`08-search.js`, and check the result with `node --test test/search-index-test.js`. To see the
+results for a real site, run `generateSearchIndex(dir)` from `search-index.js` over a built site
+(or a checkout of `camel-website-pub`), and query it with `createSearch` from `08-search.js`, giving
+it a loader that reads the files.
 
 ### Sitemaps
 

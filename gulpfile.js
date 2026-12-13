@@ -47,7 +47,7 @@ gulp.task('minify', (done) => {
  * `sitemap-website.xml` to the `sitemap.xml` so that we have a sitemap index
  * containing pointers to all individual sitemaps.
  *
- * Sitemaps are used by search engines (Google, Algolia, ...) to help them crawl
+ * Sitemaps are used by search engines (Google, Bing, ...) to help them crawl
  * and index the website.
  *
  * Antora lists every page of every docs version, with the build time as
@@ -155,6 +155,15 @@ function versionlessRedirects (text, eolRedirect = () => null) {
 gulp.task('generate-markdown', () => {
   const generateMarkdown = require('./gulp/tasks/generate-markdown');
   return generateMarkdown();
+});
+
+/*
+ * Builds the site search index under `public/search/` from the built pages that the filtered
+ * sitemaps list, so it runs after the `sitemap` task (see gulp/helpers/search-index.js).
+ */
+gulp.task('search-index', async () => {
+  const { generateSearchIndex } = require('./gulp/helpers/search-index');
+  generateSearchIndex('public');
 });
 
 /*

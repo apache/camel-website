@@ -1,0 +1,222 @@
+/* Site search (js/08-search.js): the launcher in the dark header and the dialog it opens. The
+   dialog is a native <dialog> shown with showModal(), so it sits in the top layer above the page,
+   traps focus and closes on Escape by itself. */
+
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 / var(--rem-base) * 1rem);
+  height: calc(36 / var(--rem-base) * 1rem);
+  padding: 0 calc(8 / var(--rem-base) * 1rem) 0 calc(10 / var(--rem-base) * 1rem);
+  border: 1px solid var(--color-button-on-dark-border);
+  border-radius: calc(7 / var(--rem-base) * 1rem);
+  background: var(--color-dark-2);
+  color: var(--color-on-dark-soft);
+  font: inherit;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  cursor: pointer;
+}
+
+.search-button:hover {
+  border-color: var(--color-orange-glow);
+  color: var(--color-on-dark);
+}
+
+.search-button:focus-visible {
+  outline: 2px solid var(--color-orange-glow);
+  outline-offset: 2px;
+}
+
+.search-icon {
+  width: calc(14 / var(--rem-base) * 1rem);
+  height: calc(14 / var(--rem-base) * 1rem);
+  flex: none;
+  fill: currentcolor;
+}
+
+.search-button .search-icon {
+  color: var(--color-orange-glow);
+}
+
+.search-button-keys {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: calc(16 / var(--rem-base) * 1rem);
+}
+
+.search-button kbd,
+.search-dialog kbd {
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border: 1px solid var(--color-button-on-dark-border);
+  border-radius: 4px;
+  background: var(--color-dark-3);
+  color: var(--color-on-dark-soft);
+  font: inherit;
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.search-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(40rem, calc(100vh - 4rem));
+  margin: 8vh auto auto;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: calc(12 / var(--rem-base) * 1rem);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  box-shadow: 0 1.5rem 3rem rgb(33 28 23 / 30%);
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.search-dialog[open] {
+  display: flex;
+}
+
+.search-dialog::backdrop {
+  background: rgb(33 28 23 / 55%);
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--color-camel-orange);
+  border-radius: calc(7 / var(--rem-base) * 1rem);
+  background: var(--color-white);
+}
+
+.search-form .search-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-orange-deep);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+.search-close {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-white);
+  color: var(--color-ink-soft);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.search-status:empty {
+  display: none;
+}
+
+.search-status {
+  margin: 0.5rem 1rem 1rem;
+  color: var(--color-ink-muted);
+}
+
+.search-results {
+  flex: 1;
+  margin: 0;
+  padding: 0 0.75rem 0.75rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.search-results:empty {
+  display: none;
+}
+
+.search-result + .search-result {
+  margin-top: 0.35rem;
+}
+
+.search-result a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: calc(7 / var(--rem-base) * 1rem);
+  background: var(--color-white);
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-result[aria-selected='true'] a {
+  border-color: var(--color-camel-orange);
+  background: rgb(233 120 38 / 9%);
+}
+
+.search-result-crumb {
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+}
+
+.search-result-title {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.search-result-separator {
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+.search-result-description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.search-result mark {
+  background: none;
+  color: var(--color-orange-deep);
+  font-weight: 700;
+}
+
+.search-footer {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper-2);
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+}
+
+.search-footer kbd {
+  border-color: var(--color-line);
+  background: var(--color-white);
+  color: var(--color-ink-soft);
+}
+
+@media (width <= 767px) {
+  .search-button-label,
+  .search-button-keys,
+  .search-footer {
+    display: none;
+  }
+
+  .search-dialog {
+    max-height: calc(100vh - 2rem);
+    margin-top: 1rem;
+  }
+}
