@@ -22,6 +22,7 @@ columns:
       - { name: When to use it, url: /when-to-use/ }
       - { name: Trust, url: /trust/ }
       - { name: Camel DNA, url: /camel-dna/ }
+      - { name: Camel and AI, url: /ai/ }
   - title: Documentation
     links:
       - { name: User Manual, url: /manual/ }

@@ -152,12 +152,14 @@ features:
       body: >-
         Java DSL, YAML, or XML. The same routes, your choice of syntax, mixed
         and matched across a project.
-    - tag: AI
-      title: AI-ready integration
+    # AI has its own section (`ai` below), so this card tells the reliability
+    # story of 4.24 instead (#2011). Chaos testing is Preview in 4.24.
+    - tag: QA
+      title: Reliable by design
       body: >-
-        20+ AI components for agents, tools, MCP and A2A. An MCP server helps
-        AI coding assistants write correct routes.
-      url: /components/latest/ai-summary.html
+        Over 1,200 bug fixes in Camel 4.24, and chaos testing that breaks your
+        routes on purpose while you develop them, before production does.
+      url: /blog/2026/12/camel424-whatsnew/
     - tag: EIP
       title: Battle-tested routing
       body: >-
@@ -219,6 +221,71 @@ example:
           <to uri="sql:INSERT INTO orders (id, amount)
                    VALUES (:#id, :#amount)"/>
         </route>
+
+# Camel and AI (#2011), between the worked example and the features. Building
+# with AI comes first: it is where the work is today. Agents acting on real
+# systems comes next, and most of it is Preview, which each item says (support
+# levels from `camel catalog component --json`). /ai/ (content/ai/_index.md)
+# has the details; keep the two in step. Kaoto and the TUI are on /ai/ next to
+# Camel Kit and the CLI. No AI vendor is named first.
+ai:
+  eyebrow: Camel and AI
+  heading: Build with AI, and give agents safe hands
+  subhead: >-
+    Any AI assistant, any model, even a local one. And Camel routes as the
+    tools AI agents use to reach real systems.
+  columns:
+    - title: Build with AI
+      tag: Today
+      lead: >-
+        AI writes the routes, and you steer. Camel's own tools check the result.
+      items:
+        - name: Any assistant, any model
+          text: llms.txt and a Markdown copy of every page; a local model works too.
+          url: /blog/2026/12/camel-local-model-benchmark-round-5/
+        - name: The Camel MCP server
+          text: Routes checked against the Camel catalog. Needs JBang for now.
+          url: /manual/camel-jbang-mcp.html
+        - name: Camel Kit
+          text: From design to tested routes, and migrations from MuleSoft and BizTalk.
+          url: /camel-kit/next/
+        - name: A CLI made for agents
+          text: JSON output, exit codes, about 100 ms a command.
+          url: /blog/2026/12/camel-cli-424/
+        - name: Tests in YAML
+          text: "`camel test run` with Citrus. No Java, Maven or JUnit."
+          url: /manual/camel-jbang-test.html
+        - name: Upgrade with AI
+          text: A detailed guide for every release, for people and agents.
+          url: /manual/migration-and-upgrade.html
+    - title: Connect AI agents to real systems
+      tag: Next
+      lead: >-
+        An agent that wires systems together on the spot has no retries,
+        ordering, security or audit. Give it a Camel route as its tool.
+      items:
+        - name: Routes as AI tools over MCP
+          status: Preview
+          url: /blog/2026/08/camel-ai-tools-mcp-422/
+        - name: Agent to agent (A2A)
+          status: Preview
+          url: /components/latest/a2a-component.html
+        - name: RAG ingestion
+          status: Preview
+          url: /blog/2026/11/camel-document-ingestion-rag/
+        - name: Authorize each tool call
+          text: SPIFFE, OPA and OpenFGA.
+          status: Preview
+          url: /blog/2026/09/securing-ai-agent-tools/
+        - name: See what the model did
+          text: GenAI spans and metrics with OpenTelemetry.
+          url: /blog/2026/09/camel-genai-observability-jbang/
+        - name: 40+ AI components
+          text: OpenAI, LangChain4j, Spring AI, vector stores and more.
+          url: /components/latest/ai-summary.html
+  cta:
+    label: "Camel and AI →"
+    url: /ai/
 
 # The three runtimes a newcomer picks between are already the subject of
 # get_started above, so this section covers the rest of the ecosystem instead of

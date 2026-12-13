@@ -154,6 +154,54 @@
   color: var(--color-on-dark);
 }
 
+/* ---- Camel and AI (/ai/): the community cards, in two titled groups ---- */
+
+.ai-why {
+  margin-top: calc(32 / var(--rem-base) * 1rem);
+  max-width: 72ch;
+}
+
+.ai-why h2,
+.ai-group-title {
+  color: var(--color-ink);
+  font-family: var(--display-font-family);
+  font-size: calc(26 / var(--rem-base) * 1rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.ai-why p,
+.ai-group-lead {
+  color: var(--color-ink-soft);
+  font-size: calc(16 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  margin: calc(12 / var(--rem-base) * 1rem) 0 0;
+  max-width: 72ch;
+}
+
+.ai-group {
+  margin-top: calc(56 / var(--rem-base) * 1rem);
+}
+
+.ai-group .community-grid {
+  margin-top: calc(24 / var(--rem-base) * 1rem);
+}
+
+/* The status pill shares its rule with .home-ai-status in frontpage.css; on a
+   card it sits on its own line above the title, so it needs no left margin. */
+.ai-card-status {
+  align-self: flex-start;
+  margin-left: 0;
+}
+
+.ai-group .community-card-title {
+  margin-top: calc(10 / var(--rem-base) * 1rem);
+}
+
+.ai-group .community-card-title:first-child {
+  margin-top: 0;
+}
+
 /* ---- community: card grid ---------------------------------------------- */
 
 .community-grid {

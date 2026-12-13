@@ -1,0 +1,139 @@
+---
+title: "Camel and AI"
+description: "Apache Camel and AI: build integrations with any AI assistant and any model, even a local one, checked against the Camel catalog; and connect AI agents to real systems through Camel routes, with MCP, A2A, RAG ingestion, tool authorization and GenAI observability."
+keywords:
+- apache camel
+- ai
+- ai agents
+- mcp
+- a2a
+- llms.txt
+- rag
+- local models
+- camel kit
+lead: >-
+  Build Camel integrations with any AI assistant and any model, even a local one. And give AI
+  agents a safe way to reach real systems: through Camel routes.
+# Two groups, in the order most teams need them: building with AI is where the work is today;
+# agents acting on real systems comes next, and much of it is Preview. `status` is the support
+# level and first release from the Camel catalog (`camel catalog component --json`); leave it out
+# for a capability that is not one component. Kaoto, Camel Kit, the CLI and the TUI are named as
+# equals (#2011).
+build:
+  title: Build with AI
+  lead: >-
+    AI writes the routes, and you steer. Camel's own tools check the result, and what changes
+    with each release (versions, options) comes from Camel when the assistant runs, not from the
+    model's training. That is why a local model works too.
+  cards:
+    - title: Any assistant, any model
+      body: >-
+        llms.txt and a Markdown copy of every page tell any assistant how to write Camel routes. A
+        local model on your own machine works too: one week of fixes in Camel took a new local
+        model from 74 to 93 percent on our benchmark.
+      url: /blog/2026/12/camel-local-model-benchmark-round-5/
+      link: Read the benchmark
+    - title: The Camel MCP server
+      body: >-
+        Gives your coding assistant the Camel catalog: component schemas, EIPs and YAML
+        validation, so the routes it writes are checked against the catalog. It needs JBang for
+        now.
+      url: /manual/camel-jbang-mcp.html
+      link: Set it up
+    - title: Camel Kit
+      body: >-
+        Guides your coding assistant from requirements and design to tested routes, and migrates
+        MuleSoft, BizTalk and older Camel projects to Camel 4.
+      url: /camel-kit/next/
+      link: Read the docs
+    - title: Your tools, side by side
+      body: >-
+        Kaoto, Camel Kit, the Camel CLI and the Camel TUI all build on the same Camel catalog.
+        Use the one you like, or several.
+      url: /tooling/
+      link: See the tools
+    - title: A CLI made for agents
+      body: >-
+        Since Camel 4.24 a Camel CLI command takes about 100 ms, with JSON output and documented
+        exit codes, so an agent can run it again and again while it works.
+      url: /blog/2026/12/camel-cli-424/
+      link: Read more
+    - title: Tests in YAML
+      body: >-
+        `camel test run` runs Citrus tests written in YAML, next to your routes, with the
+        infrastructure they need started for the test. No Java, Maven or JUnit.
+      url: /manual/camel-jbang-test.html
+      link: Read more
+    - title: Upgrade with AI
+      body: >-
+        Every release has a detailed upgrade guide, written for people and AI agents. Point an
+        agent at the guides between your release and the new one: it does the work, and you
+        review it.
+      url: /manual/migration-and-upgrade.html
+      link: The upgrade guides
+    - title: Hardened with AI
+      body: >-
+        For Camel 4.22 a frontier AI model reviewed the code and found 165 bugs, and all of them
+        were fixed. Since 4.24 an AI can run chaos experiments on your routes while you develop
+        them (Preview).
+      url: /blog/2026/07/camel-not-afraid-of-ai/
+      link: Read the story
+agents:
+  title: Connect AI agents to real systems
+  lead: >-
+    Most of this is new and marked Preview: it works, and its options may still change before it
+    becomes Stable.
+  cards:
+    - title: Routes as AI tools
+      status: Preview · since 4.22
+      body: >-
+        Define a tool once as a Camel route. It works with LangChain4j, Spring AI and OpenAI, and
+        the MCP server exposes it to any MCP client.
+      url: /blog/2026/08/camel-ai-tools-mcp-422/
+      link: Read more
+    - title: Agent to agent (A2A)
+      status: Preview · since 4.21
+      body: >-
+        Expose a route as an agent, and call remote agents with the Agent2Agent protocol.
+        Coordinate several agents with patterns you know: split, aggregate, retry.
+      url: /components/latest/a2a-component.html
+      link: Read more
+    - title: RAG ingestion
+      status: Preview · since 4.23
+      body: >-
+        Turn a folder, an S3 bucket or a Kafka topic into a knowledge base: parse, split, embed
+        and store documents with the langchain4j-ingest component and four Kamelets.
+      url: /blog/2026/11/camel-document-ingestion-rag/
+      link: Read more
+    - title: Authorize each tool call
+      status: Preview · since 4.23
+      body: >-
+        The model is not a security boundary. SPIFFE says who is calling, and OPA or OpenFGA
+        what they may do, checked on every tool call.
+      url: /blog/2026/09/securing-ai-agent-tools/
+      link: Read more
+    - title: See what the model did
+      status: since 4.23
+      body: >-
+        OpenTelemetry spans and Micrometer metrics for the LLM calls in your routes: which model,
+        how many tokens, how long it took.
+      url: /blog/2026/09/camel-genai-observability-jbang/
+      link: Read more
+    - title: 40+ AI components
+      body: >-
+        LLMs through OpenAI, LangChain4j and Spring AI, vector stores, and speech, vision and
+        language services, most of them Stable.
+      url: /components/latest/ai-summary.html
+      link: See them all
+---
+
+## Why Camel for AI agents
+
+An AI agent that connects systems on the spot, with code it writes while it runs, has no proven
+way to handle errors, retries, ordering, security or audit. A Camel route has all of them: the
+Enterprise Integration Patterns and {{< stat "components" >}} connectors have run in production
+since 2007. Give the agent a Camel route as its tool, and the integration work is done the way
+your other integrations do it.
+
+Camel is the engine under your tools, not another platform to run. Nothing Camel-specific has to
+be installed: it uses what you already have, such as SPIFFE, OPA and OpenTelemetry.

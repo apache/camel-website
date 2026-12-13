@@ -68,6 +68,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [When to use Apache Camel](https://camel.apache.org/when-to-use/index.md): Common use cases, real-world scenarios, when Camel fits, and when alternatives might be better.
 - [Why teams trust Apache Camel](https://camel.apache.org/trust/index.md): Why teams trust Apache Camel in production — release cadence, LTS, security track record, vendor-neutral governance, bug fix data, dependency maintenance, and AI readiness.
 - [Camel DNA](https://camel.apache.org/camel-dna/index.md): The origin story — from the first JMS-to-File route in 2007 to the Camel CLI today, and why the core idea has not changed.
+- [Camel and AI](https://camel.apache.org/ai/index.md): Building Camel integrations with any AI assistant and any model, even a local one, and connecting AI agents to real systems through Camel routes (MCP, A2A, RAG ingestion, tool authorization, GenAI observability), with the support level of each.
 - [Getting Started](https://camel.apache.org/manual/getting-started.md): Quick start guide for Apache Camel. Three ways to start:
   - Camel CLI: `curl -fsSL https://camel.apache.org/install.sh | sh`, then `camel init hello.yaml` and `camel run hello.yaml` — see [Camel CLI Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md)
   - Spring Boot: generate a project with Camel from Spring Initializr (`curl https://start.spring.io/starter.tgz -d dependencies=camel -d type=maven-project -d baseDir=camel-app | tar -xzf -`), then add starters for the components you need
@@ -131,7 +132,7 @@ Download the zip matching your Camel version, unzip it locally, and read the fil
 ```
 components/<version>/      — <!-- stat:components --> connector/component docs (Markdown)
 manual/                    — user manual (Markdown)
-what-is-apache-camel/, when-to-use/, trust/, camel-dna/
+what-is-apache-camel/, when-to-use/, trust/, camel-dna/, ai/
                            — the "Start here" website pages, as index.md
 community/                 — team, support, user stories, articles, books (index.md per page)
 blog/                      — every blog post as <year>/<month>/<post>/index.md; blog/index.md lists them
