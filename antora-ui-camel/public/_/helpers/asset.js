@@ -1,7 +1,7 @@
 'use strict'
 
 const manifest = {
-  "css/site.css": "css/site-07eaa28ad0.css",
+  "css/site.css": "css/site-91226007f9.css",
   "img/apache-kafka.svg": "img/apache-kafka-88809b7472.svg",
   "img/apache-karaf.svg": "img/apache-karaf-7bdb5ce2e3.svg",
   "img/back.svg": "img/back-e8d811f74c.svg",

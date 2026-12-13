@@ -76,6 +76,9 @@
       </li>
       {{- end }}
     </ol>
+    {{- with .note }}
+    <p class="features-loop-note">{{ . | markdownify }}</p>
+    {{- end }}
   </section>
   {{- end }}
 

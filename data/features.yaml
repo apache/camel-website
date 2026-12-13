@@ -47,6 +47,7 @@ audiences:
       - Simple expression language
       - Error handling and redelivery
       - Testing routes
+      - Chaos testing
       - Spring Boot
       - Quarkus
   - key: architects
@@ -70,8 +71,8 @@ audiences:
       - Kubernetes
       - Health checks
       - Observability Services
-      - Tracing with OpenTelemetry
       - Error handling and redelivery
+      - Circuit breaker
       - Security policy enforcement
       - Secrets from vaults
       - AI assistant in the CLI and TUI
@@ -129,6 +130,11 @@ loop:
       text: A Maven project for Spring Boot, Quarkus or Camel Main.
       icon: package_2
       feature: Camel CLI
+  # One line under the steps, in Markdown.
+  note: >-
+    In development, not released yet: [Camel Kit](/camel-kit/next/index.html) gives your
+    assistant a whole workflow, from design and plan to code, then checks that the integration
+    builds, starts and passes its tests.
 
 categories:
   - key: routing
@@ -301,6 +307,7 @@ categories:
         icon: smart_toy
         also:
           - { name: Agents drive the TUI, url: /manual/camel-jbang-tui-ai-agents.html }
+          - { name: Camel Kit (in development), url: /camel-kit/next/index.html }
         relevance: common
       - name: Dev Services
         summary: >-
@@ -446,7 +453,7 @@ categories:
 
   - key: reliability
     name: Reliability
-    lead: Retry, recover and stay consistent when something fails.
+    lead: Retry, recover and stay consistent when something fails, and try it out before production.
     icon: verified_user
     features:
       - name: Error handling and redelivery
@@ -455,6 +462,17 @@ categories:
         url: /manual/error-handler.html
         icon: restart_alt
         relevance: essential
+      - name: Chaos testing
+        summary: >-
+          Turn on faults in a running integration while you develop it, and see whether your error
+          handling copes. Or let an AI pick the faults and report what held and what broke.
+        url: /components/next/others/chaos.html
+        icon: crisis_alert
+        also:
+          - { name: Break your routes on purpose, url: /blog/2026/12/camel-chaos/ }
+          - { name: Let an AI do it, url: /blog/2026/12/let-there-be-chaos/ }
+        relevance: common
+        since: "4.24"
       - name: Circuit breaker
         summary: >-
           Stop calling a service that keeps failing, so one outage does not spread to the others.
@@ -528,15 +546,9 @@ categories:
         icon: visibility
         also:
           - { name: Micrometer metrics, url: /components/next/micrometer-component.html }
+          - { name: OpenTelemetry tracing, url: /components/next/others/opentelemetry2.html }
         relevance: common
         since: "4.9"
-      - name: Tracing with OpenTelemetry
-        summary: >-
-          Follow a message through routes, processors and endpoint calls with OpenTelemetry.
-        url: /components/next/others/opentelemetry2.html
-        icon: timeline
-        relevance: common
-        since: "4.11"
       - name: Security policy enforcement
         summary: >-
           Detect insecure configuration when the application starts, before it processes any

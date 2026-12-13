@@ -339,6 +339,20 @@
   margin-top: calc(10 / var(--rem-base) * 1rem);
 }
 
+/* A line under the steps (loop.note), such as what is in development. */
+.features-loop-note {
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  color: var(--color-on-dark-soft);
+  max-width: calc(760 / var(--rem-base) * 1rem);
+  margin-top: calc(24 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-loop-note a {
+  color: var(--color-orange-glow);
+  text-decoration-color: rgb(242 160 90 / 50%);
+}
+
 /* ---- badges and legend ------------------------------------------------- */
 
 .doc.features .features-legend {
