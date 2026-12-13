@@ -1,0 +1,704 @@
+/* Top 50 Camel features (/features/, layouts/features/list.html, data/features.yaml).
+   Built to be skimmed: a hero with an icon mosaic, topic tiles, one band per
+   topic with a card per feature, picks by role and a dark "New in Camel 4" band.
+   Card shell and hover come from primitives.css (.card); the article keeps the
+   .doc class for the Markdown copy, so its typography is reset here. */
+
+/* ---- page shell --------------------------------------------------------- */
+
+.doc.features {
+  width: 100%;
+  max-width: var(--static-max-width--desktop);
+  margin: 0 auto;
+  padding: calc(56 / var(--rem-base) * 1rem) var(--page-padding-x) calc(64 / var(--rem-base) * 1rem);
+  hyphens: manual;
+  counter-reset: features-topic;
+}
+
+.doc.features h2,
+.doc.features h3 {
+  font-family: var(--display-font-family);
+  color: var(--color-ink);
+  margin: 0;
+  padding: 0;
+}
+
+.doc.features ul,
+.doc.features ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doc.features svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- hero ----------------------------------------------------------------- */
+
+.features-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: calc(48 / var(--rem-base) * 1rem);
+  align-items: center;
+}
+
+.features-eyebrow,
+.features-new-eyebrow {
+  font-family: var(--monospace-font-family);
+  font-size: calc(12 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-orange-deep);
+  margin: 0 0 calc(14 / var(--rem-base) * 1rem);
+}
+
+.features .page-hero-title {
+  font-size: calc(54 / var(--rem-base) * 1rem);
+}
+
+.features-intro p {
+  font-size: calc(18 / var(--rem-base) * 1rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  margin: calc(16 / var(--rem-base) * 1rem) 0 0;
+  max-width: calc(620 / var(--rem-base) * 1rem);
+  text-wrap: pretty;
+}
+
+.doc.features .features-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 / var(--rem-base) * 1rem);
+  margin-top: calc(26 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-stats li {
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  color: var(--color-ink-soft);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 999px; /* radius exemption: pill */
+  padding: calc(6 / var(--rem-base) * 1rem) calc(14 / var(--rem-base) * 1rem);
+}
+
+.features-stats strong {
+  font-family: var(--display-font-family);
+  font-weight: 800;
+  color: var(--color-orange-deep);
+  margin-right: 0.15em;
+}
+
+/* Decorative mosaic of the essential features' icons. */
+.features-hero-art {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(14 / var(--rem-base) * 1rem);
+  max-width: calc(420 / var(--rem-base) * 1rem);
+  justify-self: end;
+  width: 100%;
+}
+
+.features-hero-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 18px; /* radius exemption: raw px */
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-2);
+  padding: 24%;
+}
+
+.features-hero-tile:nth-child(3n + 1) {
+  background: var(--color-orange-tint);
+  border-color: transparent;
+  color: var(--color-orange-deep);
+}
+
+.features-hero-tile:nth-child(4n + 2) {
+  background: var(--color-teal-tint);
+  border-color: transparent;
+  color: var(--color-teal-deep);
+}
+
+.features-hero-tile:nth-child(5),
+.features-hero-tile:nth-child(10) {
+  background: var(--color-ink);
+  border-color: transparent;
+  color: var(--color-orange-glow);
+}
+
+.features-hero-tile:nth-child(even) {
+  transform: translateY(calc(14 / var(--rem-base) * 1rem));
+}
+
+/* ---- topic tiles ------------------------------------------------------- */
+
+.features-topics {
+  margin-top: calc(56 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-topics ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(12 / var(--rem-base) * 1rem);
+}
+
+.features-topics a {
+  display: flex;
+  align-items: center;
+  gap: calc(12 / var(--rem-base) * 1rem);
+  height: 100%;
+  padding: calc(14 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 12px; /* radius exemption: raw px */
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.features-topics a:hover {
+  color: var(--color-ink);
+  border-color: var(--color-line-hover);
+  box-shadow: 0 14px 34px -22px rgb(33 28 23 / 35%);
+  transform: translateY(-2px);
+}
+
+.features-topic-icon {
+  flex: none;
+  width: calc(36 / var(--rem-base) * 1rem);
+  height: calc(36 / var(--rem-base) * 1rem);
+  padding: calc(7 / var(--rem-base) * 1rem);
+  border-radius: 9px; /* radius exemption: raw px */
+  background: var(--color-orange-tint);
+  color: var(--color-orange-deep);
+}
+
+.features-topic-name {
+  flex: 1;
+  font-family: var(--display-font-family);
+  font-weight: 700;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.25;
+}
+
+.features-topic-count {
+  font-family: var(--monospace-font-family);
+  font-size: calc(12.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.features-topics li:last-child a {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.features-topics li:last-child .features-topic-icon {
+  background: var(--color-dark-2);
+  color: var(--color-orange-glow);
+}
+
+/* ---- badges and legend ------------------------------------------------- */
+
+.doc.features .features-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 / var(--rem-base) * 1rem) calc(22 / var(--rem-base) * 1rem);
+  margin-top: calc(28 / var(--rem-base) * 1rem);
+  font-size: calc(14 / var(--rem-base) * 1rem);
+  color: var(--color-ink-muted);
+}
+
+.features-legend .feature-badge {
+  margin-right: 0.45em;
+}
+
+/* Read by screen readers and kept in the Markdown copy, not shown. */
+.features-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.feature-badge {
+  display: inline-block;
+  font-family: var(--monospace-font-family);
+  font-size: calc(11 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px; /* radius exemption: pill */
+  padding: 0 calc(8 / var(--rem-base) * 1rem);
+  white-space: nowrap;
+}
+
+/* White on --color-orange-deep: 5.58:1 (as .lts-chip). */
+.feature-badge--essential {
+  background: var(--color-orange-deep);
+  color: var(--color-white);
+}
+
+.feature-badge--essential::before {
+  content: '\2605\00a0';
+}
+
+.feature-badge--specialist {
+  background: var(--color-paper-2);
+  color: var(--color-ink-soft);
+  border: 1px solid var(--color-line);
+}
+
+.feature-badge--new {
+  background: var(--color-teal-tint);
+  color: var(--color-teal-deep);
+}
+
+/* ---- topic bands ------------------------------------------------------- */
+
+.features-group {
+  counter-increment: features-topic;
+  margin-top: calc(72 / var(--rem-base) * 1rem);
+  scroll-margin-top: calc(90 / var(--rem-base) * 1rem);
+}
+
+.features-group-head {
+  display: flex;
+  align-items: center;
+  gap: calc(20 / var(--rem-base) * 1rem);
+  padding-bottom: calc(22 / var(--rem-base) * 1rem);
+  margin-bottom: calc(24 / var(--rem-base) * 1rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.features-group-icon {
+  flex: none;
+  width: calc(64 / var(--rem-base) * 1rem);
+  height: calc(64 / var(--rem-base) * 1rem);
+  padding: calc(14 / var(--rem-base) * 1rem);
+  border-radius: 16px; /* radius exemption: raw px */
+  background: var(--color-ink);
+  color: var(--color-orange-glow);
+}
+
+.doc.features .features-group-head h2 {
+  font-weight: 800;
+  font-size: calc(32 / var(--rem-base) * 1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.doc.features .features-group-head h2::before {
+  content: counter(features-topic, decimal-leading-zero);
+  display: block;
+  font-family: var(--monospace-font-family);
+  font-size: calc(12.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-orange-deep);
+  margin-bottom: calc(4 / var(--rem-base) * 1rem);
+}
+
+.features-group-lead {
+  font-size: calc(16.5 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  margin-top: calc(6 / var(--rem-base) * 1rem);
+}
+
+/* ---- feature cards ----------------------------------------------------- */
+
+.doc.features .features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(16 / var(--rem-base) * 1rem);
+}
+
+/* Heading first in the HTML (for the Markdown copy), icon first on screen. */
+.feature-card {
+  position: relative;
+  display: grid;
+  grid-template:
+    "icon badges" auto
+    "title title" auto
+    "summary summary" 1fr
+    "also also" auto / auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(14 / var(--rem-base) * 1rem);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 13px; /* radius exemption: raw px */
+  padding: calc(20 / var(--rem-base) * 1rem) calc(22 / var(--rem-base) * 1rem);
+  scroll-margin-top: calc(90 / var(--rem-base) * 1rem);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.feature-card:hover {
+  border-color: var(--color-line-hover);
+  box-shadow: 0 14px 34px -22px rgb(33 28 23 / 35%);
+  transform: translateY(-2px);
+}
+
+.feature-card:target {
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 3px var(--color-orange-tint);
+}
+
+.feature-card-icon {
+  grid-area: icon;
+  width: calc(44 / var(--rem-base) * 1rem);
+  height: calc(44 / var(--rem-base) * 1rem);
+  padding: calc(10 / var(--rem-base) * 1rem);
+  border-radius: 11px; /* radius exemption: raw px */
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+}
+
+.feature-card--essential .feature-card-icon {
+  background: var(--color-orange-tint);
+  color: var(--color-orange-deep);
+}
+
+.feature-card--essential {
+  border-top: 3px solid var(--color-camel-orange);
+}
+
+.feature-card-badges {
+  grid-area: badges;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(6 / var(--rem-base) * 1rem);
+}
+
+.doc.features .feature-card-title {
+  grid-area: title;
+  font-weight: 700;
+  font-size: calc(19 / var(--rem-base) * 1rem);
+  line-height: 1.25;
+  margin-top: calc(16 / var(--rem-base) * 1rem);
+}
+
+.doc.features .feature-card-title a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* The whole card is the link to its docs. */
+.doc.features .feature-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.doc.features .feature-card:hover .feature-card-title a {
+  color: var(--color-orange-deep);
+}
+
+.feature-card-summary {
+  grid-area: summary;
+  align-self: start;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  margin-top: calc(8 / var(--rem-base) * 1rem);
+  text-wrap: pretty;
+}
+
+.feature-card-also {
+  grid-area: also;
+  position: relative; /* above the card link */
+  z-index: 1;
+  font-size: calc(13.5 / var(--rem-base) * 1rem);
+  color: var(--color-ink-muted);
+  margin-top: calc(12 / var(--rem-base) * 1rem);
+}
+
+.doc.features .feature-card-also a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---- picks by role ----------------------------------------------------- */
+
+.features-roles,
+.features-new {
+  margin-top: calc(88 / var(--rem-base) * 1rem);
+  scroll-margin-top: calc(90 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-roles > h2,
+.doc.features .features-new > h2,
+.doc.features .features-next > h2 {
+  font-weight: 800;
+  font-size: calc(32 / var(--rem-base) * 1rem);
+  letter-spacing: -0.02em;
+}
+
+.features-section-lead {
+  font-size: calc(16.5 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  margin-top: calc(8 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-role-grid {
+  display: grid;
+  gap: calc(12 / var(--rem-base) * 1rem);
+  margin-top: calc(28 / var(--rem-base) * 1rem);
+}
+
+/* One row per role: who it is for on the left, its picks on the right. */
+.features-role {
+  display: grid;
+  grid-template:
+    "icon title chips" auto
+    "icon lead chips" 1fr / auto minmax(0, calc(300 / var(--rem-base) * 1rem)) minmax(0, 1fr);
+  column-gap: calc(18 / var(--rem-base) * 1rem);
+  align-items: start;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-line);
+  border-radius: 13px; /* radius exemption: raw px */
+  padding: calc(22 / var(--rem-base) * 1rem) calc(24 / var(--rem-base) * 1rem);
+}
+
+.features-role-icon {
+  grid-area: icon;
+  width: calc(44 / var(--rem-base) * 1rem);
+  height: calc(44 / var(--rem-base) * 1rem);
+  padding: calc(9 / var(--rem-base) * 1rem);
+  border-radius: 11px; /* radius exemption: raw px */
+  background: var(--color-teal-tint);
+  color: var(--color-teal-deep);
+}
+
+.doc.features .features-role h3 {
+  grid-area: title;
+  font-weight: 700;
+  font-size: calc(19 / var(--rem-base) * 1rem);
+}
+
+.features-role > p {
+  grid-area: lead;
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  margin-top: calc(4 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-chips {
+  grid-area: chips;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-chips a,
+.doc.features .features-new-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 / var(--rem-base) * 1rem);
+  font-size: calc(13.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  color: var(--color-ink-2);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 999px; /* radius exemption: pill */
+  padding: calc(5 / var(--rem-base) * 1rem) calc(12 / var(--rem-base) * 1rem) calc(5 / var(--rem-base) * 1rem) calc(8 / var(--rem-base) * 1rem);
+  text-decoration: none;
+}
+
+.doc.features .features-chips a:hover {
+  border-color: var(--color-orange-deep);
+  color: var(--color-orange-deep);
+}
+
+.doc.features .features-chips svg,
+.doc.features .features-new-list svg {
+  width: calc(17 / var(--rem-base) * 1rem);
+  height: calc(17 / var(--rem-base) * 1rem);
+  flex: none;
+}
+
+/* ---- New in Camel 4 (dark band) ---------------------------------------- */
+
+.features-new {
+  background: var(--color-ink);
+  border-radius: 16px; /* radius exemption: raw px */
+  padding: calc(40 / var(--rem-base) * 1rem);
+  color: var(--color-on-dark);
+}
+
+.features-new-eyebrow {
+  color: var(--color-prompt);
+}
+
+.doc.features .features-new > h2 {
+  color: var(--color-on-dark);
+}
+
+.features-new .features-section-lead,
+.features-new-more {
+  color: var(--color-on-dark-soft);
+}
+
+.doc.features .features-new-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 / var(--rem-base) * 1rem);
+  margin-top: calc(24 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-new-list a {
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  color: var(--color-on-dark);
+  background: var(--color-dark-2);
+  border-color: var(--color-dark-line);
+  padding: calc(7 / var(--rem-base) * 1rem) calc(14 / var(--rem-base) * 1rem) calc(7 / var(--rem-base) * 1rem) calc(7 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-new-list a:hover {
+  border-color: var(--color-orange-glow);
+}
+
+.doc.features .features-new-list svg {
+  color: var(--color-orange-glow);
+}
+
+.features-new-version {
+  font-family: var(--monospace-font-family);
+  font-size: calc(12 / var(--rem-base) * 1rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-orange-glow);
+  border-radius: 999px; /* radius exemption: pill */
+  padding: calc(2 / var(--rem-base) * 1rem) calc(8 / var(--rem-base) * 1rem);
+}
+
+.features-new-more {
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  margin-top: calc(24 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-new-more a {
+  color: var(--color-orange-glow);
+  text-decoration-color: rgb(242 160 90 / 50%);
+}
+
+/* ---- closing call to action -------------------------------------------- */
+
+.features-next {
+  margin-top: calc(72 / var(--rem-base) * 1rem);
+  text-align: center;
+}
+
+.features-next > p {
+  font-size: calc(16.5 / var(--rem-base) * 1rem);
+  color: var(--color-ink-soft);
+  margin-top: calc(10 / var(--rem-base) * 1rem);
+}
+
+.features-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(12 / var(--rem-base) * 1rem);
+  margin-top: calc(22 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-next-actions a {
+  margin: 0;
+  text-decoration: none;
+}
+
+/* ---- responsive: 1024px / 626px (no new breakpoints) ------------------- */
+
+@media screen and (width <= 1024px) {
+  .doc.features {
+    padding: calc(32 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem) calc(48 / var(--rem-base) * 1rem);
+  }
+
+  .features-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features-hero-art {
+    display: none;
+  }
+
+  .doc.features .features-topics ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc.features .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features-role {
+    grid-template:
+      "icon title" auto
+      "icon lead" auto
+      "chips chips" auto / auto minmax(0, 1fr);
+  }
+
+  .doc.features .features-chips {
+    margin-top: calc(16 / var(--rem-base) * 1rem);
+  }
+}
+
+@media screen and (width <= 626px) {
+  .features .page-hero-title {
+    font-size: calc(38 / var(--rem-base) * 1rem);
+  }
+
+  .doc.features .features-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features-topics a {
+    gap: calc(8 / var(--rem-base) * 1rem);
+    padding: calc(10 / var(--rem-base) * 1rem);
+  }
+
+  .features-topic-icon {
+    width: calc(30 / var(--rem-base) * 1rem);
+    height: calc(30 / var(--rem-base) * 1rem);
+    padding: calc(6 / var(--rem-base) * 1rem);
+  }
+
+  .features-topic-name {
+    font-size: calc(13.5 / var(--rem-base) * 1rem);
+  }
+
+  .features-topic-count {
+    display: none;
+  }
+
+  .features-group-icon {
+    width: calc(48 / var(--rem-base) * 1rem);
+    height: calc(48 / var(--rem-base) * 1rem);
+    padding: calc(10 / var(--rem-base) * 1rem);
+  }
+
+  .doc.features .features-group-head h2 {
+    font-size: calc(26 / var(--rem-base) * 1rem);
+  }
+
+  .features-new {
+    padding: calc(28 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem);
+  }
+}
