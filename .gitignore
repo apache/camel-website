@@ -18,9 +18,8 @@ resources
 **/.DS_Store
 **/node_modules/**
 
+# The yarn cache is global (enableGlobalCache in .yarnrc.yml): no workspace keeps one
 **/.yarn/*
-!**/.yarn/build-state.yml
-!**/.yarn/cache
 !**/.yarn/plugins
 !**/.yarn/releases
 !**/.yarn/sdks
