@@ -62,6 +62,29 @@ test('list pages, release notes and noindex pages are left out', () => {
   assert.equal(extractPage('/manual/draft.html', noindex).skip, 'noindex')
 })
 
+test('the docs of the minor sub-projects are left out, the projects page finds them by name', async () => {
+  for (const url of ['/camel-k/next/index.html', '/camel-kafka-connector/next/reference/index.html', '/camel-karaf/4.9.x/components.html']) {
+    assert.equal(extractPage(url, docsPage({ title: 'Some page' })).skip, 'minor sub-project', url)
+  }
+  const projects = extractPage('/projects/', docsPage({ title: 'Camel Projects' })).page
+  const search = searchOver(buildIndex([...site(), projects]).files)
+  for (const query of ['camel k', 'karaf', 'kafka connector']) {
+    assert.equal((await search.search(query, { complete: true }))[0].url, '/projects/', query)
+  }
+})
+
+test('a Quarkus extension or Spring Boot starter page is indexed by its own sections only', () => {
+  const boilerplate = [['What\'s inside', 'extensions-kafka-whats-inside'], ['Maven coordinates', 'extensions-kafka-maven-coordinates']]
+  const quarkus = '/camel-quarkus/next/reference/extensions/kafka.html'
+  assert.equal(extractPage(quarkus, docsPage({ title: 'Kafka', headings: boilerplate })).skip, 'runtime page without docs of its own')
+  const usage = ['Quarkus Kafka Dev Services', 'extensions-kafka-usage-quarkus-kafka-dev-services']
+  assert.deepEqual(extractPage(quarkus, docsPage({ title: 'Kafka', headings: [...boilerplate, usage] })).page.headings, [usage])
+  const starter = [['What\'s inside', '_whats_inside'], ['Maven coordinates', '_maven_coordinates'], ['Spring Boot Auto-Configuration', '_spring_boot_auto_configuration']]
+  assert.ok(extractPage('/camel-spring-boot/next/starters/kafka-starter.html', docsPage({ title: 'Kafka', headings: starter })).skip)
+  // A guide of the sub-project is indexed as a whole
+  assert.equal(extractPage('/camel-quarkus/next/user-guide/native-mode.html', docsPage({ title: 'Native mode', headings: boilerplate })).page.headings.length, 2)
+})
+
 test('a docs page gives its title, description, headings, breadcrumb and catalog name', () => {
   const { page } = extractPage('/components/4.22.x/kafka-component.html', docsPage({
     title: 'Kafka',

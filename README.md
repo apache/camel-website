@@ -643,13 +643,19 @@ the tokenizer the build uses, so the index and the queries split words the same 
   page itself, and the website pages. A page with a `noindex` robots meta is left out, and so are
   the release notes under `/releases/`, list pages, and the blog posts that only announce a
   release. The "What's New" posts and every other post are indexed.
+- The docs of Camel K, Camel Kafka Connector, Camel Karaf and Camel Kit are left out
+  (`MINOR_PROJECTS`); the projects page finds them by name. The Camel Quarkus extension and Camel
+  Spring Boot starter pages are left out too, unless they have a section of their own (usage,
+  native mode, limitations): the docs of a component are on its core component page. The guides of
+  Camel Quarkus, Camel Spring Boot and the Kamelets are indexed.
 - Of each page: its title, its headings and its meta description. Page bodies are not indexed.
 - Catalog names (components, EIPs, languages, data formats, Kamelets, from their URLs) and the
   synonyms in `SYNONYMS` are boosted, so `kafka` finds the Kafka component first and `splitter`
   the Split EIP. A blog post's `keywords` count too, at a lower weight.
 
 The relevance scores (BM25) are computed at build time. Pages of some kinds rank lower on an
-equal match (`PRIORS`): upgrade guides, the sub-projects and the blog rank below the core docs.
+equal match (`PRIORS`): upgrade guides, the Kamelets and the blog rank below the core docs, and
+Camel Quarkus and Camel Spring Boot rank further below.
 
 ### The files
 

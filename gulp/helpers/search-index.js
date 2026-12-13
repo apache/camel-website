@@ -37,9 +37,26 @@ const MAX_SHARD = 24 * 1024
 const MAX_SHARD_KEY = 8
 
 /**
- * How much a kind of page counts, whatever it matches. The reference docs of Camel come first;
- * the docs of the sub-projects (Camel Quarkus, Spring Boot, Kamelets, ...) repeat the component
- * names, so their pages rank below the component they configure. Upgrade guides have a heading per
+ * The sub-projects whose docs are left out of the index: Camel K, Camel Kafka Connector, Camel
+ * Karaf and Camel Kit are less active, and their pages repeat the component names of the core
+ * docs. The /projects/ page still finds them by name.
+ */
+const MINOR_PROJECTS = /^\/(camel-k|camel-kafka-connector|camel-karaf|camel-kit)\//
+
+/**
+ * A Camel Quarkus extension page or a Camel Spring Boot starter page per component: most only list
+ * the artifact and the configuration options, and the docs are on the component page of the core
+ * docs. Such a page is indexed only when it has a section of its own (usage, native mode,
+ * limitations, Quarkus configuration), and then by that section only.
+ */
+const RUNTIME_COMPONENT_PAGES = /^\/(camel-quarkus\/[^/]+\/reference\/extensions|camel-spring-boot\/[^/]+\/starters)\//
+const BOILERPLATE_SECTION = /(whats[-_]inside|maven[-_]coordinates|spring[-_]boot[-_]auto[-_]configuration)$/
+
+/**
+ * How much a kind of page counts, whatever it matches. The reference docs of Camel come first:
+ * the docs of a component, EIP or feature live there. Camel Quarkus and Camel Spring Boot have a
+ * page per component that only says how to add it, so they rank well below the component they
+ * configure; the Kamelets are a catalog of their own and rank a little higher. Upgrade guides have a heading per
  * component and change, so without this every component name would find an upgrade guide first.
  */
 const PRIORS = [
@@ -50,7 +67,8 @@ const PRIORS = [
   [/^\/(components|manual|camel-core)\//, 1],
   [/^\/blog\//, 0.75],
   [/^\/security\//, 0.5],
-  [/^\/(camel-quarkus|camel-spring-boot|camel-kamelets|camel-k|camel-kafka-connector|camel-karaf|camel-kit)\//, 0.6],
+  [/^\/camel-kamelets\//, 0.6],
+  [/^\/(camel-quarkus|camel-spring-boot)\//, 0.4],
   [/^\//, 0.9]
 ]
 
@@ -88,9 +106,8 @@ const SYNONYMS = {
   '/camel-quarkus/*/index.html': ['quarkus', 'camel quarkus'],
   '/camel-spring-boot/*/index.html': ['spring boot', 'camel spring boot'],
   '/camel-kamelets/*/index.html': ['kamelets', 'kamelet catalog'],
-  '/camel-k/*/index.html': ['camel k', 'kubernetes operator'],
-  '/camel-kafka-connector/*/index.html': ['kafka connector', 'camel kafka connector'],
-  '/camel-karaf/*/index.html': ['karaf', 'camel karaf']
+  // The sub-projects whose docs are not indexed (MINOR_PROJECTS) are found on the projects page
+  '/projects/': ['camel k', 'camel kafka connector', 'kafka connector', 'camel karaf', 'karaf', 'camel kit']
 }
 
 /** A docs URL without its version: /components/4.22.x/x.html is /components/x/x.html */
@@ -151,6 +168,7 @@ function extractPage (url, html) {
   if (/^\/(releases|categories|tags|sitemap)\//.test(url) || /^\/blog\/($|page\/|\d{4}\/(\d{2}\/)?$)/.test(url)) {
     return { skip: 'list or release notes' }
   }
+  if (MINOR_PROJECTS.test(url)) return { skip: 'minor sub-project' }
   // node-html-parser cannot repair mis-nested inline tags, see convert-page.js
   const root = parse(valid(html) ? html : new JSDOM(html).serialize())
   if (/noindex/i.test(attr(root, 'meta[name="robots"]', 'content'))) return { skip: 'noindex' }
@@ -170,6 +188,11 @@ function extractPage (url, html) {
     if (h === h1) continue
     const t = text(h)
     if (t) headings.push([t, h.getAttribute('id') || ''])
+  }
+  if (RUNTIME_COMPONENT_PAGES.test(url)) {
+    const own = headings.filter(([, id]) => !BOILERPLATE_SECTION.test(id))
+    if (!own.length) return { skip: 'runtime page without docs of its own' }
+    headings.splice(0, headings.length, ...own)
   }
 
   let crumb
