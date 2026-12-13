@@ -206,6 +206,139 @@
   color: var(--color-orange-glow);
 }
 
+/* ---- the fast loop: Camel CLI + AI (dark band) ------------------------ */
+
+.features-loop {
+  margin-top: calc(48 / var(--rem-base) * 1rem);
+  padding: calc(40 / var(--rem-base) * 1rem);
+  border-radius: 16px; /* radius exemption: raw px */
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgb(233 120 38 / 22%), transparent 55%),
+    var(--color-ink);
+  color: var(--color-on-dark);
+  counter-reset: features-loop-step;
+  scroll-margin-top: calc(90 / var(--rem-base) * 1rem);
+}
+
+.features-loop-eyebrow {
+  font-family: var(--monospace-font-family);
+  font-size: calc(12 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-prompt);
+}
+
+.doc.features .features-loop > h2 {
+  font-weight: 800;
+  font-size: calc(40 / var(--rem-base) * 1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-on-dark);
+  margin-top: calc(10 / var(--rem-base) * 1rem);
+}
+
+.features-loop-lead {
+  font-size: calc(17 / var(--rem-base) * 1rem);
+  line-height: 1.55;
+  color: var(--color-on-dark-soft);
+  max-width: calc(760 / var(--rem-base) * 1rem);
+  margin-top: calc(12 / var(--rem-base) * 1rem);
+  text-wrap: pretty;
+}
+
+.doc.features .features-loop-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(22 / var(--rem-base) * 1rem);
+  margin-top: calc(32 / var(--rem-base) * 1rem);
+}
+
+/* Heading first in the HTML (for the Markdown copy), icon first on screen. */
+.features-loop-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  counter-increment: features-loop-step;
+  background: var(--color-dark-2);
+  border: 1px solid var(--color-dark-line);
+  border-radius: 13px; /* radius exemption: raw px */
+  padding: calc(18 / var(--rem-base) * 1rem);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.features-loop-step:hover {
+  border-color: var(--color-orange-glow);
+  transform: translateY(-2px);
+}
+
+/* An arrow to the next step. */
+.features-loop-step:not(:last-child)::after {
+  content: '\2192';
+  position: absolute;
+  top: calc(26 / var(--rem-base) * 1rem);
+  right: calc(-21 / var(--rem-base) * 1rem);
+  font-size: calc(20 / var(--rem-base) * 1rem);
+  font-weight: 700;
+  color: var(--color-orange-glow);
+}
+
+.features-loop-icon {
+  order: -1;
+  width: calc(42 / var(--rem-base) * 1rem);
+  height: calc(42 / var(--rem-base) * 1rem);
+  padding: calc(9 / var(--rem-base) * 1rem);
+  border-radius: 11px; /* radius exemption: raw px */
+  background: var(--color-orange-glow);
+  color: var(--color-ink);
+}
+
+.doc.features .features-loop-step h3 {
+  font-weight: 800;
+  font-size: calc(19 / var(--rem-base) * 1rem);
+  margin-top: calc(14 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-loop-step h3::before {
+  content: counter(features-loop-step) '. ';
+  color: var(--color-orange-glow);
+}
+
+.doc.features .features-loop-step h3 a {
+  color: var(--color-on-dark);
+  text-decoration: none;
+}
+
+/* The whole step is the link to its feature card. */
+.doc.features .features-loop-step h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.features-loop-command {
+  margin-top: calc(8 / var(--rem-base) * 1rem);
+}
+
+.doc.features .features-loop-command code {
+  font-family: var(--monospace-font-family);
+  font-size: calc(13 / var(--rem-base) * 1rem);
+  color: var(--color-prompt);
+  background: var(--color-dark-3);
+  border-radius: 6px; /* radius exemption: raw px */
+  padding: calc(3 / var(--rem-base) * 1rem) calc(7 / var(--rem-base) * 1rem);
+  white-space: nowrap;
+  font-variant-ligatures: none; /* keep -- in --dev as two hyphens */
+}
+
+.features-loop-text {
+  font-size: calc(14 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  color: var(--color-on-dark-soft);
+  margin-top: calc(10 / var(--rem-base) * 1rem);
+}
+
 /* ---- badges and legend ------------------------------------------------- */
 
 .doc.features .features-legend {
@@ -648,6 +781,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .doc.features .features-loop-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .features-loop-step:nth-child(3n)::after {
+    content: none;
+  }
+
   .features-role {
     grid-template:
       "icon title" auto
@@ -698,7 +839,21 @@
     font-size: calc(26 / var(--rem-base) * 1rem);
   }
 
-  .features-new {
+  .features-new,
+  .features-loop {
     padding: calc(28 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem);
+  }
+
+  .doc.features .features-loop > h2 {
+    font-size: calc(30 / var(--rem-base) * 1rem);
+  }
+
+  .doc.features .features-loop-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(12 / var(--rem-base) * 1rem);
+  }
+
+  .features-loop-step::after {
+    display: none;
   }
 }

@@ -1,9 +1,10 @@
 # The top 50 Camel features (/features/, #1871), read by layouts/features/list.html.
 #
-# Topics are in reading order: what a route is, what it connects to and how it
-# handles data and failure, how to write and run it, and then tooling,
-# production and AI. Each topic has a key (its anchor), a name, a lead (one
-# line a reader takes in while scrolling) and an icon.
+# Topics are in reading order: what a route is and what it connects to, then
+# the Camel CLI and AI (to build with, and to build), then how routes are
+# written, handle data and failure, run and are operated. Each topic has a key
+# (its anchor), a name, a lead (one line a reader takes in while scrolling) and
+# an icon.
 #
 # Each feature: name, summary (one sentence, short enough to read at a glance),
 # url (the docs page it links), icon, relevance (essential, common or
@@ -31,20 +32,21 @@ audiences:
       - 350+ components
       - YAML DSL
       - Camel CLI
+      - Live reload
       - Camel TUI
       - Visual designers
-      - Kamelets
   - key: developers
     label: Developers
     icon: code
     lead: What you will use every day to build, run and test routes.
     picks:
+      - Camel CLI
+      - Live reload
+      - AI assistant in the CLI and TUI
       - Java DSL
       - Simple expression language
       - Error handling and redelivery
       - Testing routes
-      - Dev Services
-      - Debugging
       - Spring Boot
       - Quarkus
   - key: architects
@@ -68,22 +70,65 @@ audiences:
       - Kubernetes
       - Health checks
       - Observability Services
-      - Metrics
       - Tracing with OpenTelemetry
       - Error handling and redelivery
       - Security policy enforcement
       - Secrets from vaults
+      - AI assistant in the CLI and TUI
   - key: ai
     label: AI builders
     icon: network_intelligence
     lead: Connect models and agents to the systems they need.
     picks:
+      - Camel MCP server for coding assistants
+      - AI assistant in the CLI and TUI
       - AI patterns
       - Chat with LLMs
       - Routes as MCP tools
       - A2A agents
-      - Camel MCP server for coding assistants
-      - Camel CLI
+      - Governed AI agents
+
+# "The fast loop": a band near the top on building with the Camel CLI and AI.
+# Each step links the feature card (by name) that tells more; a name that is
+# not a feature fails the build.
+loop:
+  eyebrow: The fast feedback loop
+  title: Camel CLI + AI
+  lead: >-
+    From an idea to a running, tested route in one terminal. Your AI assistant writes the route,
+    the Camel CLI runs it and reloads it on every save, and you see what it does while it runs.
+    No project and no build file until you want one.
+  steps:
+    - label: Write
+      command: camel mcp
+      text: Your AI coding assistant writes the route, with the Camel catalog at hand.
+      icon: smart_toy
+      feature: Camel MCP server for coding assistants
+    - label: Run
+      command: camel run --dev
+      text: Runs it, and reloads it every time you save.
+      icon: autorenew
+      feature: Live reload
+    - label: Watch
+      command: camel tui
+      text: Messages, logs and a live route diagram, as it runs.
+      icon: view_quilt
+      feature: Camel TUI
+    - label: Ask
+      command: camel ask
+      text: An AI that sees the running integration tells you why it fails.
+      icon: wand_stars
+      feature: AI assistant in the CLI and TUI
+    - label: Test
+      command: camel test run
+      text: Run end-to-end tests with Citrus.
+      icon: task_alt
+      feature: Testing routes
+    - label: Ship
+      command: camel export
+      text: A Maven project for Spring Boot, Quarkus or Camel Main.
+      icon: package_2
+      feature: Camel CLI
 
 categories:
   - key: routing
@@ -210,6 +255,167 @@ categories:
         icon: track_changes
         relevance: specialist
 
+  - key: tooling
+    name: Develop with the CLI and AI
+    lead: Write a route with an AI assistant, run it with live reload, watch it, ask why, and test it.
+    icon: build
+    features:
+      - name: Camel CLI
+        summary: >-
+          Create a route with camel init, run it with camel run, and export it to a Maven project
+          when it is ready.
+        url: /manual/camel-jbang.html
+        icon: terminal
+        also:
+          - { name: Export, url: /manual/camel-jbang-projects.html }
+        relevance: essential
+      - name: Live reload
+        summary: >-
+          Run with camel run --dev and the route reloads every time you save a file, with no
+          restart.
+        url: /manual/camel-jbang-running.html#_dev_mode_with_live_reload
+        icon: autorenew
+        relevance: essential
+      - name: Camel TUI
+        summary: >-
+          A terminal UI to watch running integrations: messages, logs and a live route diagram.
+        url: /manual/camel-jbang-tui.html
+        icon: view_quilt
+        relevance: common
+        since: "4.20"
+      - name: AI assistant in the CLI and TUI
+        summary: >-
+          Ask a running integration what it does or why it fails with camel ask, explain or harden a
+          route, or chat in the TUI's AI panel, with hosted or local models.
+        url: /manual/camel-jbang-ai.html
+        icon: wand_stars
+        also:
+          - { name: TUI AI panel, url: /manual/camel-jbang-tui-ai.html }
+          - { name: Local models, url: /manual/camel-jbang-ai-providers.html }
+        relevance: common
+      - name: Camel MCP server for coding assistants
+        summary: >-
+          Give AI coding assistants the Camel catalog over MCP, to look up components and validate
+          the routes they write. Runs with camel mcp, which needs JBang.
+        url: /manual/camel-jbang-mcp.html
+        icon: smart_toy
+        also:
+          - { name: Agents drive the TUI, url: /manual/camel-jbang-tui-ai-agents.html }
+        relevance: common
+      - name: Dev Services
+        summary: >-
+          Start local databases and message brokers for development and tests from the Camel CLI.
+        url: /manual/camel-jbang-dev-services.html
+        icon: dns
+        relevance: common
+      - name: Debugging
+        summary: >-
+          Step through routes with breakpoints, in Camel's route debugger or your IDE.
+        url: /manual/camel-jbang-debugging.html
+        icon: bug_report
+        relevance: common
+      - name: Testing routes
+        summary: >-
+          Test routes with JUnit, mocks and real services in containers, or end to end with Citrus
+          and camel test.
+        url: /manual/testing.html
+        icon: task_alt
+        also:
+          - { name: Test Infra, url: /manual/test-infra.html }
+          - { name: camel test, url: /manual/camel-jbang-test.html }
+        relevance: essential
+
+  - key: ai
+    name: AI in your integrations
+    lead: Connect models and agents to your systems, with the same routes and patterns.
+    icon: network_intelligence
+    features:
+      - name: AI patterns
+        summary: >-
+          RAG, tool calling, agents and guardrails, mapped to the Camel patterns that implement
+          them.
+        url: /components/next/eips/ai-patterns.html
+        icon: psychology
+        relevance: common
+      - name: Chat with LLMs
+        summary: >-
+          Send prompts to OpenAI, any OpenAI-compatible server or LangChain4j chat models, from a
+          route.
+        url: /components/next/openai-component.html
+        icon: forum
+        also:
+          - { name: LangChain4j, url: /components/next/langchain4j-chat-component.html }
+        relevance: common
+        since: "4.5"
+      - name: Routes as MCP tools
+        summary: >-
+          Expose routes as tools, resources and prompts of an MCP server, for AI agents to call.
+        url: /components/next/others/mcp-server.html
+        icon: handyman
+        relevance: specialist
+        since: "4.22"
+      - name: A2A agents
+        summary: >-
+          Expose a route as an agent, and call remote agents, with the Agent2Agent protocol.
+        url: /components/next/a2a-component.html
+        icon: diversity_3
+        relevance: specialist
+        since: "4.21"
+      - name: Governed AI agents
+        summary: >-
+          Check who calls each tool, authorize every tool call and trace what agents do, in the
+          route that is the tool.
+        url: /manual/governed-ai-agents.html
+        icon: shield_person
+        relevance: specialist
+
+  - key: dsls
+    name: Ways to write routes
+    lead: Java, YAML, XML or a visual designer, for the same routes.
+    icon: edit_note
+    features:
+      - name: YAML DSL
+        summary: >-
+          Write routes, route templates, REST APIs and beans in YAML files, with no Java code.
+        url: /components/next/others/yaml-dsl.html
+        icon: list_alt
+        relevance: essential
+      - name: Java DSL
+        summary: >-
+          Write routes in Java, with the full help of your IDE and compiler.
+        url: /manual/java-dsl.html
+        icon: code
+        relevance: essential
+      - name: XML DSL
+        summary: >-
+          Write routes in XML files, read by a fast parser generated from the Camel model.
+        url: /components/next/others/java-xml-io-dsl.html
+        icon: code_blocks
+        relevance: common
+      - name: REST DSL
+        summary: >-
+          Define REST services next to your routes, with JSON and XML binding.
+        url: /manual/rest-dsl.html
+        icon: api
+        relevance: common
+      - name: Contract-first REST
+        summary: >-
+          Start from an OpenAPI specification and map each of its operations to a route.
+        url: /manual/rest-dsl-openapi.html
+        icon: contract
+        relevance: common
+        since: "4.6"
+      - name: Visual designers
+        summary: >-
+          Design and edit routes visually instead of writing them by hand, with Kaoto in VS Code
+          or Camel Karavan.
+        url: /tooling/
+        icon: draw
+        also:
+          - { name: Kaoto, url: https://kaoto.io }
+          - { name: Camel Karavan, url: https://github.com/apache/camel-karavan }
+        relevance: common
+
   - key: data
     name: Data and expressions
     lead: Read, convert and reshape any message on its way through.
@@ -271,53 +477,6 @@ categories:
           - { name: Saga, url: /components/next/eips/saga-eip.html }
         relevance: specialist
 
-  - key: dsls
-    name: Ways to write routes
-    lead: Java, YAML, XML or a visual designer, for the same routes.
-    icon: edit_note
-    features:
-      - name: YAML DSL
-        summary: >-
-          Write routes, route templates, REST APIs and beans in YAML files, with no Java code.
-        url: /components/next/others/yaml-dsl.html
-        icon: list_alt
-        relevance: essential
-      - name: Java DSL
-        summary: >-
-          Write routes in Java, with the full help of your IDE and compiler.
-        url: /manual/java-dsl.html
-        icon: code
-        relevance: essential
-      - name: XML DSL
-        summary: >-
-          Write routes in XML files, read by a fast parser generated from the Camel model.
-        url: /components/next/others/java-xml-io-dsl.html
-        icon: code_blocks
-        relevance: common
-      - name: REST DSL
-        summary: >-
-          Define REST services next to your routes, with JSON and XML binding.
-        url: /manual/rest-dsl.html
-        icon: api
-        relevance: common
-      - name: Contract-first REST
-        summary: >-
-          Start from an OpenAPI specification and map each of its operations to a route.
-        url: /manual/rest-dsl-openapi.html
-        icon: contract
-        relevance: common
-        since: "4.6"
-      - name: Visual designers
-        summary: >-
-          Design and edit routes visually instead of writing them by hand, with Kaoto in VS Code
-          or Camel Karavan.
-        url: /tooling/
-        icon: draw
-        also:
-          - { name: Kaoto, url: https://kaoto.io }
-          - { name: Camel Karavan, url: https://github.com/apache/camel-karavan }
-        relevance: common
-
   - key: runtimes
     name: Runtimes
     lead: Run the same routes on Spring Boot, Quarkus, plain Java or Kubernetes.
@@ -348,62 +507,6 @@ categories:
         url: /manual/camel-jbang-kubernetes.html
         icon: deployed_code
         relevance: common
-      - name: Virtual threads
-        summary: >-
-          Turn on Java 21 virtual threads with one setting, for many more concurrent I/O calls.
-        url: /manual/virtual-threads.html
-        icon: speed
-        relevance: specialist
-
-  - key: tooling
-    name: Develop and test
-    lead: From an idea to a running, tested route in minutes.
-    icon: build
-    features:
-      - name: Camel CLI
-        summary: >-
-          Create a route with camel init, run it with camel run, and export it to a Maven project
-          when it is ready.
-        url: /manual/camel-jbang.html
-        icon: terminal
-        also:
-          - { name: Export, url: /manual/camel-jbang-projects.html }
-        relevance: essential
-      - name: Camel TUI
-        summary: >-
-          A terminal UI to watch running integrations: messages, logs and a live route diagram.
-        url: /manual/camel-jbang-tui.html
-        icon: view_quilt
-        relevance: common
-        since: "4.20"
-      - name: Dev Services
-        summary: >-
-          Start local databases and message brokers for development and tests from the Camel CLI.
-        url: /manual/camel-jbang-dev-services.html
-        icon: dns
-        relevance: common
-      - name: Debugging
-        summary: >-
-          Step through routes with breakpoints, in Camel's route debugger or your IDE.
-        url: /manual/camel-jbang-debugging.html
-        icon: bug_report
-        relevance: common
-      - name: Testing routes
-        summary: >-
-          Test routes with JUnit: mock endpoints, replace parts of a route, and run real services in
-          containers.
-        url: /manual/testing.html
-        icon: task_alt
-        also:
-          - { name: Test Infra, url: /manual/test-infra.html }
-        relevance: essential
-      - name: Citrus tests from the CLI
-        summary: >-
-          Write and run end-to-end tests for integrations with the Citrus framework, with camel
-          test.
-        url: /manual/camel-jbang-test.html
-        icon: science
-        relevance: common
 
   - key: production
     name: Production and security
@@ -423,14 +526,10 @@ categories:
           settings.
         url: /components/next/others/observability-services.html
         icon: visibility
+        also:
+          - { name: Micrometer metrics, url: /components/next/micrometer-component.html }
         relevance: common
         since: "4.9"
-      - name: Metrics
-        summary: >-
-          Collect metrics from routes with Micrometer, for Prometheus and other monitoring systems.
-        url: /components/next/micrometer-component.html
-        icon: bar_chart
-        relevance: common
       - name: Tracing with OpenTelemetry
         summary: >-
           Follow a message through routes, processors and endpoint calls with OpenTelemetry.
@@ -451,48 +550,4 @@ categories:
           instead of configuration files.
         url: /manual/security.html#_configuration_security_using_vaults
         icon: key
-        relevance: common
-
-  - key: ai
-    name: AI
-    lead: Connect models and agents to your systems, and let AI assistants write Camel.
-    icon: network_intelligence
-    features:
-      - name: AI patterns
-        summary: >-
-          RAG, tool calling, agents and guardrails, mapped to the Camel patterns that implement
-          them.
-        url: /components/next/eips/ai-patterns.html
-        icon: psychology
-        relevance: common
-      - name: Chat with LLMs
-        summary: >-
-          Send prompts to OpenAI, any OpenAI-compatible server or LangChain4j chat models, from a
-          route.
-        url: /components/next/openai-component.html
-        icon: forum
-        also:
-          - { name: LangChain4j, url: /components/next/langchain4j-chat-component.html }
-        relevance: common
-        since: "4.5"
-      - name: Routes as MCP tools
-        summary: >-
-          Expose routes as tools, resources and prompts of an MCP server, for AI agents to call.
-        url: /components/next/others/mcp-server.html
-        icon: handyman
-        relevance: specialist
-        since: "4.22"
-      - name: A2A agents
-        summary: >-
-          Expose a route as an agent, and call remote agents, with the Agent2Agent protocol.
-        url: /components/next/a2a-component.html
-        icon: diversity_3
-        relevance: specialist
-        since: "4.21"
-      - name: Camel MCP server for coding assistants
-        summary: >-
-          Give AI coding assistants the Camel catalog of components, patterns and options. Runs
-          with camel mcp, which needs JBang.
-        url: /manual/camel-jbang-mcp.html
-        icon: smart_toy
         relevance: common

@@ -2,9 +2,9 @@
 {{- /* The top 50 Camel features (#1871). The features are in data/features.yaml,
   their icons in assets/icons/features/ and the intro in content/features/_index.md.
 
-  Built to be skimmed: topic tiles at the top, then one band per topic with a
-  card per feature (icon, name, one sentence), then picks by role and what
-  Camel 4 added. Styles: antora-ui-camel/src/css/features.css.
+  Built to be skimmed: topic tiles at the top, the fast loop of the Camel CLI
+  and AI, then one band per topic with a card per feature (icon, name, one
+  sentence), then picks by role and what Camel 4 added. Styles: antora-ui-camel/src/css/features.css.
 
   The Markdown copy (gulp generate-markdown) is converted from this page, so the
   order in the HTML is the order in Markdown: each card has its heading first,
@@ -57,6 +57,27 @@
       </a></li>
     </ol>
   </nav>
+
+  {{- with $data.loop }}
+
+  <section class="features-loop" id="fast-loop" aria-labelledby="fast-loop-title">
+    <p class="features-loop-eyebrow">{{ .eyebrow }}</p>
+    <h2 id="fast-loop-title">{{ .title }}</h2>
+    <p class="features-loop-lead">{{ .lead }}</p>
+    <ol class="features-loop-steps">
+      {{- range .steps }}
+      {{- $f := index $byName .feature }}
+      {{- if not $f }}{{ errorf "data/features.yaml: loop step %q links %q, which is not a feature" .label .feature }}{{ end }}
+      <li class="features-loop-step">
+        <h3><a href="#{{ $f.id | default ($f.name | anchorize) }}">{{ .label }}</a></h3>
+        <span class="features-loop-icon">{{ partial "features-icon.html" .icon }}</span>
+        <p class="features-loop-command"><code>{{ .command }}</code></p>
+        <p class="features-loop-text">{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
 
   <ul class="features-legend" aria-label="Badges">
     <li><span class="feature-badge feature-badge--essential">Essential</span><span class="features-sr">:</span> most integrations use it</li>
