@@ -751,6 +751,31 @@ a.button.ink:hover {
   text-align: center;
 }
 
+/* The projects the home page does not feature, as one line of links above the
+   "all projects" button. The page has no general link colour, so set it. */
+.home-tiles-more {
+  color: var(--color-ink-soft);
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  margin: calc(30 / var(--rem-base) * 1rem) 0 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.home-tiles-more a {
+  color: var(--link-font-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-tiles-more a:hover {
+  color: var(--link_hover-font-color);
+}
+
+.home-tiles-more + .home-tiles-cta {
+  margin-top: calc(20 / var(--rem-base) * 1rem);
+}
+
 /* Closing band */
 
 .home-closing {
