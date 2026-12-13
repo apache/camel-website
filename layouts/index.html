@@ -50,6 +50,7 @@
     </div>
     {{- range $i, $item := .items }}
     {{- $code := trim .code "\n" }}
+    {{- $isPrompt := eq .kind "prompt" }}
     <div class="home-path-panel" role="tabpanel"
          id="home-path-panel-{{ $i }}"
          aria-labelledby="home-path-tab-{{ $i }}"
@@ -58,10 +59,17 @@
       <div class="home-path-bar">
         <span class="home-path-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="home-path-title">{{ .name }}</span>
+        {{/* A prompt is one paragraph to paste into an assistant: copy it
+             without the line breaks it is written with in home.yaml. */}}
         <button class="home-tab-copy home-path-copy" type="button"
-                data-copy-value="{{ $code }}"
-                aria-label="Copy the {{ .name }} commands">Copy</button>
+                data-copy-value="{{ if $isPrompt }}{{ replace $code "\n" " " }}{{ else }}{{ $code }}{{ end }}"
+                aria-label="Copy the {{ if $isPrompt }}prompt{{ else }}{{ .name }} commands{{ end }}">Copy</button>
       </div>
+      {{- if $isPrompt }}
+      {{/* Text for an AI assistant, not shell commands: no $ prompt, and it
+           wraps instead of scrolling. */}}
+      <p class="home-path-code home-path-code--prompt"><span class="home-path-prompt">&gt; </span>{{ replace $code "\n" " " }}</p>
+      {{- else }}
       {{/* A prompt on each command, not on the indented lines that continue
            one. user-select: none keeps it out of a manual copy. */}}
       <pre class="home-path-code">
@@ -69,7 +77,8 @@
         {{ if not (hasPrefix . " ") }}<span class="home-path-prompt">$ </span>{{ end }}{{ . }}
 {{ end -}}
       </pre>
-      <a class="home-path-link" href="{{ .url | relURL }}">Start with {{ .name }} &rarr;</a>
+      {{- end }}
+      <a class="home-path-link" href="{{ .url | relURL }}">{{ with .link_label }}{{ . }}{{ else }}Start with {{ $item.name }}{{ end }} &rarr;</a>
     </div>
     {{- end }}
   </section>
@@ -84,12 +93,23 @@
       <p class="home-stats-label">
         {{- if .url }}<a href="{{ .url | relURL }}">{{ $label }}</a>{{ else }}{{ $label }}{{ end -}}
       </p>
+      {{/* Items marked `home: false` stay in home.yaml for the stat shortcode
+           and llms.txt, but are not shown here. */}}
       <ul class="home-stats-list">
         {{- range .items }}
+        {{- if ne .home false }}
         <li>
+          {{- if .url }}
+          <a class="home-stat-link" href="{{ .url | relURL }}">
+            <span class="home-stat-num">{{ .num }}</span>
+            <span class="home-stat-label">{{ .label }}</span>
+          </a>
+          {{- else }}
           <span class="home-stat-num">{{ .num }}</span>
           <span class="home-stat-label">{{ .label }}</span>
+          {{- end }}
         </li>
+        {{- end }}
         {{- end }}
       </ul>
     </div>

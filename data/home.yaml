@@ -25,9 +25,14 @@ hero:
   eyebrow: "Latest {latest} · LTS {lts} · Apache License 2.0"
   title: Apache Camel
   tagline: The Open Source Integration Framework
+  # The proven Java base first, then AI: any assistant, any model (#2011).
+  # What agents do with Camel at run time is the AI section further down, not
+  # the hero, because much of it is still Preview.
   lead: >-
-    Connect anything. Route everything. 350+ connectors, written in Java, YAML,
-    or XML, deployed on Spring Boot, Quarkus, or standalone with the Camel CLI.
+    Connect anything with 350+ connectors and proven Enterprise Integration
+    Patterns. Write routes in Java, YAML, or XML, run them on Spring Boot,
+    Quarkus, or standalone with the Camel CLI, and build them with any AI
+    assistant, even a local model.
   primary_cta:
     label: "Get Started →"
     url: /manual/getting-started.html
@@ -45,12 +50,29 @@ stats:
   users:
     num: 100+
     source: 166 entries on /community/user-stories/ (users and products built on Camel), 2026-11-29
-  # `key` is what the stat shortcode looks up.
+  # `key` is what the stat shortcode looks up; letters only, because llms.txt
+  # finds its <!-- stat:key --> markers with [a-z]+. The home page shows the
+  # items in this order and skips those marked `home: false`, which stay here
+  # for the shortcode and llms.txt. `url` makes the figure a link.
   items:
+    - key: since
+      num: Since 2007
+      label: in production
+      source: >-
+        first commit on 19 March 2007 (/blog/2026/06/camel-dna-19-years/);
+        "running in production since 2007" on /trust/
+    - key: bugfixes
+      num: 99.8%
+      label: of reported bugs fixed
+      url: /trust/
+      source: >-
+        7,070 of 7,081 reported bugs fixed, median fix time 1 day, counted in
+        June 2026 (/blog/2026/06/camel-bug-fix-track-record/)
     - key: commits
       num: 88,000+
       label: commits
       source: 88,051 on apache/camel main, GitHub API, 2026-11-29
+      home: false
     - key: contributors
       num: 1,500+
       label: contributors
@@ -63,6 +85,7 @@ stats:
       num: 280+
       label: releases
       source: 285 release tags on apache/camel (RC and milestone tags not counted), GitHub API, 2026-11-29
+      home: false
 
 get_started:
   eyebrow: Get Started Your Way
@@ -92,6 +115,28 @@ get_started:
       code: |
         quarkus ext add camel-quarkus-kafka
       url: /camel-quarkus/latest/
+    # Any AI and any tool: no vendor's assistant is named, so the panel shows
+    # a prompt that works in all of them, local models included, instead of
+    # one assistant's setup commands. `kind: prompt` shows it as text to paste
+    # rather than shell commands. The route it asks for needs no broker or
+    # account, so a newcomer can run it as is. It says "validate with the Camel
+    # CLI" rather than naming the command, which differs between releases
+    # (`camel validate yaml` or `source`, a plugin in some); llms.txt tells the
+    # assistant which. The MCP server needs JBang
+    # until CAMEL-28272 is done; remove that note then.
+    - name: AI assistant
+      kind: prompt
+      description: >-
+        Any AI assistant, even a local model. Point it at llms.txt, and add the
+        Camel MCP server (needs JBang for now) to check routes against the
+        catalog.
+      code: |
+        Read https://camel.apache.org/llms.txt. Then write a Camel route in YAML
+        that picks up CSV files from an inbox folder, turns each row into JSON,
+        and writes each JSON message to an outbox folder. Validate the route
+        with the Camel CLI, then run it with camel run.
+      link_label: Set up the Camel MCP server
+      url: /tooling/#mcp
 
 features:
   eyebrow: Why developers choose Camel
