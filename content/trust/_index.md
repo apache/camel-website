@@ -28,6 +28,9 @@ keywords:
 - local models
 - continuous integration
 - test stability
+- deterministic simulation testing
+- fault injection
+- chaos testing
 ---
 
 Apache Camel has been running in production since 2007. Some of the largest organizations in
@@ -240,6 +243,39 @@ LTS line within days.
 
 <p>
 <a class="button dark" href="/blog/2026/11/camel-core-ci-improvements/">How we did it</a>
+</p>
+
+{{< /div >}}
+
+{{< /div >}}
+
+{{< div "box" >}}
+
+<a href="/blog/2026/12/camel424-whatsnew/#finding-the-rare-bugs" class="icon" title="Finding the rare bugs">{{< icon "search" "Magnifying glass" >}}</a>
+
+{{< div "content" >}}
+
+## Hunting the bugs that are hard to reproduce
+
+Some bugs only show up once in a few hundred runs: a connection that drops while a commit is in
+flight, or a lock that expires during a slow poll. A code review does not find them reliably, and
+an ordinary test does not hit them, because a test cannot choose the order in which things happen.
+So we go after them on purpose. [Deterministic simulation tests](/components/next/others/test-dst.html)
+run the real code of a consumer on a seeded, virtual clock, against a fake of the external system
+that injects faults: thousands of runs take seconds, and a failing run replays exactly. For Camel
+4.24 they found consumers for MongoDB, AWS Kinesis and Azure Service Bus that skipped or
+redelivered messages in 2 to 3% of the runs, each then reproduced in a plain unit test and fixed.
+We also ran the most used components (SQL, JDBC, JPA, Kafka, JMS, RabbitMQ, HTTP, FTP, SFTP and
+MongoDB) against real servers behind a network fault proxy that resets connections, freezes the
+backend or drops every packet, and fixed what hung or left work half done. AI-assisted scans,
+which read each component next to its documentation and its tests, account for many of the
+**1,233 bug fixes in Camel 4.24**, each with a test. The point is to find these edge cases
+ourselves, before they find you in production. And you can do the same to your own routes:
+[chaos testing](/components/next/others/chaos.html) turns on faults while you develop, and shows
+whether your error handling copes.
+
+<p>
+<a class="button dark" href="/blog/2026/12/camel424-whatsnew/#finding-the-rare-bugs">How we found them</a>
 </p>
 
 {{< /div >}}
