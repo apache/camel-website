@@ -230,7 +230,7 @@ example:
 # Camel Kit and the CLI. No AI vendor is named first.
 ai:
   eyebrow: Camel and AI
-  heading: Build with AI, and give agents safe hands
+  heading: AI writes the routes. Agents use them.
   subhead: >-
     Any AI assistant, any model, even a local one. And Camel routes as the
     tools AI agents use to reach real systems.
