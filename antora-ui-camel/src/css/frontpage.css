@@ -158,16 +158,18 @@ a.button.ink:hover {
   position: relative;
 }
 
-/* Decoration, cropped off the right edge. Anchored to the band rather than
-   the content column so it stays at the edge on wide screens, and capped at
-   54vw so it clears the copy column down to the tablet breakpoint. */
+/* Decoration, shown whole so it reads as the logo, and kept smaller than the
+   heading. Its right edge lines up with the content column (the cards below),
+   and it sits level with the hero copy. The width tops out at 380px so it
+   clears the copy column and the cards on every screen above the tablet
+   breakpoint. */
 .home-hero-art {
   filter: drop-shadow(0 40px 80px rgb(233 120 38 / 25%));
   pointer-events: none;
   position: absolute;
-  right: calc(-140 / var(--rem-base) * 1rem);
-  top: calc(20 / var(--rem-base) * 1rem);
-  width: min(calc(760 / var(--rem-base) * 1rem), 54vw);
+  right: max(var(--page-padding-x), calc((100% - var(--frontpage-max-width)) / 2 + var(--page-padding-x)));
+  top: calc(var(--navbar-height) + calc(90 / var(--rem-base) * 1rem));
+  width: clamp(calc(280 / var(--rem-base) * 1rem), 24vw, calc(380 / var(--rem-base) * 1rem));
 }
 
 /* position: relative paints the copy above the absolutely placed art. */
