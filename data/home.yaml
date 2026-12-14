@@ -261,6 +261,9 @@ ai:
         - name: Tests in YAML
           text: "`camel test run` with Citrus. No Java, Maven or JUnit."
           url: /manual/camel-jbang-test.html
+        - name: Docs written for AI
+          text: llms.txt and a Markdown copy of every page.
+          url: /llms.txt
         - name: Upgrade with AI
           text: A detailed guide for every release, for people and agents.
           url: /manual/migration-and-upgrade.html
@@ -270,6 +273,10 @@ ai:
         An agent that wires systems together on the spot has no retries,
         ordering, security or audit. Give it a Camel route as its tool.
       items:
+        - name: One AI layer for every runtime
+          text: Spring Boot, Quarkus or Camel Main, with LangChain4j or Spring AI.
+          status: Preview
+          url: /ai/#runtimes
         - name: Routes as AI tools over MCP
           text: Define a tool once, as a route, for any MCP client.
           status: Preview

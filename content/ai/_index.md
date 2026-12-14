@@ -93,6 +93,18 @@ agents:
     Most of this is new and marked Preview: it works, and its options may still change before it
     becomes Stable.
   cards:
+    - id: runtimes
+      wide: true
+      title: One AI layer for every runtime
+      status: Preview · since 4.22
+      body: >-
+        Camel's AI layer works the same on Spring Boot, Quarkus and Camel Main. Define tools,
+        resources and prompts once as Camel routes: they work with LangChain4j and with Spring AI,
+        and the Camel MCP server serves them with each runtime's own MCP stack (Spring AI on Spring
+        Boot, the Quarkus MCP server on Quarkus). Change the runtime or the AI framework, and your
+        tools stay the same.
+      url: /blog/2026/08/camel-ai-tools-mcp-422/
+      link: Read more
     - title: Routes as AI tools
       status: Preview · since 4.22
       body: >-
