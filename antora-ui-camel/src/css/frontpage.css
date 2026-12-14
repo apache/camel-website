@@ -212,6 +212,11 @@ a.button.ink:hover {
   font-weight: 600;
   line-height: 1.2;
   margin: calc(16 / var(--rem-base) * 1rem) 0 0;
+
+  /* Kept to the copy column, clear of the logo: the tagline wraps after
+     "Framework", on two balanced lines. */
+  max-width: calc(560 / var(--rem-base) * 1rem);
+  text-wrap: balance;
 }
 
 .home-hero-lead {

@@ -187,11 +187,6 @@
   margin-top: calc(24 / var(--rem-base) * 1rem);
 }
 
-/* The card a group leads with (wide: true) spans the grid. */
-.ai-group .ai-card--wide {
-  grid-column: 1 / -1;
-}
-
 /* A card linked to by id (/ai/#cli) stops below the fixed navbar. */
 .ai-group .community-card[id] {
   scroll-margin-top: var(--body-top);
@@ -213,6 +208,11 @@
 }
 
 /* ---- community: card grid ---------------------------------------------- */
+
+/* A card with wide: true (the Why Camel hub, /ai/) spans the grid. */
+.community-grid .community-card--wide {
+  grid-column: 1 / -1;
+}
 
 .community-grid {
   margin-top: calc(40 / var(--rem-base) * 1rem);

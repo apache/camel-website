@@ -24,7 +24,7 @@ hero:
   # download page (layouts/partials/download/versions.html).
   eyebrow: "Latest {latest} · LTS {lts} · Apache License 2.0"
   title: Apache Camel
-  tagline: The Open Source Integration Framework
+  tagline: The Open Source Integration Framework for applications and AI agents
   # The proven Java base first, then AI: any assistant, any model (#2011).
   # What agents do with Camel at run time is the AI section further down, not
   # the hero, because much of it is still Preview.
