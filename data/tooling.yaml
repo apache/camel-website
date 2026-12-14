@@ -20,7 +20,7 @@ cliCommands:
   - cmd: camel cmd send
     desc: Send test messages to running Camel routes for quick testing and debugging
   - cmd: camel test
-    desc: Run Citrus tests for your Camel routes, written in YAML (built into the Camel CLI installer since 4.19; with JBang, add it with camel plugin add test)
+    desc: Run Citrus tests for your Camel routes, written in YAML (built into the Camel CLI installer; a JBang install adds the plugin the first time you run camel test)
   - cmd: camel export
     desc: Export your Camel project to Spring Boot, Quarkus, or standalone Java for production deployment
 
