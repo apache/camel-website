@@ -2,7 +2,8 @@
 {{- /* "Camel and AI" (#2011): the page the home page's AI section links to.
   The cards are in the front matter of content/ai/_index.md, in two groups;
   the body (.Content) carries the argument and may use shortcodes such as
-  {{< stat >}}. It reuses the community page's card styles. */ -}}
+  {{< stat >}}. A card with an `id` can be linked to (/ai/#cli from the home
+  page). It reuses the community page's card styles. */ -}}
 
 <div class="body">
   <main id="main-content">
@@ -25,7 +26,7 @@
           <p class="ai-group-lead">{{ .lead }}</p>
           <ul class="card-grid card-grid--2 community-grid">
             {{- range .cards }}
-            <li class="card community-card">
+            <li class="card community-card"{{ with .id }} id="{{ . }}"{{ end }}>
               {{- with .status }}<span class="ai-card-status">{{ . }}</span>{{ end }}
               <h3 class="community-card-title">{{ .title }}</h3>
               <p class="community-card-body">{{ .body | markdownify }}</p>

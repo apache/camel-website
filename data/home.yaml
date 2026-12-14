@@ -122,21 +122,21 @@ get_started:
     # account, so a newcomer can run it as is. It says "validate with the Camel
     # CLI" rather than naming the command, which differs between releases
     # (`camel validate yaml` or `source`, a plugin in some); llms.txt tells the
-    # assistant which. The MCP server needs JBang
-    # until CAMEL-28272 is done; remove that note then.
+    # assistant which. The CLI is all the assistant needs, so the panel does
+    # not ask for the MCP server; /ai/ tells about it.
     - name: AI assistant
       kind: prompt
       description: >-
-        Any AI assistant, even a local model. Point it at llms.txt, and add the
-        Camel MCP server (needs JBang for now) to check routes against the
-        catalog.
+        Any AI assistant and any tool, even a local model. Point it at
+        llms.txt, and it checks and runs the route with the Camel CLI. Nothing
+        else to install.
       code: |
         Read https://camel.apache.org/llms.txt. Then write a Camel route in YAML
         that picks up CSV files from an inbox folder, turns each row into JSON,
         and writes each JSON message to an outbox folder. Validate the route
         with the Camel CLI, then run it with camel run.
-      link_label: Set up the Camel MCP server
-      url: /tooling/#mcp
+      link_label: How AI builds with Camel
+      url: /ai/
 
 features:
   eyebrow: Why developers choose Camel
@@ -223,34 +223,40 @@ example:
         </route>
 
 # Camel and AI (#2011), between the worked example and the features. Building
-# with AI comes first: it is where the work is today. Agents acting on real
-# systems comes next, and most of it is Preview, which each item says (support
-# levels from `camel catalog component --json`). /ai/ (content/ai/_index.md)
-# has the details; keep the two in step. Kaoto and the TUI are on /ai/ next to
-# Camel Kit and the CLI. No AI vendor is named first.
+# with AI comes first: it is where the work is today, and its selling point is
+# the feedback loop: any AI and any tool, and the Camel CLI checks, runs and
+# tests what the agent wrote in seconds. Agents are good at the shell, so the
+# CLI is all they need, and it is the same CLI people use ("same same" for
+# agents and humans), so the agent can teach its user the commands. The MCP
+# server is welcome but not required; /ai/ tells about it.
+# Agents acting on real systems comes next, and most of it is Preview, which
+# each item says (support levels from `camel catalog component --json`). /ai/
+# (content/ai/_index.md) has the details; keep the two in step. Camel Kit has
+# its own tile below. No AI vendor is named.
 ai:
   eyebrow: Camel and AI
   heading: AI writes the routes. Agents use them.
   subhead: >-
-    Any AI assistant, any model, even a local one. And Camel routes as the
-    tools AI agents use to reach real systems.
+    Any AI, any model, any tool you already use. And Camel routes as the tools
+    AI agents use to reach real systems.
   columns:
     - title: Build with AI
       tag: Today
       lead: >-
-        AI writes the routes, and you steer. Camel's own tools check the result.
+        Your agent writes a route, and the Camel CLI checks, runs and tests it
+        in seconds. The agent sees what went wrong and fixes it, again and again.
       items:
-        - name: Any assistant, any model
-          text: llms.txt and a Markdown copy of every page; a local model works too.
+        - name: Any AI, any tool
+          text: Keep your assistant and your harness. A local model works too.
           url: /blog/2026/12/camel-local-model-benchmark-round-5/
-        - name: The Camel MCP server
-          text: Routes checked against the Camel catalog. Needs JBang for now.
-          url: /manual/camel-jbang-mcp.html
-        - name: Camel Kit
-          text: From design to tested routes, and migrations from MuleSoft and BizTalk.
-          url: /camel-kit/next/
-        - name: A CLI made for agents
-          text: JSON output, exit codes, about 100 ms a command.
+        - name: The Camel CLI is all it needs
+          text: Shell commands agents know well. MCP is welcome, not required.
+          url: /ai/#cli
+        - name: One CLI for you and your agent
+          text: The same commands, so the agent can show you what it ran.
+          url: /manual/camel-jbang.html
+        - name: A fast feedback loop
+          text: About 100 ms a command, with JSON output and exit codes.
           url: /blog/2026/12/camel-cli-424/
         - name: Tests in YAML
           text: "`camel test run` with Citrus. No Java, Maven or JUnit."

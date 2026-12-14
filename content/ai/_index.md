@@ -12,8 +12,9 @@ keywords:
 - local models
 - camel kit
 lead: >-
-  Build Camel integrations with any AI assistant and any model, even a local one. And give AI
-  agents a safe way to reach real systems: through Camel routes.
+  Build Camel integrations with any AI, any model and any tool you already use, even a local
+  model, with the Camel CLI as the agent's fast feedback loop. And give AI agents a safe way to
+  reach real systems: through Camel routes.
 # Two groups, in the order most teams need them: building with AI is where the work is today;
 # agents acting on real systems comes next, and much of it is Preview. `status` is the support
 # level and first release from the Camel catalog (`camel catalog component --json`); leave it out
@@ -22,22 +23,42 @@ lead: >-
 build:
   title: Build with AI
   lead: >-
-    AI writes the routes, and you steer. Camel's own tools check the result, and what changes
-    with each release (versions, options) comes from Camel when the assistant runs, not from the
-    model's training. That is why a local model works too.
+    Your agent writes a route, and the Camel CLI checks, runs and tests it in seconds. The agent
+    sees what went wrong and fixes it, again and again, until the route works. What changes with
+    each release (versions, options) comes from Camel when the agent runs, not from the model's
+    training. That is why a local model works too.
   cards:
-    - title: Any assistant, any model
+    - title: Any AI, any tool
       body: >-
-        llms.txt and a Markdown copy of every page tell any assistant how to write Camel routes. A
-        local model on your own machine works too: one week of fixes in Camel took a new local
-        model from 74 to 93 percent on our benchmark.
+        Keep the assistant, the harness and the model you know. llms.txt and a Markdown copy of
+        every page tell any assistant how to write Camel routes. A local model on your own machine
+        works too: one week of fixes in Camel took a new local model from 74 to 93 percent on our
+        benchmark.
       url: /blog/2026/12/camel-local-model-benchmark-round-5/
       link: Read the benchmark
-    - title: The Camel MCP server
+    - id: cli
+      title: The Camel CLI is all it needs
       body: >-
-        Gives your coding assistant the Camel catalog: component schemas, EIPs and YAML
-        validation, so the routes it writes are checked against the catalog. It needs JBang for
-        now.
+        Agents are good at the shell. With plain Camel CLI commands an agent looks up a component
+        (`camel doc`, `camel catalog`), checks a route (`camel validate`), runs it and reads what
+        happened (`camel run`, `camel status`, `camel trace`), and combines the commands in bash
+        or Python as it likes. Nothing else to install: `camel doc --json` gives the same
+        documentation as the MCP server. And they are the commands you use too: try Camel the
+        same way, and let the agent show you what it ran, so you learn the CLI as it works.
+      url: /manual/camel-jbang.html
+      link: The Camel CLI
+    - title: A fast feedback loop
+      body: >-
+        Since Camel 4.24 a CLI command takes about 100 ms, with JSON output and documented exit
+        codes, so an agent can run it 50 times in a task without waiting. `camel test run` runs
+        Citrus tests written in YAML next to your routes: no Java, Maven or JUnit.
+      url: /blog/2026/12/camel-cli-424/
+      link: Read more
+    - title: Or the Camel MCP server
+      body: >-
+        MCP is welcome, not required. If your tool works best with MCP, `camel mcp` gives it the
+        same catalog: component schemas, EIPs, validated samples and YAML validation. It needs
+        JBang for now.
       url: /manual/camel-jbang-mcp.html
       link: Set it up
     - title: Camel Kit
@@ -52,18 +73,6 @@ build:
         Use the one you like, or several.
       url: /tooling/
       link: See the tools
-    - title: A CLI made for agents
-      body: >-
-        Since Camel 4.24 a Camel CLI command takes about 100 ms, with JSON output and documented
-        exit codes, so an agent can run it again and again while it works.
-      url: /blog/2026/12/camel-cli-424/
-      link: Read more
-    - title: Tests in YAML
-      body: >-
-        `camel test run` runs Citrus tests written in YAML, next to your routes, with the
-        infrastructure they need started for the test. No Java, Maven or JUnit.
-      url: /manual/camel-jbang-test.html
-      link: Read more
     - title: Upgrade with AI
       body: >-
         Every release has a detailed upgrade guide, written for people and AI agents. Point an

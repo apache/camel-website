@@ -187,6 +187,11 @@
   margin-top: calc(24 / var(--rem-base) * 1rem);
 }
 
+/* A card linked to by id (/ai/#cli) stops below the fixed navbar. */
+.ai-group .community-card[id] {
+  scroll-margin-top: var(--body-top);
+}
+
 /* The status pill shares its rule with .home-ai-status in frontpage.css; on a
    card it sits on its own line above the title, so it needs no left margin. */
 .ai-card-status {
