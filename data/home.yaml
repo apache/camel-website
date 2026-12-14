@@ -265,16 +265,19 @@ ai:
         ordering, security or audit. Give it a Camel route as its tool.
       items:
         - name: Routes as AI tools over MCP
+          text: Define a tool once, as a route, for any MCP client.
           status: Preview
           url: /blog/2026/08/camel-ai-tools-mcp-422/
         - name: Agent to agent (A2A)
+          text: Expose a route as an agent, or call remote agents.
           status: Preview
           url: /components/next/a2a-component.html
         - name: RAG ingestion
+          text: Parse, split, embed and store documents from a folder, S3 or Kafka.
           status: Preview
           url: /blog/2026/11/camel-document-ingestion-rag/
         - name: Authorize each tool call
-          text: SPIFFE, OPA and OpenFGA.
+          text: Check who calls and what they may do, with SPIFFE, OPA and OpenFGA.
           status: Preview
           url: /blog/2026/09/securing-ai-agent-tools/
         - name: See what the model did
