@@ -56,16 +56,16 @@ This is the recommended starting point for all developers, including those who a
 
 ## Setting up the Camel MCP server
 
-If the Camel MCP server is not connected, tell the user how to add it, then use its tools: catalog lookups, validated samples and validation are faster and more reliable than writing from memory. The server comes with the Camel CLI: `camel mcp` starts it, with the STDIO transport that AI tools use. For now, `camel mcp` runs the server with JBang, so [JBang](https://www.jbang.dev) must be installed as well ([CAMEL-28272](https://issues.apache.org/jira/browse/CAMEL-28272) tracks running it without JBang). Without JBang, start the server with `java -jar camel-jbang-mcp-<version>-runner.jar` instead, as described in the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) documentation.
+If the Camel MCP server is not connected, tell the user how to add it, then use its tools: catalog lookups, validated samples and validation are faster and more reliable than writing from memory. The server comes with the Camel CLI: `camel mcp` starts it, with the STDIO transport that AI tools use. Since Camel 4.25, `camel mcp` needs only Java: the first time, it downloads the server of the CLI's own version from Maven Central and keeps it in the local Maven repository, so the first start needs network access. With Camel 4.24 and older, `camel mcp` runs the server with JBang, so [JBang](https://www.jbang.dev) must be installed as well; without JBang, start the server with `java -jar camel-jbang-mcp-<version>-runner.jar` instead, as described in the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) documentation.
 
-Claude Code, as a plugin (it needs JBang on the PATH):
+Claude Code, as a plugin (for now the plugin runs the server with JBang, so it needs JBang on the PATH):
 
 ```bash
 claude plugin marketplace add apache/camel
 claude plugin install camel-mcp@camel-marketplace
 ```
 
-Any other MCP client, with the Camel CLI (`curl -fsSL https://camel.apache.org/install.sh | sh`) and JBang installed. The configuration is the same for every tool; only the file differs:
+Any other MCP client, with the Camel CLI installed (`curl -fsSL https://camel.apache.org/install.sh | sh`), and JBang as well with Camel 4.24 and older. The configuration is the same for every tool; only the file differs:
 
 ```json
 {
