@@ -67,7 +67,7 @@ To preview the changes, replace `run` with `dryRun`: the project stays as it is,
 
 Version 6.46.1 of the `rewrite-maven-plugin` matches the OpenRewrite release (8.89.0) these recipes are built with.
 
-The [Camel CLI](/manual/camel-jbang-projects.html#_automated_updates_openrewrite) runs the latest recipe as well, for example `camel update run 4.24.0 --runtime=spring-boot`. It uses version 6.0.4 of the `rewrite-maven-plugin` by default, so add `--open-rewrite-version=6.46.1`. It does not run the LTS recipes: use the Maven commands above for those.
+The [Camel CLI](/manual/camel-jbang-projects.html#_automated_updates_openrewrite) runs the latest recipe as well, for example `camel update run 4.24.0 --runtime=spring-boot`. It uses version 6.0.4 of the `rewrite-maven-plugin` by default, so add `--openRewriteVersion=6.46.1` (the 4.22 and 4.18 CLIs only accept this spelling). It does not run the LTS recipes: use the Maven commands above for those.
 
 ## Before and after the upgrade
 
