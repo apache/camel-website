@@ -187,7 +187,17 @@ example:
   eyebrow: See it in action
   heading: Route messages from Kafka to a database
   subhead: The same route, in your choice of syntax. No boilerplate.
+  # Java first: the page opens on the first tab, and Java is the shortest of
+  # the three, so the panel is short too.
   tabs:
+    - id: java
+      label: Java
+      run: camel run KafkaToDb.java
+      code: |
+        from("kafka:orders")
+            .unmarshal().json()
+            .to("sql:INSERT INTO orders (id, amount) "
+              + "VALUES (:#id, :#amount)");
     - id: yaml
       label: YAML
       run: camel run kafka-to-db.yaml
@@ -203,14 +213,6 @@ example:
                     uri: >-
                       sql:INSERT INTO orders (id, amount)
                       VALUES (:#id, :#amount)
-    - id: java
-      label: Java
-      run: camel run KafkaToDb.java
-      code: |
-        from("kafka:orders")
-            .unmarshal().json()
-            .to("sql:INSERT INTO orders (id, amount) "
-              + "VALUES (:#id, :#amount)");
     - id: xml
       label: XML
       run: camel run kafka-to-db.xml
@@ -222,17 +224,19 @@ example:
                    VALUES (:#id, :#amount)"/>
         </route>
 
-# Camel and AI (#2011), between the worked example and the features. Building
+# Camel and AI (#2011), after the features, so a visitor reads why Camel first
+# (the Markdown copy, layouts/index.markdown.md, keeps it before the features,
+# as agents weigh what comes first). Building
 # with AI comes first: it is where the work is today, and its selling point is
 # the feedback loop: any AI and any tool, and the Camel CLI checks, runs and
 # tests what the agent wrote in seconds. Agents are good at the shell, so the
 # CLI is all they need, and it is the same CLI people use ("same same" for
 # agents and humans), so the agent can teach its user the commands. The MCP
 # server is welcome but not required; /ai/ tells about it.
-# Agents acting on real systems comes next, and most of it is Preview, which
-# each item says (support levels from `camel catalog component --json`). /ai/
-# (content/ai/_index.md) has the details; keep the two in step. Camel Kit has
-# its own tile below. No AI vendor is named.
+# Agents acting on real systems comes next. Most of it is Preview until the next
+# LTS, but the home page shows no status: /ai/ (content/ai/_index.md) marks it
+# (support levels from `camel catalog component --json`) and has the details.
+# Camel Kit has its own tile below. No AI vendor is named.
 ai:
   eyebrow: Camel and AI
   heading: AI writes the routes. Agents use them.
