@@ -172,12 +172,40 @@
   </div>
   {{- end }}
 
+  {{- with $home.features }}
+  <section class="home-section" aria-labelledby="home-features-title">
+    <div class="home-section-head">
+      <p class="home-eyebrow">{{ .eyebrow }}</p>
+      <h2 id="home-features-title">{{ .heading }}</h2>
+    </div>
+    <ul class="home-grid home-grid--features">
+      {{- range .items }}
+      <li class="home-card home-feature">
+        <span class="home-feature-tag">{{ .tag }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+        {{- if .url }}
+        <p><a class="home-tile-link" href="{{ .url | relURL }}" aria-label="Read more about {{ .title }}">Read more &rarr;</a></p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- with .cta }}
+    <p class="home-tiles-cta">
+      <a class="button light" href="{{ .url | relURL }}">{{ .label }}</a>
+    </p>
+    {{- end }}
+  </section>
+  {{- end }}
+
   {{/* Camel and AI (#2011): two columns, building with AI first, then agents
        acting on real systems with each Preview feature marked. The card
        classes are the feature grid's, so the tag, heading and lead look the
-       same; /ai/ has the details. No band here, so the tinted bands still
-       alternate down the page: example, features, blog. */}}
+       same; /ai/ has the details. It follows the feature grid, so a visitor
+       reads why Camel before the AI section, and it carries the band so the
+       tinted bands still alternate down the page: example, AI, blog. */}}
   {{- with $home.ai }}
+  <div class="home-band">
   <section class="home-section" aria-labelledby="home-ai-title">
     <div class="home-section-head">
       <p class="home-eyebrow">{{ .eyebrow }}</p>
@@ -205,33 +233,6 @@
     <p class="home-tiles-cta">
       <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
     </p>
-  </section>
-  {{- end }}
-
-  {{- with $home.features }}
-  <div class="home-band">
-  <section class="home-section" aria-labelledby="home-features-title">
-    <div class="home-section-head">
-      <p class="home-eyebrow">{{ .eyebrow }}</p>
-      <h2 id="home-features-title">{{ .heading }}</h2>
-    </div>
-    <ul class="home-grid home-grid--features">
-      {{- range .items }}
-      <li class="home-card home-feature">
-        <span class="home-feature-tag">{{ .tag }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ .body }}</p>
-        {{- if .url }}
-        <p><a class="home-tile-link" href="{{ .url | relURL }}" aria-label="Read more about {{ .title }}">Read more &rarr;</a></p>
-        {{- end }}
-      </li>
-      {{- end }}
-    </ul>
-    {{- with .cta }}
-    <p class="home-tiles-cta">
-      <a class="button light" href="{{ .url | relURL }}">{{ .label }}</a>
-    </p>
-    {{- end }}
   </section>
   </div>
   {{- end }}
