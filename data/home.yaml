@@ -239,6 +239,9 @@ ai:
   subhead: >-
     Any AI, any model, any tool you already use. And Camel routes as the tools
     AI agents use to reach real systems.
+  # Kept short on purpose: four links a column, names only. /ai/ has every
+  # item with its description, so add there first and swap here only if the
+  # new one is stronger. The template still prints an item's `text` if set.
   columns:
     - title: Build with AI
       tag: Today
@@ -247,26 +250,13 @@ ai:
         in seconds. The agent sees what went wrong and fixes it, again and again.
       items:
         - name: Any AI, any tool
-          text: Keep your assistant and your harness. A local model works too.
           url: /blog/2026/12/camel-local-model-benchmark-round-5/
         - name: The Camel CLI is all it needs
-          text: Shell commands agents know well. MCP is welcome, not required.
           url: /ai/#cli
-        - name: One CLI for you and your agent
-          text: The same commands, so the agent can show you what it ran.
-          url: /manual/camel-jbang.html
         - name: A fast feedback loop
-          text: About 100 ms a command, with JSON output and exit codes.
           url: /blog/2026/12/camel-cli-424/
         - name: Tests in YAML
-          text: "`camel test run` with Citrus. No Java, Maven or JUnit."
           url: /manual/camel-jbang-test.html
-        - name: Docs written for AI
-          text: llms.txt and a Markdown copy of every page.
-          url: /llms.txt
-        - name: Upgrade with AI
-          text: A detailed guide for every release, for people and agents.
-          url: /manual/migration-and-upgrade.html
     - title: Connect AI agents to real systems
       tag: Next
       lead: >-
@@ -274,30 +264,15 @@ ai:
         ordering, security or audit. Give it a Camel route as its tool.
       items:
         - name: One AI layer for every runtime
-          text: Spring Boot, Quarkus or Camel Main, with LangChain4j or Spring AI.
           status: Preview
           url: /ai/#runtimes
         - name: Routes as AI tools over MCP
-          text: Define a tool once, as a route, for any MCP client.
           status: Preview
           url: /blog/2026/08/camel-ai-tools-mcp-422/
-        - name: Agent to agent (A2A)
-          text: Expose a route as an agent, or call remote agents.
-          status: Preview
-          url: /components/next/a2a-component.html
-        - name: RAG ingestion
-          text: Parse, split, embed and store documents from a folder, S3 or Kafka.
-          status: Preview
-          url: /blog/2026/11/camel-document-ingestion-rag/
         - name: Authorize each tool call
-          text: Check who calls and what they may do, with SPIFFE, OPA and OpenFGA.
           status: Preview
           url: /blog/2026/09/securing-ai-agent-tools/
-        - name: See what the model did
-          text: GenAI spans and metrics with OpenTelemetry.
-          url: /blog/2026/09/camel-genai-observability-jbang/
         - name: 40+ AI components
-          text: OpenAI, LangChain4j, Spring AI, vector stores and more.
           url: /components/latest/ai-summary.html
   cta:
     label: "Camel and AI →"
