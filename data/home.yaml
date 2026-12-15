@@ -241,7 +241,8 @@ ai:
     AI agents use to reach real systems.
   # Kept short on purpose: four links a column, names only. /ai/ has every
   # item with its description, so add there first and swap here only if the
-  # new one is stronger. The template still prints an item's `text` if set.
+  # new one is stronger. No `status` (Preview) pills here either: on the front
+  # page they read as beta software, and /ai/ already marks each feature.
   columns:
     - title: Build with AI
       tag: Today
@@ -264,13 +265,10 @@ ai:
         ordering, security or audit. Give it a Camel route as its tool.
       items:
         - name: One AI layer for every runtime
-          status: Preview
           url: /ai/#runtimes
         - name: Routes as AI tools over MCP
-          status: Preview
           url: /blog/2026/08/camel-ai-tools-mcp-422/
         - name: Authorize each tool call
-          status: Preview
           url: /blog/2026/09/securing-ai-agent-tools/
         - name: 40+ AI components
           url: /components/latest/ai-summary.html
