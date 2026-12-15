@@ -24,7 +24,7 @@ hero:
   # download page (layouts/partials/download/versions.html).
   eyebrow: "Latest {latest} · LTS {lts} · Apache License 2.0"
   title: Apache Camel
-  tagline: The Open Source Integration Framework
+  tagline: The Open Source Integration Framework for applications and AI agents
   # The proven Java base first, then AI: any assistant, any model (#2011).
   # What agents do with Camel at run time is the AI section further down, not
   # the hero, because much of it is still Preview.
@@ -122,21 +122,21 @@ get_started:
     # account, so a newcomer can run it as is. It says "validate with the Camel
     # CLI" rather than naming the command, which differs between releases
     # (`camel validate yaml` or `source`, a plugin in some); llms.txt tells the
-    # assistant which. The MCP server needs JBang
-    # until CAMEL-28272 is done; remove that note then.
+    # assistant which. The CLI is all the assistant needs, so the panel does
+    # not ask for the MCP server; /ai/ tells about it.
     - name: AI assistant
       kind: prompt
       description: >-
-        Any AI assistant, even a local model. Point it at llms.txt, and add the
-        Camel MCP server (needs JBang for now) to check routes against the
-        catalog.
+        Any AI assistant and any tool, even a local model. Point it at
+        llms.txt, and it checks and runs the route with the Camel CLI. Nothing
+        else to install.
       code: |
         Read https://camel.apache.org/llms.txt. Then write a Camel route in YAML
         that picks up CSV files from an inbox folder, turns each row into JSON,
         and writes each JSON message to an outbox folder. Validate the route
         with the Camel CLI, then run it with camel run.
-      link_label: Set up the Camel MCP server
-      url: /tooling/#mcp
+      link_label: How AI builds with Camel
+      url: /ai/
 
 features:
   eyebrow: Why developers choose Camel
@@ -152,12 +152,14 @@ features:
       body: >-
         Java DSL, YAML, or XML. The same routes, your choice of syntax, mixed
         and matched across a project.
-    - tag: AI
-      title: AI-ready integration
+    # AI has its own section (`ai` below), so this card tells the reliability
+    # story of 4.24 instead (#2011). Chaos testing is Preview in 4.24.
+    - tag: QA
+      title: Reliable by design
       body: >-
-        20+ AI components for agents, tools, MCP and A2A. An MCP server helps
-        AI coding assistants write correct routes.
-      url: /components/latest/ai-summary.html
+        Over 1,200 bug fixes in Camel 4.24, and chaos testing that breaks your
+        routes on purpose while you develop them, before production does.
+      url: /blog/2026/12/camel424-whatsnew/
     - tag: EIP
       title: Battle-tested routing
       body: >-
@@ -185,7 +187,17 @@ example:
   eyebrow: See it in action
   heading: Route messages from Kafka to a database
   subhead: The same route, in your choice of syntax. No boilerplate.
+  # Java first: the page opens on the first tab, and Java is the shortest of
+  # the three, so the panel is short too.
   tabs:
+    - id: java
+      label: Java
+      run: camel run KafkaToDb.java
+      code: |
+        from("kafka:orders")
+            .unmarshal().json()
+            .to("sql:INSERT INTO orders (id, amount) "
+              + "VALUES (:#id, :#amount)");
     - id: yaml
       label: YAML
       run: camel run kafka-to-db.yaml
@@ -201,14 +213,6 @@ example:
                     uri: >-
                       sql:INSERT INTO orders (id, amount)
                       VALUES (:#id, :#amount)
-    - id: java
-      label: Java
-      run: camel run KafkaToDb.java
-      code: |
-        from("kafka:orders")
-            .unmarshal().json()
-            .to("sql:INSERT INTO orders (id, amount) "
-              + "VALUES (:#id, :#amount)");
     - id: xml
       label: XML
       run: camel run kafka-to-db.xml
@@ -219,6 +223,62 @@ example:
           <to uri="sql:INSERT INTO orders (id, amount)
                    VALUES (:#id, :#amount)"/>
         </route>
+
+# Camel and AI (#2011), after the features, so a visitor reads why Camel first
+# (the Markdown copy, layouts/index.markdown.md, keeps it before the features,
+# as agents weigh what comes first). Building
+# with AI comes first: it is where the work is today, and its selling point is
+# the feedback loop: any AI and any tool, and the Camel CLI checks, runs and
+# tests what the agent wrote in seconds. Agents are good at the shell, so the
+# CLI is all they need, and it is the same CLI people use ("same same" for
+# agents and humans), so the agent can teach its user the commands. The MCP
+# server is welcome but not required; /ai/ tells about it.
+# Agents acting on real systems comes next. Most of it is Preview until the next
+# LTS, but the home page shows no status: /ai/ (content/ai/_index.md) marks it
+# (support levels from `camel catalog component --json`) and has the details.
+# Camel Kit has its own tile below. No AI vendor is named.
+ai:
+  eyebrow: Camel and AI
+  heading: AI writes the routes. Agents use them.
+  subhead: >-
+    Any AI, any model, any tool you already use. And Camel routes as the tools
+    AI agents use to reach real systems.
+  # Kept short on purpose: four links a column, names only. /ai/ has every
+  # item with its description, so add there first and swap here only if the
+  # new one is stronger. No `status` (Preview) pills here either: on the front
+  # page they read as beta software, and /ai/ already marks each feature.
+  columns:
+    - title: Build with AI
+      tag: Today
+      lead: >-
+        Your agent writes a route, and the Camel CLI checks, runs and tests it
+        in seconds. The agent sees what went wrong and fixes it, again and again.
+      items:
+        - name: Any AI, any tool
+          url: /blog/2026/12/camel-local-model-benchmark-round-5/
+        - name: The Camel CLI is all it needs
+          url: /ai/#cli
+        - name: A fast feedback loop
+          url: /blog/2026/12/camel-cli-424/
+        - name: Tests in YAML
+          url: /manual/camel-jbang-test.html
+    - title: Connect AI agents to real systems
+      tag: Next
+      lead: >-
+        An agent that wires systems together on the spot has no retries,
+        ordering, security or audit. Give it a Camel route as its tool.
+      items:
+        - name: One AI layer for every runtime
+          url: /ai/#runtimes
+        - name: Routes as AI tools over MCP
+          url: /blog/2026/08/camel-ai-tools-mcp-422/
+        - name: Authorize each tool call
+          url: /blog/2026/09/securing-ai-agent-tools/
+        - name: 40+ AI components
+          url: /components/latest/ai-summary.html
+  cta:
+    label: "Camel and AI →"
+    url: /ai/
 
 # The three runtimes a newcomer picks between are already the subject of
 # get_started above, so this section covers the rest of the ecosystem instead of

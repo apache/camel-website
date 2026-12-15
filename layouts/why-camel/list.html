@@ -1,7 +1,7 @@
 {{ partial "header.html" . }}
 {{- /* The "Why Camel" hub (#1972): one card per explainer page, in reading order.
   The cards are in the front matter of content/why-camel/_index.md. It reuses the
-  community page's card styles. */ -}}
+  community page's card styles; `wide: true` spans the grid. */ -}}
 
 <div class="body">
   <main id="main-content">
@@ -15,7 +15,7 @@
 
         <ul class="card-grid card-grid--2 community-grid">
           {{- range .Params.cards }}
-          <li class="card community-card">
+          <li class="card community-card{{ if .wide }} community-card--wide{{ end }}">
             <span class="community-card-tag">{{ .tag }}</span>
             <h2 class="community-card-title">{{ .title }}</h2>
             <p class="community-card-body">{{ .body }}</p>

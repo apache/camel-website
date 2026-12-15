@@ -63,6 +63,20 @@ Prompt:
 Run it with `{{ .run }}`.
 {{ end }}
 {{- end }}
+{{- with $home.ai }}
+## {{ .heading }}
+
+{{ .subhead }}
+{{ range .columns }}
+### {{ .title }} ({{ .tag }})
+
+{{ .lead }}
+{{ range .items }}
+- [{{ .name }}]({{ partial "markdown-url.html" .url }}){{ with .status }} ({{ . }}){{ end }}{{ with .text }}: {{ . }}{{ end }}
+{{- end }}
+{{ end }}
+[{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
+{{ end }}
 {{- with $home.features }}
 ## {{ .heading }}
 {{ range .items }}

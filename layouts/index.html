@@ -198,6 +198,46 @@
   </section>
   {{- end }}
 
+  {{/* Camel and AI (#2011): two columns, building with AI first, then agents
+       acting on real systems. No Preview pills here, so the section does not read
+       as beta software; /ai/ marks each feature's status. The card
+       classes are the feature grid's, so the tag, heading and lead look the
+       same; /ai/ has the details. It follows the feature grid, so a visitor
+       reads why Camel before the AI section, and it carries the band so the
+       tinted bands still alternate down the page: example, AI, blog. */}}
+  {{- with $home.ai }}
+  <div class="home-band">
+  <section class="home-section" aria-labelledby="home-ai-title">
+    <div class="home-section-head">
+      <p class="home-eyebrow">{{ .eyebrow }}</p>
+      <h2 id="home-ai-title">{{ .heading }}</h2>
+      <p class="home-section-sub">{{ .subhead }}</p>
+    </div>
+    <div class="home-ai">
+      {{- range .columns }}
+      <div class="home-card home-feature home-ai-col">
+        <span class="home-feature-tag">{{ .tag }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .lead }}</p>
+        <ul class="home-ai-list">
+          {{- range .items }}
+          <li>
+            <a href="{{ .url | relURL }}">{{ .name }}</a>
+            {{- with .status }} <span class="home-ai-status">{{ . }}</span>{{ end }}
+            {{- with .text }}<span class="home-ai-text">{{ . | markdownify }}</span>{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    <p class="home-tiles-cta">
+      <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
+    </p>
+  </section>
+  </div>
+  {{- end }}
+
   {{- with $home.tiles }}
   {{/*
     id="apache-camel-projects" is a compatibility anchor, not a styling hook. The old
@@ -207,7 +247,6 @@
     the tree for the anchor). Dropping it turns `yarn check:links` red. Keep it on
     whichever element holds the project tiles.
   */}}
-  <div class="home-band">
   <section id="apache-camel-projects" class="home-section" aria-labelledby="home-tiles-title">
     <div class="home-section-head">
       <p class="home-eyebrow">{{ .eyebrow }}</p>
@@ -238,10 +277,10 @@
       <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
     </p>
   </section>
-  </div>
   {{- end }}
 
   {{- with $home.news }}
+  <div class="home-band">
   <section class="home-section" aria-labelledby="home-news-title">
     <div class="home-section-head">
       <p class="home-eyebrow">{{ .eyebrow }}</p>
@@ -287,6 +326,7 @@
       <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
     </p>
   </section>
+  </div>
   {{- end }}
 
   {{- with $home.closing }}
