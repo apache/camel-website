@@ -5,7 +5,7 @@ draft: false
 authors: [davsclaus]
 categories: ["Community"]
 keywords: ["apache camel", "website", "search", "documentation", "algolia", "privacy"]
-preview: "The search box on camel.apache.org now runs on our own index, built with the site. It finds the right page more often, needs no third-party service, and lets you pick the Camel version."
+preview: "The search on camel.apache.org now runs on our own index: no third-party service, better results, and a picker for your Camel version."
 ---
 
 The search box on camel.apache.org has a new engine. Until a few days ago every query went to Algolia DocSearch, which
