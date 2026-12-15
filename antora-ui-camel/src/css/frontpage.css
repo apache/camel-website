@@ -964,6 +964,17 @@ a.button.ink:hover {
     flex-wrap: wrap;
   }
 
+  /* A button does not wrap (a.button), so a long label such as "Why teams
+     trust Camel in production →" was wider than a 360px screen and pushed the
+     page sideways. On a phone a button may wrap, within the column less its
+     own margins. */
+  .home a.button {
+    line-height: 1.3;
+    max-width: calc(100% - 1rem);
+    text-align: center;
+    white-space: normal;
+  }
+
   /* Stacked, the terminal sits under the last tile rather than the selected
      one, so the notch would point at the wrong thing. The ring alone marks it. */
   .home-paths-tabs {
