@@ -74,7 +74,9 @@ Run it with `{{ .run }}`.
 {{ range .items }}
 - [{{ .name }}]({{ partial "markdown-url.html" .url }}): {{ .description }}
 {{- end }}
-
+{{ with .more }}
+{{ .label }} {{ range $i, $p := .items }}{{ if $i }}, {{ end }}[{{ $p.name }}]({{ partial "markdown-url.html" $p.url }}){{ end }}.
+{{ end }}
 [{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
 {{ end }}
 {{- with $home.news }}

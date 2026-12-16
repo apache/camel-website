@@ -118,11 +118,15 @@ features:
       body: >-
         Route, transform, filter, split, and aggregate with the Enterprise
         Integration Patterns catalog, in production since 2007.
-    - tag: CI
-      title: Standard build
+    # Running on Kubernetes needs nothing Camel-specific, and the page says so
+    # here because nowhere else on it does (#2011).
+    - tag: K8s
+      title: Standard build, standard deploy
       body: >-
-        Export to Maven and deploy with any CI/CD pipeline. A standard Java
-        app, no special runtime.
+        A standard Java app on Spring Boot, Quarkus or Camel Main. Run it on
+        Kubernetes the way you already run Spring Boot or Quarkus: no operator
+        to install, nothing new to learn.
+      url: /manual/camel-jbang-kubernetes.html
     - tag: OSS
       title: Open source
       body: >-
@@ -173,57 +177,51 @@ example:
 
 # The three runtimes a newcomer picks between are already the subject of
 # get_started above, so this section covers the rest of the ecosystem instead of
-# repeating them. Icons and copy follow data/projects.yaml so the two pages
-# describe each project the same way.
+# repeating them. Only three projects are featured, each framed by what the
+# reader wants to do; the others are one line of links (`more`), and every
+# project keeps its card on /projects/ (data/projects.yaml). Camel Core has no
+# tile: the whole page is about it. Visual design names Kaoto and Karavan as
+# equals and links to the tooling page, which lists both, so neither reads as
+# the one to pick. Camel K is in `more`: Camel runs on Kubernetes like any other
+# Java application (the K8s card in `features` above), and a featured Camel K
+# tile reads as if it needed an operator. See issue #2011.
 tiles:
   eyebrow: The Ecosystem
   heading: What else Camel gives you
   subhead: >-
-    The framework underneath the runtimes above, and the projects built around
-    it.
+    Projects built around the framework, for the work that comes after the
+    first route.
   items:
-    - name: Camel Core
-      icon: logo-d
-      description: >-
-        The integration framework itself: routing engine, EIPs, and the
-        component model.
-      url: /camel-core/
-    - name: Camel Kamelets
-      icon: logo-d
-      description: >-
-        Reusable, high-level connectors that snap together to build routes with
-        minimal configuration.
-      url: /camel-kamelets/latest/
-    - name: Camel K
-      icon: kubernetes
-      description: >-
-        A lightweight integration framework that runs natively on Kubernetes,
-        built for serverless workloads.
-      url: /camel-k/latest/
-    - name: Camel Karavan
-      icon: karavan
-      description: >-
-        A low-code, visual data-integration platform for designing and managing
-        Camel routes.
-      url: https://github.com/apache/camel-karavan
     - name: Camel Kit
       icon: camel-kit
       description: >-
-        Guides AI coding agents through the Camel integration lifecycle, from
-        design to verified routes, with every component checked against the
-        catalog.
+        Build integrations with your AI coding assistant. Camel Kit guides it
+        from design to verified routes, with every component checked against
+        the Camel catalog.
       url: /camel-kit/next/
-    - name: Camel Kafka Connector
-      icon: apache-kafka
+    - name: Camel Kamelets
+      icon: logo-d
       description: >-
-        Runs Camel Kamelets as Kafka Connect source and sink connectors.
-      url: /camel-kafka-connector/latest/
-    - name: Camel Karaf
-      icon: apache-karaf
+        Reusable, ready-made connectors that snap together to build routes with
+        little configuration.
+      url: /camel-kamelets/latest/
+    - name: Design routes visually
+      icon: tooling
       description: >-
-        Runs Camel inside the Apache Karaf OSGi container for modular
-        deployments.
-      url: /camel-karaf/latest/
+        Kaoto and Camel Karavan are visual designers for Camel routes. Drag and
+        drop the steps, and get a standard Camel route file.
+      url: /tooling/#visual
+  more:
+    label: "More Camel projects:"
+    items:
+      - name: Camel K
+        url: /camel-k/latest/
+      - name: Camel Kafka Connector
+        url: /camel-kafka-connector/latest/
+      - name: Camel Karaf
+        url: /camel-karaf/latest/
+      - name: Camel Upgrade Recipes
+        url: /manual/camel-upgrade-recipes-tool.html
   cta:
     label: "Explore all Camel projects →"
     url: /projects/
