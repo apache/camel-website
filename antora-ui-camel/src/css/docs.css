@@ -202,6 +202,11 @@
   text-decoration: none;
 }
 
+/* Why Camel hub (layouts/why-camel/list.html): an odd last card takes the full row. */
+.why-camel-grid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* ---- community: "Talk to us" dark CTA card ----------------------------- */
 
 .community-cta {

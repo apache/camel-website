@@ -170,9 +170,11 @@
       </li>
       {{- end }}
     </ul>
-    {{- with .cta }}
+    {{- with .ctas }}
     <p class="home-tiles-cta">
+      {{- range . }}
       <a class="button light" href="{{ .url | relURL }}">{{ .label }}</a>
+      {{- end }}
     </p>
     {{- end }}
   </section>
