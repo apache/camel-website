@@ -3,8 +3,9 @@
   their icons in assets/icons/features/ and the intro in content/features/_index.md.
 
   Built to be skimmed: topic tiles at the top, the fast loop of the Camel CLI
-  and AI, then one band per topic with a card per feature (icon, name, one
-  sentence), then picks by role and what Camel 4 added. Styles: antora-ui-camel/src/css/features.css.
+  and AI, why AI agents work well with Camel, then one band per topic with a
+  card per feature (icon, name, one sentence), then picks by role and what
+  Camel 4 added. Styles: antora-ui-camel/src/css/features.css.
 
   The Markdown copy (gulp generate-markdown) is converted from this page, so the
   order in the HTML is the order in Markdown: each card has its heading first,
@@ -82,6 +83,27 @@
   </section>
   {{- end }}
 
+  {{- with $data.agents }}
+
+  <section class="features-agents" id="why-agents" aria-labelledby="why-agents-title">
+    <p class="features-eyebrow">{{ .eyebrow }}</p>
+    <h2 id="why-agents-title">{{ .title }}</h2>
+    <p class="features-section-lead">{{ .lead }}</p>
+    <ul class="features-agents-grid">
+      {{- range .points }}
+      <li class="features-agent">
+        <h3>{{ .title }}</h3>
+        <span class="features-agent-icon">{{ partial "features-icon.html" .icon }}</span>
+        <p class="features-agent-text">{{ .text | markdownify }}</p>
+        {{- with .links }}
+        <p class="features-agent-links">{{ range $i, $link := . }}{{ if $i }} · {{ end }}<a href="{{ $link.url | relURL }}">{{ $link.name }}</a>{{ end }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
   <ul class="features-legend" aria-label="Badges">
     <li><span class="feature-badge feature-badge--essential">Essential</span><span class="features-sr">:</span> most integrations use it</li>
     <li><span class="feature-badge feature-badge--specialist">Specialist</span><span class="features-sr">:</span> for particular needs</li>
@@ -96,7 +118,7 @@
       <span class="features-group-icon">{{ partial "features-icon.html" .icon }}</span>
       <div class="features-group-text">
         <h2 id="{{ .key }}-title">{{ .name }}</h2>
-        <p class="features-group-lead">{{ .lead }}</p>
+        <p class="features-group-lead">{{ .lead }}{{ with .more }} <a href="{{ .url | relURL }}">{{ .name }}</a>{{ end }}</p>
       </div>
     </div>
     <ul class="features-grid">

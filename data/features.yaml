@@ -3,8 +3,8 @@
 # Topics are in reading order: what a route is and what it connects to, then
 # the Camel CLI and AI (to build with, and to build), then how routes are
 # written, handle data and failure, run and are operated. Each topic has a key
-# (its anchor), a name, a lead (one line a reader takes in while scrolling) and
-# an icon.
+# (its anchor), a name, a lead (one line a reader takes in while scrolling), an
+# icon, and optionally more (one link after the lead).
 #
 # Each feature: name, summary (one sentence, short enough to read at a glance),
 # url (the docs page it links), icon, relevance (essential, common or
@@ -93,12 +93,13 @@ audiences:
 # Each step links the feature card (by name) that tells more; a name that is
 # not a feature fails the build.
 loop:
-  eyebrow: The fast feedback loop
+  eyebrow: The fast feedback loop, for you and your agent
   title: Camel CLI + AI
   lead: >-
     From an idea to a running, tested route in one terminal. Your AI assistant writes the route,
     the Camel CLI runs it and reloads it on every save, and you see what it does while it runs.
-    No project and no build file until you want one.
+    An AI agent works the same loop on its own: it runs the route, reads what happened and fixes
+    it, in seconds. No project and no build file until you want one.
   steps:
     - label: Write
       command: camel mcp
@@ -135,6 +136,52 @@ loop:
     In development, not released yet: [Camel Kit](/camel-kit/next/index.html) gives your
     assistant a whole workflow, from design and plan to code, then checks that the integration
     builds, starts and passes its tests.
+
+# "Why AI agents work well with Camel": a band after the loop, with a card per
+# reason (title, icon, text in Markdown, and links).
+agents:
+  eyebrow: Built for people and AI agents alike
+  title: Why AI agents work well with Camel
+  lead: >-
+    What makes Camel quick for you makes it quick for an AI agent too: little to read, little to
+    write, and an integration that tells you what it is and what it does.
+  points:
+    - title: A fast feedback loop for both
+      icon: speed
+      text: >-
+        The agent works the loop you do: it writes a route, runs it with live reload, reads what
+        happened and fixes it. A Camel CLI command takes about 100 ms, with JSON output and
+        documented exit codes, so an agent can call it again and again without waiting.
+      links:
+        - { name: The Camel CLI in Camel 4.24, url: /blog/2026/12/camel-cli-424/ }
+    - title: Few tokens to read and write
+      icon: token
+      text: >-
+        A route says what happens, step by step, in a few lines, and the 350+ components hold the
+        code that does it. An agent reads and writes much less than for the same integration
+        coded by hand, so a task costs fewer tokens and fits in a small context window.
+      links:
+        - { name: YAML DSL, url: /components/next/others/yaml-dsl.html }
+    - title: Small local models can do it
+      icon: laptop_mac
+      text: >-
+        Short routes that Camel checks are within reach of a model small enough to run on your
+        own laptop. We measure it: one week of fixes in Camel took a new local model from 74 to
+        93 percent on our benchmark.
+      links:
+        - { name: The local model benchmark, url: /blog/2026/12/camel-local-model-benchmark-round-5/ }
+        - { name: Local models in the TUI, url: /manual/camel-jbang-tui-local-models.html }
+    - title: Architecture diagrams fused with a bit of code
+      icon: flowchart
+      text: >-
+        Camel knows each route as a model of endpoints and patterns, not just as source code.
+        Before it runs, the catalog describes every option and the CLI draws the route diagram.
+        While it runs, it reports how its routes connect, what each step did, its traces and its
+        message history. You and your agent ask the integration, instead of guessing from the
+        code.
+      links:
+        - { name: Route diagrams, url: /manual/route-diagram.html }
+        - { name: Runtime introspection over MCP, url: /manual/camel-jbang-mcp.html#_runtime_introspection }
 
 categories:
   - key: routing
@@ -454,6 +501,7 @@ categories:
   - key: reliability
     name: Reliability
     lead: Retry, recover and stay consistent when something fails, and try it out before production.
+    more: { name: How we hunt the bugs that are hard to reproduce, url: /trust/#hunting-the-bugs-that-are-hard-to-reproduce }
     icon: verified_user
     features:
       - name: Error handling and redelivery
