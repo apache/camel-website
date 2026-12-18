@@ -12,8 +12,6 @@ jdk: [17,21,25]
 
 This release brings the recipes for Camel and Camel Spring Boot 4.24.0, and upgrades to the latest patch release of both LTS lines: Camel 4.22.3 and Camel 4.18.6.
 
-## What's new
-
 - Recipes for [Camel 4.24](/manual/camel-4x-upgrade-guide-4_24.html), among them Java 21, Spring Boot 4.2, the removed `camel-ognl` component and the ibm-cos override bucket header.
 - Patch recipes for Camel 4.22.3 and 4.18.6, such as the pubnub override channel and the OpenStack Swift headers.
 - New 4.22 LTS recipes, `Camel422LTSMigrationRecipe` and `CamelSpringBoot422LTSMigrationRecipe`: they upgrade to Camel 4.22.3 and keep Camel Spring Boot applications on Spring Boot 4.1.
@@ -24,14 +22,25 @@ This release brings the recipes for Camel and Camel Spring Boot 4.24.0, and upgr
 
 This release has the recipes for the 4.22 and 4.18 LTS lines, up to their latest patch releases, so use it also to upgrade to an LTS release.
 
-| Upgrade to | Recipe artifact | Recipe |
-|---|---|---|
-| Camel 4.24.0 | `org.apache.camel.upgrade:camel-upgrade-recipes:4.24.0` | `org.apache.camel.upgrade.CamelMigrationRecipe` |
-| Camel 4.22.3 (LTS) | `org.apache.camel.upgrade:camel-upgrade-recipes:4.24.0` | `org.apache.camel.upgrade.Camel422LTSMigrationRecipe` |
-| Camel 4.18.6 (LTS) | `org.apache.camel.upgrade:camel-upgrade-recipes:4.24.0` | `org.apache.camel.upgrade.Camel418LTSMigrationRecipe` |
-| Camel Spring Boot 4.24.0, Spring Boot 4.2.0 | `org.apache.camel.upgrade:camel-spring-boot-upgrade-recipes:4.24.0` | `org.apache.camel.upgrade.CamelSpringBootMigrationRecipe` |
-| Camel Spring Boot 4.22.3 (LTS), Spring Boot 4.1.3 | `org.apache.camel.upgrade:camel-spring-boot-upgrade-recipes:4.24.0` | `org.apache.camel.upgrade.CamelSpringBoot422LTSMigrationRecipe` |
-| Camel Spring Boot 4.18.6 (LTS), Spring Boot 3.5.16 | `org.apache.camel.upgrade:camel-spring-boot-upgrade-recipes:4.24.0` | `org.apache.camel.upgrade.CamelSpringBoot418LTSMigrationRecipe` |
+For a Camel application, the recipes are in `org.apache.camel.upgrade:camel-upgrade-recipes:4.24.0`:
+
+{{< table >}}
+| Upgrade to | Recipe |
+|---|---|
+| Camel 4.24.0 | `org.apache.camel.upgrade.CamelMigrationRecipe` |
+| Camel 4.22.3 (LTS) | `org.apache.camel.upgrade.Camel422LTSMigrationRecipe` |
+| Camel 4.18.6 (LTS) | `org.apache.camel.upgrade.Camel418LTSMigrationRecipe` |
+{{< /table >}}
+
+For a Camel Spring Boot application, they are in `org.apache.camel.upgrade:camel-spring-boot-upgrade-recipes:4.24.0`:
+
+{{< table >}}
+| Upgrade to | Recipe |
+|---|---|
+| Camel Spring Boot 4.24.0, Spring Boot 4.2.0 | `org.apache.camel.upgrade.CamelSpringBootMigrationRecipe` |
+| Camel Spring Boot 4.22.3 (LTS), Spring Boot 4.1.3 | `org.apache.camel.upgrade.CamelSpringBoot422LTSMigrationRecipe` |
+| Camel Spring Boot 4.18.6 (LTS), Spring Boot 3.5.16 | `org.apache.camel.upgrade.CamelSpringBoot418LTSMigrationRecipe` |
+{{< /table >}}
 
 These recipes include the migrations of the earlier Camel 4 releases, so they also help with an application several releases behind. They upgrade the Camel version of the project in the `pom.xml`, and for Camel Spring Boot the Spring Boot version too. The recipes of a single version, such as `org.apache.camel.upgrade.camel424.CamelMigrationRecipe`, migrate the changes of that version but do not upgrade the Camel version of the project.
 
@@ -67,7 +76,13 @@ To preview the changes, replace `run` with `dryRun`: the project stays as it is,
 
 Version 6.46.1 of the `rewrite-maven-plugin` matches the OpenRewrite release (8.89.0) these recipes are built with.
 
-The [Camel CLI](/manual/camel-jbang-projects.html#_automated_updates_openrewrite) runs the latest recipe as well, for example `camel update run 4.24.0 --runtime=spring-boot`. It uses version 6.0.4 of the `rewrite-maven-plugin` by default, so add `--openRewriteVersion=6.46.1` (the 4.22 and 4.18 CLIs only accept this spelling). It does not run the LTS recipes: use the Maven commands above for those.
+The [Camel CLI](/manual/camel-jbang-projects.html#_automated_updates_openrewrite) runs the latest recipe as well. It uses version 6.0.4 of the `rewrite-maven-plugin` by default, so give it version 6.46.1 (the 4.22 and 4.18 CLIs only accept the `--openRewriteVersion` spelling):
+
+```bash
+camel update run 4.24.0 --runtime=spring-boot --openRewriteVersion=6.46.1
+```
+
+It does not run the LTS recipes: use the Maven commands above for those.
 
 ## Before and after the upgrade
 
