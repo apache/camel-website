@@ -13,6 +13,8 @@ DRAFT for Federico (croway) to drive.
 - Federico: please write the section "How it started" yourself: how you came up with the idea, how you collected and
   classified the questions, and the first round of fixes that came out of it before December. The notes in that section
   are placeholders from Claus's side, check and replace them.
+- Federico: the post is too long. You are welcome to change or cut anything you like: drop sections, shorten the
+  lists, reorder, rewrite. Nothing here is fixed.
 - Writing with AI is fine, but you direct it: read the whole post, keep cutting until it is short and readable, and
   check every claim and code sample. See "Editorial bar" in README.md. Delete this comment before publishing.
 - Numbers below are as of 21 Dec 2026; refresh the PR and JIRA counts before publishing.
