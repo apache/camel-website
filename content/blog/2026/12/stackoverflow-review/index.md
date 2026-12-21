@@ -52,38 +52,80 @@ Each question was classified first, then checked against the code on Camel `main
 More than half could be answered today. The answer exists, but users did not find it. And one in ten was fixed long ago,
 while the question still shows up in search results without saying so.
 
-## What surprised us
+## The most serious bugs
 
-Some bugs had been there for years, waiting for someone to ask the right question:
+Ranked by what they do to your data:
+
+- **Kafka pausable EIP can lose or duplicate records.** The poll that pauses the consumer drops its records, and when
+  the consumer resumes it seeks to the beginning of the partitions by default, so it reads them all again; with
+  `seekTo=END` the dropped records are lost instead
+  ([CAMEL-28779](https://issues.apache.org/jira/browse/CAMEL-28779)).
+- **A route stop moves good files to the error folder.** A file whose exchange is cut off by a stop or a shutdown
+  timeout is moved to `moveFailed`, as if it had failed, and is not picked up again after the restart. This affects
+  file, ftp and smb ([CAMEL-28794](https://issues.apache.org/jira/browse/CAMEL-28794)).
+- **seda with `multipleConsumers=true` hides failures.** A copy that fails in a `@Consume` method, or in a route
+  without an error handler, never reaches the exception handler
+  ([CAMEL-28722](https://issues.apache.org/jira/browse/CAMEL-28722)).
+- **Resequence orders by `hashCode`** when the sequence value cannot be compared, such as an xpath NodeList: no error,
+  just the wrong order ([CAMEL-28760](https://issues.apache.org/jira/browse/CAMEL-28760)).
+- **Memory on large inputs.** A streaming split of a zip or tar file keeps every entry in memory until the split ends
+  ([CAMEL-28687](https://issues.apache.org/jira/browse/CAMEL-28687)). An IMAP `searchTerm` with a date relative to
+  now cannot be sent to the server, so every poll downloads the whole folder
+  ([CAMEL-28701](https://issues.apache.org/jira/browse/CAMEL-28701)). The queue of the netty consumer has no limit,
+  so a slow UDP route fills the heap (now documented, with the options to avoid it).
+- **camel-jms with a username and password fails every connection** when the connection factory is a
+  `CachingConnectionFactory` or `SingleConnectionFactory`
+  ([CAMEL-28743](https://issues.apache.org/jira/browse/CAMEL-28743)).
+
+Two are fixed already: `${originalBody}` of a stream gave an empty body on a second read
+([CAMEL-28768](https://issues.apache.org/jira/browse/CAMEL-28768)), and camel-kafka ignored `partitionKey` for an
+Iterable body ([CAMEL-28769](https://issues.apache.org/jira/browse/CAMEL-28769)).
+
+Some of these were found by reading the code; each JIRA says how it was found, and each fix comes with a test.
+
+## What surprised us
 
 - **The timer that replays since 1970.** `timer:foo?time=08:00:00&pattern=HH:mm:ss` gets the date 1 January 1970, so
   the timer fires at once instead of at 8 o'clock. With `fixedRate=true` it then runs every missed period since 1970,
   as fast as it can ([CAMEL-28627](https://issues.apache.org/jira/browse/CAMEL-28627)). For a daily time, use cron.
-- **Kafka pausable EIP.** The poll that pauses the consumer drops its records, and when the consumer resumes it seeks
-  to the beginning of the partitions by default
-  ([CAMEL-28779](https://issues.apache.org/jira/browse/CAMEL-28779)).
-- **IMAP polling.** A `searchTerm` with a date relative to now cannot be sent to the IMAP server, so every poll
-  downloads the whole folder, and together with `sortTerm` the poll fails
-  ([CAMEL-28701](https://issues.apache.org/jira/browse/CAMEL-28701)).
-- **Splitting a large zip file.** A streaming split keeps every entry in memory until the split ends
-  ([CAMEL-28687](https://issues.apache.org/jira/browse/CAMEL-28687)).
+- **A test that never ran.** A test class in camel-core had no `@Test` and its name did not end in `Test`. Turned into
+  a real test, it failed: `interceptSendToEndpoint` does not intercept a send made from `onException`, although the
+  docs say it does ([CAMEL-28649](https://issues.apache.org/jira/browse/CAMEL-28649)).
+- **Our own scaffolding.** The component archetype generated a component whose path option was never set
+  ([CAMEL-28696](https://issues.apache.org/jira/browse/CAMEL-28696)).
 - **Rest DSL and browsers.** The response format is chosen by a substring match on the `Accept` header, so a browser
   gets XML or an error ([CAMEL-28674](https://issues.apache.org/jira/browse/CAMEL-28674)).
-
-Some of these were found by reading the code; each JIRA says how it was found, and each fix comes with a test.
-
-A test in camel-core had never run: it had no `@Test` and its class name did not end in `Test`. Turned into a real
-test, it failed, because `interceptSendToEndpoint` does not intercept a send made from `onException`, although the
-docs say it does ([CAMEL-28649](https://issues.apache.org/jira/browse/CAMEL-28649)). Our own component archetype
-generated a component whose path option was never set
-([CAMEL-28696](https://issues.apache.org/jira/browse/CAMEL-28696)).
-
-Some bugs come in families. Uploading several files under the same form field kept only the last file, in four
-places: camel-servlet, camel-jetty, camel-platform-http-vertx and the Spring Boot platform-http starter. A fix that
-lands in one component does not always reach its siblings.
+- **Bugs come in families.** Uploading several files under the same form field kept only the last file, in four
+  places: camel-servlet, camel-jetty, camel-platform-http-vertx and the Spring Boot platform-http starter. A fix that
+  lands in one component does not always reach its siblings.
 
 The docs were often wrong rather than missing: a section that described how the code used to work, an option that had
-stopped doing anything, an example that no longer compiled. Most of the docs pull requests are corrections.
+stopped doing anything, an example that had drifted from the code. Most of the docs pull requests are corrections.
+
+## Feature ideas worth doing
+
+The questions also show what users keep building around Camel themselves:
+
+- **Kafka `breakOnFirstError` without a reconnect storm.** Today a poison record makes the consumer close, rejoin the
+  group and poll again in a tight loop. The idea is to seek the same consumer back to the failed record, with an
+  optional delay ([CAMEL-28672](https://issues.apache.org/jira/browse/CAMEL-28672)).
+- **JMS: acknowledge from the route.** An `acknowledgeAfterListener` option, so a `CLIENT_ACKNOWLEDGE` route can
+  acknowledge the message itself, asked for since 2015
+  ([CAMEL-28665](https://issues.apache.org/jira/browse/CAMEL-28665)).
+- **Stop a route when its source is drained.** `maxIdleSeconds` on the duration route policy, per route; today idle
+  detection exists only for the whole application
+  ([CAMEL-28668](https://issues.apache.org/jira/browse/CAMEL-28668)).
+- **Debezium restarts a failed engine** after a delay and resumes from its offsets
+  ([CAMEL-28795](https://issues.apache.org/jira/browse/CAMEL-28795)).
+- **Reload on a Spring Cloud refresh**, so `/actuator/refresh` reloads Camel too
+  ([CAMEL-28793](https://issues.apache.org/jira/browse/CAMEL-28793)).
+- **camel-http sends a Map body as a form**, as camel-vertx-http does
+  ([CAMEL-28735](https://issues.apache.org/jira/browse/CAMEL-28735)).
+- **A removed component names its replacement.** `rabbitmq:` would say it was removed and to use spring-rabbitmq,
+  instead of "not a built-in Camel component"
+  ([CAMEL-28788](https://issues.apache.org/jira/browse/CAMEL-28788)).
+
+And about 70 tickets share one theme: error messages that say what to write, not only what went wrong.
 
 ## What came out of it
 
