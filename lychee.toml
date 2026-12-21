@@ -2,7 +2,7 @@
 # .github/workflows/link-check.yml and https://lychee.cli.rs/guides/config/
 #
 # Run it locally with: lychee --config lychee.toml 'content/**/*.md'
-
+#
 # Only external links: relative links resolve to Hugo pages, not to files next
 # to the Markdown, and are checked on the built site by `yarn check:links`.
 scheme = ["https", "http"]
@@ -23,6 +23,12 @@ exclude = [
   '^https?://1\.2\.3\.4([:/]|$)',
   # The site itself; its pages are checked by `yarn check:links`
   '^https?://camel\.apache\.org([:/]|$)',
+  # ASF Jira answers this checker with 500, asciinema casts time out and
+  # web.archive.org intermittently answers 503, although all of these links
+  # load in a browser (see #2025).
+  '^https?://issues\.apache\.org/jira/browse/',
+  '^https?://asciinema\.org/a/',
+  '^https?://web\.archive\.org/',
 ]
 
 # 429 means rate limited, not missing. 403 is what sites behind bot protection
