@@ -72,7 +72,7 @@ Ranked by what they do to your data:
   ([CAMEL-28687](https://issues.apache.org/jira/browse/CAMEL-28687)). An IMAP `searchTerm` with a date relative to
   now cannot be sent to the server, so every poll downloads the whole folder
   ([CAMEL-28701](https://issues.apache.org/jira/browse/CAMEL-28701)). The queue of the netty consumer has no limit,
-  so a slow UDP route fills the heap (now documented, with the options to avoid it).
+  so a slow UDP route fills the heap (a docs update with the options to avoid it is in review).
 - **camel-jms with a username and password fails every connection** when the connection factory is a
   `CachingConnectionFactory` or `SingleConnectionFactory`
   ([CAMEL-28743](https://issues.apache.org/jira/browse/CAMEL-28743)).
@@ -119,13 +119,13 @@ The questions also show what users keep building around Camel themselves:
   ([CAMEL-28795](https://issues.apache.org/jira/browse/CAMEL-28795)).
 - **Reload on a Spring Cloud refresh**, so `/actuator/refresh` reloads Camel too
   ([CAMEL-28793](https://issues.apache.org/jira/browse/CAMEL-28793)).
-- **camel-http sends a Map body as a form**, as camel-vertx-http does
+- **camel-http sends a Map body as a form**, as camel-vertx-http does for a MultiMap
   ([CAMEL-28735](https://issues.apache.org/jira/browse/CAMEL-28735)).
 - **A removed component names its replacement.** `rabbitmq:` would say it was removed and to use spring-rabbitmq,
   instead of "not a built-in Camel component"
   ([CAMEL-28788](https://issues.apache.org/jira/browse/CAMEL-28788)).
 
-And about 70 tickets share one theme: error messages that say what to write, not only what went wrong.
+And many of the tickets share one theme: error messages that say what to write, not only what went wrong.
 
 ## What came out of it
 
