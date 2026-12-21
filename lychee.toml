@@ -2,7 +2,7 @@
 # .github/workflows/link-check.yml and https://lychee.cli.rs/guides/config/
 #
 # Run it locally with: lychee --config lychee.toml 'content/**/*.md'
-#
+
 # Only external links: relative links resolve to Hugo pages, not to files next
 # to the Markdown, and are checked on the built site by `yarn check:links`.
 scheme = ["https", "http"]
