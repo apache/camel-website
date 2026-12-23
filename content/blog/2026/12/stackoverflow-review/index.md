@@ -1,150 +1,89 @@
 ---
-title: "What 1,700 unanswered Stack Overflow questions taught us about Camel"
-date: 2026-12-21
+title: "What 4,300 Stack Overflow questions taught us about Camel"
+date: 2026-12-23
 draft: true
 authors: [croway, davsclaus]
 categories: ["Community", "AI"]
 keywords: ["apache camel", "stack overflow", "documentation", "bugs", "ai", "triage"]
-preview: "We went through the Camel questions on Stack Overflow that never got a good answer. Most were answerable, some were real bugs, and many showed docs gaps."
+preview: "We checked 4,300 Stack Overflow questions against today's Camel code: what we learned, the bugs we fixed, and what is open for you to pick up."
 ---
 
-<!--
-DRAFT for Federico (croway) to drive.
-- Federico: please write the section "How it started" yourself: how you came up with the idea, how you collected and
-  classified the questions, and the first round of fixes that came out of it before December. The notes in that section
-  are placeholders from Claus's side, check and replace them.
-- Federico: the post is too long. You are welcome to change or cut anything you like: drop sections, shorten the
-  lists, reorder, rewrite. Nothing here is fixed.
-- Writing with AI is fine, but you direct it: read the whole post, keep cutting until it is short and readable, and
-  check every claim and code sample. See "Editorial bar" in README.md. Delete this comment before publishing.
-- Numbers below are as of 21 Dec 2026; refresh the PR and JIRA counts before publishing.
--->
-
-Stack Overflow holds years of questions about Apache Camel. Many of them never got a useful answer: some have no
-answer at all, others have answers that nobody accepted or voted for. Together they are a list of the places where
-Camel users got stuck, and we decided to work through it.
+Stack Overflow has more than 11,000 questions about Apache Camel, and each one is a place where a user got stuck. We
+checked 4,300 of them against today's code, and used the result to improve Camel.
 
 ## How it started
 
-<!-- Federico: replace this section with your own story. Placeholders: -->
+In November I asked an AI agent a simple question: how many Camel questions on Stack Overflow have no answer? About
+1,900. I picked a recent one, about error handling across two routes. Camel worked as designed, but our docs did not
+explain it, so the question became a [docs fix](https://github.com/apache/camel/pull/29562) the same day.
 
-TODO (Federico): how the idea came up, how the questions were collected and ranked (by views), how each question was
-classified, and what the review page looked like.
+If one question can do that, what about all of them?
 
-TODO (Federico): the first round of work, before December. By 19 November it had led to 70 merged pull requests
-(54 on `main`, 16 backports to the 4.22.x and 4.18.x LTS branches) and 49 resolved JIRAs, from a list of about 500
-improvements: bugs, validations, error messages, options, docs and features.
+I downloaded the questions with the Stack Exchange API, and kept those asked since 2019 and the older ones with at least
+5,000 views: 4,322 about Camel, answered or not. AI agents read each question and checked it against the code and the
+docs on `main`. For 195 of their findings they also had to write a test that proves it. Two were wrong, and a third
+turned out to be wrong when we tried to fix it.
 
-## The unanswered questions
+## How we chose what to fix
 
-The set has 1,708 Camel questions: 777 with no answer, and 914 whose answers were never accepted or voted up.
-Together they have about 1.4 million views. Most were asked between 2019 and 2023.
+The result was a list of 478 possible improvements: a list, not a plan. We ranked it by how bad the problem is and by
+how many people see it, adding up the views of the questions behind each finding. First came the bugs with the most
+views, the regressions, and the docs that were wrong. For the rest, a bug that silently does the wrong thing went to the
+top with 5,000 views, a misleading error message with 40,000. New features came last.
 
-Each question was classified first, then checked against the code on Camel `main`:
+Views are only a hint. One of the worst bugs, a file consumer that never consumed a file
+([CAMEL-26977](https://issues.apache.org/jira/browse/CAMEL-26977)), came from a question with fewer than 600 views. And
+a finding can be correct and still not be worth a change: the code may work that way for a good reason, the problem may
+never happen in a real application, or the fix may break existing routes. You need to know Camel to tell the difference,
+so Claus and I made those decisions: what to fix, what to only document, and what to leave as it is.
 
-| Verdict | Questions |
-|---|---|
-| Answerable today, from the docs or the code | 993 (58%) |
-| Fixed in a later Camel release | 177 (10%) |
-| Not enough information to tell | 171 (10%) |
-| Obsolete: a removed component, or a Camel 2 API | 135 (8%) |
-| Out of scope for this review | 126 (7%) |
-| Still a problem on `main` | 106 (6%) |
+I chose the first fixes, batch by batch, and 70 pull requests, backports included, were merged in three days. In
+December, Claus went through the rest of the list: 38 more pull requests for the docs, 173 JIRA tickets, and a "no" to
+some ideas, such as a cluster service based on JDBC. The agents did much of the reading and writing, but we chose the
+work, and a Camel committer merged each of these pull requests.
 
-More than half could be answered today. The answer exists, but users did not find it. And one in ten was fixed long ago,
-while the question still shows up in search results without saying so.
+## What the questions say
 
-## The most serious bugs
+1,708 of the questions have no accepted or upvoted answer. When we checked them:
 
-Ranked by what they do to your data:
+- 58% could be answered from the current docs or code.
+- 10% were fixed in a later Camel release.
+- 6% were still a problem.
 
-- **Kafka pausable EIP can lose or duplicate records.** The poll that pauses the consumer drops its records, and when
-  the consumer resumes it seeks to the beginning of the partitions by default, so it reads them all again; with
-  `seekTo=END` the dropped records are lost instead
-  ([CAMEL-28779](https://issues.apache.org/jira/browse/CAMEL-28779)).
-- **A route stop moves good files to the error folder.** A file whose exchange is cut off by a stop or a shutdown
-  timeout is moved to `moveFailed`, as if it had failed, and is not picked up again after the restart. This affects
-  file, ftp and smb ([CAMEL-28794](https://issues.apache.org/jira/browse/CAMEL-28794)).
-- **seda with `multipleConsumers=true` hides failures.** A copy that fails in a `@Consume` method, or in a route
-  without an error handler, never reaches the exception handler
-  ([CAMEL-28722](https://issues.apache.org/jira/browse/CAMEL-28722)).
-- **Resequence orders by `hashCode`** when the sequence value cannot be compared, such as an xpath NodeList: no error,
-  just the wrong order ([CAMEL-28760](https://issues.apache.org/jira/browse/CAMEL-28760)).
-- **Memory on large inputs.** A streaming split of a zip or tar file keeps every entry in memory until the split ends
-  ([CAMEL-28687](https://issues.apache.org/jira/browse/CAMEL-28687)). An IMAP `searchTerm` with a date relative to
-  now cannot be sent to the server, so every poll downloads the whole folder
-  ([CAMEL-28701](https://issues.apache.org/jira/browse/CAMEL-28701)). The queue of the netty consumer has no limit,
-  so a slow UDP route fills the heap (a docs update with the options to avoid it is in review).
-- **camel-jms with a username and password fails every connection** when the connection factory is a
-  `CachingConnectionFactory` or `SingleConnectionFactory`
-  ([CAMEL-28743](https://issues.apache.org/jira/browse/CAMEL-28743)).
+The rest were obsolete, out of scope, or did not have enough information. So most of these users did not need a new
+feature: they needed a docs page they could find, or an error message that says what to do.
 
-Two are fixed already: `${originalBody}` of a stream gave an empty body on a second read
-([CAMEL-28768](https://issues.apache.org/jira/browse/CAMEL-28768)), and camel-kafka ignored `partitionKey` for an
-Iterable body ([CAMEL-28769](https://issues.apache.org/jira/browse/CAMEL-28769)).
+## Five fixes worth knowing
 
-Some of these were found by reading the code; each JIRA says how it was found, and each fix comes with a test.
+These are in Camel 4.24, with the views of the questions behind each one. The Kafka fix is also in 4.22.3.
 
-## What surprised us
+- **"No consumers available on endpoint" (100,000 views):** the message now says if the route is missing or stopped, and
+  suggests a similar name: "did you mean direct://reportRoute?"
+  ([CAMEL-27117](https://issues.apache.org/jira/browse/CAMEL-27117)).
+- **An expression in `to()` (44,000 views):** `to("jms:queue:orders-${header.region}")` sends every message to one queue
+  with exactly that name. Camel now logs a warning at startup that says to use `toD`
+  ([CAMEL-27065](https://issues.apache.org/jira/browse/CAMEL-27065)).
+- **A memory leak in `throwException` (28,000 views):** when a route throws the same exception instance for every
+  message, that instance kept the exceptions of all the earlier messages
+  ([CAMEL-26980](https://issues.apache.org/jira/browse/CAMEL-26980)).
+- **An FTP error that looked like an empty directory (26,000 views):** when the server refused to list the directory, the
+  route polled forever, without files and without a log. Now the poll fails with the reply of the server
+  ([CAMEL-26984](https://issues.apache.org/jira/browse/CAMEL-26984)).
+- **Kafka commits that always failed (10,000 views):** since 4.22, an asynchronous manual commit after an aggregator
+  failed every time, so no offset was committed while the route was running
+  ([CAMEL-26978](https://issues.apache.org/jira/browse/CAMEL-26978)).
 
-- **The timer that replays since 1970.** `timer:foo?time=08:00:00&pattern=HH:mm:ss` gets the date 1 January 1970, so
-  the timer fires at once instead of at 8 o'clock. With `fixedRate=true` it then runs every missed period since 1970,
-  as fast as it can ([CAMEL-28627](https://issues.apache.org/jira/browse/CAMEL-28627)). For a daily time, use cron.
-- **A test that never ran.** A test class in camel-core had no `@Test` and its name did not end in `Test`. Turned into
-  a real test, it failed: `interceptSendToEndpoint` does not intercept a send made from `onException`, although the
-  docs say it does ([CAMEL-28649](https://issues.apache.org/jira/browse/CAMEL-28649)).
-- **Our own scaffolding.** The component archetype generated a component whose path option was never set
-  ([CAMEL-28696](https://issues.apache.org/jira/browse/CAMEL-28696)).
-- **Rest DSL and browsers.** The response format is chosen by a substring match on the `Accept` header, so a browser
-  gets XML or an error ([CAMEL-28674](https://issues.apache.org/jira/browse/CAMEL-28674)).
-- **Bugs come in families.** Uploading several files under the same form field kept only the last file, in four
-  places: camel-servlet, camel-jetty, camel-platform-http-vertx and the Spring Boot platform-http starter. A fix that
-  lands in one component does not always reach its siblings.
+## Pick one
 
-The docs were often wrong rather than missing: a section that described how the code used to work, an option that had
-stopped doing anything, an example that had drifted from the code. Most of the docs pull requests are corrections.
+About 150 tickets are
+[still open](https://issues.apache.org/jira/issues/?jql=project%20%3D%20CAMEL%20AND%20description%20~%20%22%5C%22review%20of%20Stack%20Overflow%20questions%5C%22%22%20AND%20resolution%20%3D%20Unresolved),
+and most have no assignee. One example: `timer:daily?time=08:00:00&pattern=HH:mm:ss&fixedRate=true` does not wait for 8
+o'clock, it runs every period it missed since 1970 ([CAMEL-28627](https://issues.apache.org/jira/browse/CAMEL-28627)).
 
-## Feature ideas worth doing
+Five contributors fixed 21 of the tickets in the first three days. Thank you
+[ammachado](https://github.com/ammachado), [Ayush0612005](https://github.com/Ayush0612005),
+[planby-hyeonjunpark](https://github.com/planby-hyeonjunpark), [bambambam](https://github.com/bambambam) and
+[saravanakumar1987](https://github.com/saravanakumar1987)!
 
-The questions also show what users keep building around Camel themselves:
-
-- **Kafka `breakOnFirstError` without a reconnect storm.** Today a poison record makes the consumer close, rejoin the
-  group and poll again in a tight loop. The idea is to seek the same consumer back to the failed record, with an
-  optional delay ([CAMEL-28672](https://issues.apache.org/jira/browse/CAMEL-28672)).
-- **JMS: acknowledge from the route.** An `acknowledgeAfterListener` option, so a `CLIENT_ACKNOWLEDGE` route can
-  acknowledge the message itself, asked for since 2015
-  ([CAMEL-28665](https://issues.apache.org/jira/browse/CAMEL-28665)).
-- **Stop a route when its source is drained.** `maxIdleSeconds` on the duration route policy, per route; today idle
-  detection exists only for the whole application
-  ([CAMEL-28668](https://issues.apache.org/jira/browse/CAMEL-28668)).
-- **Debezium restarts a failed engine** after a delay and resumes from its offsets
-  ([CAMEL-28795](https://issues.apache.org/jira/browse/CAMEL-28795)).
-- **Reload on a Spring Cloud refresh**, so `/actuator/refresh` reloads Camel too
-  ([CAMEL-28793](https://issues.apache.org/jira/browse/CAMEL-28793)).
-- **camel-http sends a Map body as a form**, as camel-vertx-http does for a MultiMap
-  ([CAMEL-28735](https://issues.apache.org/jira/browse/CAMEL-28735)).
-- **A removed component names its replacement.** `rabbitmq:` would say it was removed and to use spring-rabbitmq,
-  instead of "not a built-in Camel component"
-  ([CAMEL-28788](https://issues.apache.org/jira/browse/CAMEL-28788)).
-
-And many of the tickets share one theme: error messages that say what to write, not only what went wrong.
-
-## What came out of it
-
-- 173 JIRAs: 59 bugs, 110 improvements and 4 new features, unassigned and ready for anyone to pick up.
-- 38 documentation pull requests in Camel (29 merged so far), plus updates in Camel Spring Boot and Camel Quarkus.
-
-<!-- TODO: refresh the counts, and link a JIRA filter for the open tickets. -->
-
-## How we did it
-
-The checking was done with AI coding agents, directed by us. Every verdict was checked against the code on `main`,
-not against the old answers or the model's memory, and a docs change that could not be confirmed in the code was left
-out. The agents filed the JIRAs and wrote the pull requests; we reviewed them, and made the calls the agents should not
-make, such as saying no to a feature, or deciding whether a change in behaviour is worth an upgrade-guide entry.
-
-## If you find an old answer
-
-An answer from 2020 may describe a Camel that no longer exists: one in ten of these questions was already fixed.
-Check the current documentation for your Camel version, and if something still looks wrong, ask on the
-[user mailing list or Zulip](/community/support/), or open a JIRA.
+And if you land on an old answer, check the docs of your Camel version first. If something still looks wrong, ask on the
+[mailing list or Zulip](/community/support/), or open a JIRA.
