@@ -1,7 +1,7 @@
 ---
 title: "What 4,300 Stack Overflow questions taught us about Camel"
-date: 2026-12-23
-draft: true
+date: 2026-12-25
+draft: false
 authors: [croway, davsclaus]
 categories: ["Community", "AI"]
 keywords: ["apache camel", "stack overflow", "documentation", "bugs", "ai", "triage"]
