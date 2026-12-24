@@ -34,9 +34,9 @@ fix, what to only document, and what to leave as it is.
 
 I started with the bugs with the most views, the regressions (things that used to work and broke in a newer release),
 and the docs that were wrong. I chose the work batch by batch, and 70 pull requests were merged in three days, including
-backports to older Camel releases. Then we ranked what was left by how serious it was and by views. Seriousness counted
-more: a bug that fails silently, confirmed by a test, could reach the top of the list with 5,000 views, while a
-misleading error message needed 40,000 to get there. Feature ideas came last.
+backports to older Camel releases. Then we ranked what was left by how serious it was, and by views. How serious counted
+most: a bug that silently does the wrong thing ranked above a confusing error message, even when far fewer people had
+asked about it. Feature ideas came last.
 
 Views are only a hint. A question with 575 views, about a file that was processed twice, led us to a different and worse
 bug: since Camel 4.7, a file consumer set up to skip files it had already seen (`idempotent=true` with
