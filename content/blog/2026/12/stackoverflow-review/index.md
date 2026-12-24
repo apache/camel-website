@@ -13,7 +13,7 @@ November we checked 4,300 of them against the current Camel code, and used what 
 
 ## How it started
 
-On 10 November I (Federico) asked an AI agent how many Camel questions on Stack Overflow have no answer. About 1,900. I
+On 10 November I asked an AI agent how many Camel questions on Stack Overflow have no answer. About 1,900. I
 picked a recent one: one route called another, the called route failed, and the error handler (`onException`) of the
 first route did not run. Camel worked as designed, but our docs did not explain it, so the question became a
 [docs fix](https://github.com/apache/camel/pull/29562) the same day.
