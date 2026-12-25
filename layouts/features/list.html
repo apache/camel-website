@@ -1,0 +1,196 @@
+{{ partial "header.html" . }}
+{{- /* The top 50 Camel features (#1871). The features are in data/features.yaml,
+  their icons in assets/icons/features/ and the intro in content/features/_index.md.
+
+  Built to be skimmed: topic tiles at the top, the fast loop of the Camel CLI
+  and AI, why AI agents work well with Camel, then one band per topic with a
+  card per feature (icon, name, one sentence), then picks by role and what
+  Camel 4 added. Styles: antora-ui-camel/src/css/features.css.
+
+  The Markdown copy (gulp generate-markdown) is converted from this page, so the
+  order in the HTML is the order in Markdown: each card has its heading first,
+  then its badges, summary and links. Icons are inline SVGs with no text, and
+  the topic tiles are a <nav>, which the conversion drops. Topic numbers are CSS
+  counters, so they are not in the Markdown either. */ -}}
+{{- $data := hugo.Data.features -}}
+{{- $all := slice -}}
+{{- range $data.categories }}{{ range .features }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- $byName := dict -}}
+{{- range $all }}{{ $byName = merge $byName (dict .name .) }}{{ end -}}
+{{- /* What Camel 4 added, by release: "4.11" sorts after "4.9" by its minor number. */ -}}
+{{- $new := slice -}}
+{{- range $all }}{{ $f := . }}{{ with .since }}{{ $new = $new | append (dict "minor" (int (index (split . ".") 1)) "since" . "name" $f.name "icon" $f.icon "id" ($f.id | default ($f.name | anchorize))) }}{{ end }}{{ end -}}
+{{- $new = sort $new "minor" -}}
+
+<main id="main-content">
+<article class="doc features" aria-labelledby="features-title">
+
+  <div class="features-hero">
+    <div class="features-hero-text">
+      <p class="features-eyebrow">Apache Camel at a glance</p>
+      <h1 id="features-title" class="page-hero-title">{{ .Title }}</h1>
+      <div class="features-intro">{{ .Content }}</div>
+      <ul class="features-stats">
+        <li><strong>{{ len $all }}</strong> features</li>
+        <li><strong>{{ len $data.categories }}</strong> topics</li>
+        <li><strong>{{ len $new }}</strong> <a href="#new-in-camel-4">new in Camel 4</a></li>
+      </ul>
+    </div>
+    <div class="features-hero-art" aria-hidden="true">
+      {{- range first 12 (where $all "relevance" "essential") }}
+      <span class="features-hero-tile">{{ partial "features-icon.html" .icon }}</span>
+      {{- end }}
+    </div>
+  </div>
+
+  <nav class="features-topics" aria-label="Topics">
+    <ol>
+      {{- range $data.categories }}
+      <li><a href="#{{ .key }}">
+        <span class="features-topic-icon">{{ partial "features-icon.html" .icon }}</span>
+        <span class="features-topic-name">{{ .name }}</span>
+        <span class="features-topic-count">{{ len .features }}</span>
+      </a></li>
+      {{- end }}
+      <li><a href="#by-role">
+        <span class="features-topic-icon">{{ partial "features-icon.html" "school" }}</span>
+        <span class="features-topic-name">Find yours by role</span>
+      </a></li>
+    </ol>
+  </nav>
+
+  {{- with $data.loop }}
+
+  <section class="features-loop" id="fast-loop" aria-labelledby="fast-loop-title">
+    <p class="features-loop-eyebrow">{{ .eyebrow }}</p>
+    <h2 id="fast-loop-title">{{ .title }}</h2>
+    <p class="features-loop-lead">{{ .lead }}</p>
+    <ol class="features-loop-steps">
+      {{- range .steps }}
+      {{- $f := index $byName .feature }}
+      {{- if not $f }}{{ errorf "data/features.yaml: loop step %q links %q, which is not a feature" .label .feature }}{{ end }}
+      <li class="features-loop-step">
+        <h3><a href="#{{ $f.id | default ($f.name | anchorize) }}">{{ .label }}</a></h3>
+        <span class="features-loop-icon">{{ partial "features-icon.html" .icon }}</span>
+        <p class="features-loop-command"><code>{{ .command }}</code></p>
+        <p class="features-loop-text">{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    {{- with .note }}
+    <p class="features-loop-note">{{ . | markdownify }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with $data.agents }}
+
+  <section class="features-agents" id="why-agents" aria-labelledby="why-agents-title">
+    <p class="features-eyebrow">{{ .eyebrow }}</p>
+    <h2 id="why-agents-title">{{ .title }}</h2>
+    <p class="features-section-lead">{{ .lead }}</p>
+    <ul class="features-agents-grid">
+      {{- range .points }}
+      <li class="features-agent">
+        <h3>{{ .title }}</h3>
+        <span class="features-agent-icon">{{ partial "features-icon.html" .icon }}</span>
+        <p class="features-agent-text">{{ .text | markdownify }}</p>
+        {{- with .links }}
+        <p class="features-agent-links">{{ range $i, $link := . }}{{ if $i }} · {{ end }}<a href="{{ $link.url | relURL }}">{{ $link.name }}</a>{{ end }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <ul class="features-legend" aria-label="Badges">
+    <li><span class="feature-badge feature-badge--essential">Essential</span><span class="features-sr">:</span> most integrations use it</li>
+    <li><span class="feature-badge feature-badge--specialist">Specialist</span><span class="features-sr">:</span> for particular needs</li>
+    <li><span class="feature-badge feature-badge--new">New in 4.x</span><span class="features-sr">:</span> added in Camel 4</li>
+    <li>No badge: commonly used</li>
+  </ul>
+
+  {{- range $data.categories }}
+
+  <section class="features-group" id="{{ .key }}" aria-labelledby="{{ .key }}-title">
+    <div class="features-group-head">
+      <span class="features-group-icon">{{ partial "features-icon.html" .icon }}</span>
+      <div class="features-group-text">
+        <h2 id="{{ .key }}-title">{{ .name }}</h2>
+        <p class="features-group-lead">{{ .lead }}{{ with .more }} <a href="{{ .url | relURL }}">{{ .name }}</a>{{ end }}</p>
+      </div>
+    </div>
+    <ul class="features-grid">
+      {{- range .features }}
+      <li class="feature-card feature-card--{{ .relevance }}" id="{{ .id | default (.name | anchorize) }}">
+        <h3 class="feature-card-title"><a href="{{ .url | relURL }}">{{ .name }}</a></h3>
+        <span class="feature-card-icon">{{ partial "features-icon.html" .icon }}</span>
+        {{- if or (ne .relevance "common") .since }}
+        <p class="feature-card-badges">
+          {{- if eq .relevance "essential" }}<span class="feature-badge feature-badge--essential">Essential</span>{{ end }}
+          {{- if eq .relevance "specialist" }}<span class="feature-badge feature-badge--specialist">Specialist</span>{{ end }}
+          {{- with .since }} <span class="feature-badge feature-badge--new">New in {{ . }}</span>{{ end -}}
+        </p>
+        {{- end }}
+        <p class="feature-card-summary">{{ .summary }}</p>
+        {{- with .also }}
+        <p class="feature-card-also">See also: {{ range $i, $link := . }}{{ if $i }}, {{ end }}<a href="{{ $link.url | relURL }}">{{ $link.name }}</a>{{ end }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section class="features-roles" id="by-role" aria-labelledby="by-role-title">
+    <h2 id="by-role-title">Find what matters to you</h2>
+    <p class="features-section-lead">Not sure where to start? Pick your role for the features to read first.</p>
+    <ul class="features-role-grid">
+      {{- range $data.audiences }}
+      <li class="features-role">
+        <span class="features-role-icon">{{ partial "features-icon.html" .icon }}</span>
+        <h3>{{ .label }}</h3>
+        <p>{{ .lead }}</p>
+        <ul class="features-chips">
+          {{- range .picks }}
+          {{- $f := index $byName . }}
+          {{- if not $f }}{{ errorf "data/features.yaml: audience pick %q is not a feature" . }}{{ end }}
+          <li><a href="#{{ $f.id | default ($f.name | anchorize) }}">{{ partial "features-icon.html" $f.icon }}{{ $f.name }}</a></li>
+          {{- end }}
+        </ul>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="features-new" id="new-in-camel-4" aria-labelledby="new-in-camel-4-title">
+    <p class="features-new-eyebrow">Catching up?</p>
+    <h2 id="new-in-camel-4-title">New in Camel 4</h2>
+    <p class="features-section-lead">Used Camel a while ago? These features came with Camel 4, by the release that added them.</p>
+    <ol class="features-new-list">
+      {{- range $new }}
+      <li><a href="#{{ .id }}"><span class="features-new-version">{{ .since }}</span> {{ partial "features-icon.html" .icon }}{{ .name }}</a></li>
+      {{- end }}
+    </ol>
+    {{- /* The newest "What's New" post (content/blog/<year>/<month>/camel<NNN>-whatsnew/). */}}
+    {{- $whatsnew := slice }}
+    {{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ if strings.HasSuffix .File.Dir "-whatsnew/" }}{{ $whatsnew = $whatsnew | append . }}{{ end }}{{ end }}
+    {{- with index $whatsnew 0 }}
+    <p class="features-new-more">For all the changes in the latest release, read <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
+    {{- end }}
+  </section>
+
+  <div class="features-next">
+    <h2>Try it yourself</h2>
+    <p>Install the Camel CLI and run your first route in a couple of minutes, or read what Camel is first.</p>
+    <p class="features-next-actions">
+      <a class="button dark" href="{{ "manual/camel-jbang-getting-started.html" | relURL }}">Get started with the Camel CLI</a>
+      <a class="button light" href="{{ "what-is-apache-camel/" | relURL }}">What is Apache Camel</a>
+    </p>
+  </div>
+
+</article>
+</main>
+
+{{ partial "footer.html" . }}

@@ -40,4 +40,5 @@
 @import url('sharingbuttons.css') layer(pages);
 @import url('security.css') layer(pages);
 @import url('search.css') layer(pages);
+@import url('features.css') layer(pages);
 @import url('print.css') layer(print);
