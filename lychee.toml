@@ -23,9 +23,9 @@ exclude = [
   '^https?://1\.2\.3\.4([:/]|$)',
   # The site itself; its pages are checked by `yarn check:links`
   '^https?://camel\.apache\.org([:/]|$)',
-  # ASF Jira answers this checker with 500, asciinema casts time out and
-  # web.archive.org intermittently answers 503, although all of these links
-  # load in a browser (see #2025).
+  # From CI runners, ASF Jira intermittently answers 500, asciinema casts time
+  # out and web.archive.org intermittently answers 503, although all of these
+  # links load in a browser (see #2025).
   '^https?://issues\.apache\.org/jira/browse/',
   '^https?://asciinema\.org/a/',
   '^https?://web\.archive\.org/',
