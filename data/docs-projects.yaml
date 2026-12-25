@@ -48,10 +48,10 @@ projects:
   - name: Camel K
     icon: kubernetes
     desc: >-
-      Camel K is a lightweight integration framework built on Apache Camel
-      that runs natively on Kubernetes, designed for serverless and
-      microservice workloads. It runs integrations written in any Camel DSL
-      directly on your cluster.
+      Camel K is a Kubernetes operator that builds and runs Camel
+      integrations, written in any Camel DSL, directly on the cluster. You do
+      not need it to run Camel on Kubernetes: a Camel application deploys
+      like any other Spring Boot or Quarkus application.
     docs: /camel-k/latest/
     source: https://github.com/apache/camel-k/
     examples: https://github.com/apache/camel-k-examples

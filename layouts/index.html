@@ -207,6 +207,13 @@
       </li>
       {{- end }}
     </ul>
+    {{/* The projects that are not featured: one line of links. Each keeps its
+         card on /projects/. */}}
+    {{- with .more }}
+    <p class="home-tiles-more">{{ .label }}
+      {{- range $i, $p := .items }}{{ if $i }} &middot;{{ end }} <a href="{{ $p.url | relURL }}">{{ $p.name }}</a>{{ end }}
+    </p>
+    {{- end }}
     <p class="home-tiles-cta">
       <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
     </p>

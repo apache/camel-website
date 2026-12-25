@@ -7,7 +7,8 @@
 intro: >-
   Every Camel project, with descriptions and current activity. The primary
   runtimes are featured on the home page; the projects below serve more
-  specialized needs.
+  specialized needs. To run Camel on Kubernetes you need no extra project: a
+  Camel application deploys like any other Spring Boot or Quarkus application.
 
 primary:
   - name: Camel Core
@@ -36,12 +37,15 @@ primary:
     source: https://github.com/apache/camel/tree/main/dsl/camel-jbang
 
 specialized:
-  - name: Camel K
-    icon: kubernetes
-    description: A lightweight integration framework that runs natively on Kubernetes, built for serverless workloads.
-    stats: 779 commits and 29 contributors since 2025 · 928 ★
-    docs: /camel-k/latest/
-    source: https://github.com/apache/camel-k/
+  # Ordered like the home page: the three projects it features first (Camel
+  # Kit, Kamelets, and Karavan as one of the two visual designers), then the
+  # ones it links in one line. See issue #2011.
+  - name: Camel Kit
+    icon: camel-kit
+    description: Guides AI coding agents through the Camel integration lifecycle, from design to verified routes, with every component checked against the catalog.
+    stats: See GitHub for current activity
+    docs: /camel-kit/next/
+    source: https://github.com/apache/camel-kit
   - name: Camel Kamelets
     icon: logo-d
     description: Reusable, high-level connectors that snap together to build routes with minimal configuration.
@@ -54,6 +58,12 @@ specialized:
     stats: 271 commits and 14 contributors since 2025 · 594 ★
     docs: ""
     source: https://github.com/apache/camel-karavan
+  - name: Camel K
+    icon: kubernetes
+    description: A Kubernetes operator that builds and runs Camel integrations, written in any Camel DSL, directly on the cluster.
+    stats: 779 commits and 29 contributors since 2025 · 928 ★
+    docs: /camel-k/latest/
+    source: https://github.com/apache/camel-k/
   - name: Camel Kafka Connector
     icon: apache-kafka
     description: Runs Camel Kamelets as Kafka Connect source and sink connectors.
@@ -66,12 +76,6 @@ specialized:
     stats: See GitHub for current activity
     docs: /camel-karaf/latest/
     source: https://github.com/apache/camel-karaf
-  - name: Camel Kit
-    icon: camel-kit
-    description: Guides AI coding agents through the Camel integration lifecycle, from design to verified routes, with every component checked against the catalog.
-    stats: See GitHub for current activity
-    docs: /camel-kit/next/
-    source: https://github.com/apache/camel-kit
   - name: Camel Upgrade Recipes
     icon: logo-d
     description: OpenRewrite recipes that automate common steps of upgrading a Camel application to a newer release.
