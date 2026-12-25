@@ -12,11 +12,11 @@ keywords:
 - local models
 - camel kit
 lead: >-
-  Build Camel integrations with any AI, any model and any tool you already use, even a local
+  Build Camel integrations with the coding assistant and model you already use, even a local
   model, with the Camel CLI as the agent's fast feedback loop. And give AI agents a safe way to
   reach real systems: through Camel routes.
 # Two groups, in the order most teams need them: building with AI is where the work is today;
-# agents acting on real systems comes next, and much of it is Preview. `status` is the support
+# agents acting on real systems is the runtime side, and much of it is Preview. `status` is the support
 # level and first release from the Camel catalog (`camel catalog component --json`); leave it out
 # for a capability that is not one component. Kaoto, Camel Kit, the CLI and the TUI are named as
 # equals (#2011).

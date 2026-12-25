@@ -147,11 +147,13 @@ features:
       body: >-
         Kafka, REST, JDBC, AWS, Azure, GCP, SAP, Salesforce. Connect to
         anything, all out of the box.
+      url: /components/latest/index.html
     - tag: 3 DSL
       title: Write it your way
       body: >-
         Java DSL, YAML, or XML. The same routes, your choice of syntax, mixed
         and matched across a project.
+      url: /manual/dsl.html
     # AI has its own section (`ai` below), so this card tells the reliability
     # story of 4.24 instead (#2011). Chaos testing is Preview in 4.24.
     - tag: QA
@@ -165,6 +167,7 @@ features:
       body: >-
         Route, transform, filter, split, and aggregate with the Enterprise
         Integration Patterns catalog, in production since 2007.
+      url: /components/latest/eips/enterprise-integration-patterns.html
     # Running on Kubernetes needs nothing Camel-specific, and the page says so
     # here because nowhere else on it does (#2011).
     - tag: K8s
@@ -179,6 +182,7 @@ features:
       body: >-
         Apache License 2.0, 1,500+ contributors. Fully open community, no vendor
         lock-in.
+      url: /community/
   cta:
     label: "Why teams trust Camel in production →"
     url: /trust/
@@ -233,23 +237,24 @@ example:
 # CLI is all they need, and it is the same CLI people use ("same same" for
 # agents and humans), so the agent can teach its user the commands. The MCP
 # server is welcome but not required; /ai/ tells about it.
-# Agents acting on real systems comes next. Most of it is Preview until the next
+# Agents acting on real systems is the runtime side. Most of it is Preview until the next
 # LTS, but the home page shows no status: /ai/ (content/ai/_index.md) marks it
 # (support levels from `camel catalog component --json`) and has the details.
-# Camel Kit has its own tile below. No AI vendor is named.
+# Camel Kit has its own tile below. No AI vendor is named. The tags say
+# when AI helps (Coding, Runtime), not when a feature arrives: both are usable now.
 ai:
   eyebrow: Camel and AI
   heading: AI writes the routes. Agents use them.
   subhead: >-
-    Any AI, any model, any tool you already use. And Camel routes as the tools
-    AI agents use to reach real systems.
+    Use the coding assistant and model you already have, even a local one. And
+    give AI agents Camel routes as their tools to reach real systems.
   # Kept short on purpose: four links a column, names only. /ai/ has every
   # item with its description, so add there first and swap here only if the
   # new one is stronger. No `status` (Preview) pills here either: on the front
   # page they read as beta software, and /ai/ already marks each feature.
   columns:
     - title: Build with AI
-      tag: Today
+      tag: Coding
       lead: >-
         Your agent writes a route, and the Camel CLI checks, runs and tests it
         in seconds. The agent sees what went wrong and fixes it, again and again.
@@ -263,7 +268,7 @@ ai:
         - name: Tests in YAML
           url: /manual/camel-jbang-test.html
     - title: Connect AI agents to real systems
-      tag: Next
+      tag: Runtime
       lead: >-
         An agent that wires systems together on the spot has no retries,
         ordering, security or audit. Give it a Camel route as its tool.
