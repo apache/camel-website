@@ -16,10 +16,42 @@ lead: >-
   model, with the Camel CLI as the agent's fast feedback loop. And give AI agents a safe way to
   reach real systems: through Camel routes.
 # Two groups, in the order most teams need them: building with AI is where the work is today;
-# agents acting on real systems is the runtime side, and much of it is Preview. `status` is the support
-# level and first release from the Camel catalog (`camel catalog component --json`); leave it out
-# for a capability that is not one component. Kaoto, Camel Kit, the CLI and the TUI are named as
+# agents acting on real systems is the runtime side. `status` is the first release from the Camel
+# catalog (`camel catalog component --json`), with no support level: a Preview mark reads as beta
+# software, so the cards leave it out (Dec 2026); leave `status` out for a capability that is not
+# one component. Kaoto, Camel Kit, the CLI and the TUI are named as
 # equals (#2011).
+#
+# `diagram` fills the right of the page top, beside the hero and the why: the two groups as two
+# lanes, in the page's order, each linking to its group. A step's `via` labels the arrow into it;
+# {components} prints the connector figure from data/home.yaml. A Camel step has `camel: true`.
+diagram:
+  caption: Two ways Camel works with AI
+  lanes:
+    - tag: Coding
+      title: Build with AI
+      href: "#ai-build"
+      steps:
+        - name: Your AI assistant
+          note: the harness and model you know, even a local one
+        - via: writes a route
+          name: Camel CLI
+          note: validate · run · test, in seconds
+          camel: true
+      loop: The agent reads what went wrong and fixes it, until the route works.
+    - tag: Runtime
+      title: Connect AI agents
+      href: "#ai-agents"
+      steps:
+        - name: AI agent
+          note: any framework, any model
+        - via: calls a route as its tool
+          name: Camel route
+          note: retries · ordering · security · audit
+          camel: true
+        - via: "{components} connectors"
+          name: Real systems
+          note: Kafka, databases, SaaS, files
 build:
   title: Build with AI
   lead: >-
@@ -90,13 +122,12 @@ build:
 agents:
   title: Connect AI agents to real systems
   lead: >-
-    Most of this is new and marked Preview: it works, and its options may still change before it
-    becomes Stable.
+    New in the latest Camel releases: each card says which version it arrived in.
   cards:
     - id: runtimes
       wide: true
       title: One AI layer for every runtime
-      status: Preview · since 4.22
+      status: since 4.22
       body: >-
         Camel's AI layer works the same on Spring Boot, Quarkus and Camel Main. Define tools,
         resources and prompts once as Camel routes: they work with LangChain4j and with Spring AI,
@@ -106,28 +137,28 @@ agents:
       url: /blog/2026/08/camel-ai-tools-mcp-422/
       link: Read more
     - title: Routes as AI tools
-      status: Preview · since 4.22
+      status: since 4.22
       body: >-
         Define a tool once as a Camel route. It works with LangChain4j, Spring AI and OpenAI, and
         the MCP server exposes it to any MCP client.
       url: /blog/2026/08/camel-ai-tools-mcp-422/
       link: Read more
     - title: Agent to agent (A2A)
-      status: Preview · since 4.21
+      status: since 4.21
       body: >-
         Expose a route as an agent, and call remote agents with the Agent2Agent protocol.
         Coordinate several agents with patterns you know: split, aggregate, retry.
       url: /components/next/a2a-component.html
       link: Read more
     - title: RAG ingestion
-      status: Preview · since 4.23
+      status: since 4.23
       body: >-
         Turn a folder, an S3 bucket or a Kafka topic into a knowledge base: parse, split, embed
         and store documents with the langchain4j-ingest component and four Kamelets.
       url: /blog/2026/11/camel-document-ingestion-rag/
       link: Read more
     - title: Authorize each tool call
-      status: Preview · since 4.23
+      status: since 4.23
       body: >-
         The model is not a security boundary. SPIFFE says who is calling, and OPA or OpenFGA
         what they may do, checked on every tool call.

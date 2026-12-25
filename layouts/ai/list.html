@@ -10,13 +10,53 @@
     <div class="content">
       <article class="community ai-page" aria-labelledby="ai-title">
 
-        <header class="community-hero">
-          <h1 id="ai-title" class="page-hero-title">{{ .Title }}</h1>
-          <p class="page-hero-lead">{{ .Params.lead }}</p>
-        </header>
+        {{- /* The top: hero and why on the left, the diagram (front matter
+          `diagram`) on the right; one column on narrow screens. */}}
+        <div class="ai-top">
+          <div class="ai-top-text">
+            <header class="community-hero">
+              <h1 id="ai-title" class="page-hero-title">{{ .Title }}</h1>
+              <p class="page-hero-lead">{{ .Params.lead }}</p>
+            </header>
 
-        <div class="ai-why">
-          {{ .Content }}
+            <div class="ai-why">
+              {{ .Content }}
+            </div>
+          </div>
+
+          {{- with .Params.diagram }}
+          {{- $components := "" }}
+          {{- range hugo.Data.home.stats.items }}{{ if eq .key "components" }}{{ $components = .num }}{{ end }}{{ end }}
+          <figure class="ai-diagram" aria-labelledby="ai-diagram-caption">
+            <figcaption id="ai-diagram-caption" class="ai-diagram-caption">{{ .caption }}</figcaption>
+            <div class="ai-diagram-lanes">
+              {{- range .lanes }}
+              <div class="ai-lane ai-lane--{{ .tag | urlize }}">
+                <a class="ai-lane-head" href="{{ .href }}">
+                  <span class="ai-lane-tag">{{ .tag }}</span>
+                  <span class="ai-lane-title">{{ .title }}</span>
+                </a>
+                <ol class="ai-lane-steps">
+                  {{- range .steps }}
+                  <li class="ai-step{{ if .camel }} ai-step--camel{{ end }}">
+                    {{- with .via }}
+                    <span class="ai-step-via"><span class="ai-step-arrow" aria-hidden="true">&darr;</span>{{ replace . "{components}" $components }}</span>
+                    {{- end }}
+                    <span class="ai-step-box">
+                      <strong class="ai-step-name">{{ .name }}</strong>
+                      <span class="ai-step-note">{{ .note }}</span>
+                    </span>
+                  </li>
+                  {{- end }}
+                </ol>
+                {{- with .loop }}
+                <p class="ai-lane-loop"><span class="ai-step-arrow" aria-hidden="true">&#x21bb;</span>{{ . }}</p>
+                {{- end }}
+              </div>
+              {{- end }}
+            </div>
+          </figure>
+          {{- end }}
         </div>
 
         {{- range $id, $group := slice (dict "id" "build" "data" .Params.build) (dict "id" "agents" "data" .Params.agents) }}

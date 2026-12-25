@@ -156,6 +156,165 @@
 
 /* ---- Camel and AI (/ai/): the community cards, in two titled groups ---- */
 
+/* The top: hero and why on the left, the two-lane diagram on the right, so
+   the page has no empty band beside the text on wide screens. */
+.ai-top {
+  display: grid;
+  gap: calc(40 / var(--rem-base) * 1rem) calc(56 / var(--rem-base) * 1rem);
+}
+
+@media (width >= 1024px) {
+  .ai-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(520 / var(--rem-base) * 1rem));
+    align-items: start;
+  }
+
+  .ai-diagram {
+    margin-top: calc(8 / var(--rem-base) * 1rem);
+  }
+}
+
+.ai-diagram {
+  margin: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: calc(14 / var(--rem-base) * 1rem);
+  padding: calc(22 / var(--rem-base) * 1rem);
+}
+
+.ai-diagram-caption {
+  color: var(--color-ink);
+  font-family: var(--display-font-family);
+  font-size: calc(16 / var(--rem-base) * 1rem);
+  font-weight: 800;
+  margin: 0 0 calc(16 / var(--rem-base) * 1rem);
+}
+
+.ai-diagram-lanes {
+  display: grid;
+  gap: calc(14 / var(--rem-base) * 1rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (width <= 560px) {
+  .ai-diagram-lanes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ai-lane {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-paper);
+  border-radius: calc(10 / var(--rem-base) * 1rem);
+  padding: calc(14 / var(--rem-base) * 1rem);
+}
+
+.ai-lane-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 / var(--rem-base) * 1rem);
+  margin-bottom: calc(12 / var(--rem-base) * 1rem);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.ai-lane-tag {
+  align-self: flex-start;
+  border-radius: 999px;
+  background: var(--color-orange-tint);
+  color: var(--color-orange-deeper);
+  font-size: calc(11 / var(--rem-base) * 1rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: calc(2 / var(--rem-base) * 1rem) calc(8 / var(--rem-base) * 1rem);
+  text-transform: uppercase;
+}
+
+.ai-lane--runtime .ai-lane-tag {
+  background: var(--color-teal-tint);
+  color: var(--color-teal-deep);
+}
+
+.ai-lane-title {
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  font-weight: 700;
+}
+
+.ai-lane-head:hover .ai-lane-title,
+.ai-lane-head:focus-visible .ai-lane-title {
+  text-decoration: underline;
+}
+
+.ai-lane-steps {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ai-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-step-via,
+.ai-lane-loop {
+  display: flex;
+  align-items: center;
+  gap: calc(8 / var(--rem-base) * 1rem);
+  color: var(--color-ink-muted);
+  font-size: calc(12.5 / var(--rem-base) * 1rem);
+  line-height: 1.35;
+}
+
+.ai-step-via {
+  padding: calc(6 / var(--rem-base) * 1rem) 0 calc(6 / var(--rem-base) * 1rem) calc(10 / var(--rem-base) * 1rem);
+}
+
+.ai-step-arrow {
+  flex: none;
+  color: var(--color-orange-deep);
+  font-size: calc(16 / var(--rem-base) * 1rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ai-step-box {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 / var(--rem-base) * 1rem);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: calc(8 / var(--rem-base) * 1rem);
+  padding: calc(10 / var(--rem-base) * 1rem) calc(12 / var(--rem-base) * 1rem);
+}
+
+/* A Camel step stands out in Camel orange. */
+.ai-step--camel .ai-step-box {
+  border-color: var(--color-camel-orange);
+  box-shadow: inset 3px 0 0 var(--color-camel-orange);
+}
+
+.ai-step-name {
+  color: var(--color-ink);
+  font-size: calc(14 / var(--rem-base) * 1rem);
+}
+
+.ai-step-note {
+  color: var(--color-ink-soft);
+  font-size: calc(12.5 / var(--rem-base) * 1rem);
+  line-height: 1.4;
+}
+
+/* The loop sits at the foot of its lane, level with the other lane's end. */
+.ai-lane-loop {
+  align-items: flex-start;
+  margin: auto 0 0;
+  padding-top: calc(12 / var(--rem-base) * 1rem);
+}
+
 .ai-why {
   margin-top: calc(32 / var(--rem-base) * 1rem);
   max-width: 72ch;
