@@ -13,7 +13,7 @@ git clone https://github.com/apache/camel.git
 ```
 
 To contribute, fork the repository on GitHub and open a pull request. The
-[contributing guide](https://camel.apache.org/camel-core/contributing/index.html) explains how to build Camel and
+[contributing guide](https://github.com/apache/camel/blob/main/CONTRIBUTING.md) explains how to build Camel and
 what a pull request needs.
 
 Each Camel project has its own repository under the
