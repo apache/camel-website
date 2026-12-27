@@ -908,8 +908,8 @@ Redirect 301 /producertemplate.html /manual/producertemplate.html
 RedirectMatch 301 ^/projects/camel-(k|quarkus|kafka-connector)/?$ /projects/
 # The Camel Core landing page is replaced by the user manual
 RedirectMatch 301 ^/camel-core(/|/index\.html)?$ /manual/
-# The Camel Core pages are moving into the user manual (CAMEL-28889). Antora redirects their old
-# index.html, but not the directory: send the directory there, before and after the move
+# The Camel Core pages moved into the user manual (CAMEL-28889). Antora redirects their old
+# index.html, but not the directory: send the directory there
 RedirectMatch 302 ^/camel-core/(getting-started|working-with-camel-core|advanced-camel-core-guides|reference|contributing)/?$ /camel-core/$1/index.html
 Redirect 301 /properties /components/next/properties-component.html
 # csimple was deprecated and removed in Camel 4.23, so the "next" page is gone
