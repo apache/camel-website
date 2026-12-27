@@ -2,7 +2,6 @@
 
 const order = [
   'manual',
-  'camel-core',
   'components',
   'camel-spring-boot',
   'camel-quarkus',

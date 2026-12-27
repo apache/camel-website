@@ -166,10 +166,23 @@ html.is-clipped--nav {
   padding-bottom: 0.125rem;
 }
 
-/* matches list without a title */
-.nav-item[data-depth='0'] > .nav-list:first-child {
+/* A top-level list is always open. When it has a title (.Title above the list in
+   nav.adoc), the title is the heading of a part of the docs, not a menu item. */
+.nav-menu .nav-item[data-depth='0'] > .nav-list {
   display: block;
   margin: 0;
+}
+
+.nav-part {
+  color: var(--color-orange-deep);
+  font-family: var(--monospace-font-family);
+  font-size: calc(11.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  margin: calc(14 / var(--rem-base) * 1rem) 0 calc(4 / var(--rem-base) * 1rem);
+  padding: 0;
+  text-transform: uppercase;
 }
 
 .nav-item:not(.is-active) > .nav-list {
