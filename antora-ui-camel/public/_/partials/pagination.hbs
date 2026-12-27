@@ -1,10 +1,10 @@
 {{#unless (eq page.attributes.pagination undefined)}}
-{{#if (or page.previous page.next)}}
-<nav class="pagination">
-  {{#with page.previous}}
+{{#if (or (adjacent_page page 'previous') (adjacent_page page 'next'))}}
+<nav class="pagination" aria-label="Previous and next page">
+  {{#with (adjacent_page page 'previous')}}
   <span class="prev"><a href="{{{relativize ./url}}}">{{{./content}}}</a></span>
   {{/with}}
-  {{#with page.next}}
+  {{#with (adjacent_page page 'next')}}
   <span class="next"><a href="{{{relativize ./url}}}">{{{./content}}}</a></span>
   {{/with}}
 </nav>
