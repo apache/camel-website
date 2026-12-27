@@ -75,6 +75,19 @@ test('finds the words in any order, case and spacing', () => {
   assert.deepEqual(menu.kept(), ['Build', 'Data   Transformation', 'Type Converter'])
 })
 
+test('finds words that are partly in the items above', () => {
+  const menu = render()
+  menu.type('error redelivery')
+  assert.deepEqual(menu.kept(), ['Build', 'Error Handling', 'Exception Clause', 'Redelivery'])
+  assert.equal(menu.status(), '1 match')
+})
+
+test('an item that only repeats a word of the items above is not a match', () => {
+  const menu = render(part('Tools', item('Camel CLI', item('Camel Installation') + item('Camel CLI commands'))) + FILL)
+  menu.type('camel cli')
+  assert.deepEqual(menu.kept(), ['Tools', 'Camel CLI', 'Camel CLI commands'])
+})
+
 test('the title of a part is not a match', () => {
   const menu = render()
   menu.type('build')

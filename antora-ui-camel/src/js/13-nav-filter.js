@@ -1,5 +1,6 @@
 // The filter box above the docs menu: shows the menu items that have all the typed words, below the
-// items they belong to. The box is hidden in the page, as it does nothing without this script.
+// items they belong to. The words can also be in those items: "kafka security" is Security below Kafka.
+// The box is hidden in the page, as it does nothing without this script.
 ;(function () {
   'use strict'
 
@@ -27,6 +28,7 @@
   entries.forEach(function (entry) {
     var parent = entry.el.parentElement.closest('.nav-item')
     entry.parent = parent ? entries[items.indexOf(parent)] : null
+    entry.above = entry.parent ? (entry.parent.above + ' ' + entry.parent.text).trim() : ''
   })
 
   box.hidden = false
@@ -60,7 +62,7 @@
     }
     var count = 0
     entries.forEach(function (entry) {
-      entry.match = !!entry.text && words.every(function (word) { return entry.text.indexOf(word) !== -1 })
+      entry.match = isMatch(entry, words)
       entry.within = false
       if (entry.match) count++
     })
@@ -78,6 +80,16 @@
     })
     menu.scrollTop = 0
     status.textContent = count === 0 ? 'No matches in this menu' : count === 1 ? '1 match' : count + ' matches'
+  }
+
+  function isMatch (entry, words) {
+    var has = function (word) { return entry.text.indexOf(word) !== -1 }
+    var above = function (word) { return entry.above.indexOf(word) !== -1 }
+    if (!entry.text) return false
+    if (words.every(has)) return true
+    // The item has to add a word to those above it, or all the items below a match are matches too
+    return words.every(function (word) { return has(word) || above(word) }) &&
+      words.some(function (word) { return has(word) && !above(word) })
   }
 
   function clear () {
