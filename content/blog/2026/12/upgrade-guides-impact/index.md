@@ -1,11 +1,11 @@
 ---
 title: "Finding your way in the Camel upgrade guides"
-date: 2026-12-28
+date: 2026-12-27
 draft: false
 authors: [davsclaus]
 categories: ["Community", "AI"]
 keywords: ["apache camel", "upgrade", "upgrade guide", "migration", "documentation", "ai", "mcp"]
-preview: "Every entry of the 4.x upgrade guides now starts with its impact, and its heading says what changed. That helps you read only what matters for your application, and it helps the AI tools that assist with an upgrade."
+preview: "Each entry of the 4.x upgrade guides now starts with its impact, and its heading says what changed. That helps people and AI tools find what matters."
 ---
 
 The Camel upgrade guides have grown. The [4.24 guide](/manual/camel-4x-upgrade-guide-4_24.html) has about 950
