@@ -37,13 +37,16 @@
 }
 
 /* Same measure as .static.doc: prose stops here, tables and code use the column.
+   Admonitions too, so the box is no wider than the text in it.
    Not in table cells: columns are sized from their content, so a cap there takes
    width from Description. */
-main.article > .content > .doc p {
+main.article > .content > .doc p,
+main.article > .content > .doc .admonitionblock {
   max-width: calc(760 / var(--rem-base) * 1rem);
 }
 
-main.article > .content > .doc table.tableblock p {
+main.article > .content > .doc table.tableblock p,
+main.article > .content > .doc table.tableblock .admonitionblock {
   max-width: none;
 }
 
@@ -803,6 +806,11 @@ main.article > .content > .doc table.tableblock p {
   .doc .source-toolbox {
     opacity: 1;
     pointer-events: auto;
+  }
+
+  /* It stays on screen, so the first line of code starts below it. */
+  .doc pre.highlight code {
+    padding-top: calc(30 / var(--rem-base) * 1rem);
   }
 }
 
