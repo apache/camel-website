@@ -154,6 +154,11 @@ test "$BASE_URL/components/next/" 200
 test "$BASE_URL/components/next/languages/csimple-language.html" 301 "$BASE_URL/components/4.22.x/languages/csimple-language.html"
 test "$BASE_URL/projects/" 200
 test "$BASE_URL/projects/camel-k" 301 "$BASE_URL/projects/"
+test "$BASE_URL/camel-core" 301 "$BASE_URL/manual/"
+test "$BASE_URL/camel-core/" 301 "$BASE_URL/manual/"
+test "$BASE_URL/camel-core/index.html" 301 "$BASE_URL/manual/"
+test "$BASE_URL/camel-core/contributing/" 302 "$BASE_URL/camel-core/contributing/index.html"
+test "$BASE_URL/camel-core/getting-started" 302 "$BASE_URL/camel-core/getting-started/index.html"
 test "$BASE_URL/projects/camel-k/" 301 "$BASE_URL/projects/"
 test "$BASE_URL/projects/camel-quarkus" 301 "$BASE_URL/projects/"
 test "$BASE_URL/projects/camel-quarkus/" 301 "$BASE_URL/projects/"

@@ -906,6 +906,11 @@ Redirect 301 /producertemplate.html /manual/producertemplate.html
 # Anchored: a plain Redirect is a prefix match, so /projects/camel-k would also catch
 # /projects/camel-kafka-connector and append the remainder to the target.
 RedirectMatch 301 ^/projects/camel-(k|quarkus|kafka-connector)/?$ /projects/
+# The Camel Core landing page is replaced by the user manual
+RedirectMatch 301 ^/camel-core(/|/index\.html)?$ /manual/
+# The Camel Core pages are moving into the user manual (CAMEL-28889). Antora redirects their old
+# index.html, but not the directory: send the directory there, before and after the move
+RedirectMatch 302 ^/camel-core/(getting-started|working-with-camel-core|advanced-camel-core-guides|reference|contributing)/?$ /camel-core/$1/index.html
 Redirect 301 /properties /components/next/properties-component.html
 # csimple was deprecated and removed in Camel 4.23, so the "next" page is gone
 Redirect 301 /components/next/languages/csimple-language.html /components/4.22.x/languages/csimple-language.html

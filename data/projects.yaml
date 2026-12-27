@@ -14,7 +14,7 @@ primary:
     icon: logo-d
     description: The integration framework and routing engine.
     stats: 9,883 commits and 204 contributors since 2025 · 6,312 ★
-    docs: /camel-core/
+    docs: /manual/
     source: https://github.com/apache/camel/
   - name: Camel Spring Boot
     icon: spring-boot
