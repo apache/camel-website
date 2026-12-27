@@ -1,9 +1,9 @@
 ---
 title: "Documentation"
 editPath: data/docs-projects.yaml
-description: Apache Camel documentation - the User Manual, Component
-  Reference, and per-runtime docs for Camel K, Camel Quarkus, Camel Spring
-  Boot, Camel Kafka Connector, Camel Karaf, and more.
+description: Apache Camel documentation by task - get started, build, connect,
+  use AI, run in production and upgrade - with the User Manual, the Component
+  Reference, and the docs of Camel Spring Boot, Camel Quarkus and more.
 layout: list
 keywords:
 - apache camel
