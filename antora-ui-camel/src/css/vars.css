@@ -123,6 +123,12 @@
   --important-chip-font-color: #b02525; /* 5.73:1 on --important-tint */
   --warning-tint: #fdf0dc;
   --warning-chip-font-color: #8a5209; /* 5.67:1 on --warning-tint */
+  /* Upgrade guide impact badges (#2032): white text on each ground, measured
+     for WCAG AA normal text (4.5:1). */
+  --upgrade-impact-breaking-color: #c9190b; /* 5.79:1 */
+  --upgrade-impact-behavior-color: #b25000; /* 5.20:1 */
+  --upgrade-impact-deprecation-color: #06c; /* 5.57:1 */
+  --upgrade-impact-info-color: #6a6e73; /* 5.13:1 */
   /* doc */
   --doc-font-color: var(--color-ink-2);
   --doc-font-size: inherit;

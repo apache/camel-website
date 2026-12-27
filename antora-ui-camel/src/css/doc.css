@@ -983,3 +983,39 @@ div.badges span.badge-unsupported {
   background-color: var(--important-color);
   border-radius: 0 0.2rem 0.2rem 0;
 }
+
+/* Impact badges in the user manual upgrade guides (#2032). The first paragraph
+   of an entry is a span such as [.upgrade-impact-breaking]#Breaking#. The word
+   stays as text, so it reads without colour, in screen readers and in the
+   Markdown copy of the page. */
+.doc [class^="upgrade-impact-"] {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-white);
+}
+
+.doc .upgrade-impact-breaking {
+  background-color: var(--upgrade-impact-breaking-color);
+}
+
+.doc .upgrade-impact-behavior {
+  background-color: var(--upgrade-impact-behavior-color);
+}
+
+.doc .upgrade-impact-deprecation {
+  background-color: var(--upgrade-impact-deprecation-color);
+}
+
+.doc .upgrade-impact-info {
+  background-color: var(--upgrade-impact-info-color);
+}
+
+/* Keep the badge close to its heading. Browsers without :has keep the normal
+   paragraph spacing. */
+.doc .paragraph:has(> p > [class^="upgrade-impact-"]:only-child) {
+  margin-top: 0.5rem;
+}
