@@ -85,6 +85,7 @@
                     {{ range .Site.Menus.main }}
                     <a class="navbar-item" href="{{ .URL | relURL }}">{{ .Name }}</a>
                     {{ end }}
+                    <a class="navbar-item navbar-item-cta" href="{{ $ctaURL | relURL }}">{{ $ctaLabel }}</a>
                 </div>
                 <div class="navbar-actions">
                     <div class="navbar-search">

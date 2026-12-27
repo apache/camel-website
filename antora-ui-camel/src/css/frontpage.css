@@ -27,6 +27,13 @@ a.button.navbar-cta {
   padding: calc(9 / var(--rem-base) * 1rem) calc(18 / var(--rem-base) * 1rem);
 }
 
+/* On phones the header menu has the link instead (.navbar-item-cta). */
+@media (width <= 540px) {
+  a.button.navbar-cta {
+    display: none;
+  }
+}
+
 /* Ink on the brand orange: white on #e97826 is 2.93:1, ink is 5.78:1, and the
    memo keeps the orange itself. Hover lifts to the lighter orange, where ink
    reads at 7.30:1 (a darker hover would drop ink below 4.5:1). */
