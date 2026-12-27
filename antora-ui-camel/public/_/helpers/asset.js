@@ -1,7 +1,7 @@
 'use strict'
 
 const manifest = {
-  "css/site.css": "css/site-859b277d8e.css",
+  "css/site.css": "css/site-6c1bb02e56.css",
   "img/apache-kafka.svg": "img/apache-kafka-88809b7472.svg",
   "img/apache-karaf.svg": "img/apache-karaf-7bdb5ce2e3.svg",
   "img/back.svg": "img/back-e8d811f74c.svg",
@@ -34,9 +34,9 @@ const manifest = {
   "img/spring-boot.svg": "img/spring-boot-0a7cb95564.svg",
   "img/tooling.svg": "img/tooling-e94e534b2d.svg",
   "img/user-stories.svg": "img/user-stories-cccc5f7c8f.svg",
-  "js/site.js": "js/site-40eabf705e.js",
-  "js/vendor/highlight.js": "js/vendor/highlight-2b74b31558.js",
-  "js/vendor/tabs.js": "js/vendor/tabs-a08d8a7bc2.js"
+  "js/site.js": "js/site-99711fc8c7.js",
+  "js/vendor/highlight.js": "js/vendor/highlight-65283b69d8.js",
+  "js/vendor/tabs.js": "js/vendor/tabs-f66f85e9ac.js"
 }
 
 module.exports = (resource) => {

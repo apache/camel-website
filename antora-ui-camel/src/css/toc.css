@@ -2,6 +2,10 @@
   color: var(--toc-font-color);
 }
 
+.toc.embedded {
+  margin-top: calc(20 / var(--rem-base) * 1rem);
+}
+
 .toc.sidebar .toc-menu {
   margin-right: 0;
   position: sticky;

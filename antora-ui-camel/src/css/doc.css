@@ -20,6 +20,31 @@
     max-width: var(--doc-max-width--desktop);
     min-width: 0;
   }
+
+  /* The grid in main.css already spaces the article. This has to live in the
+     content layer: from main.css (chrome) it lost to the .doc rules above, which
+     took 108px off the column the option tables need. */
+  main.article > .content > .doc {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media screen and (width <= 1024px) {
+  main.article > .content > .doc {
+    padding-top: calc(24 / var(--rem-base) * 1rem);
+  }
+}
+
+/* Same measure as .static.doc: prose stops here, tables and code use the column.
+   Not in table cells: columns are sized from their content, so a cap there takes
+   width from Description. */
+main.article > .content > .doc p {
+  max-width: calc(760 / var(--rem-base) * 1rem);
+}
+
+main.article > .content > .doc table.tableblock p {
+  max-width: none;
 }
 
 .doc h1,
@@ -59,7 +84,8 @@
 
 .doc > h1.page + .paragraph > p,
 .doc > #preamble > .sectionbody > .paragraph:first-child > p {
-  font-size: calc(16.5 / var(--rem-base) * 1rem);
+  /* 1em is the body size, 17px below 1025px; the opening paragraph must not be smaller. */
+  font-size: max(1em, calc(16.5 / var(--rem-base) * 1rem));
   line-height: 1.7;
   margin: calc(20 / var(--rem-base) * 1rem) 0 0;
 }
@@ -215,6 +241,20 @@
   font-weight: 700;
 }
 
+/* On a phone an option table scrolls sideways whatever its columns do. Left to
+   itself, Description got about 12 characters a line and the Kafka options ran to
+   116,000px. These two floors fill a 390px screen, so a name and its description
+   read together and only Default and Type need a swipe. */
+@media screen and (width <= 626px) {
+  .doc table.tableblock tbody tr td:first-child:nth-last-child(n + 4) {
+    min-width: 140px;
+  }
+
+  .doc table.tableblock td:nth-child(2):nth-last-child(n + 3) {
+    min-width: 216px;
+  }
+}
+
 /* Pages that write the property name as `code` (e.g. OpenTelemetry) render it the
    same as the generated option tables, which use bold text, instead of as a chip.
    This is the inconsistency @claudio4j reported above. */
@@ -360,7 +400,7 @@
   padding: calc(16 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem);
 }
 
-.doc .admonitionblock .table-wrapper {
+.doc .admonitionblock > .table-wrapper {
   background: none;
   border: 0;
   border-radius: 0;
@@ -400,8 +440,12 @@
 .doc .admonitionblock td.content {
   background: none;
   color: var(--color-ink-soft);
+  /* Take the width left by the label and no more. Otherwise the table grows to fit
+     its longest unbroken text, such as a system property in inline code, and the
+     whole page scrolls sideways on a phone. */
+  max-width: 0;
   padding: 0;
-  width: auto;
+  width: 100%;
 }
 
 .doc .admonitionblock td.icon {
@@ -754,6 +798,14 @@
   pointer-events: auto;
 }
 
+/* No hover on touch screens, so the copy button has to be there from the start. */
+@media (hover: none) {
+  .doc .source-toolbox {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 .doc .source-toolbox .source-lang {
   text-transform: uppercase;
 }
@@ -766,16 +818,16 @@
 
 .doc .source-toolbox .copy-button {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   color: inherit;
   padding: 0;
   font-size: inherit;
   line-height: inherit;
-  width: 1.25em;
-  height: 1.25em;
+  width: 24px;
+  height: 24px;
   cursor: pointer;
   position: relative;
 }
@@ -797,11 +849,12 @@
 }
 
 .doc .source-toolbox .copy-toast {
-  flex: none;
-  position: relative;
-  display: inline-flex;
-  justify-content: center;
-  margin-top: 1em;
+  /* Out of flow and pinned to the button's right edge: centered under it, the
+     hidden toast stuck out past the viewport and let every page scroll sideways. */
+  position: absolute;
+  top: calc(100% + 0.5em);
+  right: 0;
+  pointer-events: none;
   background-color: var(--doc-font-color);
   border-radius: 0.25em;
   padding: 0.5em;
@@ -815,6 +868,7 @@
   content: "";
   position: absolute;
   top: 0;
+  right: calc(12px - 0.5em); /* under the middle of the 24px button */
   width: 1em;
   height: 1em;
   border: 0.55em solid transparent;
