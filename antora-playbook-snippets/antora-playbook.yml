@@ -11,8 +11,6 @@ content:
       start_paths:
         # manual
         - docs/user-manual
-        # main website for camel core
-        - docs/main
 
     - url: https://github.com/apache/camel.git
       branches:

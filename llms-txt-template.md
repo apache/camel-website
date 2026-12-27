@@ -153,7 +153,6 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 ## Sitemaps
 
 - [Main Sitemap](https://camel.apache.org/sitemap.md): Complete sitemap index.
-- [Camel Core](https://camel.apache.org/sitemap-camel-core.md): Core Camel documentation sitemap.
 - [Components](https://camel.apache.org/sitemap-components.md): Components documentation sitemap.
 - [Manual](https://camel.apache.org/sitemap-manual.md): User manual sitemap.
 - [Camel Spring Boot](https://camel.apache.org/sitemap-camel-spring-boot.md): Camel Spring Boot sitemap.
