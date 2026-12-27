@@ -34,7 +34,7 @@ const manifest = {
   "img/spring-boot.svg": "img/spring-boot-0a7cb95564.svg",
   "img/tooling.svg": "img/tooling-e94e534b2d.svg",
   "img/user-stories.svg": "img/user-stories-cccc5f7c8f.svg",
-  "js/site.js": "js/site-2086b681e9.js",
+  "js/site.js": "js/site-83b03f17fa.js",
   "js/vendor/highlight.js": "js/vendor/highlight-2b74b31558.js",
   "js/vendor/tabs.js": "js/vendor/tabs-a08d8a7bc2.js"
 }
