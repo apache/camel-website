@@ -13,7 +13,6 @@ BEFORE PUBLISHING
 - JDK 21.0.14 was not out when this was written (planned for 2027-01-19). Check that it is released, and that it
   negotiates X25519MLKEM768 by default. Until then its row in the JDK table is a plan, not a result.
 - Check the NIST page for the stricter timeline it announced.
-- If the http-ssl tests PR of camel-spring-boot-examples is merged, link the example from "Check it".
 - Read the post, set `draft: false`, delete this comment.
 -->
 
@@ -106,8 +105,9 @@ check the connections to your own brokers and databases.
   suite for IBM MQ.
 * **A fixed list of groups:** `camel.ssl.namedGroups` or `-Djdk.tls.namedGroups` with only classical groups, such as
   `x25519,secp256r1`, turns it off with no warning. Remove the setting, or put `X25519MLKEM768` in front.
-* **The other side:** PostgreSQL needs version 18, OpenSSL 3.5 and the group in
-  [`ssl_groups`](https://neon.com/blog/post-quantum-tls-for-postgres), which does not have it by default. IBM MQ queue
+* **The other side:** PostgreSQL needs version 18, OpenSSL 3.5 and
+  [the group in `ssl_groups`](https://neon.com/blog/post-quantum-tls-for-postgres), which is not in the
+  [default list](https://www.postgresql.org/docs/current/runtime-config-connection.html#GUC-SSL-GROUPS). IBM MQ queue
   managers need [version 10](https://www.ibm.com/docs/en/ibm-mq/10.0.x?topic=mq-quantum-safe-tls) on AIX, Linux or
   Windows, without FIPS mode. A load balancer in front of your application counts too.
 
@@ -123,7 +123,8 @@ $ openssl s_client -connect localhost:8443 </dev/null | grep -E 'group|Temp Key'
 Negotiated TLS1.3 group: X25519MLKEM768
 ```
 
-A classical connection prints `Peer Temp Key: X25519, 253 bits` instead.
+A classical connection prints `Peer Temp Key: X25519, 253 bits` instead. To try it, run the
+[http-ssl example](https://github.com/apache/camel-spring-boot-examples/tree/main/http-ssl) of Camel Spring Boot.
 
 For a client, start the JVM with `-Djavax.net.debug=ssl:handshake` and find the `key_share` of the `ServerHello`:
 
