@@ -2,7 +2,7 @@
    and Community (/community/, layouts/community/list.html, data/community.yaml).
    Both are card-grid-over-a-page-header screens; grouped in one file per the
    piece-4b build plan. Page shell, hero typography, card shell/hover, and the
-   "By runtime and project" eyebrow all come from the shared primitives in
+   section eyebrows all come from the shared primitives in
    primitives.css (.page-hero-title, .page-hero-lead, .card, .card-grid,
    .section-label) - only page-specific layout lives here. */
 
@@ -21,10 +21,43 @@
   max-width: calc(760 / var(--rem-base) * 1rem);
 }
 
+/* ---- docs: task cards --------------------------------------------------- */
+
+.docs-tasks {
+  margin-top: calc(40 / var(--rem-base) * 1rem);
+}
+
+.docs-task-title {
+  font-family: var(--display-font-family);
+  font-weight: 700;
+  font-size: calc(19 / var(--rem-base) * 1rem);
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.docs-task-links {
+  list-style: none;
+  margin: calc(10 / var(--rem-base) * 1rem) 0 0;
+  padding: 0;
+}
+
+.docs-task-link {
+  color: var(--link-font-color);
+  display: block;
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  line-height: 1.4;
+  padding: calc(5 / var(--rem-base) * 1rem) 0;
+}
+
+.docs-task-link:hover {
+  color: var(--link_hover-font-color);
+}
+
 /* ---- docs: feature-card pair ------------------------------------------- */
 
 .docs-features {
-  margin-top: calc(40 / var(--rem-base) * 1rem);
+  margin-top: calc(20 / var(--rem-base) * 1rem);
 }
 
 /* .docs-feature-eyebrow: shared shape lives in primitives.css - see M5,

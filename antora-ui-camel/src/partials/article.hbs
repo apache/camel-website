@@ -33,7 +33,13 @@ If you typed the URL of this page manually, please double check that you entered
 </div>
 </div>
 {{/if}}
+{{#with (upgrade_impacts page.contents)}}
+{{{before}}}
+{{> upgrade-impacts}}
+{{{after}}}
+{{else}}
 {{{page.contents}}}
+{{/with}}
 {{/if}}
 {{> pagination}}
 </article>

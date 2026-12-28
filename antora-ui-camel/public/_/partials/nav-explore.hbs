@@ -1,11 +1,11 @@
 <div class="nav-panel-explore{{#unless page.navigation}} is-active{{/unless}}" data-panel="explore">
   {{#if page.component}}
-  <div class="context">
+  <button class="context" type="button" title="Show other components and versions" aria-expanded="{{#if page.navigation}}false{{else}}true{{/if}}">
     <span class="title{{#if (eq "" page.componentVersion.version)}} noversion{{/if}}">{{page.component.title}}</span>
     {{#if (not (eq "" page.componentVersion.version)) ~}}
     <span class="version">{{page.componentVersion.displayVersion}}</span>
     {{~/if}}
-  </div>
+  </button>
   {{/if}}
   <ul class="components">
     {{#each (exclude (order_components site.components) 'camel-quarkus-examples')}}

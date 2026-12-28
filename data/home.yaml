@@ -129,7 +129,7 @@ features:
         Apache License 2.0, 1,500+ contributors. Fully open community, no vendor
         lock-in.
   ctas:
-    - label: "See the top 50 features →"
+    - label: "See all the features →"
       url: /features/
     - label: "Why teams trust Camel in production →"
       url: /trust/
@@ -189,7 +189,7 @@ tiles:
       description: >-
         The integration framework itself: routing engine, EIPs, and the
         component model.
-      url: /camel-core/
+      url: /manual/
     - name: Camel Kamelets
       icon: logo-d
       description: >-

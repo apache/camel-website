@@ -83,10 +83,6 @@ html.is-clipped--nav {
   inset: 0;
 }
 
-.nav-item[data-depth="2"] > .nav-item-toggle {
-  margin-left: calc(var(--nav-line-height) * -0.5em);
-}
-
 .nav-item .nav-list {
   margin-left: calc(18 / var(--rem-base) * 1rem);
 }
@@ -166,10 +162,23 @@ html.is-clipped--nav {
   padding-bottom: 0.125rem;
 }
 
-/* matches list without a title */
-.nav-item[data-depth='0'] > .nav-list:first-child {
+/* A top-level list is always open. When it has a title (.Title above the list in
+   nav.adoc), the title is the heading of a part of the docs, not a menu item. */
+.nav-menu .nav-item[data-depth='0'] > .nav-list {
   display: block;
   margin: 0;
+}
+
+.nav-part {
+  color: var(--color-orange-deep);
+  font-family: var(--monospace-font-family);
+  font-size: calc(11.5 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  margin: calc(14 / var(--rem-base) * 1rem) 0 calc(4 / var(--rem-base) * 1rem);
+  padding: 0;
+  text-transform: uppercase;
 }
 
 .nav-item:not(.is-active) > .nav-list {
@@ -181,9 +190,11 @@ html.is-clipped--nav {
   border: none;
   line-height: inherit;
   position: absolute;
-  height: calc(24 / var(--rem-base) * 1rem);
-  width: calc(16 / var(--rem-base) * 1rem);
-  margin-left: calc(-16 / var(--rem-base) * 1rem);
+  /* 24px at least (WCAG 2.2 target size), with the caret centered 8px left of the item. */
+  height: max(24px, calc(24 / var(--rem-base) * 1rem));
+  width: max(24px, calc(24 / var(--rem-base) * 1rem));
+  margin-left: calc(-20 / var(--rem-base) * 1rem);
+  padding: 0;
 }
 
 .nav-item.is-active > .nav-item-toggle {
@@ -242,14 +253,24 @@ html.is-clipped--nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: calc(12 / var(--rem-base) * 1rem);
+  width: 100%;
   height: var(--drawer-height);
   padding: 0 calc(16 / var(--rem-base) * 1rem);
+  background: none;
+  border: 0;
   border-top: 1px solid var(--color-line);
   box-shadow: none;
   color: var(--color-ink-soft);
   cursor: pointer;
   font-size: calc(13 / var(--rem-base) * 1rem);
   line-height: 1;
+  text-align: left;
+}
+
+/* The bar spans the panel, so an outside ring would be cut off at its edges. */
+.nav-panel-explore .context:focus-visible {
+  outline-offset: -2px;
 }
 
 .nav-panel-explore .context .title {
@@ -267,9 +288,11 @@ html.is-clipped--nav {
               right calc(8 / var(--rem-base) * 1rem) top 50% / auto calc(7 / var(--rem-base) * 1rem);
   font-family: var(--monospace-font-family);
   font-size: calc(12 / var(--rem-base) * 1rem);
+  white-space: nowrap;
 }
 
 .nav-panel-explore .components {
+  font-size: calc(13.5 / var(--rem-base) * 1rem);
   line-height: 1.6;
   box-shadow: inset 0 1px 5px var(--nav-panel-divider-color);
   background: var(--nav-secondary-background);

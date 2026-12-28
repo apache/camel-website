@@ -124,7 +124,7 @@ The Parameters Field styling has been improved to provide more room for editing 
 The properties for languages and data formats are now sorted following the official Camel catalog for easier navigation and discovery.
 
 ### Navigate to related locations
-The web version of Kaoto now have convenient links to [the Kaoto examples repository](https://github.com/KaotoIO/kaoto-examples), [the Apache Camel website](/camel-core/getting-started/index.html) and [the Hawtio project](https://hawt.io/docs/get-started.html).
+The web version of Kaoto now have convenient links to [the Kaoto examples repository](https://github.com/KaotoIO/kaoto-examples), [the Apache Camel website](/manual/getting-started.html) and [the Hawtio project](https://hawt.io/docs/get-started.html).
 
 ### Group EIPs parameters consistently also from older Apache Camel versions
 The parameters for EIPs are now grouped consistently across multiple Apache Camel versions, providing a more uniform experience when working with different versions of Camel.

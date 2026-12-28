@@ -67,7 +67,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [What is Apache Camel](https://camel.apache.org/what-is-apache-camel/index.md): Introduction for newcomers — what Camel does, why it matters, and how to get started.
 - [When to use Apache Camel](https://camel.apache.org/when-to-use/index.md): Common use cases, real-world scenarios, when Camel fits, and when alternatives might be better.
 - [Why teams trust Apache Camel](https://camel.apache.org/trust/index.md): Why teams trust Apache Camel in production — release cadence, LTS, security track record, vendor-neutral governance, bug fix data, dependency maintenance, and AI readiness.
-- [Top 50 Camel features](https://camel.apache.org/features/index.md): What Camel can do, on one page: the fast loop of building routes with the Camel CLI and an AI assistant, then 50 features in nine topics, each in one sentence with a link to its documentation, marked Essential or Specialist, with picks by role and what Camel 4 added.
+- [Camel features](https://camel.apache.org/features/index.md): What Camel brings to an integration, shown with one small Kafka to database route that gets retries, a topic for failed orders, no duplicates, a circuit breaker, metrics, chaos testing and export to Spring Boot or Quarkus; then all the features by topic, each with a link to its documentation.
 - [Camel DNA](https://camel.apache.org/camel-dna/index.md): The origin story — from the first JMS-to-File route in 2007 to the Camel CLI today, and why the core idea has not changed.
 - [Getting Started](https://camel.apache.org/manual/getting-started.md): Quick start guide for Apache Camel. Three ways to start:
   - Camel CLI: `curl -fsSL https://camel.apache.org/install.sh | sh`, then `camel init hello.yaml` and `camel run hello.yaml` — see [Camel CLI Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md)
@@ -154,7 +154,6 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 ## Sitemaps
 
 - [Main Sitemap](https://camel.apache.org/sitemap.md): Complete sitemap index.
-- [Camel Core](https://camel.apache.org/sitemap-camel-core.md): Core Camel documentation sitemap.
 - [Components](https://camel.apache.org/sitemap-components.md): Components documentation sitemap.
 - [Manual](https://camel.apache.org/sitemap-manual.md): User manual sitemap.
 - [Camel Spring Boot](https://camel.apache.org/sitemap-camel-spring-boot.md): Camel Spring Boot sitemap.
