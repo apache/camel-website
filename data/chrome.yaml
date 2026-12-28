@@ -24,6 +24,7 @@ columns:
       - { name: Trust, url: /trust/ }
       - { name: Secure by default, url: /secure-by-default/ }
       - { name: Camel DNA, url: /camel-dna/ }
+      - { name: Camel and AI, url: /ai/ }
   - title: Documentation
     links:
       - { name: User Manual, url: /manual/ }

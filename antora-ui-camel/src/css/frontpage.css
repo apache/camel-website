@@ -165,16 +165,18 @@ a.button.ink:hover {
   position: relative;
 }
 
-/* Decoration, cropped off the right edge. Anchored to the band rather than
-   the content column so it stays at the edge on wide screens, and capped at
-   54vw so it clears the copy column down to the tablet breakpoint. */
+/* Decoration, shown whole so it reads as the logo, and kept smaller than the
+   heading. Its right edge lines up with the content column (the cards below),
+   and it sits level with the hero copy. The width tops out at 380px so it
+   clears the copy column and the cards on every screen above the tablet
+   breakpoint. */
 .home-hero-art {
   filter: drop-shadow(0 40px 80px rgb(233 120 38 / 25%));
   pointer-events: none;
   position: absolute;
-  right: calc(-140 / var(--rem-base) * 1rem);
-  top: calc(20 / var(--rem-base) * 1rem);
-  width: min(calc(760 / var(--rem-base) * 1rem), 54vw);
+  right: max(var(--page-padding-x), calc((100% - var(--frontpage-max-width)) / 2 + var(--page-padding-x)));
+  top: calc(var(--navbar-height) + calc(90 / var(--rem-base) * 1rem));
+  width: clamp(calc(280 / var(--rem-base) * 1rem), 24vw, calc(380 / var(--rem-base) * 1rem));
 }
 
 /* position: relative paints the copy above the absolutely placed art. */
@@ -217,6 +219,11 @@ a.button.ink:hover {
   font-weight: 600;
   line-height: 1.2;
   margin: calc(16 / var(--rem-base) * 1rem) 0 0;
+
+  /* Kept to the copy column, clear of the logo: the tagline wraps after
+     "Framework", on two balanced lines. */
+  max-width: calc(560 / var(--rem-base) * 1rem);
+  text-wrap: balance;
 }
 
 .home-hero-lead {
@@ -317,6 +324,17 @@ a.button.ink:hover {
   text-transform: uppercase;
 }
 
+/* A figure that links to the page that proves it. */
+.home-stat-link {
+  color: inherit;
+  display: block;
+}
+
+.home-stat-link:hover .home-stat-label {
+  color: var(--link_hover-font-color);
+  text-decoration: underline;
+}
+
 /* Shared by the projects and news grids. */
 
 .home-grid--three {
@@ -337,7 +355,7 @@ a.button.ink:hover {
 .home-paths-tabs {
   display: grid;
   gap: calc(16 / var(--rem-base) * 1rem);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .home-path {
@@ -457,7 +475,7 @@ a.button.ink:hover {
   font-weight: 600;
 }
 
-/* home-tab-copy floats over the example's code; here it sits in the bar. Two
+/* home-tab-copy sits in the example's tab row; here it sits in the bar. Two
    classes, because .home-tab-copy comes later in this file. */
 .home-path-bar .home-path-copy {
   margin-left: auto;
@@ -479,6 +497,15 @@ a.button.ink:hover {
 .home-path-prompt {
   color: var(--color-prompt);
   user-select: none;
+}
+
+/* A prompt for an AI assistant: one paragraph of text that wraps, where the
+   shell commands of the other tabs keep their lines and scroll. */
+.home-path-code--prompt {
+  font-family: var(--monospace-font-family);
+  max-width: 80ch;
+  text-wrap: pretty;
+  white-space: normal;
 }
 
 .home-path-link {
@@ -537,6 +564,61 @@ a.button.ink:hover {
   text-wrap: pretty;
 }
 
+/* Camel and AI: two columns of linked items, on the feature card styles. */
+
+.home-ai {
+  display: grid;
+  gap: calc(22 / var(--rem-base) * 1rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-ai-list {
+  list-style: none;
+  margin: calc(18 / var(--rem-base) * 1rem) 0 0;
+  padding: 0;
+}
+
+.home-ai-list li {
+  border-top: 1px solid var(--color-line);
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  line-height: 1.5;
+  padding: calc(11 / var(--rem-base) * 1rem) 0;
+}
+
+.home-ai-list a {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.home-ai-list a:hover {
+  color: var(--link_hover-font-color);
+}
+
+.home-ai-text {
+  color: var(--color-ink-soft);
+  display: block;
+  margin-top: calc(2 / var(--rem-base) * 1rem);
+}
+
+.home-ai-text code {
+  font-size: 0.92em;
+}
+
+/* Marks a feature that is not Stable yet, next to its name. */
+.home-ai-status,
+.ai-card-status {
+  background: var(--color-teal-tint);
+  border-radius: calc(20 / var(--rem-base) * 1rem);
+  color: var(--color-teal-deep);
+  font-family: var(--monospace-font-family);
+  font-size: calc(11 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-left: calc(6 / var(--rem-base) * 1rem);
+  padding: calc(2 / var(--rem-base) * 1rem) calc(8 / var(--rem-base) * 1rem);
+  white-space: nowrap;
+}
+
 /* Code example */
 
 .home-example {
@@ -547,13 +629,18 @@ a.button.ink:hover {
   margin: 0 auto;
   max-width: calc(820 / var(--rem-base) * 1rem);
   overflow: hidden;
+  /* Anchors each panel's copy button, so it sits in the tab row. */
+  position: relative;
 }
 
 .home-tablist {
   border-bottom: 1px solid var(--color-dark-line);
   display: flex;
   gap: calc(2 / var(--rem-base) * 1rem);
-  padding: calc(12 / var(--rem-base) * 1rem) calc(14 / var(--rem-base) * 1rem) 0;
+  /* The right padding keeps the tabs clear of the copy button at the end of
+     this row, down to a 320px phone. */
+  padding: calc(12 / var(--rem-base) * 1rem) calc(80 / var(--rem-base) * 1rem) 0
+           calc(14 / var(--rem-base) * 1rem);
 }
 
 .home-tab {
@@ -583,15 +670,10 @@ a.button.ink:hover {
   right: calc(12 / var(--rem-base) * 1rem);
 }
 
-/* Anchors the copy button, which is positioned against this panel. */
-.home-tabpanel {
-  position: relative;
-}
-
-/* Mirrors home-cli-copy in the hero, but floated over the panel's top right
-   rather than sitting in the tab row, so it reads as belonging to the code it
-   copies. Sits above the code's own padding, so it does not overlap the first
-   line. */
+/* Positioned against .home-example, not its panel, so it sits at the right
+   end of the tab row and the code needs no line of its own to clear it. Each
+   panel still carries its own button, and a hidden panel hides it, so the one
+   on screen always copies the tab that is open. */
 .home-tab-copy {
   background: var(--color-dark-2);
   border: 1px solid var(--color-dark-line);
@@ -603,8 +685,8 @@ a.button.ink:hover {
   font-weight: 600;
   padding: calc(4 / var(--rem-base) * 1rem) calc(10 / var(--rem-base) * 1rem);
   position: absolute;
-  right: calc(12 / var(--rem-base) * 1rem);
-  top: calc(12 / var(--rem-base) * 1rem);
+  right: calc(14 / var(--rem-base) * 1rem);
+  top: calc(17 / var(--rem-base) * 1rem);
   z-index: 1;
 }
 
@@ -629,13 +711,9 @@ a.button.ink:hover {
   font-size: calc(13.5 / var(--rem-base) * 1rem);
   line-height: 1.7;
   margin: 0;
-  min-height: calc(200 / var(--rem-base) * 1rem);
   overflow-x: auto;
-  /* Top padding clears the copy button rather than merely sitting behind it.
-     The code does not wrap, so a right inset would not help: a long first line
-     would slide back under the button as soon as the panel is scrolled. */
-  padding: calc(46 / var(--rem-base) * 1rem) calc(24 / var(--rem-base) * 1rem)
-           calc(22 / var(--rem-base) * 1rem);
+  /* No minimum height: the panel is as tall as the open tab's code. */
+  padding: calc(22 / var(--rem-base) * 1rem) calc(24 / var(--rem-base) * 1rem);
 }
 
 .home-example-run {
@@ -758,6 +836,31 @@ a.button.ink:hover {
   text-align: center;
 }
 
+/* The projects the home page does not feature, as one line of links above the
+   "all projects" button. The page has no general link colour, so set it. */
+.home-tiles-more {
+  color: var(--color-ink-soft);
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  margin: calc(30 / var(--rem-base) * 1rem) 0 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.home-tiles-more a {
+  color: var(--link-font-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-tiles-more a:hover {
+  color: var(--link_hover-font-color);
+}
+
+.home-tiles-more + .home-tiles-cta {
+  margin-top: calc(20 / var(--rem-base) * 1rem);
+}
+
 /* Closing band */
 
 .home-closing {
@@ -832,6 +935,16 @@ a.button.ink:hover {
     font-size: calc(30 / var(--rem-base) * 1rem);
   }
 
+  /* Four tiles in two rows: the notch of a tile in the top row would point at
+     the tile below it, not at the terminal, so the ring alone marks it. */
+  .home-paths-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-path[aria-selected='true']::after {
+    display: none;
+  }
+
   .home-grid--three,
   .home-grid--features,
   .home-grid--four {
@@ -889,6 +1002,10 @@ a.button.ink:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-ai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .home-stats-list {
     gap: calc(24 / var(--rem-base) * 1rem);
     flex-wrap: wrap;
@@ -913,5 +1030,11 @@ a.button.ink:hover {
 
   .home-tabpanel pre {
     font-size: calc(12 / var(--rem-base) * 1rem);
+  }
+
+  /* Narrower tabs, so the three of them end before the copy button at 320px. */
+  .home-tab {
+    padding-left: calc(12 / var(--rem-base) * 1rem);
+    padding-right: calc(12 / var(--rem-base) * 1rem);
   }
 }

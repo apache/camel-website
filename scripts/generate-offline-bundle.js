@@ -22,6 +22,7 @@ const SHARED_DIRS = [
   'trust',
   'secure-by-default',
   'camel-dna',
+  'ai',
   'community',
   'blog'
 ];

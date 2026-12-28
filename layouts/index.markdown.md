@@ -28,12 +28,16 @@ For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation
 ### {{ .name }}
 
 {{ .description }}
+{{ if eq .kind "prompt" }}
+Prompt:
 
+> {{ replace (trim .code "\n") "\n" " " }}
+{{ else }}
 ```sh
 {{ trim .code "\n" }}
 ```
-
-[Start with {{ .name }}]({{ partial "markdown-url.html" .url }})
+{{ end }}
+[{{ with .link_label }}{{ . }}{{ else }}Start with {{ .name }}{{ end }}]({{ partial "markdown-url.html" .url }})
 {{ end }}
 {{- end }}
 {{- with $home.stats }}
@@ -41,9 +45,9 @@ For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation
 
 {{ $label := .label }}{{ with .users }}{{ $label = replace $label "{users}" .num }}{{ end -}}
 [{{ $label }}]({{ partial "markdown-url.html" .url }}).
-{{ range .items }}
+{{ range .items }}{{ if ne .home false }}
 - {{ .num }} {{ .label }}
-{{- end }}
+{{- end }}{{ end }}
 {{ end }}
 {{- with $home.example }}
 ## {{ .heading }}
@@ -59,6 +63,20 @@ For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation
 Run it with `{{ .run }}`.
 {{ end }}
 {{- end }}
+{{- with $home.ai }}
+## {{ .heading }}
+
+{{ .subhead }}
+{{ range .columns }}
+### {{ .title }} ({{ .tag }})
+
+{{ .lead }}
+{{ range .items }}
+- [{{ .name }}]({{ partial "markdown-url.html" .url }}){{ with .status }} ({{ . }}){{ end }}{{ with .text }}: {{ . }}{{ end }}
+{{- end }}
+{{ end }}
+[{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
+{{ end }}
 {{- with $home.features }}
 ## {{ .heading }}
 {{ range .items }}
@@ -75,7 +93,9 @@ Run it with `{{ .run }}`.
 {{ range .items }}
 - [{{ .name }}]({{ partial "markdown-url.html" .url }}): {{ .description }}
 {{- end }}
-
+{{ with .more }}
+{{ .label }} {{ range $i, $p := .items }}{{ if $i }}, {{ end }}[{{ $p.name }}]({{ partial "markdown-url.html" $p.url }}){{ end }}.
+{{ end }}
 [{{ trim (replace .cta.label "→" "") " " }}]({{ partial "markdown-url.html" .cta.url }})
 {{ end }}
 {{- with $home.news }}
