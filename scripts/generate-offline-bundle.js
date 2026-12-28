@@ -20,6 +20,7 @@ const SHARED_DIRS = [
   'what-is-apache-camel',
   'when-to-use',
   'trust',
+  'secure-by-default',
   'camel-dna',
   'community',
   'blog'

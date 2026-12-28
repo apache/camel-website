@@ -197,4 +197,4 @@ Managed platforms (MuleSoft, Dell Boomi, Informatica) provide a cloud-hosted env
 - [Spring Boot Examples](https://github.com/apache/camel-spring-boot-examples) — Spring Boot integration examples
 - [Quarkus Examples](https://github.com/apache/camel-quarkus-examples) — Quarkus integration examples
 
-**Read next:** [Why teams trust Apache Camel](/trust/), release cadence, security and community. One of four pages in [Why Camel](/why-camel/).
+**Read next:** [Why teams trust Apache Camel](/trust/), release cadence, security and community. Part of [Why Camel](/why-camel/).

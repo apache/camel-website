@@ -1,0 +1,8 @@
+{{- /* One icon of the features page, inlined so it takes the text color: the name
+  of an SVG in assets/icons/features/ (see the README there). An unknown name
+  fails the build rather than leaving a gap. */ -}}
+{{- with resources.Get (printf "icons/features/%s.svg" .) -}}
+  {{- .Content | safeHTML -}}
+{{- else -}}
+  {{- errorf "features-icon: no assets/icons/features/%s.svg" . -}}
+{{- end -}}

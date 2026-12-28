@@ -4,11 +4,16 @@
   var COPIED_MS = 1600
 
   // Tabs on the home page: the get-started paths in the hero and the DSL tabs
-  // on the code example. Each tablist drives only its own tabs and panels.
-  ;[].slice.call(document.querySelectorAll('.home [role="tablist"]')).forEach(function (tablist) {
+  // on the code example; and the DSL tabs of the features page. Each tablist
+  // drives only its own tabs and panels, unless it has a data-tab-sync: then a
+  // choice (data-tab) is made in all the tablists with the same one.
+  var synced = {}
+  var tablists = [].slice.call(document.querySelectorAll('.home [role="tablist"], .features [role="tablist"]'))
+  tablists.forEach(function (tablist) {
     var tabs = [].slice.call(tablist.querySelectorAll('[role="tab"]'))
+    var group = tablist.getAttribute('data-tab-sync')
 
-    var select = function (tab, focus) {
+    var show = function (tab) {
       tabs.forEach(function (candidate) {
         var selected = candidate === tab
         candidate.setAttribute('aria-selected', selected ? 'true' : 'false')
@@ -16,7 +21,29 @@
         var panel = document.getElementById(candidate.getAttribute('aria-controls'))
         if (panel) panel.hidden = !selected
       })
-      if (focus) tab.focus()
+    }
+
+    if (group) {
+      synced[group] = synced[group] || []
+      synced[group].push(function (value) {
+        tabs.forEach(function (tab) {
+          if (tab.getAttribute('data-tab') === value) show(tab)
+        })
+      })
+    }
+
+    var select = function (tab, focus) {
+      var top = tab.getBoundingClientRect().top
+      show(tab)
+      if (group) {
+        synced[group].forEach(function (choose) {
+          choose(tab.getAttribute('data-tab'))
+        })
+        // the panels above this one got taller or shorter: keep the tab where it was
+        var moved = tab.getBoundingClientRect().top - top
+        if (moved) window.scrollBy({ top: moved, behavior: 'instant' })
+      }
+      if (focus) tab.focus({ preventScroll: Boolean(group) })
     }
 
     tabs.forEach(function (tab, index) {
