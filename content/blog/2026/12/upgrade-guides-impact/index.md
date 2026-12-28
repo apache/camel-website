@@ -5,7 +5,7 @@ draft: false
 authors: [davsclaus]
 categories: ["Community", "AI"]
 keywords: ["apache camel", "upgrade", "upgrade guide", "migration", "documentation", "ai", "mcp"]
-preview: "Each entry of the 4.x upgrade guides now starts with its impact, and its heading says what changed. That helps people and AI tools find what matters."
+preview: "Entries of the 4.x upgrade guides now start with their impact, headings say what changed, and you can filter a guide to the modules you use."
 ---
 
 The Camel upgrade guides have grown. The [4.24 guide](/manual/camel-4x-upgrade-guide-4_24.html) has about 950
@@ -13,7 +13,7 @@ entries, and the 4.x guides together have close to 2,700. That is on purpose. A 
 an application could notice: a removed option, of course, but also a new default, a renamed header or a different
 error message. When you upgrade you should not find out about a change from a failing test in production.
 
-A guide that is complete is also long. So we have made two changes to all 4.x guides that make them easier to
+A guide that is complete is also long. So we have made three changes to all 4.x guides that make them easier to
 navigate, for people and for the AI tools that help with an upgrade.
 
 ## Every entry starts with its impact
@@ -52,14 +52,27 @@ headings before and after:
 |---|---|
 | camel-kafka | camel-kafka - recordMetadata defaults to false |
 | camel-atmosphere-websocket - potential breaking change | camel-atmosphere-websocket - header names renamed |
-| camel-jbang | Camel CLI - camel-k commands and the --source option removed |
+| camel-jbang | Camel CLI - camel-k commands and the `--source` option removed |
 
 When a change touches many modules, the theme comes first, as in `Jackson 3 - camel-kafka`. The entries of a theme
 stay together, and each heading still tells you what it is about.
 
-This makes the page easy to scan. Search the page for the modules your application uses, such as `camel-kafka -` or
-`Camel CLI -`, and you land on the entries that concern you. The table of contents at the side of the page lists the
-same headings, so it works as an index too.
+This makes the page easy to scan. The table of contents at the side of the page lists the same headings, so it works
+as an index too.
+
+## Filter the guide to what you use
+
+Each guide now tells you up front how many entries it has per impact. For the longer guides there is also a box to
+filter them. Type `kafka` in the 4.24 guide, and 15 of the 949 entries are left. The counts on the badges follow what
+you type:
+
+![The filter of the 4.24 upgrade guide with the word kafka: 15 of 949 entries, 3 of them Breaking and 12 a Behavior change](filter.png)
+
+The badges are buttons. Click <span class="upgrade-impact-breaking">Breaking</span> as well, and you have the 3 entries
+to read first. The filter looks at the headings. When other entries only mention the word in their text, a link below
+the badges adds them.
+
+So go through the modules your application uses one by one, instead of reading the guide from start to end.
 
 ## Made for AI tools as well
 
