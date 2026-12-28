@@ -11,6 +11,7 @@
 @import url('base.css') layer(base);
 @import url('body.css') layer(base);
 @import url('nav.css') layer(chrome);
+@import url('nav-filter.css') layer(chrome);
 @import url('main.css') layer(chrome);
 @import url('toolbar.css') layer(chrome);
 @import url('breadcrumbs.css') layer(chrome);

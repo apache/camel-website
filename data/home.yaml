@@ -187,7 +187,7 @@ tiles:
       description: >-
         The integration framework itself: routing engine, EIPs, and the
         component model.
-      url: /camel-core/
+      url: /manual/
     - name: Camel Kamelets
       icon: logo-d
       description: >-

@@ -4,23 +4,87 @@
 # Icons resolve through the Antora UI rev-manifest: antora-ui-camel/src/img/<icon>.svg
 
 lead: >-
-  Start with the User Manual and Component Reference, then pick the runtime
-  that matches how you deploy.
+  Pick what you want to do, or go straight to the User Manual or the Component
+  Reference.
+
+# The cards at the top: a few links each, to the page to start from. The pages
+# of a task are in the menu of the manual, so do not list them all here.
+tasks:
+  - title: Get started
+    links:
+      - label: Run your first route
+        url: /manual/getting-started.html
+      - label: Your first Maven project
+        url: /manual/first-maven-project.html
+      - label: Core concepts
+        url: /manual/architecture.html
+      - label: Examples
+        url: /manual/examples.html
+  - title: Build integrations
+    links:
+      - label: Routes in Java, YAML or XML
+        url: /manual/dsl.html
+      - label: Transform messages and data
+        url: /manual/message-transformation.html
+      - label: Handle errors
+        url: /manual/error-handler.html
+      - label: Build REST APIs
+        url: /manual/rest-dsl.html
+      - label: Test your routes
+        url: /manual/testing.html
+  - title: Connect your systems
+    links:
+      - label: Find a component
+        url: /components/latest/
+      - label: Ready-made connectors (Kamelets)
+        url: /camel-kamelets/latest/
+      - label: Data formats
+        url: /components/latest/dataformats/
+      - label: Enterprise Integration Patterns
+        url: /components/latest/eips/enterprise-integration-patterns.html
+  - title: Use AI
+    links:
+      - label: Overview of AI and Camel
+        url: /manual/ai.html
+      - label: AI components
+        url: /components/latest/ai-summary.html
+      - label: Camel for your AI coding assistant (MCP)
+        url: /manual/camel-jbang-mcp.html
+  - title: Run in production
+    links:
+      - label: Choose a runtime and deploy
+        url: /manual/runtimes-and-deployment.html
+      - label: Configure per environment
+        url: /manual/configuration.html
+      - label: Monitor and manage
+        url: /manual/observability.html
+      - label: Scale and cluster
+        url: /manual/performance-and-clustering.html
+      - label: Secure your application
+        url: /manual/security.html
+  - title: Upgrade Camel
+    links:
+      - label: Camel 4.x upgrade guide
+        url: /manual/camel-4x-upgrade-guide.html
+      - label: Upgrade with recipes
+        url: /manual/camel-upgrade-recipes-tool.html
+      - label: From Camel 3 to 4
+        url: /manual/camel-4-migration-guide.html
+      - label: Releases
+        url: /releases/
 
 manual:
-  eyebrow: Start here
+  eyebrow: Read it like a book
   title: User Manual
   desc: >-
-    A comprehensive guide to the key concepts of Apache Camel and software
-    integration: getting started, upgrading to Camel 4.x, architecture, and
-    integration patterns.
+    How Camel works and how to use it, in five parts: learn, build, run, tools,
+    and more.
   primary_cta:
-    label: Getting started
-    url: /manual/getting-started.html
+    label: Open the manual
+    url: /manual/
   secondary_cta:
-    label: Camel 4.x upgrade guide
-    url: /manual/camel-4x-upgrade-guide.html
-  docs: /camel-core/
+    label: FAQ
+    url: /manual/faq/index.html
   source: https://github.com/apache/camel/
   examples: https://github.com/apache/camel-examples
 
@@ -41,97 +105,107 @@ components:
       url: /components/latest/eips/enterprise-integration-patterns.html
     - label: Data formats
       url: /components/latest/dataformats/
-    - label: AI components
-      url: /components/latest/ai-summary.html
 
-projects:
-  - name: Camel K
-    icon: kubernetes
-    desc: >-
-      Camel K is a lightweight integration framework built on Apache Camel
-      that runs natively on Kubernetes, designed for serverless and
-      microservice workloads. It runs integrations written in any Camel DSL
-      directly on your cluster.
-    docs: /camel-k/latest/
-    source: https://github.com/apache/camel-k/
-    examples: https://github.com/apache/camel-k-examples
-  - name: Camel Kafka Connector
-    icon: apache-kafka
-    desc: >-
-      Camel Kafka Connector runs Camel Kamelets as Kafka Connect source and
-      sink connectors, bringing Camel connectivity to the Kafka ecosystem.
-    docs: /camel-kafka-connector/latest/
-    source: https://github.com/apache/camel-kafka-connector/
-    examples: https://github.com/apache/camel-kafka-connector-examples/
-  - name: Camel Quarkus
-    icon: quarkus
-    desc: >-
-      Camel as cloud-native Quarkus extensions: the Camel components packaged
-      for Quarkus, with fast startup and a low memory footprint on the JVM
-      and as GraalVM native executables.
-    docs: /camel-quarkus/latest/
-    source: https://github.com/apache/camel-quarkus/
-    examples: https://github.com/apache/camel-quarkus-examples/
-  - name: Camel Spring Boot
-    icon: spring-boot
-    desc: >-
-      Camel support for Spring Boot, including autoconfiguration of the
-      Camel context by auto-detecting Camel routes and registering the key
-      Camel utilities as beans, plus starters for the Camel components.
-    docs: /camel-spring-boot/latest/
-    source: https://github.com/apache/camel-spring-boot
-    examples: https://github.com/apache/camel-spring-boot-examples
-  - name: Camel Karaf
-    icon: apache-karaf
-    desc: >-
-      Runs Camel inside the Apache Karaf OSGi container for modular
-      deployments, with Karaf features for the Camel components.
-    docs: /camel-karaf/latest/
-    source: https://github.com/apache/camel-karaf
-  - name: Camel Kit
-    icon: camel-kit
-    desc: >-
-      Structured workflows for AI coding agents that take an integration from
-      requirements to generated, verified Camel routes, with every component
-      checked against the Camel catalog.
-    docs: /camel-kit/next/
-    source: https://github.com/apache/camel-kit
-  - name: Camel Karavan
-    icon: karavan
-    desc: >-
-      A low-code, visual data-integration platform for designing and
-      managing Camel routes.
-    source: https://github.com/apache/camel-karavan
-  - name: Camel CLI
-    icon: cli
-    desc: >-
-      The Camel CLI, powered by JBang, lets you easily install and get
-      started with Apache Camel in only a few minutes - excellent for
-      no-code/low-code use cases and quick prototypes.
-    docs: /manual/camel-jbang.html
-    source: https://github.com/apache/camel/tree/main/dsl/camel-jbang
-    examples: https://github.com/apache/camel-jbang-examples
-  - name: Tooling
-    icon: logo-d
-    desc: >-
-      A rich ecosystem of developer tooling - IDE plugins, visual editors,
-      AI-assisted development tools, Maven plugins, and monitoring
-      solutions.
-    docs: /tooling/
-  - name: Kamelets
-    icon: logo-d
-    desc: >-
-      A catalog of connectors called "Kamelets" (Kamel route snippets) that
-      let you create sources or sinks to external systems via a simplified
-      interface, hiding the low-level connection details.
-    docs: /camel-kamelets/latest/
-    source: https://github.com/apache/camel-kamelets
-  - name: Camel Upgrade Recipes
-    icon: logo-d
-    desc: >-
-      OpenRewrite recipes that automate common steps of upgrading a Camel
-      application to a newer release, including the latest patch of an LTS
-      line. Run them with the OpenRewrite Maven plugin or camel update run;
-      the upgrade guides still list the manual steps.
-    docs: /manual/camel-upgrade-recipes-tool.html
-    source: https://github.com/apache/camel-upgrade-recipes
+groups:
+  - title: Runtimes
+    projects:
+      - name: Camel Spring Boot
+        icon: spring-boot
+        desc: >-
+          Camel support for Spring Boot, including autoconfiguration of the
+          Camel context by auto-detecting Camel routes and registering the key
+          Camel utilities as beans, plus starters for the Camel components.
+        docs: /camel-spring-boot/latest/
+        source: https://github.com/apache/camel-spring-boot
+        examples: https://github.com/apache/camel-spring-boot-examples
+      - name: Camel Quarkus
+        icon: quarkus
+        desc: >-
+          Camel as cloud-native Quarkus extensions: the Camel components packaged
+          for Quarkus, with fast startup and a low memory footprint on the JVM
+          and as GraalVM native executables.
+        docs: /camel-quarkus/latest/
+        source: https://github.com/apache/camel-quarkus/
+        examples: https://github.com/apache/camel-quarkus-examples/
+      - name: Camel Main
+        icon: logo-d
+        desc: >-
+          Camel on its own, with few dependencies and no application framework.
+          It starts Camel from a plain Java main class.
+        docs: /components/latest/others/main.html
+        source: https://github.com/apache/camel/tree/main/core/camel-main
+        examples: https://github.com/apache/camel-examples
+      - name: Camel K
+        icon: kubernetes
+        desc: >-
+          Camel K is a lightweight integration framework built on Apache Camel
+          that runs natively on Kubernetes, designed for serverless and
+          microservice workloads. It runs integrations written in any Camel DSL
+          directly on your cluster.
+        docs: /camel-k/latest/
+        source: https://github.com/apache/camel-k/
+        examples: https://github.com/apache/camel-k-examples
+      - name: Camel Kafka Connector
+        icon: apache-kafka
+        desc: >-
+          Camel Kafka Connector runs Camel Kamelets as Kafka Connect source and
+          sink connectors, bringing Camel connectivity to the Kafka ecosystem.
+        docs: /camel-kafka-connector/latest/
+        source: https://github.com/apache/camel-kafka-connector/
+        examples: https://github.com/apache/camel-kafka-connector-examples/
+      - name: Camel Karaf
+        icon: apache-karaf
+        desc: >-
+          Runs Camel inside the Apache Karaf OSGi container for modular
+          deployments, with Karaf features for the Camel components.
+        docs: /camel-karaf/latest/
+        source: https://github.com/apache/camel-karaf
+  - title: Tools and catalogs
+    projects:
+      - name: Camel CLI
+        icon: cli
+        desc: >-
+          The Camel CLI, powered by JBang, lets you easily install and get
+          started with Apache Camel in only a few minutes - excellent for
+          no-code/low-code use cases and quick prototypes.
+        docs: /manual/camel-jbang.html
+        source: https://github.com/apache/camel/tree/main/dsl/camel-jbang
+        examples: https://github.com/apache/camel-jbang-examples
+      - name: Kamelets
+        icon: logo-d
+        desc: >-
+          A catalog of connectors called "Kamelets" (Kamel route snippets) that
+          let you create sources or sinks to external systems via a simplified
+          interface, hiding the low-level connection details.
+        docs: /camel-kamelets/latest/
+        source: https://github.com/apache/camel-kamelets
+      - name: Tooling
+        icon: logo-d
+        desc: >-
+          A rich ecosystem of developer tooling - IDE plugins, visual editors,
+          AI-assisted development tools, Maven plugins, and monitoring
+          solutions.
+        docs: /tooling/
+      - name: Camel Kit
+        icon: camel-kit
+        desc: >-
+          Structured workflows for AI coding agents that take an integration from
+          requirements to generated, verified Camel routes, with every component
+          checked against the Camel catalog.
+        docs: /camel-kit/next/
+        source: https://github.com/apache/camel-kit
+      - name: Camel Karavan
+        icon: karavan
+        desc: >-
+          A low-code, visual data-integration platform for designing and
+          managing Camel routes.
+        source: https://github.com/apache/camel-karavan
+      - name: Camel Upgrade Recipes
+        icon: logo-d
+        desc: >-
+          OpenRewrite recipes that automate common steps of upgrading a Camel
+          application to a newer release, including the latest patch of an LTS
+          line. Run them with the OpenRewrite Maven plugin or camel update run;
+          the upgrade guides still list the manual steps.
+        docs: /manual/camel-upgrade-recipes-tool.html
+        source: https://github.com/apache/camel-upgrade-recipes

@@ -1,0 +1,54 @@
+/* The filter box above the docs menu, see 13-nav-filter.js. It is outside the
+   scrolling menu, so it stays in view. */
+.nav-filter {
+  flex: none;
+  /* Below it too: the menu scrolls up to here */
+  padding: calc(14 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem) calc(8 / var(--rem-base) * 1rem);
+}
+
+.nav-filter:not([hidden]) + .nav-menu {
+  padding-top: calc(6 / var(--rem-base) * 1rem);
+}
+
+.nav-filter[hidden] {
+  display: none;
+}
+
+.nav-filter input {
+  background: var(--color-white);
+  border: 1px solid var(--color-line-hover);
+  border-radius: calc(6 / var(--rem-base) * 1rem);
+  color: var(--color-ink);
+  font-family: inherit;
+  /* iOS zooms in on a field with text below 16px */
+  font-size: 16px;
+  line-height: 1.4;
+  padding: calc(6 / var(--rem-base) * 1rem) calc(10 / var(--rem-base) * 1rem);
+  width: 100%;
+}
+
+.nav-filter input::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+@media screen and (width >= 1025px) {
+  .nav-filter input {
+    font-size: calc(13.5 / var(--rem-base) * 1rem);
+  }
+}
+
+.nav-filter-status {
+  color: var(--color-ink-soft);
+  font-size: calc(12.5 / var(--rem-base) * 1rem);
+  line-height: 1.4;
+  margin: calc(6 / var(--rem-base) * 1rem) 0 0;
+}
+
+.nav-filter-status:empty {
+  margin: 0;
+}
+
+.nav-menu .nav-item.is-filtered-out {
+  display: none;
+}

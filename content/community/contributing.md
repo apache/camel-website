@@ -9,7 +9,7 @@ it is important to familiarize yourself with the guidelines specific to the subp
 Check the contributing guide of each subproject for details about how to contribute.
 The links go to the `next` version of the docs, which documents the main branch you contribute to:
 
-* [Camel Core](/camel-core/contributing/)
+* [Camel Core](/manual/contributing.html)
 * [Camel K](/camel-k/next/contributing/developers.html)
 * [Camel Kafka Connector](/camel-kafka-connector/next/contributor-guide/index.html)
 * [Camel Karaf](/camel-karaf/latest/) (no contributing guide of its own: follow the Camel Core one)
@@ -17,7 +17,7 @@ The links go to the `next` version of the docs, which documents the main branch 
 * [Camel Quarkus](/camel-quarkus/next/contributor-guide/index.html)
 * [Camel Spring Boot](/camel-spring-boot/next/contributing.html)
 
-If in doubt about where to start, check the contributing guide from [Camel Core](/camel-core/contributing/index.html), which provides the overall guidelines for the project and contains comprehensive documentation that may apply for the subprojects.
+If in doubt about where to start, check the contributing guide from [Camel Core](/manual/contributing.html), which provides the overall guidelines for the project and contains comprehensive documentation that may apply for the subprojects.
 
 Please note that each subproject may have its own specific development process, coding conventions, and contribution workflows.
 It is crucial to carefully review the respective guidelines

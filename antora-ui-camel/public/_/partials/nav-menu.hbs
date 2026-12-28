@@ -1,5 +1,9 @@
 {{#with page.navigation}}
 <div class="nav-panel-menu is-active">
+  <div class="nav-filter" hidden>
+    <input type="search" placeholder="Filter this menu" aria-label="Filter this menu" autocomplete="off" spellcheck="false">
+    <p class="nav-filter-status" role="status"></p>
+  </div>
   <nav class="nav-menu" data-panel="menu" aria-label="Topics">
     {{#with @root.page.componentVersion}}
     <p class="title"><a href="{{{relativize ./url}}}">{{./title}}</a></p>
