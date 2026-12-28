@@ -1,9 +1,10 @@
 ---
 title: "Why Camel"
-description: "Why Apache Camel: what it is, its features, when to use it (and when not), why teams trust it in production, and the design idea that has not changed since 2007."
+description: "Why Apache Camel: what it is, its features, when to use it (and when not), why teams trust it in production, how it protects your integration, and the design idea that has not changed since 2007."
 lead: >-
-  Five short reads, in the order most people need them: what Camel is, what it can do, the
-  problems it fits, why teams trust it in production, and the idea behind it.
+  Six short reads, in the order most people need them: what Camel is, what it can do, the
+  problems it fits, why teams trust it in production, how it keeps your integration secure, and
+  the idea behind it.
 cards:
   - tag: "1"
     title: What is Apache Camel?
@@ -30,6 +31,12 @@ cards:
       vendor-neutral community.
     url: /trust/
   - tag: "5"
+    title: Secure by default
+    body: >-
+      Messages that cannot steer a route, a start that refuses insecure settings, vaults, access
+      control, post-quantum cryptography and an audit for known CVEs.
+    url: /secure-by-default/
+  - tag: "6"
     title: Camel DNA
     body: >-
       The first route ever written, in 2007, and the same idea today: from here, to there.
