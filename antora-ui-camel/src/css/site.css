@@ -16,12 +16,14 @@
 @import url('toolbar.css') layer(chrome);
 @import url('breadcrumbs.css') layer(chrome);
 @import url('page-versions.css') layer(chrome);
-@import url('toc.css') layer(chrome);
 @import url('header.css') layer(chrome);
 @import url('footer.css') layer(chrome);
 @import url('highlight.css') layer(content);
 @import url('chroma.css') layer(content);
 @import url('doc.css') layer(content);
+/* After doc.css and in its layer: the inline contents list sits inside .doc,
+   so from the chrome layer it lost its colors and indents to .doc a and .doc ul. */
+@import url('toc.css') layer(content);
 @import url('static.css') layer(content);
 @import url('tabs.css') layer(content);
 @import url('primitives.css') layer(primitives);
