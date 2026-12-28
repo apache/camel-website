@@ -37,6 +37,25 @@ test('the topic tree says which sections are open, on load and after either way 
   assert.equal(expanded('other-section'), 'false', 'the label toggles the section too')
 })
 
+test('the topic tree says which sections the menu filter opens', () => {
+  const window = load('01-nav.js', `<div class="nav-filter"><input><p class="nav-filter-status"></p></div>${NAV}`)
+  const { document } = window
+  const filler = '<li class="nav-item"><a class="nav-link" href="b.html">Page</a></li>'.repeat(20)
+  document.querySelector('#other-section').insertAdjacentHTML('beforeend',
+    `<ul><li class="nav-item"><a class="nav-link" href="c.html">Wanted</a></li>${filler}</ul>`)
+  window.eval(fs.readFileSync(path.join(JS, '13-nav-filter.js'), 'utf8'))
+  const expanded = (id) => document.querySelector(`#${id} > .nav-item-toggle`).getAttribute('aria-expanded')
+  const input = document.querySelector('input')
+  const type = (text) => {
+    input.value = text
+    input.dispatchEvent(new window.Event('input'))
+  }
+  type('wanted')
+  assert.deepEqual([expanded('current-section'), expanded('other-section')], ['false', 'true'])
+  type('')
+  assert.deepEqual([expanded('current-section'), expanded('other-section')], ['true', 'false'], 'as before the filter')
+})
+
 test('the component switcher and the mobile menu button follow their panels', () => {
   const { document } = load('01-nav.js', NAV)
   for (const [button, panel] of [['.context', '.nav-panel-explore'], ['.nav-toggle', '.nav-container']]) {

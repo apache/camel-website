@@ -76,7 +76,7 @@
       var parent = entry.parent
       entry.inMatch = !!parent && !parent.within && (parent.match || parent.inMatch)
       entry.el.classList.toggle('is-filtered-out', !(entry.match || entry.within || entry.inMatch))
-      entry.el.classList.toggle('is-active', entry.within)
+      setOpen(entry.el, entry.within)
     })
     menu.scrollTop = 0
     status.textContent = count === 0 ? 'No matches in this menu' : count === 1 ? '1 match' : count + ' matches'
@@ -96,11 +96,18 @@
     if (!before) return
     entries.forEach(function (entry) {
       entry.el.classList.remove('is-filtered-out')
-      entry.el.classList.toggle('is-active', before.open.indexOf(entry.el) !== -1)
+      setOpen(entry.el, before.open.indexOf(entry.el) !== -1)
     })
     menu.scrollTop = before.scrollTop
     before = null
     status.textContent = ''
+  }
+
+  // The toggle button says if the item is open, as 01-nav.js does
+  function setOpen (el, open) {
+    el.classList.toggle('is-active', open)
+    var toggle = Array.from(el.children).find(function (child) { return child.matches('.nav-item-toggle') })
+    if (toggle) toggle.setAttribute('aria-expanded', open)
   }
 
   function normalize (text) {
