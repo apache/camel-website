@@ -24,6 +24,7 @@
 @import url('doc.css') layer(content);
 @import url('static.css') layer(content);
 @import url('tabs.css') layer(content);
+@import url('upgrade-impacts.css') layer(content);
 @import url('primitives.css') layer(primitives);
 @import url('frontpage.css') layer(pages);
 @import url('pagination.css') layer(pages);

@@ -1,0 +1,8 @@
+<div class="upgrade-impacts">
+<p class="upgrade-impacts-status">{{total}} {{#if one}}entry{{else}}entries{{/if}} in this guide:</p>
+<ul class="upgrade-impacts-counts">
+{{#each impacts}}
+<li><span class="upgrade-impact-{{impact}}" data-impact="{{impact}}">{{count}} {{label}}</span></li>
+{{/each}}
+</ul>
+</div>
