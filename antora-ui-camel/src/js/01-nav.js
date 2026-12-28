@@ -28,6 +28,8 @@
     menuPanel.scrollTop = 0
   }
 
+  syncExpanded()
+
   find(menuPanel, '.nav-item-toggle').forEach(function (btn) {
     var li = btn.parentElement
     btn.addEventListener('click', toggleActive.bind(li))
@@ -43,6 +45,8 @@
     var activatePanel = currentPanel === null || currentPanel.dataset.panel === 'menu' ? 'explore' : 'menu'
     nav.querySelector(`[data-panel=${activatePanel}]`).classList.toggle('is-active')
     if (currentPanel !== null) currentPanel.classList.toggle('is-active')
+    var context = this.querySelector('.context')
+    if (context) context.setAttribute('aria-expanded', activatePanel === 'explore')
   })
 
   // NOTE prevent text from being selected by double click
@@ -85,6 +89,7 @@
     navItem.classList.add('is-current-page')
     currentPageItem = navItem
     activateCurrentPath(navItem)
+    syncExpanded()
     scrollItemToMidpoint(menuPanel, navLink)
   }
 
@@ -107,6 +112,13 @@
 
   function toggleActive () {
     this.classList.toggle('is-active')
+    syncExpanded()
+  }
+
+  function syncExpanded () {
+    find(menuPanel, '.nav-item-toggle').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', btn.parentElement.classList.contains('is-active'))
+    })
   }
 
   function showNav (e) {
@@ -114,6 +126,7 @@
     var html = document.documentElement
     html.classList.add('is-clipped--nav')
     navToggle.classList.add('is-active')
+    navToggle.setAttribute('aria-expanded', 'true')
     navContainer.classList.add('is-active')
     html.addEventListener('click', hideNav)
     concealEvent(e)
@@ -123,6 +136,7 @@
     var html = document.documentElement
     html.classList.remove('is-clipped--nav')
     navToggle.classList.remove('is-active')
+    navToggle.setAttribute('aria-expanded', 'false')
     navContainer.classList.remove('is-active')
     html.removeEventListener('click', hideNav)
     concealEvent(e)

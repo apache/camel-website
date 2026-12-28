@@ -99,13 +99,13 @@
   --nav-line-height: 1.35;
   --nav-heading-font-color: var(--color-ink);
   --nav-muted-color: var(--color-jet-50);
-  --nav-panel-divider-color: var(--color-smoke-50);
-  --nav-secondary-background: var(--color-smoke-70);
+  --nav-panel-divider-color: var(--color-line);
+  --nav-secondary-background: var(--color-paper);
   /* toolbar */
   --toolbar-background: rgb(250 247 241 / 92%);
   --toolbar-border-color: var(--panel-border-color);
   --page-version-menu-background: var(--color-white);
-  --page-version-missing-font-color: var(--color-gray-30);
+  --page-version-missing-font-color: var(--color-ink-muted);
   /* toc */
   --toc-font-color: var(--nav-muted-color);
   --toc-line-height: 1.2;

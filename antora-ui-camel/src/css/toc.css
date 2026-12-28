@@ -2,6 +2,10 @@
   color: var(--toc-font-color);
 }
 
+.toc.embedded {
+  margin-top: calc(20 / var(--rem-base) * 1rem);
+}
+
 .toc.sidebar .toc-menu {
   margin-right: 0;
   position: sticky;
@@ -88,6 +92,16 @@
   border-left-color: var(--color-camel-orange);
   color: var(--color-ink);
   font-weight: 600;
+}
+
+/* A list inside the article reads as content, so its links look like the
+   article's links. The docs rail sits outside the article and stays quiet. */
+.doc .toc .toc-menu a {
+  color: var(--link-font-color);
+}
+
+.doc .toc .toc-menu a:hover {
+  color: var(--link_hover-font-color);
 }
 
 .sidebar.toc .toc-menu a:focus {
