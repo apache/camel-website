@@ -1,6 +1,6 @@
 ---
 title: "Why Camel"
-description: "Why Apache Camel: what it is, its top 50 features, when to use it (and when not), why teams trust it in production, and the design idea that has not changed since 2007."
+description: "Why Apache Camel: what it is, its features, when to use it (and when not), why teams trust it in production, and the design idea that has not changed since 2007."
 lead: >-
   Five short reads, in the order most people need them: what Camel is, what it can do, the
   problems it fits, why teams trust it in production, and the idea behind it.
@@ -12,10 +12,10 @@ cards:
       in Java, YAML or XML. Includes the project's numbers.
     url: /what-is-apache-camel/
   - tag: "2"
-    title: Top 50 features
+    title: Features
     body: >-
-      What Camel can do, on one page: 50 features in nine topics, from routes and connectors to the
-      Camel CLI and AI, with picks by role and what Camel 4 added.
+      The parts you don't have to write: one small route that gets retries, no duplicates and a
+      circuit breaker, then all the features on one page.
     url: /features/
   - tag: "3"
     title: When to use it

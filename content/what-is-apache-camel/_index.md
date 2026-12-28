@@ -184,7 +184,7 @@ Or design visually: [Kaoto](https://kaoto.io) | [Karavan](https://github.com/apa
 ## Go deeper
 
 - [When to use Apache Camel](/when-to-use/) — common use cases and when Camel is the right fit
-- [Top 50 Camel features](/features/) — what Camel can do, on one page, in nine topics
+- [Features](/features/) — the parts you don't have to write, shown with one small route, then all the features on one page
 - [Getting Started Guide](/manual/getting-started.html) — build your first integration
 - [Component Catalog](/components/next/) — browse {{< stat "components" >}} connectors
 - [Enterprise Integration Patterns](/components/next/eips/enterprise-integration-patterns.html) — the pattern library

@@ -1,6 +1,6 @@
 # Feature icons
 
-The icons of the Top 50 features page (`/features/`, `layouts/features/list.html`), one SVG per
+The icons of the features page (`/features/`, `layouts/features/list.html`), one SVG per
 icon name used in `data/features.yaml`.
 
 They are [Material Symbols](https://fonts.google.com/icons) (rounded, weight 400) by Google,

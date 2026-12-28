@@ -1,613 +1,292 @@
-# The top 50 Camel features (/features/, #1871), read by layouts/features/list.html.
+# The features page (/features/, #1871), read by layouts/features/list.html.
 #
-# Topics are in reading order: what a route is and what it connects to, then
-# the Camel CLI and AI (to build with, and to build), then how routes are
-# written, handle data and failure, run and are operated. Each topic has a key
-# (its anchor), a name, a lead (one line a reader takes in while scrolling), an
-# icon, and optionally more (one link after the lead).
+# The page sells Camel by example: one small route that grows, a need at a time
+# (story), then the whole route and a picture of it running (whole), the same
+# loop for AI agents (agents), and all the features in one compact list
+# (topics).
 #
-# Each feature: name, summary (one sentence, short enough to read at a glance),
-# url (the docs page it links), icon, relevance (essential, common or
-# specialist), and optionally since (the Camel 4 release that added it, as its
-# docs state it), also (more links) and id (its anchor, when the one made
-# from its name would not start with a letter).
-#
-# Icons are the names of Material Symbols (rounded, Apache License 2.0) in
-# assets/icons/features/. To add one, see the README there.
+# The code is real. The route was run with Kafka, PostgreSQL and an HTTP
+# service, and each claim beside it was tried: a duplicate, a carrier that
+# answers 503, an order the database refuses, a database that stops, a restart,
+# the chaos run, and the export to Spring Boot and Quarkus. Run it again when
+# you change it, and keep the snippets in story the same as the lines in whole.
 #
 # Docs links go to the `next` version of versioned docs, as other website pages
 # do: that version is always published, so check:links finds the page.
 
-# "Find what matters to you": a card per audience, in this order, with the
-# features to read first (picks, by feature name; a name that is not a
-# feature fails the build).
-audiences:
-  - key: new
-    label: New to Camel
-    icon: school
-    lead: Start with these to see what a Camel integration is made of.
-    picks:
-      - Routes
-      - Enterprise Integration Patterns
-      - 350+ components
-      - YAML DSL
-      - Camel CLI
-      - Live reload
-      - Camel TUI
-      - Visual designers
-  - key: developers
-    label: Developers
-    icon: code
-    lead: What you will use every day to build, run and test routes.
-    picks:
-      - Camel CLI
-      - Live reload
-      - AI assistant in the CLI and TUI
-      - Java DSL
-      - Simple expression language
-      - Error handling and redelivery
-      - Testing routes
-      - Chaos testing
-      - Spring Boot
-      - Quarkus
-  - key: architects
-    label: Architects
-    icon: architecture
-    lead: Patterns and building blocks for the shape of a whole system.
-    picks:
-      - Enterprise Integration Patterns
-      - Message brokers
-      - Contract-first REST
-      - Idempotent consumer
-      - Circuit breaker
-      - Transactions and sagas
-      - Change data capture
-      - AI patterns
-  - key: operations
-    label: Operations
-    icon: monitor_heart
-    lead: How to deploy, watch and secure Camel in production.
-    picks:
-      - Kubernetes
-      - Health checks
-      - Observability Services
-      - Error handling and redelivery
-      - Circuit breaker
-      - Security policy enforcement
-      - Secrets from vaults
-      - AI assistant in the CLI and TUI
-  - key: ai
-    label: AI builders
-    icon: network_intelligence
-    lead: Connect models and agents to the systems they need.
-    picks:
-      - Camel MCP server for coding assistants
-      - AI assistant in the CLI and TUI
-      - AI patterns
-      - Chat with LLMs
-      - Routes as MCP tools
-      - A2A agents
-      - Governed AI agents
+# The first version of the route, in the hero.
+start:
+  file: Orders.java
+  lang: java
+  code: |
+    from("kafka:orders?groupId=shop")
+        .unmarshal().json()
+        .to("sql:insert into orders values (:#id, :#item)");
+  caption: Orders come in from Kafka and end up in a database. That is all the code.
 
-# "The fast loop": a band near the top on building with the Camel CLI and AI.
-# Each step links the feature card (by name) that tells more; a name that is
-# not a feature fails the build.
-loop:
-  eyebrow: The fast feedback loop, for you and your agent
-  title: Camel CLI + AI
+# Each step: need (what goes wrong, or what somebody asks for), text (what Camel
+# does about it, in Markdown), and code with its lang.
+story:
+  title: Then real life happens
   lead: >-
-    From an idea to a running, tested route in one terminal. Your AI assistant writes the route,
-    the Camel CLI runs it and reloads it on every save, and you see what it does while it runs.
-    An AI agent works the same loop on its own: it runs the route, reads what happened and fixes
-    it, in seconds. No project and no build file until you want one.
+    The first version of an integration is easy. The work is in everything that comes after.
+    Here is what that takes with Camel.
+  steps:
+    - need: The database is down for a moment
+      text: >-
+        Camel tries again, and waits longer each time. An order that still fails goes to a topic
+        of its own, just as it arrived, so you can send it again.
+        [Error handling](/manual/exception-clause.html)
+      lang: java
+      code: |
+        onException(Exception.class)
+            .maximumRedeliveries(3).useExponentialBackOff()
+            .handled(true).useOriginalMessage()
+            .to("kafka:orders-failed");
+    - need: The same order arrives twice
+      text: >-
+        Camel remembers the orders it has handled and skips the second one. It keeps the list in
+        your database, so it still knows after a restart.
+        [Idempotent consumer](/components/next/eips/idempotentConsumer-eip.html)
+      lang: java
+      code: |
+        .idempotentConsumer(jsonpath("$.id"))
+            .idempotentRepository("seen")
+    - need: The carrier's service stops answering
+      text: >-
+        The order goes through anyway, with a delivery date that follows later. If the carrier
+        keeps failing, Camel stops calling it for a while.
+        [Circuit breaker](/components/next/eips/circuitBreaker-eip.html)
+      lang: java
+      code: |
+        .circuitBreaker()
+            .toV("http:{{carrier}}", null, "eta")
+            .convertVariableTo("eta", String.class)
+        .onFallback()
+            .setVariable("eta", constant("to be confirmed"))
+        .end()
+    - need: Somebody asks if it is working
+      text: >-
+        Health checks and Prometheus metrics for every route, with one option and no code.
+        [Observability](/components/next/others/observability-services.html)
+      lang: shell
+      code: |
+        camel run * --observe
+    - need: Somebody asks if it will survive production
+      text: >-
+        Break it on purpose. Here one database write in five fails for 20 seconds, and Camel
+        checks that no order was given up on.
+        [Chaos testing](/components/next/others/chaos.html)
+      lang: shell
+      code: |
+        $ cat outage.chaos
+        endpoint=sql:* error rate=0.2 until=20s expect=orders:handled<=0
+
+        $ camel run * --chaos=outage.chaos --max-seconds=40
+        Chaos verdict: PASS (1 expectation met)
+    - need: It has to run where everything else runs
+      text: >-
+        Export the same route as a Spring Boot or Quarkus project, and deploy it as you deploy
+        the rest. [Export](/manual/camel-jbang-projects.html)
+      lang: shell
+      code: |
+        camel export * --runtime=spring-boot --gav=com.acme:orders:1.0
+
+whole:
+  title: And this is all of it
+  lead: >-
+    Retries, a place for failed orders, no duplicates, and a carrier that may be down: one route
+    that you can still read from top to bottom.
+  file: Orders.java
+  lang: java
+  code: |
+    onException(Exception.class)
+        .maximumRedeliveries(3).useExponentialBackOff()
+        .handled(true).useOriginalMessage()
+        .to("kafka:orders-failed");
+
+    from("kafka:orders?groupId=shop")
+        .routeId("orders")
+        .idempotentConsumer(jsonpath("$.id"))
+            .idempotentRepository("seen")
+        .circuitBreaker()
+            .toV("http:{{carrier}}", null, "eta")
+            .convertVariableTo("eta", String.class)
+        .onFallback()
+            .setVariable("eta", constant("to be confirmed"))
+        .end()
+        .unmarshal().json()
+        .to("sql:insert into orders values (:#id, :#item, :#${variable.eta})");
+  note: >-
+    What is left is a few lines of settings: where Kafka, the database and the carrier are. Prefer
+    [YAML](/components/next/others/yaml-dsl.html) or a
+    [visual designer](/tooling/)? The same route works there too.
+  picture:
+    src: /features/orders-route-tui.png
+    width: 1012
+    height: 722
+    alt: >-
+      The orders route as a diagram, with the number of messages at each step: 52 from Kafka, 48 past
+      the duplicate check, 43 answers and 5 failures from the carrier, 48 into the database
+    caption: >-
+      The same route while it runs, in the [Camel TUI](/manual/camel-jbang-tui.html): 52 orders came
+      in, 4 were duplicates, the carrier failed for 5, and 48 are in the database.
+
+agents:
+  eyebrow: Camel CLI + AI
+  title: Your AI agent can do this too
+  lead: >-
+    A route is short to read, short to write, and it tells what it did. That suits you, and it
+    suits an AI agent: it writes the route, runs it, reads what happened and fixes it.
   steps:
     - label: Write
       command: camel mcp
-      text: Your AI coding assistant writes the route, with the Camel catalog at hand.
+      text: Your AI assistant writes the route, with the Camel catalog at hand.
       icon: smart_toy
-      feature: Camel MCP server for coding assistants
+      url: /manual/camel-jbang-mcp.html
     - label: Run
       command: camel run --dev
       text: Runs it, and reloads it every time you save.
       icon: autorenew
-      feature: Live reload
+      url: /manual/camel-jbang-running.html#_dev_mode_with_live_reload
     - label: Watch
       command: camel tui
-      text: Messages, logs and a live route diagram, as it runs.
+      text: Messages, logs and a live route diagram.
       icon: view_quilt
-      feature: Camel TUI
+      url: /manual/camel-jbang-tui.html
     - label: Ask
       command: camel ask
       text: An AI that sees the running integration tells you why it fails.
       icon: wand_stars
-      feature: AI assistant in the CLI and TUI
+      url: /manual/camel-jbang-ai.html
     - label: Test
       command: camel test run
-      text: Run end-to-end tests with Citrus.
+      text: End-to-end tests with Citrus.
       icon: task_alt
-      feature: Testing routes
+      url: /manual/camel-jbang-test.html
     - label: Ship
       command: camel export
       text: A Maven project for Spring Boot, Quarkus or Camel Main.
       icon: package_2
-      feature: Camel CLI
-  # One line under the steps, in Markdown.
-  note: >-
-    In development, not released yet: [Camel Kit](/camel-kit/next/index.html) gives your
-    assistant a whole workflow, from design and plan to code, then checks that the integration
-    builds, starts and passes its tests.
+      url: /manual/camel-jbang-projects.html
+  # A figure and what it says, each with a link that backs it.
+  facts:
+    - figure: ~100 ms
+      text: >-
+        for a Camel CLI command, so an agent can try again and again.
+        [The CLI in Camel 4.24](/blog/2026/12/camel-cli-424/)
+    - figure: 74 → 93%
+      text: >-
+        on our benchmark after one week of fixes in Camel, for a new model that runs on a laptop.
+        [Local model benchmark](/blog/2026/12/camel-local-model-benchmark-round-5/)
 
-# "Why AI agents work well with Camel": a band after the loop, with a card per
-# reason (title, icon, text in Markdown, and links).
-agents:
-  eyebrow: Built for people and AI agents alike
-  title: Why AI agents work well with Camel
-  lead: >-
-    What makes Camel quick for you makes it quick for an AI agent too: little to read, little to
-    write, and an integration that tells you what it is and what it does.
-  points:
-    - title: A fast feedback loop for both
-      icon: speed
-      text: >-
-        The agent works the loop you do: it writes a route, runs it with live reload, reads what
-        happened and fixes it. A Camel CLI command takes about 100 ms, with JSON output and
-        documented exit codes, so an agent can call it again and again without waiting.
-      links:
-        - { name: The Camel CLI in Camel 4.24, url: /blog/2026/12/camel-cli-424/ }
-    - title: Few tokens to read and write
-      icon: token
-      text: >-
-        A route says what happens, step by step, in a few lines, and the 350+ components hold the
-        code that does it. An agent reads and writes much less than for the same integration
-        coded by hand, so a task costs fewer tokens and fits in a small context window.
-      links:
-        - { name: YAML DSL, url: /components/next/others/yaml-dsl.html }
-    - title: Small local models can do it
-      icon: laptop_mac
-      text: >-
-        Short routes that Camel checks are within reach of a model small enough to run on your
-        own laptop. We measure it: one week of fixes in Camel took a new local model from 74 to
-        93 percent on our benchmark.
-      links:
-        - { name: The local model benchmark, url: /blog/2026/12/camel-local-model-benchmark-round-5/ }
-        - { name: Local models in the TUI, url: /manual/camel-jbang-tui-local-models.html }
-    - title: Architecture diagrams fused with a bit of code
-      icon: flowchart
-      text: >-
-        Camel knows each route as a model of endpoints and patterns, not just as source code.
-        Before it runs, the catalog describes every option and the CLI draws the route diagram.
-        While it runs, it reports how its routes connect, what each step did, its traces and its
-        message history. You and your agent ask the integration, instead of guessing from the
-        code.
-      links:
-        - { name: Route diagrams, url: /manual/route-diagram.html }
-        - { name: Runtime introspection over MCP, url: /manual/camel-jbang-mcp.html#_runtime_introspection }
-
-categories:
-  - key: routing
-    name: Routes and patterns
-    lead: Build an integration from routes and 65+ proven integration patterns.
-    icon: account_tree
-    features:
-      - name: Routes
-        summary: >-
-          Take messages from one endpoint, process them step by step and send them on. Every Camel
-          integration is built from routes.
-        url: /manual/routes.html
-        icon: route
-        relevance: essential
-      - name: Enterprise Integration Patterns
-        summary: >-
-          65+ patterns from the Enterprise Integration Patterns book, ready to use in any route.
-        url: /components/next/eips/enterprise-integration-patterns.html
-        icon: schema
-        relevance: essential
-      - name: Content-based router
-        summary: >-
-          Send each message down a different path depending on its content, like if/else for
-          messages.
-        url: /components/next/eips/choice-eip.html
-        icon: alt_route
-        relevance: essential
-      - name: Split and aggregate
-        summary: >-
-          Split one message into many and process each part, then combine messages back into one.
-        url: /components/next/eips/split-eip.html
-        icon: arrow_split
-        also:
-          - { name: Aggregate, url: /components/next/eips/aggregate-eip.html }
-        relevance: essential
-      - name: Route templates
-        summary: >-
-          Write a route once with parameters, and create as many routes from it as you need.
-        url: /manual/route-template.html
-        icon: stacks
-        relevance: common
-      - name: Timers and schedules
-        summary: >-
-          Start a route every few seconds or on a cron schedule, for polling and batch jobs.
-        url: /components/next/timer-component.html
-        icon: schedule
-        also:
-          - { name: Cron, url: /components/next/cron-component.html }
-          - { name: Quartz, url: /components/next/quartz-component.html }
-        relevance: common
-
+# All the features. Each topic has a key (its anchor), a name and an icon: a
+# Material Symbol in assets/icons/features/, see the README there. Each feature
+# has a name, a url, a text (Markdown, a few words: it is one line in a list)
+# and optionally since (the Camel 4 release that added it, as its docs state).
+list:
+  title: And a lot more
+  lead: What most integrations need sooner or later. Each links to its documentation.
+topics:
   - key: connectivity
-    name: Connectivity
-    lead: Talk to 350+ systems, each through one endpoint URI.
+    name: Connect
     icon: hub
     features:
-      - name: 350+ components
-        id: components
-        summary: >-
-          Ready-made connectors for message brokers, databases, files, APIs, cloud and SaaS
-          services.
-        url: /components/next/index.html
-        icon: widgets
-        relevance: essential
-      - name: Kafka
-        summary: >-
-          Produce to and consume from Apache Kafka topics.
-        url: /components/next/kafka-component.html
-        icon: stream
-        relevance: essential
-      - name: Message brokers
-        summary: >-
-          Send and receive messages over JMS, ActiveMQ, AMQP, RabbitMQ and MQTT.
-        url: /components/next/jms-component.html
-        icon: move_to_inbox
-        also:
-          - { name: AMQP, url: /components/next/amqp-component.html }
-          - { name: RabbitMQ, url: /components/next/spring-rabbitmq-component.html }
-          - { name: MQTT, url: /components/next/paho-mqtt5-component.html }
-        relevance: essential
-      - name: Files and FTP
-        summary: >-
-          Read and write files in a directory, or on FTP and SFTP servers.
-        url: /components/next/file-component.html
-        icon: folder_open
-        also:
-          - { name: FTP and SFTP, url: /components/next/ftp-component.html }
-        relevance: essential
-      - name: HTTP
-        summary: >-
-          Serve HTTP endpoints on your runtime's own HTTP server, and call HTTP services from a
-          route.
-        url: /components/next/platform-http-component.html
-        icon: http
-        also:
-          - { name: HTTP client, url: /components/next/http-component.html }
-        relevance: common
-      - name: Databases
-        summary: >-
-          Query and update databases with SQL, JDBC or JPA, and NoSQL stores such as MongoDB.
-        url: /components/next/sql-component.html
-        icon: database
-        relevance: common
-      - name: Cloud services
-        summary: >-
-          Storage, queues, functions and more on AWS, Azure and Google Cloud.
-        url: /components/next/aws-summary.html
-        icon: cloud
-        also:
-          - { name: Azure, url: /components/next/azure-summary.html }
-          - { name: Google, url: /components/next/google-summary.html }
-        relevance: common
-      - name: Kamelets
-        summary: >-
-          Ready-made route snippets that read from, write to or transform for a system, used like
-          one endpoint.
-        url: /camel-kamelets/next/index.html
-        icon: extension
-        relevance: common
-      - name: Change data capture
-        summary: >-
-          Turn every insert, update and delete in a database into a message, with Debezium.
-        url: /components/next/debezium-summary.html
-        icon: track_changes
-        relevance: specialist
+      - { name: 350+ connectors, url: /components/next/index.html, text: "brokers, databases, files, APIs, cloud and SaaS" }
+      - { name: Kafka, url: /components/next/kafka-component.html, text: "produce to and consume from topics" }
+      - { name: Message brokers, url: /components/next/jms-component.html, text: "JMS, [AMQP](/components/next/amqp-component.html), [RabbitMQ](/components/next/spring-rabbitmq-component.html), [MQTT](/components/next/paho-mqtt5-component.html)" }
+      - { name: Files, url: /components/next/file-component.html, text: "on disk, or over [FTP and SFTP](/components/next/ftp-component.html)" }
+      - { name: HTTP, url: /components/next/platform-http-component.html, text: "serve it, and [call it](/components/next/http-component.html)" }
+      - { name: Databases, url: /components/next/sql-component.html, text: "SQL, JDBC, JPA, MongoDB and more" }
+      - { name: Cloud, url: /components/next/aws-summary.html, text: "AWS, [Azure](/components/next/azure-summary.html), [Google Cloud](/components/next/google-summary.html)" }
+      - { name: Kamelets, url: /camel-kamelets/next/index.html, text: "ready-made snippets for common sources and targets" }
+      - { name: Change data capture, url: /components/next/debezium-summary.html, text: "database changes as messages, with Debezium" }
 
-  - key: tooling
-    name: Develop with the CLI and AI
-    lead: Write a route with an AI assistant, run it with live reload, watch it, ask why, and test it.
-    icon: build
+  - key: routing
+    name: Route
+    icon: account_tree
     features:
-      - name: Camel CLI
-        summary: >-
-          Create a route with camel init, run it with camel run, and export it to a Maven project
-          when it is ready.
-        url: /manual/camel-jbang.html
-        icon: terminal
-        also:
-          - { name: Export, url: /manual/camel-jbang-projects.html }
-        relevance: essential
-      - name: Live reload
-        summary: >-
-          Run with camel run --dev and the route reloads every time you save a file, with no
-          restart.
-        url: /manual/camel-jbang-running.html#_dev_mode_with_live_reload
-        icon: autorenew
-        relevance: essential
-      - name: Camel TUI
-        summary: >-
-          A terminal UI to watch running integrations: messages, logs and a live route diagram.
-        url: /manual/camel-jbang-tui.html
-        icon: view_quilt
-        relevance: common
-        since: "4.20"
-      - name: AI assistant in the CLI and TUI
-        summary: >-
-          Ask a running integration what it does or why it fails with camel ask, explain or harden a
-          route, or chat in the TUI's AI panel, with hosted or local models.
-        url: /manual/camel-jbang-ai.html
-        icon: wand_stars
-        also:
-          - { name: TUI AI panel, url: /manual/camel-jbang-tui-ai.html }
-          - { name: Local models, url: /manual/camel-jbang-ai-providers.html }
-        relevance: common
-      - name: Camel MCP server for coding assistants
-        summary: >-
-          Give AI coding assistants the Camel catalog over MCP, to look up components and validate
-          the routes they write. Runs with camel mcp, which needs JBang.
-        url: /manual/camel-jbang-mcp.html
-        icon: smart_toy
-        also:
-          - { name: Agents drive the TUI, url: /manual/camel-jbang-tui-ai-agents.html }
-          - { name: Camel Kit (in development), url: /camel-kit/next/index.html }
-        relevance: common
-      - name: Dev Services
-        summary: >-
-          Start local databases and message brokers for development and tests from the Camel CLI.
-        url: /manual/camel-jbang-dev-services.html
-        icon: dns
-        relevance: common
-      - name: Debugging
-        summary: >-
-          Step through routes with breakpoints, in Camel's route debugger or your IDE.
-        url: /manual/camel-jbang-debugging.html
-        icon: bug_report
-        relevance: common
-      - name: Testing routes
-        summary: >-
-          Test routes with JUnit, mocks and real services in containers, or end to end with Citrus
-          and camel test.
-        url: /manual/testing.html
-        icon: task_alt
-        also:
-          - { name: Test Infra, url: /manual/test-infra.html }
-          - { name: camel test, url: /manual/camel-jbang-test.html }
-        relevance: essential
-
-  - key: ai
-    name: AI in your integrations
-    lead: Connect models and agents to your systems, with the same routes and patterns.
-    icon: network_intelligence
-    features:
-      - name: AI patterns
-        summary: >-
-          RAG, tool calling, agents and guardrails, mapped to the Camel patterns that implement
-          them.
-        url: /components/next/eips/ai-patterns.html
-        icon: psychology
-        relevance: common
-      - name: Chat with LLMs
-        summary: >-
-          Send prompts to OpenAI, any OpenAI-compatible server or LangChain4j chat models, from a
-          route.
-        url: /components/next/openai-component.html
-        icon: forum
-        also:
-          - { name: LangChain4j, url: /components/next/langchain4j-chat-component.html }
-        relevance: common
-        since: "4.5"
-      - name: Routes as MCP tools
-        summary: >-
-          Expose routes as tools, resources and prompts of an MCP server, for AI agents to call.
-        url: /components/next/others/mcp-server.html
-        icon: handyman
-        relevance: specialist
-        since: "4.22"
-      - name: A2A agents
-        summary: >-
-          Expose a route as an agent, and call remote agents, with the Agent2Agent protocol.
-        url: /components/next/a2a-component.html
-        icon: diversity_3
-        relevance: specialist
-        since: "4.21"
-      - name: Governed AI agents
-        summary: >-
-          Check who calls each tool, authorize every tool call and trace what agents do, in the
-          route that is the tool.
-        url: /manual/governed-ai-agents.html
-        icon: shield_person
-        relevance: specialist
-
-  - key: dsls
-    name: Ways to write routes
-    lead: Java, YAML, XML or a visual designer, for the same routes.
-    icon: edit_note
-    features:
-      - name: YAML DSL
-        summary: >-
-          Write routes, route templates, REST APIs and beans in YAML files, with no Java code.
-        url: /components/next/others/yaml-dsl.html
-        icon: list_alt
-        relevance: essential
-      - name: Java DSL
-        summary: >-
-          Write routes in Java, with the full help of your IDE and compiler.
-        url: /manual/java-dsl.html
-        icon: code
-        relevance: essential
-      - name: XML DSL
-        summary: >-
-          Write routes in XML files, read by a fast parser generated from the Camel model.
-        url: /components/next/others/java-xml-io-dsl.html
-        icon: code_blocks
-        relevance: common
-      - name: REST DSL
-        summary: >-
-          Define REST services next to your routes, with JSON and XML binding.
-        url: /manual/rest-dsl.html
-        icon: api
-        relevance: common
-      - name: Contract-first REST
-        summary: >-
-          Start from an OpenAPI specification and map each of its operations to a route.
-        url: /manual/rest-dsl-openapi.html
-        icon: contract
-        relevance: common
-        since: "4.6"
-      - name: Visual designers
-        summary: >-
-          Design and edit routes visually instead of writing them by hand, with Kaoto in VS Code
-          or Camel Karavan.
-        url: /tooling/
-        icon: draw
-        also:
-          - { name: Kaoto, url: https://kaoto.io }
-          - { name: Camel Karavan, url: https://github.com/apache/camel-karavan }
-        relevance: common
+      - { name: Routes, url: /manual/routes.html, text: "from here, to there, step by step" }
+      - { name: 65+ integration patterns, url: /components/next/eips/enterprise-integration-patterns.html, text: "from the book, ready to use" }
+      - { name: Content-based router, url: /components/next/eips/choice-eip.html, text: "if and else for messages" }
+      - { name: Split, url: /components/next/eips/split-eip.html, text: "make one message many, and [aggregate](/components/next/eips/aggregate-eip.html) them again" }
+      - { name: Route templates, url: /manual/route-template.html, text: "write once, reuse with parameters" }
+      - { name: Timers, url: /components/next/timer-component.html, text: "every few seconds, or on a [cron](/components/next/cron-component.html) schedule" }
 
   - key: data
-    name: Data and expressions
-    lead: Read, convert and reshape any message on its way through.
+    name: Transform
     icon: data_object
     features:
-      - name: Simple expression language
-        summary: >-
-          Read the body, headers and properties of a message with ${...} placeholders, right in
-          the route.
-        url: /components/next/languages/simple-language.html
-        icon: function
-        also:
-          - { name: Other languages, url: /components/next/languages/index.html }
-        relevance: essential
-      - name: Data formats
-        summary: >-
-          Turn messages into and out of JSON, XML, CSV, Avro, Protobuf and more, in one step.
-        url: /components/next/dataformats/index.html
-        icon: transform
-        relevance: common
-      - name: Call your Java beans
-        summary: >-
-          Call a method on your own Java class from a route, with the message bound to its
-          parameters.
-        url: /components/next/eips/bean-eip.html
-        icon: coffee
-        relevance: common
+      - { name: Data formats, url: /components/next/dataformats/index.html, text: "JSON, XML, CSV, Avro, Protobuf and more" }
+      - { name: Simple, url: /components/next/languages/simple-language.html, text: "a small expression language, one of [many](/components/next/languages/index.html)" }
+      - { name: Your own Java, url: /components/next/eips/bean-eip.html, text: "call any method from a route" }
 
   - key: reliability
-    name: Reliability
-    lead: Retry, recover and stay consistent when something fails, and try it out before production.
-    more: { name: How we hunt the bugs that are hard to reproduce, url: /trust/#hunting-the-bugs-that-are-hard-to-reproduce }
+    name: Survive failure
     icon: verified_user
     features:
-      - name: Error handling and redelivery
-        summary: >-
-          Retry failed deliveries, and move messages that keep failing to a dead letter channel.
-        url: /manual/error-handler.html
-        icon: restart_alt
-        relevance: essential
-      - name: Chaos testing
-        summary: >-
-          Turn on faults in a running integration while you develop it, and see whether your error
-          handling copes. Or let an AI pick the faults and report what held and what broke.
-        url: /components/next/others/chaos.html
-        icon: crisis_alert
-        also:
-          - { name: Break your routes on purpose, url: /blog/2026/12/camel-chaos/ }
-          - { name: Let an AI do it, url: /blog/2026/12/let-there-be-chaos/ }
-        relevance: common
-        since: "4.24"
-      - name: Circuit breaker
-        summary: >-
-          Stop calling a service that keeps failing, so one outage does not spread to the others.
-        url: /components/next/eips/circuitBreaker-eip.html
-        icon: power_off
-        relevance: common
-      - name: Idempotent consumer
-        summary: >-
-          Process each message only once, even when the same message arrives twice.
-        url: /components/next/eips/idempotentConsumer-eip.html
-        icon: fingerprint
-        relevance: common
-      - name: Transactions and sagas
-        summary: >-
-          Commit or roll back database and messaging work together, or undo a long-running action
-          across services.
-        url: /components/next/eips/transactional-client.html
-        icon: handshake
-        also:
-          - { name: Saga, url: /components/next/eips/saga-eip.html }
-        relevance: specialist
+      - { name: Retries and dead letters, url: /manual/error-handler.html, text: "try again, or set it aside" }
+      - { name: Circuit breaker, url: /components/next/eips/circuitBreaker-eip.html, text: "keep one outage from spreading" }
+      - { name: Idempotent consumer, url: /components/next/eips/idempotentConsumer-eip.html, text: "handle each message once" }
+      - { name: Transactions, url: /components/next/eips/transactional-client.html, text: "all or nothing, or a [saga](/components/next/eips/saga-eip.html) across services" }
+      - { name: Chaos testing, url: /components/next/others/chaos.html, text: "break it before production does", since: "4.24" }
+
+  - key: dsls
+    name: Write it your way
+    icon: edit_note
+    features:
+      - { name: YAML, url: /components/next/others/yaml-dsl.html, text: "routes with no Java code" }
+      - { name: Java, url: /manual/java-dsl.html, text: "your IDE and compiler help" }
+      - { name: XML, url: /components/next/others/java-xml-io-dsl.html, text: "the same routes, in XML files" }
+      - { name: Visual designers, url: /tooling/, text: "[Kaoto](https://kaoto.io) and [Camel Karavan](https://github.com/apache/camel-karavan)" }
+      - { name: REST DSL, url: /manual/rest-dsl.html, text: "REST services next to your routes" }
+      - { name: Contract-first REST, url: /manual/rest-dsl-openapi.html, text: "start from an OpenAPI file", since: "4.6" }
+
+  - key: tooling
+    name: Develop fast
+    icon: build
+    features:
+      - { name: Camel CLI, url: /manual/camel-jbang.html, text: "run a route with no project" }
+      - { name: Live reload, url: "/manual/camel-jbang-running.html#_dev_mode_with_live_reload", text: "save, and it runs the change" }
+      - { name: Camel TUI, url: /manual/camel-jbang-tui.html, text: "see what runs, in your terminal", since: "4.20" }
+      - { name: Dev Services, url: /manual/camel-jbang-dev-services.html, text: "brokers and databases, started for you" }
+      - { name: Debugging, url: /manual/camel-jbang-debugging.html, text: "breakpoints in a route" }
+      - { name: Testing, url: /manual/testing.html, text: "JUnit, mocks and [containers](/manual/test-infra.html)" }
+      - { name: AI help, url: /manual/camel-jbang-ai.html, text: "ask why it fails, with hosted or [local models](/manual/camel-jbang-ai-providers.html)" }
+      - { name: MCP server, url: /manual/camel-jbang-mcp.html, text: "Camel knowledge for coding assistants" }
+
+  - key: ai
+    name: Integrate AI
+    icon: network_intelligence
+    features:
+      - { name: Chat with LLMs, url: /components/next/openai-component.html, text: "OpenAI and compatible, or [LangChain4j](/components/next/langchain4j-chat-component.html)", since: "4.5" }
+      - { name: AI patterns, url: /components/next/eips/ai-patterns.html, text: "RAG, tools, agents and guardrails" }
+      - { name: Routes as MCP tools, url: /components/next/others/mcp-server.html, text: "your systems, for AI agents", since: "4.22" }
+      - { name: A2A, url: /components/next/a2a-component.html, text: "agents that talk to each other", since: "4.21" }
+      - { name: Governed agents, url: /manual/governed-ai-agents.html, text: "authorize and trace every tool call" }
 
   - key: runtimes
-    name: Runtimes
-    lead: Run the same routes on Spring Boot, Quarkus, plain Java or Kubernetes.
+    name: Run anywhere
     icon: rocket_launch
     features:
-      - name: Spring Boot
-        summary: >-
-          Run Camel in a Spring Boot application, with auto-configuration and a starter for each
-          component.
-        url: /camel-spring-boot/next/index.html
-        icon: eco
-        relevance: essential
-      - name: Quarkus
-        summary: >-
-          Run Camel on Quarkus, with fast startup, low memory and native images.
-        url: /camel-quarkus/next/index.html
-        icon: bolt
-        relevance: essential
-      - name: Standalone with Camel Main
-        summary: >-
-          Run Camel from a plain Java main class, configured in application.properties.
-        url: /components/next/others/main.html
-        icon: play_circle
-        relevance: common
-      - name: Kubernetes
-        summary: >-
-          Build a container image and deploy your routes to Kubernetes with one Camel CLI command.
-        url: /manual/camel-jbang-kubernetes.html
-        icon: deployed_code
-        relevance: common
+      - { name: Spring Boot, url: /camel-spring-boot/next/index.html, text: "a starter for each connector" }
+      - { name: Quarkus, url: /camel-quarkus/next/index.html, text: "fast startup and native images" }
+      - { name: Camel Main, url: /components/next/others/main.html, text: "plain Java, no framework" }
+      - { name: Kubernetes, url: /manual/camel-jbang-kubernetes.html, text: "deployed with one command" }
 
   - key: production
-    name: Production and security
-    lead: Watch, manage and secure integrations once they are live.
+    name: Operate
     icon: monitor_heart
     features:
-      - name: Health checks
-        summary: >-
-          Report the health of Camel, its routes and consumers to Spring Boot, Quarkus and
-          Kubernetes probes.
-        url: /manual/health-check.html
-        icon: ecg_heart
-        relevance: essential
-      - name: Observability Services
-        summary: >-
-          Health checks, Prometheus metrics and OpenTelemetry tracing in one dependency, with preset
-          settings.
-        url: /components/next/others/observability-services.html
-        icon: visibility
-        also:
-          - { name: Micrometer metrics, url: /components/next/micrometer-component.html }
-          - { name: OpenTelemetry tracing, url: /components/next/others/opentelemetry2.html }
-        relevance: common
-        since: "4.9"
-      - name: Security policy enforcement
-        summary: >-
-          Detect insecure configuration when the application starts, before it processes any
-          message.
-        url: /manual/security-policy.html
-        icon: policy
-        relevance: common
-      - name: Secrets from vaults
-        summary: >-
-          Read passwords and keys from AWS, Azure, Google, HashiCorp, IBM or CyberArk vaults,
-          instead of configuration files.
-        url: /manual/security.html#_configuration_security_using_vaults
-        icon: key
-        relevance: common
+      - { name: Health checks, url: /manual/health-check.html, text: "ready for Kubernetes probes" }
+      - { name: Metrics and tracing, url: /components/next/others/observability-services.html, text: "Prometheus and OpenTelemetry in one dependency", since: "4.9" }
+      - { name: Security policies, url: /manual/security-policy.html, text: "find insecure settings at startup" }
+      - { name: Vaults, url: "/manual/security.html#_configuration_security_using_vaults", text: "secrets from AWS, Azure, Google, HashiCorp and more" }
+
+next:
+  title: Run your first route
+  lead: Install the Camel CLI. A couple of minutes later you have a route running.
+  code: |
+    curl -fsSL https://camel.apache.org/install.sh | sh
+    camel init hello.yaml
+    camel run hello.yaml

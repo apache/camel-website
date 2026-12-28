@@ -1,17 +1,15 @@
 ---
-title: "Top 50 Camel features"
-description: "The top 50 features of Apache Camel on one page: the fast loop of the Camel CLI and AI and why AI agents work well with Camel, then nine topics from routes and 350+ components to AI in your integrations, runtimes and production. Each links to its documentation, with picks by role and what Camel 4 added."
+title: "Features"
+description: "What Apache Camel brings to an integration, shown with one small route: retries, no duplicates, a circuit breaker, metrics, chaos testing and export to Spring Boot or Quarkus. Then all the features on one page, each with a link to its documentation."
+heading: "The parts you don't have to write"
 keywords:
 - apache camel features
 - camel overview
-- what's new in camel 4
+- integration framework
 - enterprise integration patterns
 - camel cli
 - camel ai
-- ai agents
 ---
 
-Camel does a lot, and its documentation is spread over the user manual, the component reference
-and the subproject docs. Here are the 50 features most people need, in nine topics, each in one
-sentence with a link to its documentation. Start with the fast loop: build a route with an AI
-assistant and the Camel CLI, and see why AI agents work well with Camel.
+Moving data from one system to another takes a few lines. What follows takes the time: retries,
+duplicates, services that are down, and knowing what happened. Camel has those parts ready.
