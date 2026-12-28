@@ -8,24 +8,43 @@
 # The code is real. The route was run with Kafka, PostgreSQL and an HTTP
 # service, and each claim beside it was tried: a duplicate, a carrier that
 # answers 503, an order the database refuses, a database that stops, a restart,
-# the chaos run, and the export to Spring Boot and Quarkus. Run it again when
-# you change it, and keep the snippets in story the same as the lines in whole.
+# the chaos run, and the export to Spring Boot and Quarkus. The YAML and XML
+# routes were run too, with a duplicate, a carrier that fails and an order the
+# database refuses. Run them again when you change them, and keep the snippets in
+# story the same as the lines in whole. YAML is in its canonical form.
 #
 # Docs links go to the `next` version of versioned docs, as other website pages
 # do: that version is always published, so check:links finds the page.
 
 # The first version of the route, in the hero.
 start:
-  file: Orders.java
-  lang: java
-  code: |
-    from("kafka:orders?groupId=shop")
-        .unmarshal().json()
-        .to("sql:insert into orders values (:#id, :#item)");
-  caption: Orders come in from Kafka and end up in a database. That is all the code.
+  dsl:
+    java: |
+      from("kafka:orders?groupId=shop")
+          .unmarshal().json()
+          .to("sql:insert into orders values (:#id, :#item)");
+    yaml: |
+      - route:
+          from:
+            uri: kafka:orders?groupId=shop
+            steps:
+              - unmarshal:
+                  json: {}
+              - to:
+                  uri: "sql:insert into orders values (:#id, :#item)"
+    xml: |
+      <route>
+          <from uri="kafka:orders?groupId=shop"/>
+          <unmarshal><json/></unmarshal>
+          <to uri="sql:insert into orders values (:#id, :#item)"/>
+      </route>
+  caption: >-
+    Orders come in from Kafka and end up in a database. That is all the code. Rather YAML or XML?
+    Switch the tab, and the whole page follows.
 
 # Each step: need (what goes wrong, or what somebody asks for), text (what Camel
-# does about it, in Markdown), and code with its lang.
+# does about it, in Markdown), and either code with its lang, or dsl: the same code in java, yaml
+# and xml, shown as tabs. picture is optional.
 story:
   title: Then real life happens
   lead: >-
@@ -37,41 +56,111 @@ story:
         Camel tries again, and waits longer each time. An order that still fails goes to a topic
         of its own, just as it arrived, so you can send it again.
         [Error handling](/manual/exception-clause.html)
-      lang: java
-      code: |
-        onException(Exception.class)
-            .maximumRedeliveries(3).useExponentialBackOff()
-            .handled(true).useOriginalMessage()
-            .to("kafka:orders-failed");
+      dsl:
+        java: |
+          onException(Exception.class)
+              .maximumRedeliveries(3).useExponentialBackOff()
+              .handled(true).useOriginalMessage()
+              .to("kafka:orders-failed");
+        yaml: |
+          - onException:
+              exception:
+                - java.lang.Exception
+              redeliveryPolicy:
+                maximumRedeliveries: 3
+                useExponentialBackOff: true
+              handled:
+                constant:
+                  expression: "true"
+              useOriginalMessage: true
+              steps:
+                - to:
+                    uri: kafka:orders-failed
+        xml: |
+          <onException useOriginalMessage="true">
+              <exception>java.lang.Exception</exception>
+              <redeliveryPolicy maximumRedeliveries="3" useExponentialBackOff="true"/>
+              <handled><constant>true</constant></handled>
+              <to uri="kafka:orders-failed"/>
+          </onException>
     - need: The same order arrives twice
       text: >-
         Camel remembers the orders it has handled and skips the second one. It keeps the list in
         your database, so it still knows after a restart.
         [Idempotent consumer](/components/next/eips/idempotentConsumer-eip.html)
-      lang: java
-      code: |
-        .idempotentConsumer(jsonpath("$.id"))
-            .idempotentRepository("seen")
+      dsl:
+        java: |
+          .idempotentConsumer(jsonpath("$.id"))
+              .idempotentRepository("seen")
+        yaml: |
+          - idempotentConsumer:
+              expression:
+                jsonpath:
+                  expression: $.id
+              idempotentRepository: seen
+              steps:
+                # the rest of the route
+        xml: |
+          <idempotentConsumer idempotentRepository="seen">
+              <jsonpath>$.id</jsonpath>
+              <!-- the rest of the route -->
+          </idempotentConsumer>
     - need: The carrier's service stops answering
       text: >-
         The order goes through anyway, with a delivery date that follows later. If the carrier
         keeps failing, Camel stops calling it for a while.
         [Circuit breaker](/components/next/eips/circuitBreaker-eip.html)
-      lang: java
-      code: |
-        .circuitBreaker()
-            .toV("http:{{carrier}}", null, "eta")
-            .convertVariableTo("eta", String.class)
-        .onFallback()
-            .setVariable("eta", constant("to be confirmed"))
-        .end()
+      dsl:
+        java: |
+          .circuitBreaker()
+              .toV("http:{{carrier}}", null, "eta")
+              .convertVariableTo("eta", String.class)
+          .onFallback()
+              .setVariable("eta", constant("to be confirmed"))
+          .end()
+        yaml: |
+          - circuitBreaker:
+              steps:
+                - to:
+                    uri: http:{{carrier}}
+                    variableReceive: eta
+                - convertVariableTo:
+                    name: eta
+                    type: String
+              onFallback:
+                steps:
+                  - setVariable:
+                      name: eta
+                      expression:
+                        constant:
+                          expression: to be confirmed
+        xml: |
+          <circuitBreaker>
+              <to uri="http:{{carrier}}" variableReceive="eta"/>
+              <convertVariableTo name="eta" type="String"/>
+              <onFallback>
+                  <setVariable name="eta">
+                      <constant>to be confirmed</constant>
+                  </setVariable>
+              </onFallback>
+          </circuitBreaker>
     - need: Somebody asks if it is working
       text: >-
-        Health checks and Prometheus metrics for every route, with one option and no code.
-        [Observability](/components/next/others/observability-services.html)
+        Health checks and Prometheus metrics for every route, with one option and no code. Or
+        watch the messages move through the route, in your terminal.
+        [Observability](/components/next/others/observability-services.html),
+        [Camel TUI](/manual/camel-jbang-tui.html)
       lang: shell
       code: |
         camel run * --observe
+        camel tui
+      picture:
+        src: /features/orders-route-tui.png
+        width: 1012
+        height: 722
+        alt: >-
+          The orders route in the Camel TUI, with the number of messages at each step and dots for
+          the messages that move between them
     - need: Somebody asks if it will survive production
       text: >-
         Break it on purpose. Here one database write in five fails for 20 seconds, and Camel
@@ -97,40 +186,132 @@ whole:
   lead: >-
     Retries, a place for failed orders, no duplicates, and a carrier that may be down: one route
     that you can still read from top to bottom.
-  file: Orders.java
-  lang: java
-  code: |
-    onException(Exception.class)
-        .maximumRedeliveries(3).useExponentialBackOff()
-        .handled(true).useOriginalMessage()
-        .to("kafka:orders-failed");
+  dsl:
+    java: |
+      onException(Exception.class)
+          .maximumRedeliveries(3).useExponentialBackOff()
+          .handled(true).useOriginalMessage()
+          .to("kafka:orders-failed");
 
-    from("kafka:orders?groupId=shop")
-        .routeId("orders")
-        .idempotentConsumer(jsonpath("$.id"))
-            .idempotentRepository("seen")
-        .circuitBreaker()
-            .toV("http:{{carrier}}", null, "eta")
-            .convertVariableTo("eta", String.class)
-        .onFallback()
-            .setVariable("eta", constant("to be confirmed"))
-        .end()
-        .unmarshal().json()
-        .to("sql:insert into orders values (:#id, :#item, :#${variable.eta})");
+      from("kafka:orders?groupId=shop")
+          .routeId("orders")
+          .idempotentConsumer(jsonpath("$.id"))
+              .idempotentRepository("seen")
+          .circuitBreaker()
+              .toV("http:{{carrier}}", null, "eta")
+              .convertVariableTo("eta", String.class)
+          .onFallback()
+              .setVariable("eta", constant("to be confirmed"))
+          .end()
+          .unmarshal().json()
+          .to("sql:insert into orders values (:#id, :#item, :#${variable.eta})");
+    yaml: |
+      - onException:
+          exception:
+            - java.lang.Exception
+          redeliveryPolicy:
+            maximumRedeliveries: 3
+            useExponentialBackOff: true
+          handled:
+            constant:
+              expression: "true"
+          useOriginalMessage: true
+          steps:
+            - to:
+                uri: kafka:orders-failed
+
+      - route:
+          id: orders
+          from:
+            uri: kafka:orders?groupId=shop
+            steps:
+              - idempotentConsumer:
+                  expression:
+                    jsonpath:
+                      expression: $.id
+                  idempotentRepository: seen
+                  steps:
+                    - circuitBreaker:
+                        steps:
+                          - to:
+                              uri: http:{{carrier}}
+                              variableReceive: eta
+                          - convertVariableTo:
+                              name: eta
+                              type: String
+                        onFallback:
+                          steps:
+                            - setVariable:
+                                name: eta
+                                expression:
+                                  constant:
+                                    expression: to be confirmed
+                    - unmarshal:
+                        json: {}
+                    - to:
+                        uri: "sql:insert into orders values (:#id, :#item, :#${variable.eta})"
+    xml: |
+      <route id="orders">
+          <from uri="kafka:orders?groupId=shop"/>
+          <onException useOriginalMessage="true">
+              <exception>java.lang.Exception</exception>
+              <redeliveryPolicy maximumRedeliveries="3" useExponentialBackOff="true"/>
+              <handled><constant>true</constant></handled>
+              <to uri="kafka:orders-failed"/>
+          </onException>
+          <idempotentConsumer idempotentRepository="seen">
+              <jsonpath>$.id</jsonpath>
+              <circuitBreaker>
+                  <to uri="http:{{carrier}}" variableReceive="eta"/>
+                  <convertVariableTo name="eta" type="String"/>
+                  <onFallback>
+                      <setVariable name="eta">
+                          <constant>to be confirmed</constant>
+                      </setVariable>
+                  </onFallback>
+              </circuitBreaker>
+              <unmarshal><json/></unmarshal>
+              <to uri="sql:insert into orders values (:#id, :#item, :#${variable.eta})"/>
+          </idempotentConsumer>
+      </route>
   note: >-
-    What is left is a few lines of settings: where Kafka, the database and the carrier are. Prefer
-    [YAML](/components/next/others/yaml-dsl.html) or a
-    [visual designer](/tooling/)? The same route works there too.
+    What is left is a few lines of settings: where Kafka, the database and the carrier are.
   picture:
-    src: /features/orders-route-tui.png
-    width: 1012
-    height: 722
+    src: /features/orders-route-diagram.png
+    width: 1332
+    height: 1036
     alt: >-
-      The orders route as a diagram, with the number of messages at each step: 52 from Kafka, 48 past
+      A diagram of the orders route with the number of messages at each step: 52 from Kafka, 48 past
       the duplicate check, 43 answers and 5 failures from the carrier, 48 into the database
     caption: >-
-      The same route while it runs, in the [Camel TUI](/manual/camel-jbang-tui.html): 52 orders came
-      in, 4 were duplicates, the carrier failed for 5, and 48 are in the database.
+      The same route while it runs, drawn by the Camel CLI with
+      [`camel cmd route-diagram`](/manual/camel-jbang-managing.html#_visualizing_routes). 52 orders
+      came in, 4 were duplicates, the carrier failed for 5, and 48 are in the database.
+
+# The languages a route is written in. Each has a name, a url, an icon and a text.
+languages:
+  eyebrow: Java, YAML, XML
+  title: One Camel, in the language you like
+  lead: >-
+    The examples on this page do the same in all three, with the same connectors, patterns and tools.
+    Pick one for your team, or mix them in one application.
+  items:
+    - name: Java
+      url: /manual/java-dsl.html
+      icon: data_object
+      text: >-
+        Your IDE completes it, the compiler checks it, and your own code is one method call away.
+    - name: YAML
+      url: /components/next/others/yaml-dsl.html
+      icon: edit_note
+      text: >-
+        No Java to write and nothing to compile. Visual designers use it too: drag and drop with
+        [Kaoto](https://kaoto.io) or [Camel Karavan](https://github.com/apache/camel-karavan).
+    - name: XML
+      url: /components/next/others/java-xml-io-dsl.html
+      icon: account_tree
+      text: >-
+        For teams that know it well, or have routes in it already. It runs without Spring, too.
 
 agents:
   eyebrow: Camel CLI + AI
@@ -231,6 +412,16 @@ topics:
       - { name: Transactions, url: /components/next/eips/transactional-client.html, text: "all or nothing, or a [saga](/components/next/eips/saga-eip.html) across services" }
       - { name: Chaos testing, url: /components/next/others/chaos.html, text: "break it before production does", since: "4.24" }
 
+  - key: security
+    name: Stay secure
+    icon: lock
+    features:
+      - { name: Security policy, url: /manual/security-policy.html, text: "finds insecure settings at startup, and with the prod profile refuses to start" }
+      - { name: Vaults, url: "/manual/security.html#_configuration_security_using_vaults", text: "secrets from AWS, Azure, Google, HashiCorp and more" }
+      - { name: Access control, url: "/manual/security.html#_route_security", text: "who may run a route, with OPA, Keycloak or OpenFGA" }
+      - { name: Post-quantum cryptography, url: "/manual/security.html#_post_quantum_cryptography", text: "in TLS, and to encrypt and sign messages" }
+      - { name: Signed SBOMs, url: /manual/sbom.html, text: "every dependency of every release" }
+
   - key: dsls
     name: Write it your way
     icon: edit_note
@@ -280,8 +471,6 @@ topics:
     features:
       - { name: Health checks, url: /manual/health-check.html, text: "ready for Kubernetes probes" }
       - { name: Metrics and tracing, url: /components/next/others/observability-services.html, text: "Prometheus and OpenTelemetry in one dependency", since: "4.9" }
-      - { name: Security policies, url: /manual/security-policy.html, text: "find insecure settings at startup" }
-      - { name: Vaults, url: "/manual/security.html#_configuration_security_using_vaults", text: "secrets from AWS, Azure, Google, HashiCorp and more" }
 
 next:
   title: Run your first route

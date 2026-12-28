@@ -83,7 +83,7 @@
   text-decoration: none;
 }
 
-/* A code window: the file name, when there is one, sits on its top edge. */
+/* A code window. */
 .features-code {
   min-width: 0;
   margin: 0;
@@ -110,16 +110,43 @@
   font-variant-ligatures: none; /* keep -- in --dev as two hyphens */
 }
 
-.features-file {
-  font-family: var(--monospace-font-family);
-  font-size: calc(12.5 / var(--rem-base) * 1rem);
-  color: var(--color-on-dark-muted);
+/* The same code in Java, YAML and XML: tabs on its top edge (09-home.js). */
+.features-tablist {
+  display: flex;
+  gap: calc(2 / var(--rem-base) * 1rem);
   background: var(--color-dark-2);
   border-radius: 12px 12px 0 0; /* radius exemption: raw px */
-  padding: calc(9 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem);
+  padding: 0 calc(8 / var(--rem-base) * 1rem);
 }
 
-.doc.features .features-file ~ .highlight pre {
+.features-tab {
+  position: relative;
+  border: 0;
+  background: none;
+  color: var(--color-on-dark-muted);
+  cursor: pointer;
+  font-family: var(--monospace-font-family);
+  font-size: calc(13 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  padding: calc(10 / var(--rem-base) * 1rem) calc(12 / var(--rem-base) * 1rem);
+}
+
+.features-tab:hover,
+.features-tab[aria-selected='true'] {
+  color: var(--color-on-dark);
+}
+
+.features-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: calc(12 / var(--rem-base) * 1rem);
+  bottom: 0;
+  left: calc(12 / var(--rem-base) * 1rem);
+  height: 2px;
+  background: var(--color-camel-orange);
+}
+
+.doc.features .features-tablist ~ [role='tabpanel'] pre {
   border-radius: 0 0 12px 12px; /* radius exemption: raw px */
 }
 
@@ -157,6 +184,7 @@
 
 .features-story,
 .features-whole,
+.features-languages,
 .features-all,
 .features-next {
   margin-top: calc(96 / var(--rem-base) * 1rem);
@@ -217,11 +245,65 @@
   margin: 0;
 }
 
+/* Stays in view beside the longer YAML and XML. */
+.features-whole-grid .features-picture {
+  position: sticky;
+  top: calc(90 / var(--rem-base) * 1rem);
+}
+
+.features-hero-code,
+.features-step-code {
+  min-width: 0;
+  margin: 0;
+}
+
+.features-step-code .features-picture {
+  margin-top: calc(14 / var(--rem-base) * 1rem);
+}
+
 .features-picture img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px; /* radius exemption: raw px */
+}
+
+/* ---- the languages ------------------------------------------------------ */
+
+.doc.features .features-language-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(20 / var(--rem-base) * 1rem);
+  margin-top: calc(28 / var(--rem-base) * 1rem);
+}
+
+/* Heading first in the HTML (for the Markdown copy), icon first on screen. */
+.features-language {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: 13px; /* radius exemption: raw px */
+  padding: calc(22 / var(--rem-base) * 1rem);
+}
+
+.features-language-icon {
+  order: -1;
+  width: calc(28 / var(--rem-base) * 1rem);
+  height: calc(28 / var(--rem-base) * 1rem);
+  color: var(--color-orange-deep);
+}
+
+.doc.features .features-language h3 {
+  font-weight: 800;
+  font-size: calc(23 / var(--rem-base) * 1rem);
+  margin-top: calc(12 / var(--rem-base) * 1rem);
+}
+
+.features-language p {
+  font-size: calc(16 / var(--rem-base) * 1rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  margin-top: calc(8 / var(--rem-base) * 1rem);
 }
 
 /* ---- the same loop for AI agents (dark band) -- ------------------------ */
@@ -474,8 +556,13 @@
 
   .features-hero,
   .features-step,
-  .features-whole-grid {
+  .features-whole-grid,
+  .doc.features .features-language-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features-whole-grid .features-picture {
+    position: static;
   }
 
   .features-hero {
@@ -488,6 +575,7 @@
 
   .features-story,
   .features-whole,
+  .features-languages,
   .features-all,
   .features-next {
     margin-top: calc(64 / var(--rem-base) * 1rem);
