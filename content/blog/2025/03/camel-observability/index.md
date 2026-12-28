@@ -142,4 +142,4 @@ Another part we've included in the observability component is the JMX. Camel was
 
 ## Conclusions
 
-We've seen how the new `camel-observability-component` enables a straight observability experience to your Camel applications. Just drop the dependency in your application and unleash the power of **Observability on Camel**. Although the component was mainly thought for cloud native, it is very well suited as a general way to instrument your Camel applications wherever they are deployed.
+We've seen how the new `camel-observability-services` enables a straight observability experience to your Camel applications. Just drop the dependency in your application and unleash the power of **Observability on Camel**. Although the component was mainly thought for cloud native, it is very well suited as a general way to instrument your Camel applications wherever they are deployed.

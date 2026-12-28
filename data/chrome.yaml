@@ -19,8 +19,10 @@ columns:
     links:
       - { name: Why Camel, url: /why-camel/ }
       - { name: What is Camel, url: /what-is-apache-camel/ }
+      - { name: Features, url: /features/ }
       - { name: When to use it, url: /when-to-use/ }
       - { name: Trust, url: /trust/ }
+      - { name: Secure by default, url: /secure-by-default/ }
       - { name: Camel DNA, url: /camel-dna/ }
       - { name: Camel and AI, url: /ai/ }
   - title: Documentation

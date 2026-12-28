@@ -27,6 +27,13 @@ a.button.navbar-cta {
   padding: calc(9 / var(--rem-base) * 1rem) calc(18 / var(--rem-base) * 1rem);
 }
 
+/* On phones the header menu has the link instead (.navbar-item-cta). */
+@media (width <= 540px) {
+  a.button.navbar-cta {
+    display: none;
+  }
+}
+
 /* Ink on the brand orange: white on #e97826 is 2.93:1, ink is 5.78:1, and the
    memo keeps the orange itself. Hover lifts to the lighter orange, where ink
    reads at 7.30:1 (a darker hover would drop ink below 4.5:1). */
@@ -962,6 +969,17 @@ a.button.ink:hover {
 
   .home-hero-actions {
     flex-wrap: wrap;
+  }
+
+  /* A button does not wrap (a.button), so a long label such as "Why teams
+     trust Camel in production →" was wider than a 360px screen and pushed the
+     page sideways. On a phone a button may wrap, within the column less its
+     own margins. */
+  .home a.button {
+    line-height: 1.3;
+    max-width: calc(100% - 1rem);
+    text-align: center;
+    white-space: normal;
   }
 
   /* Stacked, the terminal sits under the last tile rather than the selected

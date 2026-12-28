@@ -1,0 +1,156 @@
+{{ partial "header.html" . }}
+{{- /* The features page (#1871): Camel shown with one small route that grows.
+  The copy and the code are in data/features.yaml (which says how the code was
+  tried), the intro in content/features/_index.md, the styles in
+  antora-ui-camel/src/css/features.css.
+
+  Code is highlighted at build time, so the page reads without a script: the tabs need one, and show Java without it. The Markdown
+  copy (gulp generate-markdown) is converted from this page: headings come
+  first in the HTML, and icons are inline SVGs with no text. */ -}}
+{{- $data := hugo.Data.features -}}
+
+<main id="main-content">
+<article class="doc features" aria-labelledby="features-title">
+
+  <div class="features-hero">
+    <div class="features-hero-text">
+      <p class="features-eyebrow">Apache Camel features</p>
+      <h1 id="features-title" class="page-hero-title">{{ .Params.heading }}</h1>
+      <div class="features-intro">{{ .Content }}</div>
+      <p class="features-actions">
+        <a class="button dark" href="{{ "manual/camel-jbang-getting-started.html" | relURL }}">Get started</a>
+        <a class="button light" href="#all-features">See all the features</a>
+      </p>
+    </div>
+    {{- with $data.start }}
+    <figure class="features-hero-code">
+      {{ partial "features-code.html" (dict "id" "start" "block" .) }}
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+    {{- end }}
+  </div>
+
+  {{- with $data.story }}
+
+  <section class="features-story" id="story" aria-labelledby="story-title">
+    <h2 id="story-title">{{ .title }}</h2>
+    <p class="features-lead">{{ .lead }}</p>
+    <ol class="features-steps">
+      {{- range $i, $step := .steps }}
+      <li class="features-step">
+        <div class="features-step-text">
+          <h3>{{ .need }}</h3>
+          <p>{{ .text | markdownify }}</p>
+        </div>
+        <div class="features-step-code">
+          {{ partial "features-code.html" (dict "id" (printf "step-%d" (add $i 1)) "block" .) }}
+          {{- with .picture }}
+          <p class="features-picture"><a href="{{ .src | relURL }}"><img src="{{ .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy"></a></p>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- with $data.whole }}
+
+  <section class="features-whole" id="whole-route" aria-labelledby="whole-route-title">
+    <h2 id="whole-route-title">{{ .title }}</h2>
+    <p class="features-lead">{{ .lead }}</p>
+    <div class="features-whole-grid">
+      {{ partial "features-code.html" (dict "id" "whole" "block" .) }}
+      {{- with .picture }}
+      <figure class="features-picture">
+        <a href="{{ .src | relURL }}"><img src="{{ .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy"></a>
+        <figcaption>{{ .caption | markdownify }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+    <p class="features-note">{{ .note | markdownify }}</p>
+  </section>
+  {{- end }}
+
+  {{- with $data.languages }}
+
+  <section class="features-languages" id="languages" aria-labelledby="languages-title">
+    <p class="features-eyebrow">{{ .eyebrow }}</p>
+    <h2 id="languages-title">{{ .title }}</h2>
+    <p class="features-lead">{{ .lead }}</p>
+    <ul class="features-language-list">
+      {{- range .items }}
+      <li class="features-language">
+        <h3><a href="{{ .url | relURL }}">{{ .name }}</a></h3>
+        <span class="features-language-icon">{{ partial "features-icon.html" .icon }}</span>
+        <p>{{ .text | markdownify }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with $data.agents }}
+
+  <section class="features-loop" id="ai-agents" aria-labelledby="ai-agents-title">
+    <p class="features-loop-eyebrow">{{ .eyebrow }}</p>
+    <h2 id="ai-agents-title">{{ .title }}</h2>
+    <p class="features-loop-lead">{{ .lead }}</p>
+    <ol class="features-loop-steps">
+      {{- range .steps }}
+      <li class="features-loop-step">
+        <h3><a href="{{ .url | relURL }}">{{ .label }}</a></h3>
+        <span class="features-loop-icon">{{ partial "features-icon.html" .icon }}</span>
+        <p class="features-loop-command"><code>{{ .command }}</code></p>
+        <p class="features-loop-text">{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    <ul class="features-facts">
+      {{- range .facts }}
+      <li><strong>{{ .figure }}</strong> <span>{{ .text | markdownify }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section class="features-all" id="all-features" aria-labelledby="all-features-title">
+    <h2 id="all-features-title">{{ $data.list.title }}</h2>
+    <p class="features-lead">{{ $data.list.lead }}</p>
+    <div class="features-topics">
+      {{- range $data.topics }}
+      <section class="features-topic" id="{{ .key }}" aria-labelledby="{{ .key }}-title">
+        <h3 id="{{ .key }}-title"><span class="features-topic-icon">{{ partial "features-icon.html" .icon }}</span>{{ .name }}</h3>
+        <ul>
+          {{- range .features }}
+          <li><a class="features-name" href="{{ .url | relURL }}">{{ .name }}</a>: <span class="features-text">{{ .text | markdownify }}</span>{{ with .since }} <span class="features-since">New in {{ . }}</span>{{ end }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+    {{- /* The newest "What's New" post (content/blog/<year>/<month>/camel<NNN>-whatsnew/). */}}
+    {{- $whatsnew := slice }}
+    {{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ if strings.HasSuffix .File.Dir "-whatsnew/" }}{{ $whatsnew = $whatsnew | append . }}{{ end }}{{ end }}
+    {{- with index $whatsnew 0 }}
+    <p class="features-note">Used Camel a while ago? Read <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
+    {{- end }}
+  </section>
+
+  {{- with $data.next }}
+
+  <section class="features-next" id="first-route" aria-labelledby="first-route-title">
+    <h2 id="first-route-title">{{ .title }}</h2>
+    <p class="features-lead">{{ .lead }}</p>
+    <div class="features-code">{{ highlight (trim .code "\n") "shell" "" }}</div>
+    <p class="features-actions">
+      <a class="button dark" href="{{ "manual/camel-jbang-getting-started.html" | relURL }}">Get started with the Camel CLI</a>
+      <a class="button light" href="{{ "when-to-use/" | relURL }}">When to use Camel</a>
+    </p>
+  </section>
+  {{- end }}
+
+</article>
+</main>
+
+{{ partial "footer.html" . }}

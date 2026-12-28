@@ -64,7 +64,7 @@ const PRIORS = [
   [/^\/manual\/jbang-commands\//, 0.6],
   // A language or data format of the same name as a component ranks below it ("file")
   [/^\/components\/[^/]+\/(languages|dataformats)\//, 0.85],
-  [/^\/(components|manual|camel-core)\//, 1],
+  [/^\/(components|manual)\//, 1],
   [/^\/blog\//, 0.75],
   [/^\/security\//, 0.5],
   [/^\/camel-kamelets\//, 0.6],

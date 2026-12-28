@@ -3,3 +3,7 @@
 * xref:architecture.adoc[Architecture]
 ** xref:index.adoc[Camel Context]
 ** xref:architecture.adoc[Routes]
+
+.Run
+* xref:getting-started.adoc[Runtimes]
+** xref:index.adoc[Camel Main]
