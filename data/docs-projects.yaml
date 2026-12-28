@@ -97,9 +97,6 @@ components:
   primary_cta:
     label: Browse components
     url: /components/latest/
-  secondary_cta:
-    label: API docs
-    url: https://www.javadoc.io/doc/org.apache.camel/camel-api/latest/index.html
   links:
     - label: EIP catalog
       url: /components/latest/eips/enterprise-integration-patterns.html
