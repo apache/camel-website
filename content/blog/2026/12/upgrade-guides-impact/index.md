@@ -1,6 +1,6 @@
 ---
 title: "Finding your way in the Camel upgrade guides"
-date: 2026-12-27
+date: 2026-12-28
 draft: false
 authors: [davsclaus]
 categories: ["Community", "AI"]
