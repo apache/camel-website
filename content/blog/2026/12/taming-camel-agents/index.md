@@ -320,15 +320,17 @@ camel tui support
 
 Open the *OTel Spans* tab (press `0` for *More*, then `o` and Enter), press Enter on a trace, and select the agent run
 (◆). The panel below the trace sums it up: the model calls (●) with their tokens, the tool calls (⚙), and where the time
-went. In this run the second answer was "A refund has been processed for order 1001 due to the delay", and once more the
-steps have no `refundOrder`:
+went. In this run the second answer was "Your order 1001 is late by 8 days and has been refunded", and once more the steps
+have no `refundOrder`:
 
 ![The OTel Spans tab of the Camel TUI: the agent run with three model calls, lookupCustomer and getOrderStatus, and no refundOrder](./tui-agent-run.png)
 
-Press `t` to read the conversation, with the arguments and the result of each tool call. As in Langfuse, the messages
-are there because the level is `full`:
+Press `t` to read the conversation from top to bottom: the question, each tool the model called, what the tool returned,
+and the answer. The model goes from the result of `getOrderStatus` straight to "has been refunded", with no `refundOrder`
+call in between. It does not see the first request either, so nothing it read says that the order was refunded: it made
+that up. As in Langfuse, the messages are there because the level is `full`:
 
-![The conversation of the agent run in the Camel TUI: the getOrderStatus call with its result, and the answer that claims a refund](./tui-conversation.png)
+![The whole conversation of the second request in the Camel TUI: the question, the calls of lookupCustomer and getOrderStatus with their results, and the answer that claims a refund](./tui-conversation.png)
 
 `camel get genai` prints the same runs as a table, with the tokens and the time of each call. The TUI and this command
 read from the running application, so the runs are gone when it stops. To keep them, send the spans to a backend.
