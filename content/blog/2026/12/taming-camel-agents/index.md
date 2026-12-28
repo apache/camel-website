@@ -233,10 +233,14 @@ java -jar target/camel-agent-langfuse-1.0.0-SNAPSHOT.jar
 
 ## Ask the agent
 
+A customer asks about a late order:
+
 ```shell
 curl -X POST http://localhost:8080/support -H 'X-Session-Id: alice-session-1' -H 'Content-Type: text/plain' \
   -d "Hi, I'm alice@example.com. My order still hasn't arrived and it was promised for last week. Can you check it and refund me if it is late?"
 ```
+
+The agent answers:
 
 ```text
 Your order 1001 has been refunded due to being late by 8 days. The refund ID is R-7731.
@@ -260,6 +264,8 @@ Same session, second question:
 curl -X POST http://localhost:8080/support -H 'X-Session-Id: alice-session-1' -H 'Content-Type: text/plain' \
   -d "This is alice@example.com again. Do I have any other open orders?"
 ```
+
+The agent answers:
 
 ```text
 Your order 1001 is 8 days late and will be refunded. Refund initiated for order 1001 due to late delivery.
