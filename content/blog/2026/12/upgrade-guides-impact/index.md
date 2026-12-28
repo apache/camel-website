@@ -20,13 +20,16 @@ navigate, for people and for the AI tools that help with an upgrade.
 
 Under each heading there is now a badge that says what happens to an application that upgrades and changes nothing:
 
-- **Breaking**: the application fails to compile, to start or at runtime, or gives a wrong result, unless you change
-  code or configuration. For example a removed or renamed option, header, class or component.
-- **Behavior change**: the application still works, but behaves differently, such as a changed default, output or
-  header value. Check whether you rely on it; usually you change nothing.
-- **Deprecation**: something is deprecated and works as before. Plan to move off it before it is removed.
-- **Good to know**: no action, such as a library upgrade without API changes for you, or a fix of something that
-  failed before.
+- <span class="upgrade-impact-breaking">Breaking</span>: the application fails to compile, to start or at
+  runtime, or gives a wrong result, unless you change code or configuration. For example a removed or renamed
+  option, header, class or component.
+- <span class="upgrade-impact-behavior">Behavior change</span>: the application still works, but behaves
+  differently, such as a changed default, output or header value. Check whether you rely on it; usually you
+  change nothing.
+- <span class="upgrade-impact-deprecation">Deprecation</span>: something is deprecated and works as before. Plan
+  to move off it before it is removed.
+- <span class="upgrade-impact-info">Good to know</span>: no action, such as a library upgrade without API changes
+  for you, or a fix of something that failed before.
 
 Of the 949 entries in the 4.24 guide, 250 are Breaking and 20 are Deprecations. The other 679 are behavior changes
 and good-to-know entries, worth a look but rarely a reason to change your code. Read the Breaking entries first.
