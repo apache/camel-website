@@ -58,6 +58,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md): the Camel CLI as a start with no build file, letting Camel write the dependencies, the BOMs and starters for Spring Boot, the extensions for Quarkus, Camel Main, and how to find the artifact of a component.
 - [Camel CLI and TUI](https://camel.apache.org/llms/cli.md): setting up the Camel MCP server, the CLI commands for the development lifecycle (`camel run`, `dev`, `validate`, `trace`, `status`, `export`, `test`), every CLI documentation page, the TUI, and AI-assisted development with the Camel MCP server.
 - [Camel in production](https://camel.apache.org/llms/production.md): error handling, testing, observability, and deployment on Spring Boot, Quarkus and Kubernetes.
+- [Migrating to Camel](https://camel.apache.org/llms/migration.md): from MuleSoft or another platform, with DataWeave, and how to prove it does the same.
 - [AI integration](https://camel.apache.org/llms/ai.md): Camel routes as MCP tools and A2A agents, governed and secured agents, the AI components, and semantic decisions.
 - [What's new](https://camel.apache.org/llms/whats-new.md): what Camel 4.24 and 4.23 added, newer than some supported releases.
 - [llms-full.txt](https://camel.apache.org/llms-full.txt): this file and every guide in one document, for tools that read a single file.
@@ -68,7 +69,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [When to use Apache Camel](https://camel.apache.org/when-to-use/index.md): Common use cases, real-world scenarios, when Camel fits, and when alternatives might be better.
 - [Why teams trust Apache Camel](https://camel.apache.org/trust/index.md): Why teams trust Apache Camel in production — release cadence, LTS, security track record, vendor-neutral governance, bug fix data, dependency maintenance, and AI readiness.
 - [Secure by default](https://camel.apache.org/secure-by-default/index.md): What Camel does to protect an integration — untrusted messages, the startup check of insecure settings, vaults, access control and governed AI agents, post-quantum cryptography, and the audit of dependencies for known CVEs.
-- [Camel features](https://camel.apache.org/features/index.md): What Camel brings to an integration, shown with one small Kafka to database route that gets retries, a topic for failed orders, no duplicates, a circuit breaker, metrics, chaos testing and export to Spring Boot or Quarkus; then all the features by topic, each with a link to its documentation.
+- [Camel features](https://camel.apache.org/features/index.md): What Camel brings to an integration, shown with one small Kafka to database route, and all the features by topic with links to the docs.
 - [Camel DNA](https://camel.apache.org/camel-dna/index.md): The origin story — from the first JMS-to-File route in 2007 to the Camel CLI today, and why the core idea has not changed.
 - [Camel and AI](https://camel.apache.org/ai/index.md): Building Camel integrations with any AI assistant and any model, even a local one, and connecting AI agents to real systems through Camel routes (MCP, A2A, RAG ingestion, tool authorization, GenAI observability).
 - [Getting Started](https://camel.apache.org/manual/getting-started.md): Quick start guide for Apache Camel. Three ways to start:
@@ -172,7 +173,7 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 - [Security](https://camel.apache.org/security/index.md): Security advisories (CVEs) with affected and fixed versions and the components they concern, the supported releases that get security fixes, the security model, and how to report a vulnerability.
 - [Security Model](https://camel.apache.org/manual/security-model.md): Apache Camel's built-in security model — route policy, payload validation, and how Camel protects against injection and untrusted input.
 - [Generating SBOMs](https://camel.apache.org/manual/sbom.html): How to generate Software Bill of Materials for Camel applications — Camel CLI, Spring Boot (built-in), and Quarkus. Every release since 4.0.3 ships with signed CycloneDX SBOMs.
-- [Migration and Upgrade Guides](https://camel.apache.org/manual/migration-and-upgrade.md): Apache Camel migration and upgrade guides.
+- [Migration and Upgrade Guides](https://camel.apache.org/manual/migration-and-upgrade.md): from one Camel version to the next.
 - [Camel Update Recipes](https://github.com/apache/camel-upgrade-recipes): OpenRewrite recipes for automatic Camel application upgrades.
 - [Who uses Apache Camel](https://camel.apache.org/community/user-stories/index.md): Companies and projects using Apache Camel in production.
 - [Commercial Support](https://camel.apache.org/manual/commercial-camel-offerings.md): Companies offering commercial Apache Camel support and services.

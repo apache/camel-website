@@ -17,7 +17,7 @@ const SCHEMAS_MARKER = '<!-- yaml-schemas -->';
 
 // The topic guides llms.txt links to, in the order llms-full.txt joins them. Each is
 // llms-txt-guides/<name>.md, published at /llms/<name>.md.
-const GUIDES = ['routes', 'dependencies', 'cli', 'production', 'ai', 'whats-new', 'project'];
+const GUIDES = ['routes', 'dependencies', 'cli', 'production', 'migration', 'ai', 'whats-new', 'project'];
 const GUIDES_DIR = path.join(ROOT, 'llms-txt-guides');
 
 const BUNDLE_DOWNLOAD_BASE = 'https://github.com/apache/camel-website/releases/download';

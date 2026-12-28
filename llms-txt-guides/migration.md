@@ -1,0 +1,80 @@
+# Migrating to Camel from another integration platform
+
+Part of the Apache Camel documentation for AI tools; the index is https://camel.apache.org/llms.txt. How to move an integration from MuleSoft or another platform to Camel and prove that it still does the same. To upgrade from an older Camel version, read [Migration and upgrade](https://camel.apache.org/manual/migration-and-upgrade.md) instead.
+
+## Record first, then replay
+
+The old system is the specification. Its documentation and its source tell what it should do; its answers tell what it does. So before you write a route:
+
+1. **Record** requests to the old system: the answer (status, headers, body) and every call it makes to other systems, in order. Use a test environment, and remove secrets and personal data from what you keep.
+2. **Include the cases that fail**: invalid input, a business rule that says no, and each called system that is slow, down, or answers with an error. Test each called system being down: an error handled in the wrong route can come back as an empty `200`.
+3. **Replay** the recordings against the Camel application, with the called systems replaced by stubs, and compare the answers and the calls. Compare JSON as JSON and not as text, and leave out only what must differ, such as times and generated ids.
+4. **Keep the recordings as tests**, for example with [`camel test`](https://camel.apache.org/manual/camel-jbang-test.md) (Citrus tests in YAML).
+
+Without access to the old system, write the cases from its contract and source, and tell the user that they are not recordings. A route that starts, and passes validation, does not show that it does the same as before.
+
+## Order of work
+
+1. List the entry points, the called systems, the mappings, the error handling, the timeouts and retries, and the configuration per environment.
+2. Move one application at a time, and keep its interface: paths, queue names and message formats. Improve the design after the replay passes, not at the same time.
+3. Keep the mappings unchanged first when Camel can run them (see DataWeave below). Replace them later, one at a time, with the same recordings as the judge.
+4. Set the timeouts and retries explicitly. The defaults of the two platforms are not the same, and an HTTP client can have retries of its own next to those of the route.
+5. Run [`camel overview`](https://camel.apache.org/manual/camel-jbang-ai.md) (since Camel 4.23) on the result and compare its entry points and external systems with your list.
+
+## Keep the API contract, and check the refused requests
+
+When the old application has an OpenAPI contract, use the same file: see REST API from an OpenAPI contract in [Writing Camel routes](https://camel.apache.org/llms/routes.md). Then turn on validation, which is off by default: `camel.rest.clientRequestValidation = true`, with `camel-openapi-validator` to check the body against the schema. See [Client request validation](https://camel.apache.org/manual/rest-dsl-validation.md).
+
+Requests that are refused before a route runs are easy to miss, because recordings often have none. Send at least one of each, and compare the status, the `Content-Type` and the body with the old system:
+
+| Status | Send |
+|---|---|
+| 400 | a missing required field, a wrong type, and a body that is not JSON |
+| 404 | a path that is not in the contract |
+| 405 | a known path with another method (check the `Allow` header too) |
+| 406 | an `Accept` header that the operation does not produce |
+| 415 | a `Content-Type` that the operation does not consume |
+
+The default answers do not have the error format of the old API, and `onException` and `onCompletion` in the route do not see these requests. To give them that format:
+
+- 404, 405, 406 and 415: set `unmatchedRequestHandling: camel` and add a `RestUnmatchedRequestHandler` bean (since Camel 4.23). See Unmatched requests in [REST OpenApi](https://camel.apache.org/components/next/rest-openapi-component.md).
+- 400, and any other status from the validation: add a bean of the type `org.apache.camel.spi.RestClientRequestValidator`, which returns the status and the body.
+
+## From MuleSoft
+
+| Mule | Camel |
+|---|---|
+| Flow, sub-flow, `flow-ref` | A route from `direct:`, called with `to: direct:name` |
+| HTTP listener with APIkit router | Contract-first REST: one route `direct:<operationId>` per operation |
+| `set-variable`, `vars.name` | A [variable](https://camel.apache.org/manual/variables.md) (`setVariable`), **not a header**: the HTTP producer sends headers on to the called system |
+| `choice` | `choice` |
+| `foreach` | `split` |
+| `scatter-gather` | `multicast` with an aggregation strategy |
+| `until-successful`, `reconnect` | Redelivery in `onException` or the error handler |
+| `try` scope | `doTry` with `doCatch` |
+| `on-error-continue` | `onException` with `handled` set to true |
+| `on-error-propagate` | `onException` without `handled`, so the caller gets the exception. In the route that answers an HTTP request, use `handled` and set the status and the body |
+| Properties per environment | `application-<profile>.properties` and `{{key}}` placeholders |
+
+Read the global error handler and the `error-handler` of each flow before you map them: which one runs decides the answer that the caller gets.
+
+### DataWeave
+
+Camel runs DataWeave scripts (`.dwl`) as they are, with [DataSonnet](https://camel.apache.org/components/next/languages/datasonnet-language.md) (`camel-datasonnet`), which converts them when the route starts:
+
+```yaml
+- transform:
+    expression:
+      datasonnet:
+        expression: resource:classpath:dw/to-order.dwl
+        bodyMediaType: application/json
+        resultType: java.lang.String
+```
+
+- Say what the body is, with `bodyMediaType` or a `Content-Type` header. Without it, a JSON text is read as plain text, and `payload.name` gives `null` without an error.
+- `payload` is the message body and `vars.name` the exchange variable `name`, which is another reason to use variables.
+- Since Camel 4.23, a script that Camel cannot convert fails the start of the route and names the construct, instead of giving another result. On an older version, check every result against the recordings.
+- Custom modules (`import ... from modules::Text`) work from Camel 4.25.
+- [`camel transform dataweave`](https://camel.apache.org/manual/camel-jbang-transforming.md) writes the converted scripts to files, to review and keep.
+
+To leave DataWeave, choose by the mapping: Simple for a small JSON template, jq for JSON to JSON, and Groovy for mappings with calculations, dates or lookups. Prefer one or two languages for the whole system over the best one for each mapping.
