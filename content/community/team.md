@@ -216,6 +216,7 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | Taylor Gautier          |                                |
 | Thomas Heller           |                                |
 | Trevor Pounds           |                                |
+| Urmila Unni             |                                |
 | Viral Gohel             | Red Hat                        |
 | Xueqiang Mi             |                                |
 {{< /table >}}
