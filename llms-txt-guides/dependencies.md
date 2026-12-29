@@ -14,7 +14,8 @@ camel run hello.yaml
 
 - `camel run` finds the components the routes use and downloads their artifacts in the matching version, so a YAML route needs no dependency list. `camel dev` adds hot reload: edit, save, and the running integration updates.
 - An artifact the CLI cannot find from the routes, such as a JDBC driver or your own library, goes in `application.properties` next to the routes, `camel.jbang.dependencies=camel:sql,com.foo:acme:1.0`, or on the command line, `camel run route.yaml --dep=com.foo:acme:1.0`.
-- `--camel-version` runs with another Camel version, for example the user's LTS release, and `--runtime=spring-boot` or `--runtime=quarkus` runs the routes on that runtime, as they will run in production.
+- The CLI runs the routes with its own Camel version. For another version, such as the user's LTS release, install the CLI of that version: `curl -fsSL https://camel.apache.org/install.sh | sh -s -- --version LTS`, or a number instead of `LTS`. Do not use `camel run --camel-version`: only a CLI that was installed with JBang accepts it. `camel export --camel-version` works with both.
+- `--runtime=spring-boot` or `--runtime=quarkus` runs the routes on that runtime, as they will run in production.
 - For an agent, this is the shortest loop: write the YAML, check it with `camel validate`, run it, and read the result with `camel status --json` and `camel trace`. The [Camel MCP server](https://camel.apache.org/manual/camel-jbang-mcp.md) gives the same tools to the agent. See [Camel CLI and TUI](https://camel.apache.org/llms/cli.md), [Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md) and the [YAML DSL](https://camel.apache.org/components/next/others/yaml-dsl.md).
 
 Prefer this to writing a build by hand. When the prototype works, Camel writes the project for you.
