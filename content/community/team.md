@@ -211,6 +211,7 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | Sandeep N               |                                |
 | Sanjiv Jivan            |                                |
 | Saravanakumar Selvaraj  | SK Integration Solutions       |
+| Spencer Li              |                                |
 | Stanislav Deviatov      | EPAM Systems                   |
 | Steven Marcus           |                                |
 | Taariq Levack           |                                |
