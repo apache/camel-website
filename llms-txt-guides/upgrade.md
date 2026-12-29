@@ -4,6 +4,8 @@ Part of the Apache Camel documentation for AI tools; the index is https://camel.
 
 Do not upgrade from memory: a Camel release has hundreds of changes, and most of them are about components the application does not use. Get the list for the project first.
 
+**Recommended for an AI agent:** work from that list. It has the documented changes that concern the project, with what to do about them, and you can apply them to the code in front of you. The OpenRewrite [upgrade recipes](https://camel.apache.org/manual/camel-upgrade-recipes-tool.md) are still there and useful, above all for people and for many projects at once, but they only make the changes that can be automated. You can use both.
+
 ## Get the changes that concern the project
 
 Use the first of these that is available:
@@ -39,7 +41,7 @@ unzip -p camel-catalog-$V.jar org/apache/camel/catalog/upgrade-guides/camel-4x-u
 2. **Find the versions.** The Camel version in use is in the `pom.xml`, a parent or a BOM; for Quarkus it follows from the Quarkus platform version. If the user names no target, suggest the latest LTS release: see Versions and documentation in [llms.txt](https://camel.apache.org/llms.txt).
 3. **Check the Java version** the target needs. Camel 4.24 and newer need Java 21.
 4. **Get the changes** as above, and tell the user which ones look relevant before you edit.
-5. **Run the [upgrade recipes](https://camel.apache.org/manual/camel-upgrade-recipes-tool.md)**: `camel update run <version> --dry-run`, then without `--dry-run`. Add `--runtime=spring-boot` or `--runtime=quarkus`. The recipes make a part of the changes and set the version; they do not replace the next step.
+5. **Set the new version** in the property, parent or BOM where the project has it; for Quarkus, the version of the Quarkus platform. Or let the upgrade recipes do it, with a part of the other changes: `camel update run <version> --dry-run`, then without `--dry-run`, and `--runtime=spring-boot` or `--runtime=quarkus` for those. They do not replace the next step.
 6. **Go through the changes one by one.** For each, search the code and the configuration for the option, class, header or default it names. Change the code only when it is used. A note about a component in use is often about an option the project does not set.
 7. **Build, run the tests, and start the application.** Read the log for warnings about deprecated options. `camel validate` checks route files against the catalog.
 8. **Report** what you changed and for which entry (with its `url`), what you looked at and left alone, and what the user must check by hand, such as a changed default that no test covers.
