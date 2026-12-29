@@ -83,8 +83,8 @@ manual:
     label: Open the manual
     url: /manual/
   secondary_cta:
-    label: FAQ
-    url: /manual/faq/index.html
+    label: Getting Started
+    url: /manual/getting-started.html
   source: https://github.com/apache/camel/
   examples: https://github.com/apache/camel-examples
 
