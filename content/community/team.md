@@ -125,6 +125,7 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | Axel Hohaus             |                                |
 | Arjan Moraal            |                                |
 | Ashish Nayyar           |                                |
+| Ayush Kulshreshtha      |                                |
 | Bahaa Zaid              |                                |
 | Barry Kaplan            |                                |
 | Bartosz Popiela         | bp                             |
