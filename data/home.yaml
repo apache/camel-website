@@ -41,14 +41,14 @@ hero:
     url: /what-is-apache-camel/
 
 stats:
-  # The counts beside this label evidence activity, not adoption. Point the
-  # claim at the page that actually substantiates it: user-stories lists the
-  # known production users, so the label states that figure and no more.
-  # `{users}` is replaced with users.num.
-  label: "In production at {users} known organizations"
-  url: /community/user-stories/
+  # The first figure of the strip, because it evidences adoption where the
+  # others evidence activity. It links to the page that substantiates it:
+  # user-stories lists the known production users, so the label states that
+  # and no more.
   users:
     num: 100+
+    label: known organizations in production
+    url: /community/user-stories/
     source: 166 entries on /community/user-stories/ (users and products built on Camel), 2026-11-29
   # `key` is what the stat shortcode looks up; letters only, because llms.txt
   # finds its <!-- stat:key --> markers with [a-z]+. The home page shows the
@@ -57,10 +57,11 @@ stats:
   items:
     - key: since
       num: Since 2007
-      label: in production
+      label: open source
       source: >-
         first commit on 19 March 2007 (/blog/2026/06/camel-dna-19-years/);
-        "running in production since 2007" on /trust/
+        "running in production since 2007" on /trust/. The label is not "in
+        production", as the first figure of the strip says that
     - key: bugfixes
       num: 99.8%
       label: of reported bugs fixed
@@ -81,6 +82,8 @@ stats:
       num: 350+
       label: components
       source: 398 component pages in the built docs, 2026-09-04; 411 component docs on apache/camel main, 2026-11-29
+      # The hero and the first feature card already say it.
+      home: false
     - key: releases
       num: 280+
       label: releases
@@ -102,7 +105,7 @@ get_started:
     - name: Spring Boot
       description: >-
         Generate a Spring Boot project with Camel from Spring Initializr, then
-        add starters for any of the 350+ components as you need them.
+        add the starters of the components you need.
       code: |
         curl https://start.spring.io/starter.tgz -d dependencies=camel \
           -d type=maven-project -d baseDir=camel-app | tar -xzf -
@@ -110,10 +113,15 @@ get_started:
       url: /camel-spring-boot/latest/
     - name: Quarkus
       description: >-
-        Cloud-native Camel with fast startup and native compilation. Add
-        extensions to your Quarkus project.
+        Cloud-native Camel with fast startup and native compilation. Create a
+        project with the Quarkus CLI, then add the extensions you need.
+      # Like the other tabs, from nothing to a running Camel. The two extensions
+      # need no broker or container, and are those of the first steps guide of
+      # Camel Quarkus.
       code: |
-        quarkus ext add camel-quarkus-kafka
+        quarkus create app com.acme:camel-app \
+          -x camel-quarkus-log,camel-quarkus-timer
+        cd camel-app && quarkus dev
       url: /camel-quarkus/latest/
     # Any AI and any tool: no vendor's assistant is named, so the panel shows
     # a prompt that works in all of them, local models included, instead of

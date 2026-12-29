@@ -87,16 +87,11 @@
   {{- with $home.stats }}
   <section class="home-stats" aria-label="Project activity">
     <div class="home-stats-inner">
-      {{/* `if` rather than `with` so . stays bound to the stats map. */}}
-      {{- $label := .label }}
-      {{- with .users }}{{ $label = replace $label "{users}" .num }}{{ end }}
-      <p class="home-stats-label">
-        {{- if .url }}<a href="{{ .url | relURL }}">{{ $label }}</a>{{ else }}{{ $label }}{{ end -}}
-      </p>
-      {{/* Items marked `home: false` stay in home.yaml for the stat shortcode
-           and llms.txt, but are not shown here. */}}
+      {{/* The known production users first, then the items. Those marked
+           `home: false` stay in home.yaml for the stat shortcode and llms.txt,
+           but are not shown here. */}}
       <ul class="home-stats-list">
-        {{- range .items }}
+        {{- range slice .users | append .items }}
         {{- if ne .home false }}
         <li>
           {{- if .url }}
@@ -224,7 +219,7 @@
         <ul class="home-ai-list">
           {{- range .items }}
           <li>
-            <a href="{{ .url | relURL }}">{{ .name }}</a>
+            <a href="{{ .url | relURL }}">{{ .name }} <span aria-hidden="true">&rarr;</span></a>
             {{- with .status }} <span class="home-ai-status">{{ . }}</span>{{ end }}
             {{- with .text }}<span class="home-ai-text">{{ . | markdownify }}</span>{{ end }}
           </li>
@@ -288,14 +283,14 @@
       <p class="home-eyebrow">{{ .eyebrow }}</p>
       <h2 id="home-news-title">{{ .heading }}</h2>
     </div>
-    {{/* The newest six posts, but at most one release announcement: release
+    {{/* The newest three posts, but at most one release announcement: release
          posts outnumber everything else, and without the cap they push the
          articles off the home page. Every release stays on /blog/ and under
          the Releases category. */}}
     {{- $news := slice }}
     {{- $release := false }}
     {{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
-      {{- if ge (len $news) 6 }}{{ break }}{{ end }}
+      {{- if ge (len $news) 3 }}{{ break }}{{ end }}
       {{- $isRelease := in (default slice .Params.categories) "Releases" }}
       {{- if not (and $isRelease $release) }}
         {{- $news = $news | append . }}

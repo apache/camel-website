@@ -43,9 +43,8 @@ Prompt:
 {{- with $home.stats }}
 ## Project activity
 
-{{ $label := .label }}{{ with .users }}{{ $label = replace $label "{users}" .num }}{{ end -}}
-[{{ $label }}]({{ partial "markdown-url.html" .url }}).
-{{ range .items }}{{ if ne .home false }}
+{{ with .users }}- [{{ .num }} {{ .label }}]({{ partial "markdown-url.html" .url }}){{ end }}
+{{- range .items }}{{ if ne .home false }}
 - {{ .num }} {{ .label }}
 {{- end }}{{ end }}
 {{ end }}
@@ -100,11 +99,11 @@ Run it with `{{ .run }}`.
 {{ end }}
 {{- with $home.news }}
 ## {{ .heading }}
-{{/* the same posts as the home page: the newest six, with at most one release announcement */}}
+{{/* the same posts as the home page: the newest three, with at most one release announcement */}}
 {{- $news := slice }}
 {{- $release := false }}
 {{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
-  {{- if ge (len $news) 6 }}{{ break }}{{ end }}
+  {{- if ge (len $news) 3 }}{{ break }}{{ end }}
   {{- $isRelease := in (default slice .Params.categories) "Releases" }}
   {{- if not (and $isRelease $release) }}
     {{- $news = $news | append . }}
