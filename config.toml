@@ -36,6 +36,18 @@ defaultMarkdownHandler = "goldmark"
 [security.funcs]
   getenv = ['^HUGO_','CAMEL_ENV', 'GITHUB_TOKEN']
 
+# The only sites the build may fetch from (resources.GetRemote), for the blog author names, their
+# avatars and the release notes. Add a site here before a template can use it.
+# Some GitHub Actions runners send api.github.com through a proxy of their own on 127.0.0.2
+# (https://github.com/actions/runner-images/issues/15496). With the default list of Hugo, names
+# with a local address are refused, and the build fails there. A list of our own turns that check off.
+[security.http]
+  urls = [
+    '^https://api\.github\.com/',
+    '^https://avatars\.githubusercontent\.com/',
+    '^https://issues\.apache\.org/'
+  ]
+
 [caches]
 
     # Responses of resources.GetRemote (GitHub and Jira APIs used by the
