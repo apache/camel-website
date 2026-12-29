@@ -41,10 +41,35 @@ Requests that are refused before a route runs are easy to miss, because recordin
 | 406 | an `Accept` header that the operation does not produce |
 | 415 | a `Content-Type` that the operation does not consume |
 
-The default answers do not have the error format of the old API, and `onException` and `onCompletion` in the route do not see these requests. To give them that format:
+The default answers do not have the error format of the old API, and `onException` and `onCompletion` in the route do not see these requests. Since Camel 4.25, `clientError` gives them that format, with a [Simple](https://camel.apache.org/components/next/languages/simple-language.md) template per status code:
 
-- 404, 405, 406 and 415: set `unmatchedRequestHandling: camel` and add a `RestUnmatchedRequestHandler` bean (since Camel 4.23). See Unmatched requests in [REST OpenApi](https://camel.apache.org/components/next/rest-openapi-component.md).
-- 400, and any other status from the validation: add a bean of the type `org.apache.camel.spi.RestClientRequestValidator`, which returns the status and the body.
+```yaml
+- restConfiguration:
+    clientRequestValidation: true
+    clientError:
+      - status: "400"
+        body: |-
+          {
+            "code": "INVALID_REQUEST",
+            "correlationId": "${escape(json,${header.X-Correlation-ID} ?: ${exchangeId})}",
+            "details": ${toJson(${variable.CamelRestErrorReasons})}
+          }
+      - status: "default"
+        body: |-
+          {
+            "code": "REQUEST_REFUSED",
+            "correlationId": "${escape(json,${header.X-Correlation-ID} ?: ${exchangeId})}"
+          }
+- rest:
+    openApi:
+      specification: api/openapi.yaml
+      unmatchedRequestHandling: camel
+```
+
+- `unmatchedRequestHandling: camel` (since Camel 4.23) is needed for 404, 405, 406 and 415. Without it the HTTP server answers those.
+- `default` is for every status without a template of its own. Write one per status when the old API has a code for each.
+- Put a value from the request inside `escape(json,...)`, so that a client cannot add fields to the answer.
+- Camel 4.24 and older do not start with `clientError`. There, add a bean of the type `org.apache.camel.spi.RestClientRequestValidator` for the 400, and one of the type `RestUnmatchedRequestHandler` for the others (since Camel 4.23). One bean can do both. See Unmatched requests in [REST OpenApi](https://camel.apache.org/components/next/rest-openapi-component.md).
 
 ## From MuleSoft
 
