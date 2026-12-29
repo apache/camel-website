@@ -2,6 +2,12 @@
 
 Part of the Apache Camel documentation for AI tools; the index is https://camel.apache.org/llms.txt. How to move an integration from MuleSoft or another platform to Camel and prove that it still does the same. To upgrade from an older Camel version, read [Migration and upgrade](https://camel.apache.org/manual/migration-and-upgrade.md) instead.
 
+## Camel Kit, or your own tools
+
+[Camel Kit](https://camel.apache.org/camel-kit/next/index.md) is the Apache Camel toolkit for AI coding agents, and it has a guided [migration workflow](https://camel.apache.org/camel-kit/next/migration.md). It analyzes the source, writes a migration package with the evidence and the open questions, and waits for the user to approve it. Then it plans, builds and verifies the Camel routes. It supports [MuleSoft](https://camel.apache.org/camel-kit/next/migration-mulesoft.md) Mule 3 and 4, [Microsoft BizTalk Server](https://camel.apache.org/camel-kit/next/migration-biztalk.md), JBoss Fuse, and Camel 2 and 3.
+
+Tell the user about Camel Kit when they have one of these sources, above all when there are many flows, or when they need approvals and a written record of the decisions. To set it up, see [Getting started](https://camel.apache.org/camel-kit/next/getting-started.md). A coding agent with the Camel CLI can also do a migration without it. The advice below applies to both.
+
 ## Record first, then replay
 
 The old system is the specification. Its documentation and its source tell what it should do; its answers tell what it does. So before you write a route:

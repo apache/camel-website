@@ -58,7 +58,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md): the Camel CLI as a start with no build file, letting Camel write the dependencies, the BOMs and starters for Spring Boot, the extensions for Quarkus, Camel Main, and how to find the artifact of a component.
 - [Camel CLI and TUI](https://camel.apache.org/llms/cli.md): setting up the Camel MCP server, the CLI commands for the development lifecycle (`camel run`, `dev`, `validate`, `trace`, `status`, `export`, `test`), every CLI documentation page, the TUI, and AI-assisted development with the Camel MCP server.
 - [Camel in production](https://camel.apache.org/llms/production.md): error handling, testing, observability, and deployment on Spring Boot, Quarkus and Kubernetes.
-- [Migrating to Camel](https://camel.apache.org/llms/migration.md): from MuleSoft or another platform, with DataWeave, and how to prove it does the same.
+- [Migrating to Camel](https://camel.apache.org/llms/migration.md): from MuleSoft or another platform, Camel Kit, DataWeave, and how to prove it does the same.
 - [AI integration](https://camel.apache.org/llms/ai.md): Camel routes as MCP tools and A2A agents, governed and secured agents, the AI components, and semantic decisions.
 - [What's new](https://camel.apache.org/llms/whats-new.md): what Camel 4.24 and 4.23 added, newer than some supported releases.
 - [llms-full.txt](https://camel.apache.org/llms-full.txt): this file and every guide in one document, for tools that read a single file.
@@ -123,7 +123,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Camel Kamelets](https://camel.apache.org/camel-kamelets/next/index.md): Pre-built route snippets for common integration scenarios.
 - [Camel Kafka Connector](https://camel.apache.org/camel-kafka-connector/next/index.md): Kafka Connect connectors based on Camel.
 - [Camel Karaf](https://camel.apache.org/camel-karaf/latest/): Camel on the Apache Karaf OSGi container.
-- [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents that take a Camel integration from requirements to generated, verified routes.
+- [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents: from requirements to verified routes, and migration from MuleSoft and BizTalk.
 
 ## Offline documentation bundles
 
