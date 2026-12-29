@@ -7,14 +7,8 @@ brand:
     available under the Apache v2 license.
 
 columns:
-  - title: Overview
-    links:
-      - { name: Blog, url: /blog/ }
-      - { name: Documentation, url: /docs/ }
-      - { name: Tooling, url: /tooling/ }
-      - { name: Community, url: /community/ }
-      - { name: Download, url: /download/ }
-      - { name: All projects, url: /projects/ }
+  # No column for the pages of the header menu (Docs, Tooling, Community, Blog,
+  # Download): they are on every page already.
   - title: Learn
     links:
       - { name: Why Camel, url: /why-camel/ }
@@ -25,8 +19,7 @@ columns:
       - { name: Secure by default, url: /secure-by-default/ }
       - { name: Camel DNA, url: /camel-dna/ }
       - { name: Camel and AI, url: /ai/ }
-  # The core documentation only. Every other project is on /docs/ and /projects/,
-  # which the Overview column links.
+  # The core documentation only. Every other project is on /projects/.
   - title: Documentation
     links:
       - { name: User Manual, url: /manual/ }
@@ -35,6 +28,7 @@ columns:
       - { name: Camel Spring Boot, url: /camel-spring-boot/latest/ }
       - { name: Camel Quarkus, url: /camel-quarkus/latest/ }
       - { name: FAQ, url: /manual/faq/index.html }
+      - { name: All projects, url: /projects/ }
   - title: Community
     links:
       - { name: Support, url: /community/support/ }
