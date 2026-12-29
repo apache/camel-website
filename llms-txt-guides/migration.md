@@ -83,4 +83,4 @@ Camel runs DataWeave scripts (`.dwl`) as they are, with [DataSonnet](https://cam
 - Custom modules (`import ... from modules::Text`) work from Camel 4.25.
 - [`camel transform dataweave`](https://camel.apache.org/manual/camel-jbang-transforming.md) writes the converted scripts to files, to review and keep.
 
-To leave DataWeave, choose by the mapping: Simple for a small JSON template, jq for JSON to JSON, and Groovy for mappings with calculations, dates or lookups. Prefer one or two languages for the whole system over the best one for each mapping.
+To leave DataWeave, rewrite the data mappings and the larger scripts in [Groovy](https://camel.apache.org/components/next/languages/groovy-language.md) (`camel-groovy`), each in a file of its own, such as `resource:classpath:map/to-order.groovy`. Use [Simple](https://camel.apache.org/components/next/languages/simple-language.md) for the small expressions in a route: a condition in `choice`, such as `${header.CamelHttpResponseCode} >= 500`, or one value for a header or a variable, such as `${body[status]}`. Keep to these two in the whole system.
