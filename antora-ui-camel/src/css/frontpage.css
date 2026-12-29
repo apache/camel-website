@@ -91,7 +91,7 @@ a.button.ink:hover {
   margin: 0 auto;
   max-width: var(--frontpage-max-width);
   padding: calc(66 / var(--rem-base) * 1rem) var(--page-padding-x)
-           calc(20 / var(--rem-base) * 1rem);
+           calc(56 / var(--rem-base) * 1rem);
 }
 
 /* Alternating ground. Sections otherwise sit on one continuous cream, so the
@@ -267,38 +267,16 @@ a.button.ink:hover {
 }
 
 .home-stats-inner {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(12 / var(--rem-base) * 1rem) calc(48 / var(--rem-base) * 1rem);
   margin: 0 auto;
   max-width: var(--frontpage-max-width);
   padding: calc(30 / var(--rem-base) * 1rem) var(--page-padding-x);
 }
 
-/* base.css sets no colour on <a>, only decoration, so a link here would fall
-   through to the browser's default blue and break the palette. Use the site's
-   link tokens, which are the burnt orange used everywhere else. */
-.home-stats-label a {
-  color: var(--link-font-color);
-}
-
-.home-stats-label a:hover {
-  color: var(--link_hover-font-color);
-}
-
-.home-stats-label {
-  color: var(--color-ink-2);
-  font-family: var(--display-font-family);
-  font-size: calc(15 / var(--rem-base) * 1rem);
-  font-weight: 700;
-  margin: 0;
-  margin-right: auto;
-}
-
 .home-stats-list {
   display: flex;
-  gap: calc(44 / var(--rem-base) * 1rem);
+  flex-wrap: wrap;
+  gap: calc(24 / var(--rem-base) * 1rem) calc(44 / var(--rem-base) * 1rem);
+  justify-content: space-between;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -585,8 +563,10 @@ a.button.ink:hover {
   padding: calc(11 / var(--rem-base) * 1rem) 0;
 }
 
+/* The link colour and an arrow, like the "Read more" links of the cards: in ink
+   the names read as a plain list. */
 .home-ai-list a {
-  color: var(--color-ink);
+  color: var(--link-font-color);
   font-weight: 700;
 }
 
@@ -967,6 +947,12 @@ a.button.ink:hover {
     font-size: calc(21 / var(--rem-base) * 1rem);
   }
 
+  /* The copy takes the whole width here, so the logo would sit behind the text
+     and make it hard to read. The header shows it already. */
+  .home-hero-art {
+    display: none;
+  }
+
   .home-hero-actions {
     flex-wrap: wrap;
   }
@@ -982,13 +968,23 @@ a.button.ink:hover {
     white-space: normal;
   }
 
-  /* Stacked, the terminal sits under the last tile rather than the selected
-     one, so the notch would point at the wrong thing. The ring alone marks it. */
+  /* The names only, in two rows, so the terminal is on the screen with the tile
+     that was tapped. With the descriptions it was a screen further down, and a
+     tap seemed to do nothing. A screen reader still reads the description
+     (aria-describedby). */
   .home-paths-tabs {
-    grid-template-columns: minmax(0, 1fr);
+    gap: calc(10 / var(--rem-base) * 1rem);
   }
 
-  .home-path[aria-selected='true']::after {
+  .home-path {
+    padding: calc(14 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem);
+  }
+
+  .home-path-name {
+    font-size: calc(17 / var(--rem-base) * 1rem);
+  }
+
+  .home-path-desc {
     display: none;
   }
 
@@ -1007,8 +1003,9 @@ a.button.ink:hover {
   }
 
   .home-stats-list {
+    display: grid;
     gap: calc(24 / var(--rem-base) * 1rem);
-    flex-wrap: wrap;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* The 280px floor on the copy column is wider than the space left inside the

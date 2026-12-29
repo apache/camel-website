@@ -9,9 +9,9 @@ If you run into a problem with Camel, ask on the [mailing list](/community/maili
 usually get an answer faster than from any single person, and the answer helps the next person
 with the same question.
 
-Many questions are already answered in the [FAQ](/manual/faq/index.html), the
-[user manual](/manual/) and the [component reference](/components/next/), and searching the
-mailing list archives often turns up an earlier discussion.
+The [user manual](/manual/) and the [component reference](/components/next/) answer many
+questions: the search at the top of every page covers both. Searching the mailing list archives
+often turns up an earlier discussion.
 
 ### Check that your version is supported
 
