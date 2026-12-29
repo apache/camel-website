@@ -25,6 +25,8 @@ columns:
       - { name: Secure by default, url: /secure-by-default/ }
       - { name: Camel DNA, url: /camel-dna/ }
       - { name: Camel and AI, url: /ai/ }
+  # The core documentation only. Every other project is on /docs/ and /projects/,
+  # which the Overview column links.
   - title: Documentation
     links:
       - { name: User Manual, url: /manual/ }
@@ -32,10 +34,6 @@ columns:
       - { name: Components, url: /components/latest/ }
       - { name: Camel Spring Boot, url: /camel-spring-boot/latest/ }
       - { name: Camel Quarkus, url: /camel-quarkus/latest/ }
-      - { name: Camel K, url: /camel-k/latest/ }
-      - { name: Camel Kafka Connector, url: /camel-kafka-connector/latest/ }
-      - { name: Camel Karaf, url: /camel-karaf/latest/ }
-      - { name: Camel Kit, url: /camel-kit/next/ }
       - { name: FAQ, url: /manual/faq/index.html }
   - title: Community
     links:
