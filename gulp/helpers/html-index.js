@@ -106,11 +106,6 @@ async function generateAllIndexes() {
       description: 'Index of Apache Camel user manual pages.'
     },
     {
-      htmlPath: 'public/manual/faq/index.html',
-      title: 'FAQ Index',
-      description: 'Frequently Asked Questions about Apache Camel.'
-    },
-    {
       htmlPath: 'public/releases/index.html',
       title: 'Releases Index',
       description: 'Apache Camel version releases Index.'
