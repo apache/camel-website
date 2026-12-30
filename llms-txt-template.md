@@ -58,7 +58,8 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md): the Camel CLI as a start with no build file, letting Camel write the dependencies, the BOMs and starters for Spring Boot, the extensions for Quarkus, Camel Main, and how to find the artifact of a component.
 - [Camel CLI and TUI](https://camel.apache.org/llms/cli.md): setting up the Camel MCP server, the CLI commands for the development lifecycle (`camel run`, `dev`, `validate`, `trace`, `status`, `export`, `test`), every CLI documentation page, the TUI, and AI-assisted development with the Camel MCP server.
 - [Camel in production](https://camel.apache.org/llms/production.md): error handling, testing, observability, and deployment on Spring Boot, Quarkus and Kubernetes.
-- [Upgrading to a newer Camel version](https://camel.apache.org/llms/upgrade.md): the changes that concern a project, from the Camel CLI, the MCP server or as JSON, and the steps of an upgrade. Read it before you change a Camel version.
+- [Upgrading to a newer Camel version](https://camel.apache.org/llms/upgrade.md): the changes that concern a project, and the steps of an upgrade. Read it before you change a Camel version.
+- [Migrating to Camel](https://camel.apache.org/llms/migration.md): from MuleSoft or another platform, and how to prove it does the same.
 - [AI integration](https://camel.apache.org/llms/ai.md): Camel routes as MCP tools and A2A agents, governed and secured agents, the AI components, and semantic decisions.
 - [What's new](https://camel.apache.org/llms/whats-new.md): what Camel 4.24 and 4.23 added, newer than some supported releases.
 - [llms-full.txt](https://camel.apache.org/llms-full.txt): this file and every guide in one document, for tools that read a single file.
@@ -69,7 +70,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [When to use Apache Camel](https://camel.apache.org/when-to-use/index.md): Common use cases, real-world scenarios, when Camel fits, and when alternatives might be better.
 - [Why teams trust Apache Camel](https://camel.apache.org/trust/index.md): Why teams trust Apache Camel in production — release cadence, LTS, security track record, vendor-neutral governance, bug fix data, dependency maintenance, and AI readiness.
 - [Secure by default](https://camel.apache.org/secure-by-default/index.md): What Camel does to protect an integration — untrusted messages, the startup check of insecure settings, vaults, access control and governed AI agents, post-quantum cryptography, and the audit of dependencies for known CVEs.
-- [Camel features](https://camel.apache.org/features/index.md): What Camel brings to an integration, shown with one small Kafka to database route that gets retries, a topic for failed orders, no duplicates, a circuit breaker, metrics, chaos testing and export to Spring Boot or Quarkus; then all the features by topic, each with a link to its documentation.
+- [Camel features](https://camel.apache.org/features/index.md): What Camel brings to an integration, shown with one small Kafka to database route, and all the features by topic with links to the docs.
 - [Camel DNA](https://camel.apache.org/camel-dna/index.md): The origin story — from the first JMS-to-File route in 2007 to the Camel CLI today, and why the core idea has not changed.
 - [Camel and AI](https://camel.apache.org/ai/index.md): Building Camel integrations with any AI assistant and any model, even a local one, and connecting AI agents to real systems through Camel routes (MCP, A2A, RAG ingestion, tool authorization, GenAI observability).
 - [Getting Started](https://camel.apache.org/manual/getting-started.md): Quick start guide for Apache Camel. Three ways to start:
@@ -122,7 +123,7 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Camel Kamelets](https://camel.apache.org/camel-kamelets/next/index.md): Pre-built route snippets for common integration scenarios.
 - [Camel Kafka Connector](https://camel.apache.org/camel-kafka-connector/next/index.md): Kafka Connect connectors based on Camel.
 - [Camel Karaf](https://camel.apache.org/camel-karaf/latest/): Camel on the Apache Karaf OSGi container.
-- [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents that take a Camel integration from requirements to generated, verified routes.
+- [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents: from requirements to verified routes, and migration from MuleSoft and BizTalk.
 
 ## Offline documentation bundles
 
