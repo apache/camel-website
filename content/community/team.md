@@ -166,6 +166,7 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | John Heitmann           |                                |
 | Jonathan Cook           | BBC                            |
 | Juraj Tomasov           |                                |
+| Karan Kumar Ratra       |                                |
 | Kevin Ross              |                                |
 | Kranti Parisa           |                                |
 | Leo Pechersky           |                                |
