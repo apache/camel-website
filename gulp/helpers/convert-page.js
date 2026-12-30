@@ -63,8 +63,8 @@ function convertPage(htmlContent, turndownService, { articleOnly = false } = {})
   // Update links to point to .md files instead of .html
   // Replace https://camel.apache.org/**/*.html with https://camel.apache.org/**/*.md
   markdown = markdown.replace(/(https:\/\/camel\.apache\.org\/[^)\s]*?)\.html/g, '$1.md');
-  // Replace relative links *.html with *.md
-  markdown = markdown.replace(/\[([^\]]+)\]\(([^)]+?)\.html\)/g, '[$1]($2.md)');
+  // Replace relative links *.html and *.html#section with *.md; a page of another site has no Markdown
+  markdown = markdown.replace(/\]\((?![a-z][a-z0-9+.-]*:|\/\/)([^)\s]+?)\.html(#[^)\s]*)?\)/gi, ']($1.md$2)');
 
   return { markdown, repaired };
 }

@@ -31,6 +31,18 @@ test('a well-formed page converts its article, dropping anchors and rewriting .h
   })
 })
 
+test('links to pages of this site become .md, also with a section, and links to other sites stay', () => {
+  const html = page(`<div class="paragraph">
+<p><a href="../eips/split.html#_options">Split</a>, <a href="https://camel.apache.org/manual/faq.html#_a">FAQ</a>,
+<a href="https://docs.oracle.com/javase/api/Map.html">Map</a>, <a href="//example.com/a.html">A</a>,
+<a href="http://example.com/b.html#c">B</a></p>
+</div>`)
+
+  assert.equal(convertPage(html, createTurndownService()).markdown,
+    '[Split](../eips/split.md#_options), [FAQ](https://camel.apache.org/manual/faq.md#_a), ' +
+    '[Map](https://docs.oracle.com/javase/api/Map.html), [A](//example.com/a.html), [B](http://example.com/b.html#c)')
+})
+
 test('a page without main content yields no Markdown', () => {
   const html = '<!DOCTYPE html><html><head><title>t</title></head><body><p>verification</p></body></html>'
 
