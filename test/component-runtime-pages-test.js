@@ -11,8 +11,8 @@ const COMPONENT_PAGE = `= Kafka Component
 include::partial$component-facts.adoc[]
 `
 
-function page (component, version, relative, text) {
-  return { src: { component, version, module: 'ROOT', family: 'page', relative }, contents: Buffer.from(text) }
+function page (component, version, relative, text, module = 'ROOT') {
+  return { src: { component, version, module, family: 'page', relative }, contents: Buffer.from(text) }
 }
 
 function version (name, attribute, camel) {
@@ -47,6 +47,23 @@ describe('component-runtime-pages extension', () => {
 :component-quarkus-artifactid: camel-quarkus-kafka
 :component-quarkus-mode: JVM and native
 `))
+  })
+
+  it('adds them to the pages of data formats and languages too', () => {
+    const text = (kind) => COMPONENT_PAGE.replace('component-facts', `${kind}-facts`)
+    const csv = page('components', 'next', 'csv-dataformat.adoc', text('dataformat'), 'dataformats')
+    const jq = page('components', 'next', 'jq-language.adoc', text('language').replace('camel-kafka', 'camel-jq'), 'languages')
+    const other = page('components', 'next', 'kafka.adoc', text('component'), 'others')
+    addRuntimePages(catalog([
+      csv,
+      jq,
+      other,
+      page('camel-spring-boot', 'next', 'starters/kafka.adoc', '= Kafka'),
+      page('camel-spring-boot', 'next', 'starters/jq.adoc', '= JQ'),
+    ]))
+    assert.match(csv.contents.toString(), /^:component-starter-page: next@camel-spring-boot::starters\/kafka.adoc$/m)
+    assert.match(jq.contents.toString(), /^:component-starter-page: next@camel-spring-boot::starters\/jq.adoc$/m)
+    assert.doesNotMatch(other.contents.toString(), /component-starter-page/)
   })
 
   it('says when an extension does not support native mode', () => {
