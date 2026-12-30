@@ -19,6 +19,20 @@ function createTurndownService() {
   const gfm = turndownPluginGfm.gfm;
   turndownService.use(gfm);
 
+  // A code block without a language, such as the URI format of a component, has no <code> in the <pre>.
+  // Turndown takes that for text: it would escape it and not keep it as code.
+  turndownService.addRule('plainCodeBlock', {
+    filter: function (node) {
+      return node.nodeName === 'PRE' && !node.querySelector('code');
+    },
+    replacement: function (content, node) {
+      const code = node.textContent.replace(/\n$/, '');
+      const longest = Math.max(2, ...(code.match(/^`{3,}/gm) || []).map(ticks => ticks.length));
+      const fence = '`'.repeat(longest + 1);
+      return `\n\n${fence}\n${code}\n${fence}\n\n`;
+    }
+  });
+
   // Custom rule to convert Asciidoctor admonition blocks to readable Markdown
   turndownService.addRule('admonitionBlocks', {
     filter: function (node) {
