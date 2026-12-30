@@ -1,6 +1,6 @@
 ---
 title: "Taming Camel Agents: See What Your AI Agent Really Did"
-date: 2026-12-28
+date: 2026-12-30
 draft: false
 authors: [croway]
 categories: ["AI", "Howtos"]
@@ -235,7 +235,8 @@ concrete: a system prompt that only allows claiming what a tool result confirms,
 without `refundOrder` in it there was no refund in that run, but only the result of the tool tells that a requested refund
 succeeded.
 
-A small model does not do the same thing on every run, so your answers may differ, which is why you want the trace.
+A small model does not do the same thing on every run, so your answers may differ, which is why you want the trace. It may
+also call `refundOrder` again and refund the same order twice, which the trace shows just as clearly.
 
 ### In the Camel TUI
 
