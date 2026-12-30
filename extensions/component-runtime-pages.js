@@ -1,19 +1,21 @@
 'use strict'
 
 /**
- * Tells a Camel component page about its Spring Boot starter and its Camel Quarkus extension.
+ * Tells the page of a Camel component, data format or language about its Spring Boot starter and its
+ * Camel Quarkus extension.
  *
- * The component pages come from apache/camel, which does not know what the other two projects
+ * These pages come from apache/camel, which does not know what the other two projects
  * have. Only this build has all of them, so it looks for the pages here and adds what it finds
- * to the header of the component page:
+ * to the header of the page:
  *
  *   component-starter-page        resource id of the page of the starter
  *   component-quarkus-page        resource id of the page of the extension
  *   component-quarkus-artifactid  artifactId of the extension
  *   component-quarkus-mode        'JVM and native' or 'JVM only'
  *
- * The partial component-facts.adoc of apache/camel shows a runtime only when its attribute is
- * set, so a build without the other projects works too, and there is no list to maintain.
+ * The partials component-facts.adoc, dataformat-facts.adoc and language-facts.adoc of apache/camel
+ * show a runtime only when its attribute is set, so a build without the other projects works too,
+ * and there is no list to maintain.
  *
  * The versions are matched with the attribute of the other project that names the version of the
  * Camel components it is for, such as cq-camel-components: 4.22.x@components.
@@ -22,18 +24,18 @@ const STARTER = { component: 'camel-spring-boot', attribute: 'csb-camel-componen
 const QUARKUS = { component: 'camel-quarkus', attribute: 'cq-camel-components', dir: 'reference/extensions' }
 
 const ARTIFACT_ID_RX = /^:artifactid: +camel-(\S+) *$/m
-const INCLUDE = 'include::partial$component-facts.adoc[]'
+const MODULES = { ROOT: 'component', dataformats: 'dataformat', languages: 'language' }
 
 module.exports.register = function () {
   this.once('contentClassified', ({ contentCatalog }) => addRuntimePages(contentCatalog))
 }
 
 function addRuntimePages (contentCatalog) {
-  contentCatalog
-    .findBy({ component: 'components', module: 'ROOT', family: 'page' })
+  Object.entries(MODULES).forEach(([module, kind]) => contentCatalog
+    .findBy({ component: 'components', module, family: 'page' })
     .forEach((page) => {
       const text = page.contents.toString()
-      if (!text.includes(INCLUDE)) return
+      if (!text.includes(`include::partial$${kind}-facts.adoc[]`)) return
       const artifact = text.match(ARTIFACT_ID_RX)
       if (!artifact) return
 
@@ -54,7 +56,7 @@ function addRuntimePages (contentCatalog) {
       // behind the title, which is the first line of a page
       const title = text.indexOf('\n') + 1
       page.contents = Buffer.from(text.slice(0, title) + attributes.join('\n') + '\n' + text.slice(title))
-    })
+    }))
 }
 
 function findPage (contentCatalog, { component, attribute, dir }, camelVersion, name) {
