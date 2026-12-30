@@ -1,6 +1,6 @@
 # Migrating to Camel from another integration platform
 
-Part of the Apache Camel documentation for AI tools; the index is https://camel.apache.org/llms.txt. How to move an integration from MuleSoft or another platform to Camel and prove that it still does the same. To upgrade from an older Camel version, read [Migration and upgrade](https://camel.apache.org/manual/migration-and-upgrade.md) instead.
+Part of the Apache Camel documentation for AI tools; the index is https://camel.apache.org/llms.txt. How to move an integration from MuleSoft or another platform to Camel and prove that it still does the same. To upgrade from an older Camel version, read [Upgrading to a newer Camel version](https://camel.apache.org/llms/upgrade.md) instead.
 
 ## Camel Kit, or your own tools
 

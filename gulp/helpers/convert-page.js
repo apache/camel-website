@@ -57,16 +57,77 @@ function convertPage(htmlContent, turndownService, { articleOnly = false } = {})
     cell.set_content(html);
   });
 
+  labelTabPanels(mainContent);
+  convertCategories(mainContent);
+  convertFactTables(mainContent);
+
+  // A row of a Markdown table is one line, so a line break in a cell would end the table
+  mainContent.querySelectorAll('td br').forEach(br => br.replaceWith(' '));
+
   // Convert to Markdown
   let markdown = turndownService.turndown(mainContent.innerHTML);
 
   // Update links to point to .md files instead of .html
   // Replace https://camel.apache.org/**/*.html with https://camel.apache.org/**/*.md
   markdown = markdown.replace(/(https:\/\/camel\.apache\.org\/[^)\s]*?)\.html/g, '$1.md');
-  // Replace relative links *.html with *.md
-  markdown = markdown.replace(/\[([^\]]+)\]\(([^)]+?)\.html\)/g, '[$1]($2.md)');
+  // Replace relative links *.html and *.html#section with *.md; a page of another site has no Markdown
+  markdown = markdown.replace(/\]\((?![a-z][a-z0-9+.-]*:|\/\/)([^)\s]+?)\.html(#[^)\s]*)?\)/gi, ']($1.md$2)');
 
   return { markdown, repaired };
+}
+
+/**
+ * Puts the name of each tab above its content. The names are a list of their own in the HTML, so in
+ * Markdown it would not show which code block is for which tab.
+ *
+ * @param {HTMLElement} content the main content of the page
+ */
+function labelTabPanels(content) {
+  content.querySelectorAll('.tabs').forEach(tabs => {
+    const names = new Map(tabs.querySelectorAll('.tablist li.tab')
+      .map(tab => [tab.getAttribute('id'), tab.querySelector('p')?.innerHTML ?? tab.innerHTML]));
+    const panels = tabs.querySelectorAll('.tabpanel')
+      .filter(panel => names.has(panel.getAttribute('aria-labelledby')));
+    if (panels.length === 0) {
+      return;
+    }
+    tabs.querySelector('.tablist').remove();
+    panels.forEach(panel => panel.insertAdjacentHTML('afterbegin',
+      `<p><strong>${names.get(panel.getAttribute('aria-labelledby'))}</strong></p>`));
+  });
+}
+
+/**
+ * Turns the category badges of a component into plain words. They link to the list of components,
+ * filtered by a script, which is of no use in Markdown. In that list they follow the description.
+ *
+ * @param {HTMLElement} content the main content of the page
+ */
+function convertCategories(content) {
+  new Set(content.querySelectorAll('a.component-category').map(badge => badge.parentNode)).forEach(cell => {
+    const names = cell.querySelectorAll('a.component-category').map(badge => badge.text.trim()).join(', ');
+    const text = cell.innerHTML.replace(/<a\b[^>]*\bclass="component-category"[^>]*>.*?<\/a>\s*/gs, '').trim();
+    const description = text.replace(/<br\s*\/?>$/, '').trim();
+    cell.set_content(description ? `${description} (${names})` : names);
+  });
+}
+
+/**
+ * Turns a table that has a heading in each row, and none on top, into a list. A Markdown table needs
+ * the headings on top, so such a table (the quick facts of a component) would stay HTML.
+ *
+ * @param {HTMLElement} content the main content of the page
+ */
+function convertFactTables(content) {
+  content.querySelectorAll('table.tableblock').forEach(table => {
+    const rows = table.querySelectorAll('tr').map(row => [...row.childNodes].filter(cell => cell.tagName));
+    const facts = rows.length > 0 && !table.querySelector('thead')
+      && rows.every(cells => cells.length === 2 && cells[0].tagName === 'TH' && cells[1].tagName === 'TD');
+    if (facts) {
+      table.replaceWith(`<ul>${rows.map(([name, value]) =>
+        `<li><strong>${name.innerHTML}</strong>: ${value.innerHTML}</li>`).join('')}</ul>`);
+    }
+  });
 }
 
 /**

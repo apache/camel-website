@@ -118,6 +118,9 @@ antora:
 
     - ./extensions/promote-deprecated-attribute.js
 
+    # Tells the component pages which of them have a Spring Boot starter and a Camel Quarkus extension
+    - ./extensions/component-runtime-pages.js
+
     # Registers the [asciinema] block and injects the player assets plus the asciinema-styles,
     # asciinema-load-scripts and asciinema-create-scripts partials into the UI catalog. The UI
     # references those partials from head-styles.hbs and footer-scripts.hbs, guarded on the

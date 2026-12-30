@@ -1,0 +1,121 @@
+/* The category badges of the components, and the filter above a list with such badges, see
+   15-category-filter.js. */
+.doc a.component-category,
+.doc .category-filter button.component-category {
+  background: var(--color-orange-tint);
+  border: 0;
+  border-radius: calc(10 / var(--rem-base) * 1rem);
+  color: var(--color-orange-deeper);
+  display: inline-block;
+  font-family: inherit;
+  font-size: calc(13 / var(--rem-base) * 1rem);
+  font-weight: 600;
+  line-height: 1.5;
+  min-height: 24px;
+  padding: calc(2 / var(--rem-base) * 1rem) calc(10 / var(--rem-base) * 1rem);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.doc .component-facts a.component-category {
+  background: var(--color-white);
+}
+
+.doc a.component-category:hover,
+.doc .category-filter button.component-category:hover {
+  color: var(--color-orange-deeper);
+  text-decoration: underline;
+}
+
+/* The artifact below the name, in the same lists */
+.doc table.tableblock tbody tr td:first-child p code.artifact {
+  color: var(--color-ink-muted);
+  font-size: calc(14 / var(--rem-base) * 1rem);
+  font-weight: 400;
+}
+
+.doc .category-filter {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: calc(10 / var(--rem-base) * 1rem);
+  margin: calc(28 / var(--rem-base) * 1rem) 0 0;
+  padding: calc(16 / var(--rem-base) * 1rem) calc(18 / var(--rem-base) * 1rem);
+}
+
+.doc .category-filter-text {
+  background: var(--color-white);
+  border: 1px solid var(--color-line-hover);
+  border-radius: calc(6 / var(--rem-base) * 1rem);
+  color: var(--color-ink);
+  display: block;
+  font-family: inherit;
+  /* iOS zooms in on a field with text below 16px */
+  font-size: 16px;
+  line-height: 1.4;
+  padding: calc(8 / var(--rem-base) * 1rem) calc(12 / var(--rem-base) * 1rem);
+  width: 100%;
+}
+
+.doc .category-filter-text::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+.doc .category-filter-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 / var(--rem-base) * 1rem);
+  list-style: none;
+  margin: calc(12 / var(--rem-base) * 1rem) 0 0;
+  padding: 0;
+}
+
+.doc .category-filter-categories li {
+  margin: 0;
+}
+
+.doc .category-filter-categories li[hidden] {
+  display: none;
+}
+
+.doc .category-filter button {
+  cursor: pointer;
+}
+
+.doc .category-filter button.component-category[aria-pressed="true"] {
+  background: var(--color-orange-deep);
+  color: var(--color-white);
+}
+
+.doc .category-filter button:focus-visible {
+  outline: 3px solid var(--color-orange-deep);
+  outline-offset: 2px;
+}
+
+.doc .category-filter-status {
+  display: inline-block;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  margin: calc(12 / var(--rem-base) * 1rem) calc(14 / var(--rem-base) * 1rem) 0 0;
+}
+
+.doc .category-filter-more,
+.doc .category-filter-clear {
+  background: none;
+  border: 0;
+  color: var(--link-font-color);
+  font-family: inherit;
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+  min-height: 24px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.doc .category-filter-more {
+  display: block;
+  margin-top: calc(10 / var(--rem-base) * 1rem);
+}
+
+.doc .category-filter-more[hidden],
+.doc .category-filter-clear[hidden] {
+  display: none;
+}

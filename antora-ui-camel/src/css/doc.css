@@ -691,6 +691,48 @@ main.article > .content > .doc table.tableblock .admonitionblock {
   margin-top: 0;
 }
 
+/* A collapsible block ([%collapsible] in AsciiDoc): the summary is a bar to click on, that turns its marker when open. */
+.doc details {
+  margin: 1rem 0 0;
+}
+
+.doc details > summary {
+  display: flex;
+  align-items: center;
+  gap: calc(10 / var(--rem-base) * 1rem);
+  padding: calc(12 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem);
+  border: 1px solid var(--color-line);
+  border-radius: calc(8 / var(--rem-base) * 1rem);
+  background: var(--color-paper-2);
+  color: var(--color-orange-deep);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.doc details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.doc details > summary::before {
+  content: "\25B8";
+  transition: transform 0.15s;
+}
+
+.doc details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.doc details > summary:hover {
+  border-color: var(--color-line-hover);
+  background: var(--color-orange-tint);
+}
+
+.doc details > summary:focus-visible {
+  outline: 2px solid var(--color-orange-deep);
+  outline-offset: 2px;
+}
+
 .doc .sidebarblock {
   background: var(--sidebar-background);
   border-radius: 0.75rem;
@@ -1080,4 +1122,44 @@ div.badges span.badge-unsupported {
    paragraph spacing. */
 .doc .paragraph:has(> p > [class^="upgrade-impact-"]:only-child) {
   margin-top: 0.5rem;
+}
+
+/* The quick facts at the top of a component page (component-facts.adoc of apache/camel) */
+.doc table.component-facts {
+  background: var(--panel-background);
+  border: 1px solid var(--panel-border-color);
+  border-left: 4px solid var(--color-camel-orange);
+}
+
+.doc table.component-facts > tbody > tr > th,
+.doc table.component-facts > tbody > tr > td {
+  padding-bottom: calc(6 / var(--rem-base) * 1rem);
+  padding-top: calc(6 / var(--rem-base) * 1rem);
+}
+
+.doc table.component-facts > tbody > tr > th {
+  color: var(--color-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The names of options stand in a sentence here, so without the space of a chip around them, and in one piece */
+.doc table.component-facts td code {
+  background: none;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.doc table.component-facts td a code {
+  color: inherit;
+}
+
+@media screen and (width >= 769px) {
+  .doc table.component-facts td code wbr {
+    display: none;
+  }
+}
+
+.doc .component-options-links p {
+  font-size: calc(15 / var(--rem-base) * 1rem);
 }

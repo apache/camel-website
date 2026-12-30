@@ -31,6 +31,18 @@ test('a well-formed page converts its article, dropping anchors and rewriting .h
   })
 })
 
+test('links to pages of this site become .md, also with a section, and links to other sites stay', () => {
+  const html = page(`<div class="paragraph">
+<p><a href="../eips/split.html#_options">Split</a>, <a href="https://camel.apache.org/manual/faq.html#_a">FAQ</a>,
+<a href="https://docs.oracle.com/javase/api/Map.html">Map</a>, <a href="//example.com/a.html">A</a>,
+<a href="http://example.com/b.html#c">B</a></p>
+</div>`)
+
+  assert.equal(convertPage(html, createTurndownService()).markdown,
+    '[Split](../eips/split.md#_options), [FAQ](https://camel.apache.org/manual/faq.md#_a), ' +
+    '[Map](https://docs.oracle.com/javase/api/Map.html), [A](//example.com/a.html), [B](http://example.com/b.html#c)')
+})
+
 test('a page without main content yields no Markdown', () => {
   const html = '<!DOCTYPE html><html><head><title>t</title></head><body><p>verification</p></body></html>'
 
@@ -180,4 +192,88 @@ test('directory links resolve relative to the page that carries them', () => {
     '[other](../other/index.md)')
   assert.equal(rewriteDirectoryLinks('[other](../other/)', '/blog/2026/08/this/index.md', p => mirrors.has(p)),
     '[other](../other/)')
+})
+
+test('the name of a tab stands above its content', () => {
+  const html = page(`<div id="_tabs_1" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_1_maven" class="tab">
+<p>Maven</p>
+</li>
+<li id="_tabs_1_camel_cli" class="tab">
+<p>Camel CLI</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_1_maven--panel" class="tabpanel" aria-labelledby="_tabs_1_maven">
+<div class="paragraph">
+<p>Add it.</p>
+</div>
+</div>
+<div id="_tabs_1_camel_cli--panel" class="tabpanel" aria-labelledby="_tabs_1_camel_cli">
+<div class="paragraph">
+<p>Nothing to add.</p>
+</div>
+</div>
+</div>
+</div>`)
+
+  assert.equal(convertPage(html, createTurndownService()).markdown,
+    '**Maven**\n\nAdd it.\n\n**Camel CLI**\n\nNothing to add.')
+})
+
+test('a table with a heading in each row becomes a list, another table stays a table', () => {
+  const facts = page(`<table class="tableblock component-facts"><colgroup><col><col></colgroup>
+<tbody>
+<tr>
+<th class="tableblock"><p class="tableblock">Status</p></th>
+<td class="tableblock"><p class="tableblock">Stable, since Camel 2.13</p></td>
+</tr>
+<tr>
+<th class="tableblock"><p class="tableblock">Health checks</p></th>
+<td class="tableblock"><p class="tableblock"><a href="health-check.html">Supported</a></p></td>
+</tr>
+</tbody>
+</table>`)
+  assert.match(convertPage(facts, createTurndownService()).markdown,
+    /^- +\*\*Status\*\*: Stable, since Camel 2\.13\n- +\*\*Health checks\*\*: \[Supported\]\(health-check\.md\)$/)
+
+  const options = page(`<table class="tableblock">
+<thead><tr><th class="tableblock">Name</th><th class="tableblock">Default</th></tr></thead>
+<tbody><tr><td class="tableblock"><p class="tableblock">delay</p></td><td class="tableblock"><p class="tableblock">500</p></td></tr></tbody>
+</table>`)
+  assert.match(convertPage(options, createTurndownService()).markdown, /\| Name \| Default \|/)
+})
+
+test('a code block without a language stays code', () => {
+  const html = page('<p>Syntax:</p><div class="listingblock"><div class="content"><pre>kafka:topic[?options]\n  my_queue_name</pre></div></div>')
+  assert.equal(convertPage(html, createTurndownService()).markdown,
+    'Syntax:\n\n```\nkafka:topic[?options]\n  my_queue_name\n```')
+})
+
+test('a line break in a cell does not end the table', () => {
+  const html = page(`<table class="tableblock">
+<thead><tr><th class="tableblock">Component</th><th class="tableblock">Status</th></tr></thead>
+<tbody><tr><td class="tableblock"><p class="tableblock">Kafka<br>
+<code>camel-kafka</code></p></td><td class="tableblock"><p class="tableblock">Stable</p></td></tr></tbody>
+</table>`)
+  assert.match(convertPage(html, createTurndownService()).markdown, /^\| Kafka `camel-kafka` \| Stable \|$/m)
+})
+
+test('the category badges become words', () => {
+  const badge = (id, name) => `<a href="index.html?category=${id}" class="component-category">${name}</a>`
+  const markdown = convertPage(page(`<table class="tableblock">
+<tbody><tr><th class="tableblock"><p class="tableblock">Category</p></th>
+<td class="tableblock"><p class="tableblock">${badge('cloud', 'Cloud')} ${badge('file', 'File')}</p></td></tr></tbody>
+</table>
+<table class="tableblock">
+<thead><tr><th class="tableblock">Component</th><th class="tableblock">Description</th></tr></thead>
+<tbody><tr><td class="tableblock"><p class="tableblock">AWS S3</p></td>
+<td class="tableblock"><p class="tableblock">Store objects.<br>
+${badge('cloud', 'Cloud')} ${badge('file', 'File')}</p></td></tr></tbody>
+</table>`), createTurndownService()).markdown
+  assert.match(markdown, /\*\*Category\*\*: Cloud, File$/m)
+  assert.match(markdown, /\| AWS S3 \| Store objects\. \(Cloud, File\) \|/)
 })
