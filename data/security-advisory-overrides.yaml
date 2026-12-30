@@ -17,6 +17,9 @@
 #                    means every earlier version
 #   fixed_versions   the releases that first contain the fix
 
+CVE-2026-132172:
+  # A Kamelet; the text names camel-spring-rabbitmq only as what to use instead.
+  components: [camel-kamelets]
 CVE-2026-128984:
   # The summary names the sftp component; the artifact is camel-ftp.
   components: [camel-ftp]
@@ -26,19 +29,31 @@ CVE-2026-113632:
   components: [camel-google-calendar, camel-google-drive, camel-google-mail, camel-google-sheets]
 CVE-2026-88789:
   components: [camel-quarkus-support-xalan, camel-quarkus-tika, camel-quarkus-xmlsecurity, camel-quarkus-xslt, camel-quarkus-xslt-saxon]
+CVE-2026-85257:
+  # The summary says Camel-CXF; since Camel 4 the artifact of the SOAP consumer is camel-cxf-soap.
+  components: [camel-cxf, camel-cxf-soap]
 CVE-2026-78164:
   components: [camel-http, camel-netty-http, camel-undertow, camel-vertx-http]
+CVE-2026-49042:
+  # The text names all three producers.
+  components: [camel-langchain4j-agent, camel-langchain4j-tools, camel-spring-ai-tools]
 CVE-2026-47323:
+  # The filters are in camel-cxf-rest, camel-cxf-transport (used by camel-cxf-soap) and camel-knative-http.
+  components: [camel-cxf, camel-cxf-rest, camel-cxf-soap, camel-cxf-transport, camel-knative, camel-knative-http]
   # The text ends in the empty range "from 4.19.0 before 4.19.0" (4.19.0 has the fix).
   affected_ranges:
     - {from: "3.18.0", before: "4.14.6"}
     - {from: "4.15.0", before: "4.18.2"}
+CVE-2026-46592:
+  # The header names are in camel-cxf-common, so the SOAP and the REST component have them.
+  components: [camel-cxf, camel-cxf-common, camel-cxf-rest, camel-cxf-soap]
 CVE-2026-43866:
   components: [camel-activemq, camel-activemq6, camel-amqp, camel-jms, camel-sjms, camel-sjms2]
 CVE-2026-42527:
   components: [camel-amqp, camel-cassandraql, camel-consul, camel-infinispan, camel-jms, camel-leveldb, camel-mina, camel-netty, camel-netty-http, camel-sjms, camel-sql, camel-vertx-http]
 CVE-2026-40860:
-  components: [camel-amqp, camel-jms, camel-sjms, camel-sjms2]
+  # The text names camel-activemq and camel-activemq6 too, as they are built on camel-jms.
+  components: [camel-activemq, camel-activemq6, camel-amqp, camel-jms, camel-sjms, camel-sjms2]
 CVE-2026-40453:
   components: [camel-coap, camel-google-pubsub, camel-jms, camel-sjms]
 CVE-2026-33453:
