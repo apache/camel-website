@@ -75,8 +75,12 @@ The rest maps well too. The APIkit router is the [Rest DSL with the OpenAPI cont
 ## Step 2: move to Groovy
 
 Running the old scripts is a good first step, but not where you want to stay. Few developers outside the Mule world know
-DataWeave. For me, Groovy is the best choice to replace it: it is compact, it handles JSON, text and dates well, and any Java
-developer can read it.
+DataWeave. For me, Groovy is the best choice to replace it:
+
+- It is a real programming language that looks like Java and JavaScript, so most developers can read it on the first day.
+- It is compact, and handles JSON, text and dates well.
+- AI models know it very well. It has been around for more than 20 years, with a lot of public code to learn from. That
+  matters when an AI writes your mappings, and also when it has to explain or change them later.
 
 You do not have to do this in one go. Each mapping is one step in a route that points to one file. Replace one, play the
 same cases again, and take the next when you have time. This is one of them, before:
