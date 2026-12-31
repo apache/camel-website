@@ -50,7 +50,7 @@ fixed that before the recording, so the Camel version follows the fixed behaviou
 A migration from Mule changes two things: the platform, and the language of the mappings. Change both at once, and you
 cannot tell where a difference comes from. So I wanted to see how many of the DataWeave scripts Camel can run out of the box.
 
-All of them, it turned out, with Camel 4.25.
+All 29, once we had fixed the problems that these scripts showed us in Camel. The fixes are in Camel 4.25.
 
 Camel runs DataWeave scripts with the [DataSonnet](/components/next/languages/datasonnet-language.html) language. In
 step 1 the routes are new, in YAML, and the API contracts and all 29 `.dwl` files are copied without changing a byte. A mapping
