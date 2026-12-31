@@ -166,6 +166,27 @@ need. The YAML is longer because it is in the full form that visual editors use.
 
 ![The ERP application in Kaoto](kaoto-erp.png)
 
+## No Java, and no build
+
+There is no Java source code in the result, and no `pom.xml`. An application is a folder with YAML routes, Groovy scripts,
+the API contract and a properties file. The [Camel CLI](/manual/camel-jbang.html) runs that folder as it is.
+
+This suits an AI very well. It works in small steps: change something, run it, look at what happened, and try again. With
+the CLI, each step is one command, and the answer is text that the AI can read:
+
+| To | The AI used |
+|---|---|
+| check a route before running it | `camel validate yaml` |
+| start an application, in a few seconds | `camel run .` |
+| run the Citrus tests | `camel test run` |
+| draw the diagrams, also the one above | `camel cmd route-diagram`, `camel cmd route-topology` |
+| break something on purpose | `camel cmd chaos-load` |
+| check the libraries for known vulnerabilities | `camel dependency audit` |
+| make a Spring Boot or Quarkus project | `camel export` |
+
+So the AI did not have to set up a project, wait for a build, or guess whether a route works. People can work in the same way.
+And when you do want a Maven project, the last command makes one, with the same routes.
+
 ## What I asked the AI
 
 An AI assistant did the migration: Claude Code, with the Opus 5.6 model that anyone can use. This is the request that
