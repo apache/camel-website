@@ -15,7 +15,7 @@ If you happen to know a book which is not listed, then please contact us
 ## Other Books
 
 * [Ultimate Apache Camel for Enterprise AI Integrations](https://www.amazon.com/Ultimate-Apache-Camel-Enterprise-Integrations/dp/8169646553)
-* [Cloud Native Integration with Apache Camel](https://www.apress.com/gp/book/9781484272107)
+* [Cloud Native Integration with Apache Camel](https://link.springer.com/book/10.1007/978-1-4842-7211-4)
 * [Mastering Apache Camel](https://www.packtpub.com/application-development/mastering-apache-camel)
 * [Apache Camel Developer's Cookbook](https://www.packtpub.com/apache-camel-developers-cookbook/book)
 * [Camel in Action](https://www.manning.com/ibsen)
@@ -61,8 +61,8 @@ Build AI-powered enterprise integrations with Apache Camel 4.x, LangChain4j, RAG
 
 ### Cloud Native Integration with Apache Camel
 
-[Cloud Native Integration with Apache Camel](https://www.apress.com/gp/book/9781484272107) by Guilherme Camposo.
-Published by [Apress](https://www.apress.com/) in August 2021.
+[Cloud Native Integration with Apache Camel](https://link.springer.com/book/10.1007/978-1-4842-7211-4) by Guilherme Camposo.
+Published by Apress in August 2021.
 
 ![Cloud Native Integration with Apache Camel book cover](/img/books/cloud_native_integration.jpg)
 
