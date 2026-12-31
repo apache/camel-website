@@ -233,7 +233,7 @@ TIP: We pull in several git repositories and build several versions (branches) o
 
 Setting the `CAMEL_ENV` changes the output of the website build slightly, possible values are `development` (set by default if `CAMEL_ENV` is unset), `production` or `netlify`.
 
-To run the optimizations, which currently consist of running [htmlmin](https://kangax.github.io/html-minifier/) to reduce the size of generated HTML documents, set the `CAMEL_ENV` environment variable to `production`, for example:
+To run the optimizations, which currently consist of running [html-minifier](https://github.com/j9t/html-minifier) to reduce the size of generated HTML documents, set the `CAMEL_ENV` environment variable to `production`, for example:
 
     $ CAMEL_ENV=production yarn build
 
