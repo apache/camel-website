@@ -1,0 +1,183 @@
+---
+title: "Five Mule applications on Camel, with the same answers"
+date: 2027-02-01
+draft: true
+authors: [davsclaus]
+categories: ["Usecases", "Tooling"]
+keywords: ["apache camel", "mule", "mulesoft", "dataweave", "groovy", "migration", "api-led", "openapi", "yaml dsl", "camel cli", "citrus", "camel 4.25"]
+preview: "We moved five Mule 4 applications to Apache Camel: first with their DataWeave scripts unchanged, then with Groovy, and the same 238 tests for both."
+---
+
+Moving an integration to another platform is easy to start and hard to finish. The routes are soon written. Then someone
+asks: does it still do the same?
+
+We wanted to know how well Camel handles that, so we rehearsed it. We took five Mule 4 applications from a public example,
+moved them to Camel, and checked the result against 238 recorded cases. All of them pass, and you can run
+[the whole example](https://github.com/davsclaus/mule-to-camel-example) yourself.
+
+## The applications
+
+[mule-api-led](https://github.com/JohnnyMatteus/mule-api-led) by Johnny Santos is an API-led design in Mule 4. A student
+enrols in a class from a phone. One application serves the phone, one runs the enrolment, and three stand in front of a
+studio system, a payment processor and an ERP. The enrolment holds a seat, charges the card, confirms the seat and
+registers the sale. When the card is declined, it gives the seat back.
+
+It is small, but it has what makes real integrations hard: retries, timeouts, idempotency keys, an undo, and an ERP that
+answers `200` when it means no.
+
+This is the enrolment on Camel, drawn by the Camel CLI from the route files:
+
+![The enrolment application: the API at the top, six numbered steps, and the three systems it calls at the bottom](enrolment-overview.png)
+
+## Record first
+
+The old system is the specification. Its source tells you what it should do, and its answers tell you what it does.
+
+We were lucky here. Williams Penka had already moved the same applications to Camel on Quarkus, and
+[wrote about it](https://blog.rmia.io/migrating-mulesoft-applications-to-camel/). That work includes 238 cases, recorded on a
+real Mule runtime. Each case has a request, what the called systems answered, and what the application must send and answer.
+They cover declined cards, full classes, systems that are slow or down, accents, emoji, and amounts that round badly.
+
+Recording also finds bugs. Every paid enrolment in the original answered `500`, _after_ the card was charged. Williams
+fixed that before the recording, so our Camel version follows the fixed behaviour.
+
+## Step 1: keep DataWeave
+
+A migration changes two things: the platform, and the language of the mappings. Do them one at a time, and you know where
+a difference comes from.
+
+Camel can run DataWeave scripts, with the [DataSonnet](/components/next/languages/datasonnet-language.html) language. So in
+step 1 we wrote the routes in YAML, and copied the API contracts and all 29 `.dwl` files without changing a byte. A mapping
+is one step in the route:
+
+```yaml
+- transform:
+    description: ERP answer to receivable
+    expression:
+      datasonnet:
+        resultType: java.lang.String
+        bodyMediaType: application/x-java-object
+        outputMediaType: application/json
+        expression: resource:classpath:dw/finerp-to-receivable.dwl
+```
+
+The rest maps well too. The APIkit router is the [Rest DSL with the OpenAPI contract](/manual/rest-dsl-openapi.html),
+`until-successful` is a redelivery policy, and the global error handler is a
+[route configuration](/manual/route-configuration.html). The
+[README](https://github.com/davsclaus/mule-to-camel-example#from-mule-to-camel) has the full table.
+
+## Step 2: move to Groovy
+
+Running the old scripts is a good first step, but not where you want to stay. Few developers outside the Mule world know
+DataWeave. So we rewrote the mappings, and played the same cases again. This is one of them, before:
+
+```dataweave
+%dw 2.0
+output application/json
+---
+{
+    id: "rcv-" ++ payload.NR_DOCUMENTO,
+    reference: vars.reference,
+    status: if (payload.ST_TITULO == "L") "SETTLED" else "OPEN",
+    erpDocumentNumber: payload.NR_DOCUMENTO
+}
+```
+
+And after:
+
+```groovy
+def number = body.NR_DOCUMENTO
+assert number != null : 'The ERP sent no document number'
+
+result = groovy.json.JsonOutput.toJson([
+    id               : "rcv-$number".toString(),
+    reference        : variable.reference,
+    status           : body.ST_TITULO == 'L' ? 'SETTLED' : 'OPEN',
+    erpDocumentNumber: number
+])
+```
+
+The `assert` is there because DataWeave fails when it joins a text with a missing value, and Groovy happily makes
+`rcv-null`. One of the recorded cases checks that.
+
+We also tried jq and [Simple](/components/next/languages/simple-language.html), which are not in the example. Of the 16
+mappings, not counting the error answers, jq did 8 and Simple 3. Groovy did all of them, so that is what we recommend. Simple is still the best choice for conditions and
+single values.
+
+## What the recordings did not have
+
+No case had a request that the API contract refuses, such as a missing field or an unknown path. Mule answers those with
+the error format of the API. Camel answered with plain text, and all 238 cases still passed.
+
+We wrote 40 of these requests ourselves, eight for each application, from the error catalog in the Mule source. Camel 4.25
+then got what we missed: a template for each status code, next to the
+[request validation](/manual/rest-dsl-validation.html).
+
+```yaml
+- restConfiguration:
+    clientError:
+      - status: "404"
+        body: |-
+          {
+            "code": "RESOURCE_NOT_FOUND",
+            "message": "Recurso não encontrado",
+            "correlationId": "${escape(json,${header.X-Correlation-ID} ?: ${exchangeId})}"
+          }
+```
+
+If you take one thing from this post for your own migration, send one request of each kind that should be refused.
+
+## The result
+
+| | Mule | Camel, step 1 | Camel, step 2 |
+|---|---|---|---|
+| Recorded cases that pass | recorded here | 238 of 238 | 238 of 238 |
+| Refused requests that pass | not tested | 40 of 40 | 40 of 40 |
+| API contracts | 5 | the same files | the same files |
+| Mappings | 29 DataWeave files, 592 lines | the same files | 21 Groovy files, 209 lines |
+| Flows or routes | 1,095 lines of XML | 2,574 lines of YAML | 2,530 lines of YAML |
+| Java code | none | none | none |
+
+Lines are without blank lines. The DataWeave files include comments, and shared modules that the Groovy version does not
+need. The YAML is longer because it is in the full form that visual editors use. That has a benefit: the routes open in
+[Kaoto](https://kaoto.io/), so a team that is used to a drawing of the flow still has one.
+
+![The ERP application in Kaoto](kaoto-erp.png)
+
+## What to be careful about
+
+An AI assistant, Claude Code, did this migration in less than an hour. **Do not plan your own from that number.** The
+recordings already existed, the example is small and clean, the outside systems are simulated, and nobody had to approve
+anything. We also fixed problems with DataWeave scripts in Camel earlier the same day.
+
+Writing the routes is no longer the slow part. Knowing exactly what the old system does, and proving that the new one does
+the same, is.
+
+Some things do not move along. Camel is not an API gateway, so API policies and client ids need another home. And we made
+no load test.
+
+## Try it
+
+The example needs Java 21, [JBang](https://www.jbang.dev/), Node.js and Camel 4.25:
+
+```bash
+git clone https://github.com/davsclaus/mule-to-camel-example.git
+cd mule-to-camel-example
+./chain.sh start step-2-groovy
+./chain.sh enrol
+./chain.sh stop
+```
+
+To play all the recorded cases:
+
+```bash
+(cd test/replay && npm install)
+test/replay/replay.sh step-2-groovy
+```
+
+For your own applications, start with the smallest one. Record it, move it, replay it, and only then replace its mappings.
+If you use an AI coding agent, point it to our [guide for migrating to Camel](https://camel.apache.org/llms/migration.md),
+which has the same method. [Camel Kit](/camel-kit/next/migration.html) has a guided version of it, with a plan and approvals.
+
+Many thanks to Johnny Santos for the applications, and to Williams Penka for the recordings. Both are open source, and this
+post would not exist without them.
