@@ -64,7 +64,7 @@ For example in a Spring Boot configuration class you can add a Camel route via `
 Notice you can only define 1 route per lambda route builder (you can have many `@Bean` methods).
 The regular `RouteBuilder` can define as many routes you want in the same builder.
 
-See more details at the [LambdaRouteBuilder](/manual/lambda-route-builder.html)
+See more details at the [LambdaRouteBuilder](/manual/java-dsl.html#_routes_using_java_lambda_style)
 documentation.
 
 

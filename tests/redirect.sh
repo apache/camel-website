@@ -163,7 +163,7 @@ test "$BASE_URL/camel-core/getting-started/index.html" 301 "$BASE_URL/manual/fir
 test "$BASE_URL/camel-core/contributing/index.html" 301 "$BASE_URL/manual/contributing.html"
 test "$BASE_URL/camel-core/contributing/building.html" 301 "$BASE_URL/manual/building.html"
 test "$BASE_URL/camel-core/contributing/testing-camel.html" 301 "$BASE_URL/manual/testing-camel.html"
-test "$BASE_URL/camel-core/contributing/expectations.html" 301 "$BASE_URL/manual/contributing-expectations.html"
+test "$BASE_URL/camel-core/contributing/expectations.html" 301 "$BASE_URL/manual/contributing.html"
 test "$BASE_URL/camel-core/reference/index.html" 301 "$BASE_URL/manual/reference.html"
 test "$BASE_URL/camel-core/working-with-camel-core/index.html" 301 "$BASE_URL/manual/architecture.html"
 test "$BASE_URL/camel-core/advanced-camel-core-guides/index.html" 301 "$BASE_URL/manual/index.html"
@@ -250,7 +250,8 @@ test "$BASE_URL/manual/latest" 302 "$BASE_URL/manual"
 test "$BASE_URL/manual/latest/" 302 "$BASE_URL/manual/"
 test "$BASE_URL/manual/latest/component-dsl.html" 302 "$BASE_URL/manual/component-dsl.html"
 test "$BASE_URL/manual/" 200
-test "$BASE_URL/manual/component-dsl.html" 200
+test "$BASE_URL/manual/component-dsl.html" 301 "$BASE_URL/manual/java-dsl-builders.html"
+test "$BASE_URL/manual/java-dsl-builders.html" 200
 
 test "$BASE_URL/blog/release-3-0-0.html" 301 "$BASE_URL/releases/release-3.0.0/"
 test "$BASE_URL/blog/release-3-0-0-RC1.html" 301 "$BASE_URL/releases/release-3.0.0-RC1/"
