@@ -80,7 +80,7 @@ public class MyPojo {
 ```
 
 You can read more in the manual about [Endpoint DSL](/manual/Endpoint-dsl.html) and
-the [Component DSL](/manual/component-dsl.html).
+the [Component DSL](/manual/java-dsl-builders.html#_component_dsl).
 
 #### Spring Boot
 
