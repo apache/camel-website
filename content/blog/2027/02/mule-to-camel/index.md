@@ -190,7 +190,8 @@ And when you do want a Maven project, the last command makes one, with the same 
 ## What I asked the AI
 
 An AI assistant did the migration: Claude Code, with the Opus 5.6 model that anyone can use. This is the request that
-started it, as I typed it. "The reactor" is the build of Camel's development version, and "that mule example" was already
+started it, exactly as I typed it. It is not a clever prompt. I wrote it in a hurry, because I had to leave and my wife was
+already calling for me. "The reactor" is the build of Camel's development version, and "that mule example" was already
 cloned:
 
 > the reactor is building when done, can we try snapshot with that mule example and see where we are
@@ -200,8 +201,8 @@ cloned:
 >
 > as one part of escaping mule is also to get rid of dataweave and go to use something mainstream
 
-In the next minutes I also asked for diagrams, Citrus tests, YAML that opens in Kaoto, and a look at failures and
-observability. Then I left for the evening.
+On my way out I also asked for diagrams, Citrus tests, YAML that opens in Kaoto, and a look at failures and observability.
+Then I was gone for the evening, and the AI worked on its own.
 
 There was no secret Camel knowledge in it, and no migration tool. I gave the AI no instructions on how to migrate from Mule.
 What it read is public: the Camel documentation, examples and source code, the Mule source, Williams' migration with its
