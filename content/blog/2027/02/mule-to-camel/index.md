@@ -11,8 +11,11 @@ preview: "How far do you get from Mule to plain Apache Camel, without a migratio
 A post on social media about moving from Mule to Camel made me curious. How far do you get with plain Camel, without any
 special migration tool or product?
 
-So I tried it. I took five Mule 4 applications from a public example, and had an AI assistant move them to Camel. Writing
-the routes is the easy part. The hard question comes after: does it still do the same? To answer that, the result had to
+I also had an idea to try: do not move the Mule flows and the DataWeave scripts at the same time. First move the flows, and
+let Camel run the scripts as they are. Then replace the scripts, at your own pace.
+
+So I took five Mule 4 applications from a public example, and had an AI assistant move them to Camel. Writing the routes is
+the easy part. The hard question comes after: does it still do the same? To answer that, the result had to
 pass 238 cases that were recorded on Mule. It passes all of them, and you can run
 [the whole example](https://github.com/davsclaus/mule-to-camel-example) yourself.
 
@@ -44,10 +47,12 @@ fixed that before the recording, so the Camel version follows the fixed behaviou
 
 ## Step 1: keep DataWeave
 
-A migration changes two things: the platform, and the language of the mappings. Do them one at a time, and you know where
-a difference comes from.
+A migration from Mule changes two things: the platform, and the language of the mappings. Change both at once, and you
+cannot tell where a difference comes from. So I wanted to see how many of the DataWeave scripts Camel can run out of the box.
 
-Camel can run DataWeave scripts, with the [DataSonnet](/components/next/languages/datasonnet-language.html) language. So in
+All of them, it turned out, with Camel 4.25.
+
+Camel runs DataWeave scripts with the [DataSonnet](/components/next/languages/datasonnet-language.html) language. In
 step 1 the routes are new, in YAML, and the API contracts and all 29 `.dwl` files are copied without changing a byte. A mapping
 is one step in the route:
 
@@ -70,7 +75,11 @@ The rest maps well too. The APIkit router is the [Rest DSL with the OpenAPI cont
 ## Step 2: move to Groovy
 
 Running the old scripts is a good first step, but not where you want to stay. Few developers outside the Mule world know
-DataWeave. So step 2 has the mappings in Groovy, and plays the same cases again. This is one of them, before:
+DataWeave. For me, Groovy is the best choice to replace it: it is compact, it handles JSON, text and dates well, and any Java
+developer can read it.
+
+You do not have to do this in one go. Each mapping is one step in a route that points to one file. Replace one, play the
+same cases again, and take the next when you have time. This is one of them, before:
 
 ```dataweave
 %dw 2.0
@@ -101,9 +110,17 @@ result = groovy.json.JsonOutput.toJson([
 The `assert` is there because DataWeave fails when it joins a text with a missing value, and Groovy happily makes
 `rcv-null`. One of the recorded cases checks that.
 
-I also had it try jq and [Simple](/components/next/languages/simple-language.html), which are not in the example. Of the 16
-mappings, not counting the error answers, jq did 8 and Simple 3. Groovy did all of them, so that is what I recommend. Simple is still the best choice for conditions and
-single values.
+What about the other languages?
+
+- **[Simple](/components/next/languages/simple-language.html)** is built into Camel, and is still the best choice for
+  conditions and single values. The routes in both steps use it for that. For whole messages it is too limited: it did 3 of
+  the 16 mappings, not counting the error answers.
+- **jq** did 8 of the 16. It is good at reshaping JSON, but not at dates and accented letters.
+- **XSLT** is what you get when you draw the mappings, with the [Kaoto DataMapper](https://kaoto.io/docs/datamapper/). That
+  can be a good way to make a new mapping. But the mappings of a Mule application are scripts already, and the shortest way
+  is from one script to another.
+
+The example has the Groovy version only.
 
 ## What the recordings did not have
 
