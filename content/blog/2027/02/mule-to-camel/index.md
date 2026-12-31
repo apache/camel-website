@@ -5,14 +5,15 @@ draft: true
 authors: [davsclaus]
 categories: ["Usecases", "Tooling"]
 keywords: ["apache camel", "mule", "mulesoft", "dataweave", "groovy", "migration", "api-led", "openapi", "yaml dsl", "camel cli", "citrus", "camel 4.25"]
-preview: "We moved five Mule 4 applications to Apache Camel: first with their DataWeave scripts unchanged, then with Groovy, and the same 238 tests for both."
+preview: "How far do you get from Mule to plain Apache Camel, without a migration tool? Five Mule 4 applications, a standard AI assistant, and 238 recorded cases."
 ---
 
-Moving an integration to another platform is easy to start and hard to finish. The routes are soon written. Then someone
-asks: does it still do the same?
+A post on social media about moving from Mule to Camel made me curious. How far do you get with plain Camel, without any
+special migration tool or product?
 
-We wanted to know how well Camel handles that, so we rehearsed it. We took five Mule 4 applications from a public example,
-moved them to Camel, and checked the result against 238 recorded cases. All of them pass, and you can run
+So I tried it. I took five Mule 4 applications from a public example, and had an AI assistant move them to Camel. Writing
+the routes is the easy part. The hard question comes after: does it still do the same? To answer that, the result had to
+pass 238 cases that were recorded on Mule. It passes all of them, and you can run
 [the whole example](https://github.com/davsclaus/mule-to-camel-example) yourself.
 
 ## The applications
@@ -33,13 +34,13 @@ This is the enrolment on Camel, drawn by the Camel CLI from the route files:
 
 The old system is the specification. Its source tells you what it should do, and its answers tell you what it does.
 
-We were lucky here. Williams Penka had already moved the same applications to Camel on Quarkus, and
+I was lucky here. Williams Penka had already moved the same applications to Camel on Quarkus, and
 [wrote about it](https://blog.rmia.io/migrating-mulesoft-applications-to-camel/). That work includes 238 cases, recorded on a
 real Mule runtime. Each case has a request, what the called systems answered, and what the application must send and answer.
 They cover declined cards, full classes, systems that are slow or down, accents, emoji, and amounts that round badly.
 
 Recording also finds bugs. Every paid enrolment in the original answered `500`, _after_ the card was charged. Williams
-fixed that before the recording, so our Camel version follows the fixed behaviour.
+fixed that before the recording, so the Camel version follows the fixed behaviour.
 
 ## Step 1: keep DataWeave
 
@@ -47,7 +48,7 @@ A migration changes two things: the platform, and the language of the mappings. 
 a difference comes from.
 
 Camel can run DataWeave scripts, with the [DataSonnet](/components/next/languages/datasonnet-language.html) language. So in
-step 1 we wrote the routes in YAML, and copied the API contracts and all 29 `.dwl` files without changing a byte. A mapping
+step 1 the routes are new, in YAML, and the API contracts and all 29 `.dwl` files are copied without changing a byte. A mapping
 is one step in the route:
 
 ```yaml
@@ -69,7 +70,7 @@ The rest maps well too. The APIkit router is the [Rest DSL with the OpenAPI cont
 ## Step 2: move to Groovy
 
 Running the old scripts is a good first step, but not where you want to stay. Few developers outside the Mule world know
-DataWeave. So we rewrote the mappings, and played the same cases again. This is one of them, before:
+DataWeave. So step 2 has the mappings in Groovy, and plays the same cases again. This is one of them, before:
 
 ```dataweave
 %dw 2.0
@@ -100,8 +101,8 @@ result = groovy.json.JsonOutput.toJson([
 The `assert` is there because DataWeave fails when it joins a text with a missing value, and Groovy happily makes
 `rcv-null`. One of the recorded cases checks that.
 
-We also tried jq and [Simple](/components/next/languages/simple-language.html), which are not in the example. Of the 16
-mappings, not counting the error answers, jq did 8 and Simple 3. Groovy did all of them, so that is what we recommend. Simple is still the best choice for conditions and
+I also had it try jq and [Simple](/components/next/languages/simple-language.html), which are not in the example. Of the 16
+mappings, not counting the error answers, jq did 8 and Simple 3. Groovy did all of them, so that is what I recommend. Simple is still the best choice for conditions and
 single values.
 
 ## What the recordings did not have
@@ -109,8 +110,8 @@ single values.
 No case had a request that the API contract refuses, such as a missing field or an unknown path. Mule answers those with
 the error format of the API. Camel answered with plain text, and all 238 cases still passed.
 
-We wrote 40 of these requests ourselves, eight for each application, from the error catalog in the Mule source. Camel 4.25
-then got what we missed: a template for each status code, next to the
+So the AI wrote 40 of these requests, eight for each application, from the error catalog in the Mule source. Camel 4.25
+then got what was missing: a template for each status code, next to the
 [request validation](/manual/rest-dsl-validation.html).
 
 ```yaml
@@ -160,9 +161,10 @@ cloned:
 In the next minutes I also asked for diagrams, Citrus tests, YAML that opens in Kaoto, and a look at failures and
 observability. Then I left for the evening.
 
-There was no secret Camel knowledge in it. I gave the AI no instructions on how to migrate from Mule. What it read is
-public: the Camel documentation, examples and source code, the Mule source, and Williams' migration with its recordings. It
-read the documentation from a copy on my disk, and it is the same text as on this website. There, it starts at
+There was no secret Camel knowledge in it, and no migration tool. I gave the AI no instructions on how to migrate from Mule.
+What it read is public: the Camel documentation, examples and source code, the Mule source, Williams' migration with its
+recordings, and the Mule guides of [Camel Kit](/camel-kit/next/migration-mulesoft.html), our toolkit for AI agents, which I
+did not use here. It read the documentation from a copy on my disk, and it is the same text as on this website. There, it starts at
 [llms.txt](https://camel.apache.org/llms.txt), an index of the Camel documentation for AI tools.
 
 ## What to be careful about
@@ -174,7 +176,7 @@ DataWeave scripts before: earlier that day it had tested them on Camel, and we f
 Writing the routes is no longer the slow part. Knowing exactly what the old system does, and proving that the new one does
 the same, is.
 
-Some things do not move along. Camel is not an API gateway, so API policies and client ids need another home. And we made
+Some things do not move along. Camel is not an API gateway, so API policies and client ids need another home. And there was
 no load test.
 
 ## Try it
