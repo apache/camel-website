@@ -54,7 +54,7 @@ module.exports = {
       return module.exports.strong(value, 'Autowired')
         + module.exports.strong(value, 'Required')
         + module.exports.strong(value, 'Deprecated')
-        + (value.description ? module.exports.escapeAttributes(value.description) + (value.description.endsWith('.') ? '' : '.') : '')
+        + (value.description ? module.exports.escapeCode(module.exports.escapeAttributes(value.description)) + (value.description.endsWith('.') ? '' : '.') : '')
         + (value.deprecatedNote ? `\n\nNOTE: ${value.deprecatedNote}` : '')
         + (value.enum ? `${['\n\nEnum values:\n'].concat(value.enum).join('\n* ')}` : '')
     } catch (e) {
@@ -65,6 +65,12 @@ module.exports = {
 
   escapeAttributes: (text) => {
     return text ? text.split('{').join('\\{') : text
+  },
+
+  // Show code with a "*" or "#" as literal text: two of them, such as `classpath:mock/**` or
+  // `file:mock/**`, would otherwise be read as bold or marked text, and not be shown.
+  escapeCode: (text) => {
+    return text ? text.replace(/`([^`]*)`/g, (all, code) => /[*#]/.test(code) && !/[+{]/.test(code) ? `\`+${code}+\`` : all) : text
   },
 
   escapeAutoLinks: (text) => {
