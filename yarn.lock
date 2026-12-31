@@ -1665,7 +1665,7 @@ __metadata:
     antora-ui-camel: "workspace:antora-ui-camel"
     camel-website-util: "workspace:util"
     chalk: "npm:5.3.0"
-    glob: "npm:^15.0.0"
+    glob: "npm:^15.0.14"
     gulp: "npm:^5.0.1"
     gulp-htmlmin: "npm:~5.0"
     gulp-inject: "npm:^5.0.2"
@@ -5162,13 +5162,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^15.0.0":
-  version: 15.0.0
-  resolution: "glob@npm:15.0.0"
+"glob@npm:^15.0.14":
+  version: 15.0.14
+  resolution: "glob@npm:15.0.14"
   dependencies:
-    minimatch: "npm:^11.0.5"
-    path-scurry: "npm:^4.1.0"
-  checksum: 10/e68b925d20ba78dfa43f44335d1aa54990d5ab5eee6536107472e859aa9bbdc92a34b3b9a2c8bf5a79ca412f7ff5fb518b1627b8dfdc08987495f6b2e26d5570
+    minimatch: "npm:^11.0.26"
+    path-scurry: "npm:^4.1.5"
+  checksum: 10/0be53d3802878224a2c16e8b0a48f0682eff4e3fa49081c821740927565d1f8e766e97f417e5efdb4f3241ff2207ac746d7bcf12cc29b4467b2bac4a10edaa6c
   languageName: node
   linkType: hard
 
@@ -7882,10 +7882,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"path-scurry@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "path-scurry@npm:4.1.0"
-  checksum: 10/b08964771d5e0ea0a92b01bd5c4adc1d313587b9679d2ed347ffa7dbefb8a4ff2809979e68d50e1e85d35176121e7300c6882dd5911783e205abac606ceacae5
+"path-scurry@npm:^4.1.5":
+  version: 4.1.8
+  resolution: "path-scurry@npm:4.1.8"
+  checksum: 10/18b09199bfc4f947b00cf81c824a011bdc59d797ad7360f4cbaf45966a42f6a8c359a22f84e700fc2c91ee177bec9b6ae583f1cd433040848fdaf16f4bf5165f
   languageName: node
   linkType: hard
 
