@@ -144,11 +144,32 @@ need. The YAML is longer because it is in the full form that visual editors use.
 
 ![The ERP application in Kaoto](kaoto-erp.png)
 
+## What I asked the AI
+
+An AI assistant did the migration: Claude Code, with the Opus 5.6 model that anyone can use. This is the request that
+started it, as I typed it. "The reactor" is the build of Camel's development version, and "that mule example" was already
+cloned:
+
+> the reactor is building when done, can we try snapshot with that mule example and see where we are
+>
+> also can you analyze how to migrate this to a vanilla camel application, and see if we can keep using the dataweave script as-is
+> and also how you would convert this to something else like camel simple, or groovy, etc
+>
+> as one part of escaping mule is also to get rid of dataweave and go to use something mainstream
+
+In the next minutes I also asked for diagrams, Citrus tests, YAML that opens in Kaoto, and a look at failures and
+observability. Then I left for the evening.
+
+There was no secret Camel knowledge in it. I gave the AI no instructions on how to migrate from Mule. What it read is
+public: the Camel documentation, examples and source code, the Mule source, and Williams' migration with its recordings. It
+read the documentation from a copy on my disk, and it is the same text as on this website. There, it starts at
+[llms.txt](https://camel.apache.org/llms.txt), an index of the Camel documentation for AI tools.
+
 ## What to be careful about
 
-An AI assistant, Claude Code, did this migration in less than an hour. **Do not plan your own from that number.** The
-recordings already existed, the example is small and clean, the outside systems are simulated, and nobody had to approve
-anything. We also fixed problems with DataWeave scripts in Camel earlier the same day.
+The migration took the AI less than an hour. **Do not plan your own from that number.** The recordings already existed, the
+example is small and clean, the outside systems are simulated, and nobody had to approve anything. The AI had also seen the
+DataWeave scripts before: earlier that day it had tested them on Camel, and we fixed the problems that it found.
 
 Writing the routes is no longer the slow part. Knowing exactly what the old system does, and proving that the new one does
 the same, is.
