@@ -206,8 +206,8 @@ Then I was gone for the evening, and the AI worked on its own.
 
 There was no secret Camel knowledge in it, and no migration tool. I gave the AI no instructions on how to migrate from Mule.
 What it read is public: the Camel documentation, examples and source code, the Mule source, Williams' migration with its
-recordings, and the Mule guides of [Camel Kit](/camel-kit/next/migration-mulesoft.html), our toolkit for AI agents, which I
-did not use here. It read the documentation from a copy on my disk, and it is the same text as on this website. There, it starts at
+recordings, and the Mule guides of [Camel Kit](/camel-kit/next/migration-mulesoft.html), which I did not use
+here (more about it below). It read the documentation from a copy on my disk, and it is the same text as on this website. There, it starts at
 [llms.txt](https://camel.apache.org/llms.txt), an index of the Camel documentation for AI tools.
 
 ## What to be careful about
@@ -243,7 +243,21 @@ test/replay/replay.sh step-2-groovy
 
 For your own applications, start with the smallest one. Record it, move it, replay it, and only then replace its mappings.
 If you use an AI coding agent, point it to our [guide for migrating to Camel](https://camel.apache.org/llms/migration.md),
-which has the same method. [Camel Kit](/camel-kit/next/migration.html) has a guided version of it, with a plan and approvals.
+which has the same method.
+
+## What comes next: Camel Kit
+
+One prompt was enough for five small applications. It is not how you should move a hundred of them.
+
+For bigger projects we are working on [Camel Kit](/camel-kit/next/index.html). It gives your AI coding agent a workflow in
+stages. It analyses the source, and writes down what it found and what is still open. You review and approve that, and then
+it plans the work, builds the Camel routes and verifies them. [Migration](/camel-kit/next/migration.html) is one of these workflows, for MuleSoft and also for Microsoft
+BizTalk Server, JBoss Fuse and older Camel versions. There are other workflows too, such as building new integrations.
+
+Camel Kit is work in progress, and Luigi De Masi is leading the effort. If you have a large migration ahead of you, it is
+a good time to try it and tell us what you need.
+
+## Thanks
 
 Many thanks to Johnny Santos for the applications, and to Williams Penka for the recordings. Both are open source, and this
 post would not exist without them.
