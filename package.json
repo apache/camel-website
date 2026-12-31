@@ -90,7 +90,7 @@
     "minimatch": "^11.0.28",
     "braces": "^3.0.3",
     "cross-spawn": "^7.1.1",
-    "ws": "^8.23.0",
+    "ws": "^8.23.4",
     "picomatch": "^2.3.2",
     "browserslist": "^4.16.5",
     "cookie": "^0.7.0",
