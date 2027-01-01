@@ -38,6 +38,22 @@ hero:
     framework with 350+ ready-made connectors, and it handles the protocols,
     data formats and errors for you. Build it yourself or with any AI
     assistant, and let AI agents use it too.
+  # A small route beside the copy, in place of the large logo (#2075), which the
+  # header shows already. It shows the tagline: Camel has the two ends, and the
+  # step between them is yours (`own: true`).
+  route:
+    label: "A route: orders come in from Kafka, your logic works on them, and they end up in a database. Camel handles the protocols, data formats and errors."
+    steps:
+      - name: Kafka
+        text: orders come in
+        tag: connector
+      - name: Your logic
+        text: check, change, decide
+        own: true
+      - name: Database
+        text: orders are saved
+        tag: connector
+    note: "Camel handles the rest: protocols, data formats, errors"
   primary_cta:
     label: "Get Started →"
     url: /manual/getting-started.html
