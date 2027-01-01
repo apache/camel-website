@@ -35,8 +35,8 @@ const manifest = {
   "img/tooling.svg": "img/tooling-e94e534b2d.svg",
   "img/user-stories.svg": "img/user-stories-cccc5f7c8f.svg",
   "js/site.js": "js/site-817d8eb985.js",
-  "js/vendor/highlight.js": "js/vendor/highlight-9b3876a738.js",
-  "js/vendor/tabs.js": "js/vendor/tabs-b9cf378962.js"
+  "js/vendor/highlight.js": "js/vendor/highlight-c5aaae03c6.js",
+  "js/vendor/tabs.js": "js/vendor/tabs-a08d8a7bc2.js"
 }
 
 module.exports = (resource) => {
