@@ -1,11 +1,11 @@
 const env = process.env.CAMEL_ENV || 'development';
 const fs = require('fs/promises');
 const gulp = require('gulp');
-const htmlmin = require('gulp-htmlmin');
 const inject = require('gulp-inject');
+const { Transform } = require('stream');
 
 /**
- * We minify all HTML files using htmlmin, this is to make them smaller in size
+ * We minify all HTML files using html-minifier, this is to make them smaller in size
  * as we generate quite big HTML files in the documentation. We do not do this
  * unless the environment variable `CAMEL_ENV` is set to 'production' to help
  * with the development turnaround as this takes quite a while to do.
@@ -22,14 +22,32 @@ gulp.task('minify', (done) => {
     return;
   }
 
+  const { removeUnbalancedTags } = require('./gulp/helpers/unbalanced-code-tags');
+  const options = {
+    collapseBooleanAttributes: true,
+    collapseWhitespace: true,
+    collapseInlineTagWhitespace: true,
+    conservativeCollapse: true,
+    // Fail the build on a page that cannot be minified, instead of skipping it
+    continueOnMinifyError: false,
+    minifyJSON: true,
+    useShortDoctype: true
+  };
+
   return gulp.src('public/**/*.html')
-    .pipe(htmlmin({
-      collapseBooleanAttributes: true,
-      collapseWhitespace: true,
-      collapseInlineTagWhitespace: true,
-      conservativeCollapse: true,
-      useShortDoctype: true,
-      processScripts: ['application/ld+json']
+    .pipe(new Transform({
+      objectMode: true,
+      async transform(file, _, next) {
+        try {
+          // html-minifier is an ES module
+          const { minify } = await import('html-minifier');
+          const html = removeUnbalancedTags(file.contents.toString());
+          file.contents = Buffer.from(await minify(html, options));
+          next(null, file);
+        } catch (e) {
+          next(new Error(`minify: ${file.path}: ${e.message}`, { cause: e }));
+        }
+      }
     }))
     .pipe(gulp.dest('public'));
 });

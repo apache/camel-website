@@ -43,6 +43,8 @@ Consume events from Kafka, AMQP, or JMS. Transform, enrich, filter, or route the
     from:
       uri: kafka:order-events
       steps:
+        - unmarshal:
+            json: {}
         - choice:
             when:
               - expression:
@@ -61,12 +63,15 @@ Consume events from Kafka, AMQP, or JMS. Transform, enrich, filter, or route the
 
 ```java
 from("kafka:order-events")
+    .unmarshal().json()
     .choice()
         .when(simple("${body[type]} == 'priority'"))
             .to("direct:fast-track")
         .otherwise()
             .to("seda:standard-queue");
 ```
+
+The `unmarshal` step turns the JSON text of the message into a map, so the route can look at its `type`.
 
 ### File and batch processing
 
@@ -197,4 +202,4 @@ Managed platforms (MuleSoft, Dell Boomi, Informatica) provide a cloud-hosted env
 - [Spring Boot Examples](https://github.com/apache/camel-spring-boot-examples) — Spring Boot integration examples
 - [Quarkus Examples](https://github.com/apache/camel-quarkus-examples) — Quarkus integration examples
 
-**Read next:** [Why teams trust Apache Camel](/trust/), release cadence, security and community. One of four pages in [Why Camel](/why-camel/).
+**Read next:** [Why teams trust Apache Camel](/trust/), release cadence, security and community. Part of [Why Camel](/why-camel/).

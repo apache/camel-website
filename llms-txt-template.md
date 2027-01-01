@@ -25,13 +25,13 @@ Links in this file point to `next`. Before you rely on an option or a feature fo
 
 - **Consult the docs** — default to looking up the official Markdown documentation or component catalog JSON for component details rather than relying on training data alone.
 - **Start with the Camel CLI** — it is the fastest way to try Camel, build a prototype, and assist a user as an agent: write YAML routes and run them with `camel run`, with no project, no build file and no compile step; the CLI downloads the components the routes use. Let `camel export` create the Spring Boot or Quarkus project when the prototype works. See [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md).
-- **Connect the Camel MCP server** — if it is not connected, tell the user how to add it: in Claude Code, `claude plugin marketplace add apache/camel` and then `claude plugin install camel-mcp@camel-marketplace`; in other tools, an MCP server with the command `camel mcp`, which needs only Java since Camel 4.25. The Claude Code plugin, and `camel mcp` in Camel 4.24 and older, need JBang installed. See Setting up the Camel MCP server in [Camel CLI and TUI](https://camel.apache.org/llms/cli.md).
+- **The Camel CLI is enough; the MCP server is optional** — the CLI looks up the catalog (`camel doc`, `camel catalog`), checks routes (`camel validate`), and runs and tests them. Show the user the commands you ran, so they learn the CLI. If the user wants the Camel MCP server, tell them how to add it: see Setting up the Camel MCP server in [Camel CLI and TUI](https://camel.apache.org/llms/cli.md).
 - **Prefer YAML** — use YAML DSL for new code and examples unless the user explicitly asks for Java or XML, and write it in the canonical form (see Structure rules in [Writing Camel routes](https://camel.apache.org/llms/routes.md)).
 - **Get dependencies from Camel, not from memory** — let `camel export` or `camel dependency list` write them, or import the BOM of the user's Camel version and leave the versions off. Spring Boot uses `org.apache.camel.springboot:camel-spring-boot-bom` and `camel-<name>-starter`; Quarkus uses the Quarkus platform BOMs and `camel-quarkus-<name>` extensions, never a Camel version. See [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md).
 - **Ask about constraints** — before giving deep advice, ask about message volume, latency requirements, error tolerance, and target runtime.
 - **Warn on version-specific features** — if a feature was introduced in a specific Camel version (e.g., variables in 4.4, route templates in 3.x), mention the version requirement.
-- **Validate generated routes** — use the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) or the [YAML DSL JSON Schema](<!-- schema:canonical -->) (Camel <!-- version:latest -->; other versions in [Writing Camel routes](https://camel.apache.org/llms/routes.md)) to verify generated YAML routes are structurally correct.
-- **Start from a sample, not from memory** — the Camel MCP server's catalog returns a validated YAML sample for any EIP or component by name. Fetch it before writing an EIP you have not used in this session; it is faster than a refused write and a guess.
+- **Validate generated routes** — use `camel validate yaml`, the [Camel MCP Server](https://camel.apache.org/manual/camel-jbang-mcp.md) or the [YAML DSL JSON Schema](<!-- schema:canonical -->) (Camel <!-- version:latest -->; other versions in [Writing Camel routes](https://camel.apache.org/llms/routes.md)) to verify generated YAML routes are structurally correct.
+- **Start from a sample, not from memory** — the Camel MCP server's catalog returns a validated YAML sample for any EIP or component by name; without it, use `camel doc <component> --example` or the Markdown page of the EIP. Fetch one before writing an EIP you have not used in this session; it is faster than a refused write and a guess.
 - **Trust the exit code** — since Camel 4.24, Camel CLI commands follow the [exit codes and output](https://camel.apache.org/manual/camel-jbang-exit-codes.md) contract: act on the exit code, read stdout as data (one JSON document with `--json`), and pass `--timeout` to commands that talk to a running integration.
 - **Apply the error message literally** — since Camel 4.23, validator, Simple parser and runtime messages state the correct form (e.g. "Operators go outside the function: `${body} contains 'critical'`"). Write exactly what the message says rather than a variation of it, then re-validate. See Common mistakes in [Writing Camel routes](https://camel.apache.org/llms/routes.md).
 
@@ -58,6 +58,8 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Dependencies and project setup](https://camel.apache.org/llms/dependencies.md): the Camel CLI as a start with no build file, letting Camel write the dependencies, the BOMs and starters for Spring Boot, the extensions for Quarkus, Camel Main, and how to find the artifact of a component.
 - [Camel CLI and TUI](https://camel.apache.org/llms/cli.md): setting up the Camel MCP server, the CLI commands for the development lifecycle (`camel run`, `dev`, `validate`, `trace`, `status`, `export`, `test`), every CLI documentation page, the TUI, and AI-assisted development with the Camel MCP server.
 - [Camel in production](https://camel.apache.org/llms/production.md): error handling, testing, observability, and deployment on Spring Boot, Quarkus and Kubernetes.
+- [Upgrading to a newer Camel version](https://camel.apache.org/llms/upgrade.md): the changes that concern a project, and the steps of an upgrade. Read it before you change a Camel version.
+- [Migrating to Camel](https://camel.apache.org/llms/migration.md): from MuleSoft or another platform, and how to prove it does the same.
 - [AI integration](https://camel.apache.org/llms/ai.md): Camel routes as MCP tools and A2A agents, governed and secured agents, the AI components, and semantic decisions.
 - [What's new](https://camel.apache.org/llms/whats-new.md): what Camel 4.24 and 4.23 added, newer than some supported releases.
 - [llms-full.txt](https://camel.apache.org/llms-full.txt): this file and every guide in one document, for tools that read a single file.
@@ -67,7 +69,10 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [What is Apache Camel](https://camel.apache.org/what-is-apache-camel/index.md): Introduction for newcomers — what Camel does, why it matters, and how to get started.
 - [When to use Apache Camel](https://camel.apache.org/when-to-use/index.md): Common use cases, real-world scenarios, when Camel fits, and when alternatives might be better.
 - [Why teams trust Apache Camel](https://camel.apache.org/trust/index.md): Why teams trust Apache Camel in production — release cadence, LTS, security track record, vendor-neutral governance, bug fix data, dependency maintenance, and AI readiness.
+- [Secure by default](https://camel.apache.org/secure-by-default/index.md): What Camel does to protect an integration — untrusted messages, the startup check of insecure settings, vaults, access control and governed AI agents, post-quantum cryptography, and the audit of dependencies for known CVEs.
+- [Camel features](https://camel.apache.org/features/index.md): What Camel brings to an integration, shown with one small Kafka to database route, and all the features by topic with links to the docs.
 - [Camel DNA](https://camel.apache.org/camel-dna/index.md): The origin story — from the first JMS-to-File route in 2007 to the Camel CLI today, and why the core idea has not changed.
+- [Camel and AI](https://camel.apache.org/ai/index.md): Building Camel integrations with any AI assistant and any model, even a local one, and connecting AI agents to real systems through Camel routes (MCP, A2A, RAG ingestion, tool authorization, GenAI observability).
 - [Getting Started](https://camel.apache.org/manual/getting-started.md): Quick start guide for Apache Camel. Three ways to start:
   - Camel CLI: `curl -fsSL https://camel.apache.org/install.sh | sh`, then `camel init hello.yaml` and `camel run hello.yaml` — see [Camel CLI Getting Started](https://camel.apache.org/manual/camel-jbang-getting-started.md)
   - Spring Boot: generate a project with Camel from Spring Initializr (`curl https://start.spring.io/starter.tgz -d dependencies=camel -d type=maven-project -d baseDir=camel-app | tar -xzf -`), then add starters for the components you need
@@ -76,7 +81,6 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 - [Architecture (CamelContext)](https://camel.apache.org/manual/camelcontext.md): How Camel works — routes, components, endpoints, processors, producers, consumers, and the DSL.
 - [Error Handling](https://camel.apache.org/manual/error-handler.md): Error handlers, retries, dead letter channels, and exception handling in Camel routes.
 - [Testing](https://camel.apache.org/manual/testing.md): How to test Camel routes — unit tests, mocking endpoints, and the camel-test framework.
-- [FAQ](https://camel.apache.org/manual/faq/index.md): Frequently Asked Questions about Apache Camel.
 
 ## Components and Patterns
 
@@ -115,11 +119,11 @@ The detailed guidance for AI tools is split by topic, one Markdown file each:
 
 ## Other Runtimes and Projects
 
-- [Camel K](https://camel.apache.org/camel-k/next/index.md): Lightweight integration framework for Kubernetes.
+- [Camel K](https://camel.apache.org/camel-k/next/index.md): Kubernetes operator that builds and runs Camel integrations on the cluster. It is not needed to run Camel on Kubernetes: a Camel application deploys like any other Spring Boot or Quarkus application.
 - [Camel Kamelets](https://camel.apache.org/camel-kamelets/next/index.md): Pre-built route snippets for common integration scenarios.
 - [Camel Kafka Connector](https://camel.apache.org/camel-kafka-connector/next/index.md): Kafka Connect connectors based on Camel.
 - [Camel Karaf](https://camel.apache.org/camel-karaf/latest/): Camel on the Apache Karaf OSGi container.
-- [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents that take a Camel integration from requirements to generated, verified routes.
+- [Camel Kit](https://camel.apache.org/camel-kit/next/index.md): Workflows for AI coding agents: from requirements to verified routes, and migration from MuleSoft and BizTalk.
 
 ## Offline documentation bundles
 
@@ -131,7 +135,7 @@ Download the zip matching your Camel version, unzip it locally, and read the fil
 ```
 components/<version>/      — <!-- stat:components --> connector/component docs (Markdown)
 manual/                    — user manual (Markdown)
-what-is-apache-camel/, when-to-use/, trust/, camel-dna/
+what-is-apache-camel/, when-to-use/, trust/, secure-by-default/, camel-dna/, ai/
                            — the "Start here" website pages, as index.md
 community/                 — team, support, user stories, articles, books (index.md per page)
 blog/                      — every blog post as <year>/<month>/<post>/index.md; blog/index.md lists them
@@ -153,7 +157,6 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 ## Sitemaps
 
 - [Main Sitemap](https://camel.apache.org/sitemap.md): Complete sitemap index.
-- [Camel Core](https://camel.apache.org/sitemap-camel-core.md): Core Camel documentation sitemap.
 - [Components](https://camel.apache.org/sitemap-components.md): Components documentation sitemap.
 - [Manual](https://camel.apache.org/sitemap-manual.md): User manual sitemap.
 - [Camel Spring Boot](https://camel.apache.org/sitemap-camel-spring-boot.md): Camel Spring Boot sitemap.
@@ -170,8 +173,7 @@ The `catalog/` JSON files contain machine-readable metadata for every connector/
 - [Security](https://camel.apache.org/security/index.md): Security advisories (CVEs) with affected and fixed versions and the components they concern, the supported releases that get security fixes, the security model, and how to report a vulnerability.
 - [Security Model](https://camel.apache.org/manual/security-model.md): Apache Camel's built-in security model — route policy, payload validation, and how Camel protects against injection and untrusted input.
 - [Generating SBOMs](https://camel.apache.org/manual/sbom.html): How to generate Software Bill of Materials for Camel applications — Camel CLI, Spring Boot (built-in), and Quarkus. Every release since 4.0.3 ships with signed CycloneDX SBOMs.
-- [Migration and Upgrade Guides](https://camel.apache.org/manual/migration-and-upgrade.md): Apache Camel migration and upgrade guides.
-- [Camel Update Recipes](https://github.com/apache/camel-upgrade-recipes): OpenRewrite recipes for automatic Camel application upgrades.
+- [Camel Upgrade Recipes](https://camel.apache.org/manual/camel-upgrade-recipes-tool.md): OpenRewrite recipes that make part of an upgrade.
 - [Who uses Apache Camel](https://camel.apache.org/community/user-stories/index.md): Companies and projects using Apache Camel in production.
 - [Commercial Support](https://camel.apache.org/manual/commercial-camel-offerings.md): Companies offering commercial Apache Camel support and services.
 - [GitHub](https://github.com/apache/camel): Source code repository.

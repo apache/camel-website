@@ -9,7 +9,7 @@ preview: "Camel 4.23 adds the langchain4j-ingest component and four ingestion Ka
 
 Camel 4.23 can turn a folder of documents into a knowledge base for retrieval-augmented generation (RAG). The new `camel-langchain4j-ingest` component splits a message body, embeds the segments and writes them to a LangChain4j `EmbeddingStore`. Four new Kamelets in `camel-kamelets` 4.23 add the rest of the pipeline: a directory source, two parsers and a sink.
 
-All of it runs from the Java DSL, the YAML DSL and Camel Main. Camel JBang runs it too, once you define the store and the model as beans in a small Java file ([how to define beans](/manual/camel-jbang-beans.html#_using_camel_dependency_injection)). Camel Quarkus declares a pipeline in a few properties: text only in 3.x, all of it in 4.0.0.
+All of it runs from the Java DSL, the YAML DSL and Camel Main. Camel JBang runs it too, once you define the store and the model as beans in a small Java file ([how to define beans](/manual/camel-jbang-beans.html)). Camel Quarkus declares a pipeline in a few properties: text only in 3.x, all of it in 4.0.0.
 
 This post covers the component, the Kamelets and the Camel Quarkus extension.
 

@@ -76,6 +76,11 @@ body {
   color: var(--color-on-dark);
 }
 
+/* The call to action as a menu entry, for phones only; see the 540px rule below. */
+.navbar-item-cta {
+  display: none;
+}
+
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -234,34 +239,27 @@ body {
 }
 
 @media (width <= 500px) {
-  /* Below this, the brand, CTA, burger and the icon-only search fill the
-     bar. The GitHub link is dropped rather than pushing the burger
-     off-screen; it stays reachable in the footer. */
+  /* Below this, the brand, burger and the icon-only search fill the bar. The
+     GitHub link is dropped rather than pushing the burger off-screen; it
+     stays reachable in the footer. */
   .navbar-github {
     display: none;
   }
 }
 
 @media (width <= 540px) {
-  /* The full row (wordmark, search, GitHub, CTA, burger) needs about 506px
-     with the home page's wider "Get Started" CTA (measured), and below that
-     it pushed the burger off-screen. The mark alone carries the brand at
-     this width; the wordmark returns above the breakpoint with about 35px
-     to spare. Visually hidden rather than display:none so the brand link
-     keeps an accessible name (its alt text is empty by design, relying on
-     the wordmark to name the link). */
-  .navbar-wordmark {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  /* The full row (wordmark, search, GitHub, CTA, burger) does not fit a phone.
+     The wordmark stays, because many visitors land on a docs page straight
+     from a search, and the CTA moves from the bar into the menu. The button
+     itself is hidden in frontpage.css, next to its other rules. */
+  .navbar-item-cta {
+    display: block;
   }
 }
 
 @media (width <= 374px) {
-  /* Mark, search, CTA and burger overflow a 320px phone at the regular gaps
-     by about 20px (measured); the tighter gaps leave 14px to spare. */
+  /* Brand, search and burger are a tight fit on a 320px phone at the regular
+     gaps. */
   .navbar-inner {
     gap: calc(14 / var(--rem-base) * 1rem);
   }

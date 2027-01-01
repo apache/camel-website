@@ -1,0 +1,26 @@
+{{- /* The code of a block of the features page: tabs with the same code in Java,
+  YAML and XML (dsl), or one listing (code and lang).
+
+  Context: dict "id" (unique on the page) "block" (from data/features.yaml).
+
+  The tabs are those of the home page (09-home.js). data-tab-sync makes all the
+  tablists of the page switch together. */ -}}
+{{- $id := .id -}}
+{{- with .block.dsl }}
+{{- $dsl := . }}
+{{- $langs := slice (dict "id" "java" "label" "Java") (dict "id" "yaml" "label" "YAML") (dict "id" "xml" "label" "XML") }}
+<div class="features-code">
+  <div class="features-tablist" role="tablist" aria-label="Route language" data-tab-sync="dsl">
+    {{- range $i, $lang := $langs }}
+    <button class="features-tab" type="button" role="tab" id="{{ $id }}-tab-{{ $lang.id }}" data-tab="{{ $lang.id }}" aria-controls="{{ $id }}-{{ $lang.id }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">{{ $lang.label }}</button>
+    {{- end }}
+  </div>
+  {{- range $i, $lang := $langs }}
+  {{- $code := index $dsl $lang.id }}
+  {{- if not $code }}{{ errorf "data/features.yaml: %s has no %s code" $id $lang.id }}{{ end }}
+  <div role="tabpanel" id="{{ $id }}-{{ $lang.id }}" aria-labelledby="{{ $id }}-tab-{{ $lang.id }}" tabindex="0"{{ if ne $i 0 }} hidden{{ end }}>{{ highlight (trim $code "\n") $lang.id "" }}</div>
+  {{- end }}
+</div>
+{{- else }}
+<div class="features-code">{{ highlight (trim .block.code "\n") .block.lang "" }}</div>
+{{- end -}}

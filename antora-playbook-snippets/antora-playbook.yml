@@ -11,8 +11,6 @@ content:
       start_paths:
         # manual
         - docs/user-manual
-        # main website for camel core
-        - docs/main
 
     - url: https://github.com/apache/camel.git
       branches:
@@ -119,6 +117,9 @@ antora:
     - ./extensions/build-progress.js
 
     - ./extensions/promote-deprecated-attribute.js
+
+    # Tells the component pages which of them have a Spring Boot starter and a Camel Quarkus extension
+    - ./extensions/component-runtime-pages.js
 
     # Registers the [asciinema] block and injects the player assets plus the asciinema-styles,
     # asciinema-load-scripts and asciinema-create-scripts partials into the UI catalog. The UI

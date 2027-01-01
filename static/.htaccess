@@ -906,6 +906,11 @@ Redirect 301 /producertemplate.html /manual/producertemplate.html
 # Anchored: a plain Redirect is a prefix match, so /projects/camel-k would also catch
 # /projects/camel-kafka-connector and append the remainder to the target.
 RedirectMatch 301 ^/projects/camel-(k|quarkus|kafka-connector)/?$ /projects/
+# The Camel Core landing page is replaced by the user manual
+RedirectMatch 301 ^/camel-core(/|/index\.html)?$ /manual/
+# The Camel Core pages moved into the user manual (CAMEL-28889). Antora redirects their old
+# index.html, but not the directory: send the directory there
+RedirectMatch 302 ^/camel-core/(getting-started|working-with-camel-core|advanced-camel-core-guides|reference|contributing)/?$ /camel-core/$1/index.html
 Redirect 301 /properties /components/next/properties-component.html
 # csimple was deprecated and removed in Camel 4.23, so the "next" page is gone
 Redirect 301 /components/next/languages/csimple-language.html /components/4.22.x/languages/csimple-language.html
@@ -1085,6 +1090,52 @@ Redirect 301 /xstream.html /components/next/dataformats/xstream-dataformat.html
 Redirect 301 /yammer.html /components/next/yammer-component.html
 Redirect 301 /zip-file-dataformat.html /components/next/dataformats/zipfile-dataformat.html
 Redirect 301 /zookeeper.html /components/next/zookeeper-component.html
+# The FAQ of the user manual is retired. Most of its pages were removed in 2021 and 2026, and
+# the redirects of the old site further up still send their URLs to /manual/faq/. An old
+# question goes to the page that answers it now, and any other one to the user manual.
+RedirectMatch 301 ^/manual/faq/(what-is-camel|is-camel-an-esb)\.(html|md)$ /what-is-apache-camel/
+RedirectMatch 301 ^/manual/faq/how-does-camel-compare-to-mule\.(html|md)$ /when-to-use/
+RedirectMatch 301 ^/manual/faq/is-there-an-ide\.(html|md)$ /tooling/
+RedirectMatch 301 ^/manual/faq/can-i-get-commercial-support\.(html|md)$ /community/support/#commercial-support
+RedirectMatch 301 ^/manual/faq/what-is-the-license\.(html|md)$ https://www.apache.org/licenses/
+RedirectMatch 301 ^/manual/faq/how-does-camel-work\.(html|md)$ /manual/architecture.html
+RedirectMatch 301 ^/manual/faq/how-should-i-invoke-my-pojos-or-spring-services\.(html|md)$ /manual/bean-integration.html
+RedirectMatch 301 ^/manual/faq/(how-can-i-get-the-source-code|how-do-i-compile-the-code)\.(html|md)$ /manual/building.html
+RedirectMatch 301 ^/manual/faq/how-do-i-use-a-big-uber-jar\.(html|md)$ /manual/camel-maven-plugin.html
+RedirectMatch 301 ^/manual/faq/how-do-i-become-a-committer\.(html|md)$ /manual/contributing.html#_becoming_a_committer
+RedirectMatch 301 ^/manual/faq/how-do-i-debug-my-route\.(html|md)$ /manual/debugger.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-configure-endpoints|how-do-i-configure-the-maximum-endpoint-cache-size-for-camelcontext)\.(html|md)$ /manual/endpoint.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-retry-failed-messages-forever|how-do-i-retry-processing-a-message-from-a-certain-point-back-or-an-entire-route)\.(html|md)$ /manual/error-handler.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-retrieve-the-thrown-exception-during-processing-an-exchange|why-does-useoriginalmessage-with-error-handler-not-work-as-expected|why-is-the-exception-null-when-i-use-onexception)\.(html|md)$ /manual/exception-handling-patterns.html
+RedirectMatch 301 ^/manual/faq/(using-getin-or-getout-methods-on-exchange|why-do-my-message-lose-its-headers-during-routing)\.(html|md)$ /manual/exchange.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-edit-the-website|how-does-the-website-work)\.(html|md)$ /manual/improving-the-documentation.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-disable-jmx|why-is-my-processor-not-showing-up-in-jconsole)\.(html|md)$ /manual/jmx.html
+RedirectMatch 301 ^/manual/faq/how-do-i-restart-camelcontext\.(html|md)$ /manual/lifecycle.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-write-a-custom-processor-which-sends-multiple-messages|why-does-camel-use-too-many-threads-with-producertemplate|how-do-i-configure-the-default-maximum-cache-size-for-producercache-or-producertemplate)\.(html|md)$ /manual/producertemplate.html
+RedirectMatch 301 ^/manual/faq/(how-does-camel-look-up-beans-and-endpoints|is-camel-ioc-friendly)\.(html|md)$ /manual/registry.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-name-my-routes|what-is-a-router)\.(html|md)$ /manual/routes.html
+RedirectMatch 301 ^/manual/faq/(running-camel-standalone|what-platforms-are-supported)\.(html|md)$ /manual/runtimes-and-deployment.html
+RedirectMatch 301 ^/manual/faq/(why-is-my-message-body-empty|how-do-i-enable-streams-when-debug-logging-messages-in-camel)\.(html|md)$ /manual/stream-caching.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-reuse-the-contexttestsupport-class-in-my-unit-tests|using-camel-core-testsjar)\.(html|md)$ /manual/testing.html
+RedirectMatch 301 ^/manual/faq/how-do-i-set-the-max-chars-when-debug-logging-messages-in-camel\.(html|md)$ /manual/tracer.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-configure-password-options-on-camel-endpoints-without-the-value-being-encoded|how-do-i-use-uris-with-parameters-in-xml|why-cant-i-use-sign-in-my-password)\.(html|md)$ /manual/uris.html
+RedirectMatch 301 ^/manual/faq/how-do-i-use-spring-property-placeholder-with-camel-xml\.(html|md)$ /manual/using-propertyplaceholder.html
+RedirectMatch 301 ^/manual/faq/(what-are-the-dependencies|what-jars-do-i-need)\.(html|md)$ /manual/what-are-the-dependencies.html
+RedirectMatch 301 ^/manual/faq/how-can-i-create-a-custom-component-or-endpoint\.(html|md)$ /manual/writing-components.html
+RedirectMatch 301 ^/manual/faq/how-can-i-stop-a-route-from-a-route\.(html|md)$ /components/latest/controlbus-component.html
+RedirectMatch 301 ^/manual/faq/why-does-my-file-consumer-not-pick-up-the-file-and-how-do-i-let-the-file-consumer-use-the-camel-error-handler\.(html|md)$ /components/latest/file-component.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-handle-failures-when-consuming-for-example-from-a-ftp-server|why-does-ftp-component-not-download-any-files)\.(html|md)$ /components/latest/ftp-component.html
+RedirectMatch 301 ^/manual/faq/how-do-i-let-jetty-match-wildcards\.(html|md)$ /components/latest/jetty-component.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-make-my-jms-endpoint-transactional|why-does-my-jms-route-only-consume-one-message-at-once)\.(html|md)$ /components/latest/jms-component.html
+RedirectMatch 301 ^/manual/faq/(how-do-i-change-the-logging|how-do-i-enable-debug-logging|how-do-i-use-java-14-logging|how-do-i-use-log4j)\.(html|md)$ /components/latest/log-component.html
+RedirectMatch 301 ^/manual/faq/how-do-the-timer-and-quartz-endpoints-compare\.(html|md)$ /components/latest/quartz-component.html
+RedirectMatch 301 ^/manual/faq/how-do-the-direct-event-seda-and-vm-endpoints-compare\.(html|md)$ /components/latest/seda-component.html
+RedirectMatch 301 ^/manual/faq/why-can-i-not-use-when-or-otherwise-in-a-java-camel-route\.(html|md)$ /components/latest/eips/choice-eip.html
+RedirectMatch 301 ^/manual/faq/how-to-send-the-same-message-to-multiple-endpoints\.(html|md)$ /components/latest/eips/multicast-eip.html
+RedirectMatch 301 ^/manual/faq/(how-to-avoid-sending-some-or-all-message-headers|how-to-remove-the-http-protocol-headers-in-the-camel-message)\.(html|md)$ /components/latest/eips/removeHeaders-eip.html
+RedirectMatch 301 ^/manual/faq/how-to-use-a-dynamic-uri-in-to\.(html|md)$ /components/latest/eips/toD-eip.html
+RedirectMatch 301 ^/manual/faq(\.html|/.*)?$ /manual/
+
 Redirect 301 /docs/getting-started /manual/getting-started.html
 
 # the Roadmap blog category was retired (#1881): its numbers posts moved to Community,

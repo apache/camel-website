@@ -125,6 +125,7 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | Axel Hohaus             |                                |
 | Arjan Moraal            |                                |
 | Ashish Nayyar           |                                |
+| Ayush Kulshreshtha      |                                |
 | Bahaa Zaid              |                                |
 | Barry Kaplan            |                                |
 | Bartosz Popiela         | bp                             |
@@ -165,6 +166,7 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | John Heitmann           |                                |
 | Jonathan Cook           | BBC                            |
 | Juraj Tomasov           |                                |
+| Karan Kumar Ratra       |                                |
 | Kevin Ross              |                                |
 | Kranti Parisa           |                                |
 | Leo Pechersky           |                                |
@@ -210,12 +212,14 @@ Then you can get in touch with the Camel team from the [Mailing Lists](../mailin
 | Sandeep N               |                                |
 | Sanjiv Jivan            |                                |
 | Saravanakumar Selvaraj  | SK Integration Solutions       |
+| Spencer Li              |                                |
 | Stanislav Deviatov      | EPAM Systems                   |
 | Steven Marcus           |                                |
 | Taariq Levack           |                                |
 | Taylor Gautier          |                                |
 | Thomas Heller           |                                |
 | Trevor Pounds           |                                |
+| Urmila Unni             |                                |
 | Viral Gohel             | Red Hat                        |
 | Xueqiang Mi             |                                |
 {{< /table >}}

@@ -58,11 +58,13 @@
     var scrolledBy = window.pageYOffset
     var buffer = getNumericStyleVal(document.documentElement, 'fontSize') * 1.15
     var ceil = article.offsetTop
+    // The filter of an upgrade guide hides entries, see 14-upgrade-impacts.js
+    var shown = headings.filter(function (heading) { return !heading.closest('.is-filtered-out') })
     if (scrolledBy && window.innerHeight + scrolledBy + 2 >= document.documentElement.scrollHeight) {
       lastActiveFragment = Array.isArray(lastActiveFragment) ? lastActiveFragment : Array(lastActiveFragment || 0)
       var activeFragments = []
-      var lastIdx = headings.length - 1
-      headings.forEach(function (heading, idx) {
+      var lastIdx = shown.length - 1
+      shown.forEach(function (heading, idx) {
         var fragment = '#' + heading.id
         if (idx === lastIdx || heading.getBoundingClientRect().top + getNumericStyleVal(heading, 'paddingTop') > ceil) {
           activeFragments.push(fragment)
@@ -82,7 +84,7 @@
       lastActiveFragment = undefined
     }
     var activeFragment
-    headings.some(function (heading) {
+    shown.some(function (heading) {
       if (heading.getBoundingClientRect().top + getNumericStyleVal(heading, 'paddingTop') - buffer > ceil) return true
       activeFragment = '#' + heading.id
     })

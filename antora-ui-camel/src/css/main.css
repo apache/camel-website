@@ -28,12 +28,6 @@
     grid-template-columns: minmax(0, 1fr) var(--toc-width);
   }
 
-  main.article > .content > .doc {
-    margin: 0;
-    max-width: none;
-    padding: 0;
-  }
-
   aside.toc.embedded {
     display: none;
   }

@@ -50,6 +50,7 @@
     </div>
     {{- range $i, $item := .items }}
     {{- $code := trim .code "\n" }}
+    {{- $isPrompt := eq .kind "prompt" }}
     <div class="home-path-panel" role="tabpanel"
          id="home-path-panel-{{ $i }}"
          aria-labelledby="home-path-tab-{{ $i }}"
@@ -58,10 +59,17 @@
       <div class="home-path-bar">
         <span class="home-path-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="home-path-title">{{ .name }}</span>
+        {{/* A prompt is one paragraph to paste into an assistant: copy it
+             without the line breaks it is written with in home.yaml. */}}
         <button class="home-tab-copy home-path-copy" type="button"
-                data-copy-value="{{ $code }}"
-                aria-label="Copy the {{ .name }} commands">Copy</button>
+                data-copy-value="{{ if $isPrompt }}{{ replace $code "\n" " " }}{{ else }}{{ $code }}{{ end }}"
+                aria-label="Copy the {{ if $isPrompt }}prompt{{ else }}{{ .name }} commands{{ end }}">Copy</button>
       </div>
+      {{- if $isPrompt }}
+      {{/* Text for an AI assistant, not shell commands: no $ prompt, and it
+           wraps instead of scrolling. */}}
+      <p class="home-path-code home-path-code--prompt"><span class="home-path-prompt">&gt; </span>{{ replace $code "\n" " " }}</p>
+      {{- else }}
       {{/* A prompt on each command, not on the indented lines that continue
            one. user-select: none keeps it out of a manual copy. */}}
       <pre class="home-path-code">
@@ -69,7 +77,8 @@
         {{ if not (hasPrefix . " ") }}<span class="home-path-prompt">$ </span>{{ end }}{{ . }}
 {{ end -}}
       </pre>
-      <a class="home-path-link" href="{{ .url | relURL }}">Start with {{ .name }} &rarr;</a>
+      {{- end }}
+      <a class="home-path-link" href="{{ .url | relURL }}">{{ with .link_label }}{{ . }}{{ else }}Start with {{ $item.name }}{{ end }} &rarr;</a>
     </div>
     {{- end }}
   </section>
@@ -78,18 +87,24 @@
   {{- with $home.stats }}
   <section class="home-stats" aria-label="Project activity">
     <div class="home-stats-inner">
-      {{/* `if` rather than `with` so . stays bound to the stats map. */}}
-      {{- $label := .label }}
-      {{- with .users }}{{ $label = replace $label "{users}" .num }}{{ end }}
-      <p class="home-stats-label">
-        {{- if .url }}<a href="{{ .url | relURL }}">{{ $label }}</a>{{ else }}{{ $label }}{{ end -}}
-      </p>
+      {{/* The known production users first, then the items. Those marked
+           `home: false` stay in home.yaml for the stat shortcode and llms.txt,
+           but are not shown here. */}}
       <ul class="home-stats-list">
-        {{- range .items }}
+        {{- range slice .users | append .items }}
+        {{- if ne .home false }}
         <li>
+          {{- if .url }}
+          <a class="home-stat-link" href="{{ .url | relURL }}">
+            <span class="home-stat-num">{{ .num }}</span>
+            <span class="home-stat-label">{{ .label }}</span>
+          </a>
+          {{- else }}
           <span class="home-stat-num">{{ .num }}</span>
           <span class="home-stat-label">{{ .label }}</span>
+          {{- end }}
         </li>
+        {{- end }}
         {{- end }}
       </ul>
     </div>
@@ -170,12 +185,54 @@
       </li>
       {{- end }}
     </ul>
-    {{- with .cta }}
+    {{- with .ctas }}
     <p class="home-tiles-cta">
+      {{- range . }}
       <a class="button light" href="{{ .url | relURL }}">{{ .label }}</a>
+      {{- end }}
     </p>
     {{- end }}
   </section>
+  {{- end }}
+
+  {{/* Camel and AI (#2011): two columns, building with AI first, then agents
+       acting on real systems. No Preview pills here, so the section does not read
+       as beta software; /ai/ marks each feature's status. The card
+       classes are the feature grid's, so the tag, heading and lead look the
+       same; /ai/ has the details. It follows the feature grid, so a visitor
+       reads why Camel before the AI section, and it carries the band so the
+       tinted bands still alternate down the page: example, AI, blog. */}}
+  {{- with $home.ai }}
+  <div class="home-band">
+  <section class="home-section" aria-labelledby="home-ai-title">
+    <div class="home-section-head">
+      <p class="home-eyebrow">{{ .eyebrow }}</p>
+      <h2 id="home-ai-title">{{ .heading }}</h2>
+      <p class="home-section-sub">{{ .subhead }}</p>
+    </div>
+    <div class="home-ai">
+      {{- range .columns }}
+      <div class="home-card home-feature home-ai-col">
+        <span class="home-feature-tag">{{ .tag }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .lead }}</p>
+        <ul class="home-ai-list">
+          {{- range .items }}
+          <li>
+            <a href="{{ .url | relURL }}">{{ .name }} <span aria-hidden="true">&rarr;</span></a>
+            {{- with .status }} <span class="home-ai-status">{{ . }}</span>{{ end }}
+            {{- with .text }}<span class="home-ai-text">{{ . | markdownify }}</span>{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    <p class="home-tiles-cta">
+      <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
+    </p>
+  </section>
+  </div>
   {{- end }}
 
   {{- with $home.tiles }}
@@ -187,7 +244,6 @@
     the tree for the anchor). Dropping it turns `yarn check:links` red. Keep it on
     whichever element holds the project tiles.
   */}}
-  <div class="home-band">
   <section id="apache-camel-projects" class="home-section" aria-labelledby="home-tiles-title">
     <div class="home-section-head">
       <p class="home-eyebrow">{{ .eyebrow }}</p>
@@ -207,27 +263,34 @@
       </li>
       {{- end }}
     </ul>
+    {{/* The projects that are not featured: one line of links. Each keeps its
+         card on /projects/. */}}
+    {{- with .more }}
+    <p class="home-tiles-more">{{ .label }}
+      {{- range $i, $p := .items }}{{ if $i }} &middot;{{ end }} <a href="{{ $p.url | relURL }}">{{ $p.name }}</a>{{ end }}
+    </p>
+    {{- end }}
     <p class="home-tiles-cta">
       <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
     </p>
   </section>
-  </div>
   {{- end }}
 
   {{- with $home.news }}
+  <div class="home-band">
   <section class="home-section" aria-labelledby="home-news-title">
     <div class="home-section-head">
       <p class="home-eyebrow">{{ .eyebrow }}</p>
       <h2 id="home-news-title">{{ .heading }}</h2>
     </div>
-    {{/* The newest six posts, but at most one release announcement: release
+    {{/* The newest three posts, but at most one release announcement: release
          posts outnumber everything else, and without the cap they push the
          articles off the home page. Every release stays on /blog/ and under
          the Releases category. */}}
     {{- $news := slice }}
     {{- $release := false }}
     {{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
-      {{- if ge (len $news) 6 }}{{ break }}{{ end }}
+      {{- if ge (len $news) 3 }}{{ break }}{{ end }}
       {{- $isRelease := in (default slice .Params.categories) "Releases" }}
       {{- if not (and $isRelease $release) }}
         {{- $news = $news | append . }}
@@ -260,6 +323,7 @@
       <a class="button light" href="{{ .cta.url | relURL }}">{{ .cta.label }}</a>
     </p>
   </section>
+  </div>
   {{- end }}
 
   {{- with $home.closing }}

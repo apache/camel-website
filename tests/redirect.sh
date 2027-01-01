@@ -154,6 +154,19 @@ test "$BASE_URL/components/next/" 200
 test "$BASE_URL/components/next/languages/csimple-language.html" 301 "$BASE_URL/components/4.22.x/languages/csimple-language.html"
 test "$BASE_URL/projects/" 200
 test "$BASE_URL/projects/camel-k" 301 "$BASE_URL/projects/"
+test "$BASE_URL/camel-core" 301 "$BASE_URL/manual/"
+test "$BASE_URL/camel-core/" 301 "$BASE_URL/manual/"
+test "$BASE_URL/camel-core/index.html" 301 "$BASE_URL/manual/"
+test "$BASE_URL/camel-core/contributing/" 302 "$BASE_URL/camel-core/contributing/index.html"
+test "$BASE_URL/camel-core/getting-started" 302 "$BASE_URL/camel-core/getting-started/index.html"
+test "$BASE_URL/camel-core/getting-started/index.html" 301 "$BASE_URL/manual/first-maven-project.html"
+test "$BASE_URL/camel-core/contributing/index.html" 301 "$BASE_URL/manual/contributing.html"
+test "$BASE_URL/camel-core/contributing/building.html" 301 "$BASE_URL/manual/building.html"
+test "$BASE_URL/camel-core/contributing/testing-camel.html" 301 "$BASE_URL/manual/testing-camel.html"
+test "$BASE_URL/camel-core/contributing/expectations.html" 301 "$BASE_URL/manual/contributing.html"
+test "$BASE_URL/camel-core/reference/index.html" 301 "$BASE_URL/manual/reference.html"
+test "$BASE_URL/camel-core/working-with-camel-core/index.html" 301 "$BASE_URL/manual/architecture.html"
+test "$BASE_URL/camel-core/advanced-camel-core-guides/index.html" 301 "$BASE_URL/manual/index.html"
 test "$BASE_URL/projects/camel-k/" 301 "$BASE_URL/projects/"
 test "$BASE_URL/projects/camel-quarkus" 301 "$BASE_URL/projects/"
 test "$BASE_URL/projects/camel-quarkus/" 301 "$BASE_URL/projects/"
@@ -237,7 +250,8 @@ test "$BASE_URL/manual/latest" 302 "$BASE_URL/manual"
 test "$BASE_URL/manual/latest/" 302 "$BASE_URL/manual/"
 test "$BASE_URL/manual/latest/component-dsl.html" 302 "$BASE_URL/manual/component-dsl.html"
 test "$BASE_URL/manual/" 200
-test "$BASE_URL/manual/component-dsl.html" 200
+test "$BASE_URL/manual/component-dsl.html" 301 "$BASE_URL/manual/java-dsl-builders.html"
+test "$BASE_URL/manual/java-dsl-builders.html" 200
 
 test "$BASE_URL/blog/release-3-0-0.html" 301 "$BASE_URL/releases/release-3.0.0/"
 test "$BASE_URL/blog/release-3-0-0-RC1.html" 301 "$BASE_URL/releases/release-3.0.0-RC1/"
