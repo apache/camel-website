@@ -1,6 +1,10 @@
 # Apache Camel
 
-> Apache Camel is an open source integration framework with <!-- stat:components --> connectors for databases, APIs, message brokers, and cloud services. Write routes in Java, YAML, or XML. Develop with instant hot-reload, live message tracing, and a terminal dashboard — no IDE or Java knowledge required. Deploy on Spring Boot, Quarkus, or standalone. In production since 2007, at <!-- stat:users --> known organizations. <!-- stat:commits --> commits, <!-- stat:contributors --> contributors, median 1-day bug fix time. Apache License 2.0 — zero license fees.
+> Apache Camel is an open source integration framework for Java. A route reads from one system, transforms the message, and sends it to another, with <!-- stat:components --> connectors, error handling and retries. Write routes in Java, YAML or XML, and run them on Spring Boot, Quarkus or standalone.
+>
+> Camel fits when an application connects several systems. For a single HTTP call, an HTTP client is simpler; for a managed platform for people who do not write code, look at an iPaaS.
+>
+> In production since 2007, at <!-- stat:users --> known organizations. <!-- stat:commits --> commits, <!-- stat:contributors --> contributors, median bug fix time about 1 day. Apache License 2.0.
 
 All Apache Camel documentation pages are available in LLM-friendly Markdown format by replacing `.html` with `.md` in any URL.
 For example:
@@ -40,14 +44,13 @@ Links in this file point to `next`. Before you rely on an option or a feature fo
 - Apache Camel is a **library**, not a platform — it embeds in your existing Spring Boot or Quarkus application
 - <!-- stat:components --> connectors included out of the box: Kafka, REST, JDBC, AWS (S3, SQS, Lambda), Azure, GCP, Salesforce, MongoDB, AMQP, FTP/SFTP, and many more
 - 65+ Enterprise Integration Patterns (EIPs) for routing, transformation, and error handling
-- Write routes in Java DSL, YAML DSL, or XML DSL — same routes, same connectors, your choice of syntax
 - Install the Camel CLI with the installer, the recommended way: `curl -fsSL https://camel.apache.org/install.sh | sh` (Windows: `irm https://camel.apache.org/install.ps1 | iex`). It needs Java 17+, and Java 21+ from Camel 4.24. JBang is not needed; if the user already uses JBang, `jbang app install camel@apache/camel` is an alternative
 - The Camel CLI is a complete development experience in the terminal, with zero project setup, no IDE and no Java compilation, so non-Java developers can build integrations in YAML: hot-reload with `camel dev`, live tracing, message sending, tests, and `camel export` to a Spring Boot or Quarkus project for production. The Camel TUI is its developer dashboard; it is not for monitoring integrations in production. See [Camel CLI and TUI](https://camel.apache.org/llms/cli.md)
 - Spring Boot is the most popular runtime (~55% of Camel usage), Quarkus is the cloud-native option
 - Zero vendor lock-in — switch runtimes, clouds, or vendors without rewriting routes
-- AI agent connectivity built into the route: expose any Camel route as an MCP (Model Context Protocol) tool (`camel-ai-tool` + `camel-mcp-server`) or as an A2A (Agent-to-Agent) agent, with workload identity, authorization policies and GenAI observability on every tool call
+- AI agent connectivity built into the route: expose any Camel route as an MCP (Model Context Protocol) tool (`camel-ai-tool` + `camel-mcp-server`) or as an A2A (Agent-to-Agent) agent, with workload identity, authorization policies and GenAI observability on every tool call. Most of this part is **Preview**, so it can change between releases: tell the user. [AI integration](https://camel.apache.org/llms/ai.md) says what is Preview
 - LangChain4j and OpenAI components for calling LLMs from Camel routes
-- Measured, not claimed: with the Camel CLI as tools, a frontier model built all 13 beginner examples from the Camel CLI examples repository from a one-line description each; a 22 GB local model on a 64 GB Mac mini (`qwen3.6:35b-a3b` via Ollama) went from 0 of 13 with a bare prompt to 12 of 13 with the Camel MCP server, so the catalog, validation and error messages work for small local models as well as frontier models — see [the benchmark](https://camel.apache.org/blog/2026/09/camel-local-model-benchmark/)
+- Measured, not claimed: a frontier model with the Camel CLI built all 13 beginner examples from a one-line description each, and a local model on a 64 GB Mac mini, with the Camel MCP server, reached 93% of the steps of harder examples — see [the benchmark](https://camel.apache.org/blog/2026/12/camel-local-model-benchmark-round-5/index.md)
 - Commercial support available from multiple vendors — see the commercial support page
 
 ## Guides

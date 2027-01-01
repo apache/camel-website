@@ -6,11 +6,10 @@
   {{/* home-lead is the full-bleed dark band behind the header and hero. It
        reaches up under the fixed navbar, which header.css darkens on the home
        page to match, and its bottom padding is the ground the get-started
-       tiles overlap. The logo is decoration here, cropped off the right edge;
-       the h1 already names the page. */}}
+       tiles overlap. The route on the right is a picture for the tagline: one
+       image with a label for a screen reader, and hidden on small screens. */}}
   {{- with $home.hero }}
   <div class="home-lead">
-    <img class="home-hero-art" src="{{ path.Join "_" (index hugo.Data "rev-manifest" "img/logo-d.svg") | relURL }}" alt="" aria-hidden="true">
     <section class="home-hero" aria-label="Apache Camel">
       {{- $current := partialCached "download/current.html" . }}
       <p class="home-hero-badge">{{ replace (replace .eyebrow "{latest}" $current.latest) "{lts}" $current.lts }}</p>
@@ -21,6 +20,18 @@
         <a class="button dark" href="{{ .primary_cta.url | relURL }}">{{ .primary_cta.label }}</a>
         <a class="button on-dark" href="{{ .secondary_cta.url | relURL }}">{{ .secondary_cta.label }}</a>
       </p>
+      {{- with .route }}
+      <div class="home-hero-route" role="img" aria-label="{{ .label }}">
+        {{- range .steps }}
+        <div class="home-hero-step{{ if .own }} home-hero-step--own{{ end }}">
+          <span class="home-hero-step-name">{{ .name }}</span>
+          {{- with .tag }}<span class="home-hero-step-tag">{{ . }}</span>{{ end }}
+          <span class="home-hero-step-text">{{ .text }}</span>
+        </div>
+        {{- end }}
+        <div class="home-hero-route-note">{{ .note }}</div>
+      </div>
+      {{- end }}
     </section>
   </div>
   {{- end }}

@@ -52,7 +52,11 @@ ERROR: Security policy violations detected (policy=fail):
  - [secret] Secret property is configured with plain-text value [camel.component.kafka.saslPassword]
 ```
 
-Without the profile you get a warning. The [security policy](/manual/security-policy.html) is part of
+Without the profile you get a warning. This is the [Camel profile](/manual/profiles.html), and the
+profiles of Spring Boot and Quarkus do not turn it on. So export your project with
+`camel export --profile=prod`, or set `CAMEL_MAIN_PROFILE=prod` where it runs.
+
+The [security policy](/manual/security-policy.html) is part of
 Camel, on Spring Boot too, and you choose what is a warning and what stops the start. It checks the
 configuration, and not the options in the endpoint URIs of your routes, so review those yourself.
 

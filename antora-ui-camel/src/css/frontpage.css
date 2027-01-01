@@ -165,21 +165,93 @@ a.button.ink:hover {
   position: relative;
 }
 
-/* Decoration, shown whole so it reads as the logo, and kept smaller than the
-   heading. Its right edge lines up with the content column (the cards below),
-   and it sits level with the hero copy. The width tops out at 380px so it
-   clears the copy column and the cards on every screen above the tablet
-   breakpoint. */
-.home-hero-art {
-  filter: drop-shadow(0 40px 80px rgb(233 120 38 / 25%));
-  pointer-events: none;
+/* A small route beside the copy: the two ends are connectors of Camel, and the
+   step in orange is the reader's own. Its right edge lines up with the content
+   column (the cards below), and its width keeps it clear of the copy column on
+   every screen above the tablet breakpoint. */
+.home-hero-route {
   position: absolute;
-  right: max(var(--page-padding-x), calc((100% - var(--frontpage-max-width)) / 2 + var(--page-padding-x)));
-  top: calc(var(--navbar-height) + calc(90 / var(--rem-base) * 1rem));
-  width: clamp(calc(280 / var(--rem-base) * 1rem), 24vw, calc(380 / var(--rem-base) * 1rem));
+  right: var(--page-padding-x);
+  top: calc(96 / var(--rem-base) * 1rem);
+  width: clamp(calc(260 / var(--rem-base) * 1rem), 26vw, calc(360 / var(--rem-base) * 1rem));
 }
 
-/* position: relative paints the copy above the absolutely placed art. */
+.home-hero-step {
+  align-items: baseline;
+  background: var(--color-dark-2);
+  border: 1px solid var(--color-button-on-dark-border);
+  border-radius: calc(13 / var(--rem-base) * 1rem);
+  column-gap: calc(12 / var(--rem-base) * 1rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: calc(16 / var(--rem-base) * 1rem) calc(20 / var(--rem-base) * 1rem);
+  position: relative;
+}
+
+/* The line to the next step, with an arrow head at its end */
+.home-hero-step + .home-hero-step {
+  margin-top: calc(38 / var(--rem-base) * 1rem);
+}
+
+.home-hero-step + .home-hero-step::before {
+  background: var(--color-orange-glow);
+  bottom: calc(100% + calc(9 / var(--rem-base) * 1rem));
+  content: '';
+  height: calc(24 / var(--rem-base) * 1rem);
+  left: calc(50% - 1px);
+  position: absolute;
+  width: 2px;
+}
+
+.home-hero-step + .home-hero-step::after {
+  border-left: calc(6 / var(--rem-base) * 1rem) solid transparent;
+  border-right: calc(6 / var(--rem-base) * 1rem) solid transparent;
+  border-top: calc(8 / var(--rem-base) * 1rem) solid var(--color-orange-glow);
+  bottom: calc(100% + calc(4 / var(--rem-base) * 1rem));
+  content: '';
+  left: calc(50% - calc(6 / var(--rem-base) * 1rem));
+  position: absolute;
+}
+
+.home-hero-step-name {
+  color: var(--color-on-dark);
+  font-family: var(--display-font-family);
+  font-size: calc(19 / var(--rem-base) * 1rem);
+  font-weight: 700;
+}
+
+.home-hero-step-tag {
+  color: var(--color-on-dark-soft);
+  font-family: var(--monospace-font-family);
+  font-size: calc(12 / var(--rem-base) * 1rem);
+}
+
+.home-hero-step-text {
+  color: var(--color-on-dark-soft);
+  flex-basis: 100%;
+  font-size: calc(14.5 / var(--rem-base) * 1rem);
+}
+
+.home-hero-step--own {
+  background: var(--color-camel-orange);
+  border-color: var(--color-camel-orange);
+}
+
+.home-hero-step--own .home-hero-step-name,
+.home-hero-step--own .home-hero-step-text {
+  color: var(--color-ink);
+}
+
+.home-hero-route-note {
+  color: var(--color-on-dark-soft);
+  font-size: calc(13.5 / var(--rem-base) * 1rem);
+  margin-top: calc(16 / var(--rem-base) * 1rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* position: relative places the route in it. */
 .home-hero {
   margin: 0 auto;
   max-width: var(--frontpage-max-width);
@@ -220,8 +292,7 @@ a.button.ink:hover {
   line-height: 1.2;
   margin: calc(16 / var(--rem-base) * 1rem) 0 0;
 
-  /* Kept to the copy column, clear of the logo: the tagline wraps after
-     "Framework", on two balanced lines. */
+  /* Kept to the copy column, clear of the route beside it */
   max-width: calc(560 / var(--rem-base) * 1rem);
   text-wrap: balance;
 }
@@ -902,13 +973,9 @@ a.button.ink:hover {
     font-size: calc(56 / var(--rem-base) * 1rem);
   }
 
-  /* The copy now runs close to the right edge, so the art moves up behind it
-     and fades far enough for the text to read over it. */
-  .home-hero-art {
-    opacity: 0.3;
-    right: calc(-120 / var(--rem-base) * 1rem);
-    top: calc(var(--navbar-height) + calc(20 / var(--rem-base) * 1rem));
-    width: calc(420 / var(--rem-base) * 1rem);
+  /* The copy needs the whole width here */
+  .home-hero-route {
+    display: none;
   }
 
   .home-section-head h2 {
@@ -945,12 +1012,6 @@ a.button.ink:hover {
 
   .home-hero-tagline {
     font-size: calc(21 / var(--rem-base) * 1rem);
-  }
-
-  /* The copy takes the whole width here, so the logo would sit behind the text
-     and make it hard to read. The header shows it already. */
-  .home-hero-art {
-    display: none;
   }
 
   .home-hero-actions {
