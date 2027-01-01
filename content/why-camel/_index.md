@@ -1,6 +1,9 @@
 ---
 title: "Why Camel"
 description: "Why Apache Camel: what it is, when to use it (and when not), who uses it, its features, how it protects your integration, why teams trust it in production, Camel and AI, and the design idea that has not changed since 2007."
+# The Markdown copy (why-camel/index.md, for AI tools) is rendered by
+# layouts/why-camel/list.markdown.md
+outputs: [html, rss, markdown]
 answer: >-
   You probably already have this problem: every application needs to talk to other systems. You can
   write and maintain that code yourself, or let Camel handle the protocols, data formats and errors,

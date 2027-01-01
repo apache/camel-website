@@ -1,6 +1,9 @@
 ---
 title: "Camel and AI"
 description: "Apache Camel and AI: build integrations with any AI assistant and any model, even a local one, checked against the Camel catalog; and connect AI agents to real systems through Camel routes, with MCP, A2A, RAG ingestion, tool authorization and GenAI observability."
+# The Markdown copy (ai/index.md, for AI tools) is rendered by
+# layouts/ai/list.markdown.md
+outputs: [html, rss, markdown]
 keywords:
 - apache camel
 - ai

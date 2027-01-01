@@ -146,7 +146,7 @@ Apache Camel has been running in production for nearly two decades. [Organizatio
 
 ## Try it in 60 seconds
 
-You need Java 21 or later.
+You need Java 21 or later. {{< current-releases >}} See [Downloads](/download/) for all of them.
 
 ```bash
 # Install the Camel CLI (on Windows: irm https://camel.apache.org/install.ps1 | iex)

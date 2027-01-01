@@ -1,0 +1,16 @@
+{{- /*
+  The current releases in one sentence, from the release notes, so a page that
+  names them cannot go stale:
+
+    {{< current-releases >}}
+      -> The latest release is 4.24.0, and the supported LTS releases are
+         4.22.3 and 4.18.6.
+
+  The versions are in <strong>, as Hugo does not render Markdown that comes out
+  of a shortcode called with angle brackets.
+*/ -}}
+{{- $current := partialCached "download/current.html" . -}}
+{{- $lts := slice -}}
+{{- range $current.lts_lines }}{{ $lts = $lts | append (printf "<strong>%s</strong>" .) }}{{ end -}}
+The latest release is <strong>{{ $current.latest }}</strong>, and the supported LTS {{ if eq (len $lts) 1 }}release is{{ else }}releases are{{ end }} {{ delimit $lts ", " " and " | safeHTML }}.
+{{- /* no line break after the sentence */ -}}
