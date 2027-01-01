@@ -31,7 +31,7 @@
     "@ronilaukkarinen/gulp-stylelint": "^14.1.2",
     "@vscode/gulp-vinyl-zip": "^2.5.0",
     "autoprefixer": "^10.7.1",
-    "cssnano": "^8.0.5",
+    "cssnano": "^10.2.0",
     "esbuild": "^0.28.2",
     "eslint": "~9.39",
     "eslint-config-standard": "~14.1",
