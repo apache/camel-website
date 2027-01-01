@@ -78,8 +78,8 @@ and a core API so stable that [code from the first commit in 2007 still compiles
 Every reported vulnerability is handled through the Apache Software Foundation's coordinated
 disclosure process and published as a full, PGP-signed advisory, an unbroken public track record
 that goes back to 2013. A canonical [Security Model](/manual/security-model.html) documents
-exactly where the trust boundaries sit and what is in or out of scope, fixes are delivered across
-every supported LTS line, and we proactively review and harden the framework rather than wait for
+exactly where the trust boundaries sit and what is in or out of scope, fixes go to the supported
+LTS lines as well, and we proactively review and harden the framework rather than wait for
 someone else to find the problem.
 
 <p>
@@ -98,9 +98,10 @@ someone else to find the problem.
 
 ## A busy advisory page is a good sign
 
-In October 2026 we disclosed [**38 vulnerabilities**](/security/) in one batch, and every one of them got a
-full public advisory. The fixes had already shipped in Camel 4.23.0 and in both supported LTS lines,
-4.22.1 and 4.18.5, by the day the advisories went out.
+In 2026 we published [**167 security advisories**](/security/), and 3 the year before. Camel did not
+become less secure in a year: AI tools made it possible to search all of the code for weaknesses, and we
+and others did. The largest batch was 52 advisories on 2 December 2026, the day Camel 4.24.0 was
+released with the fixes.
 That is what an active security effort looks like from the outside, not a framework springing
 leaks. Researchers across the industry report their findings to the ASF's private security list, and
 we go looking ourselves: when one component turns out to mishandle inbound message headers, we sweep
@@ -110,11 +111,16 @@ follows.
 
 Each one costs work you never see: triage against the [Security Model](/manual/security-model.html),
 a fix with regression tests, a CVE assignment, and a written, signed advisory carrying the affected
-version ranges and a workaround you can apply today — and then the backport. **All 38 fixes were
-carried back to both LTS lines**, so teams on the older 4.18.x LTS got them without a major upgrade. None of it becomes public until the fixes have shipped, and we publish even when a
+version ranges and a workaround you can apply today — and then the backport. The fixes go to
+the supported LTS lines as well: a fix in a component that many use, such as Kafka, goes to every supported
+branch. In rare cases, **6 of the 167**, a fix did not go to every LTS line it affects, and the advisory says
+which release has it. We decide that case by case: how risky the change is for a maintenance release, and how
+commonly the component is used.
+
+None of it becomes public until the fixes have shipped, and we publish even when a
 hardening change has no known exploit path — because the alternative is asking you to trust a silence
-you cannot check. Read [the October 2026 advisories](/blog/2026/10/camel-security-advisories-4.23.0/) for the
-latest batch, and [Built to Patch Fast](/blog/2026/07/camel-security-advisories-4.21.0/) for the full timeline
+you cannot check. Read [the October 2026 advisories](/blog/2026/10/camel-security-advisories-4.23.0/) for how
+one batch of 38 was handled, and [Built to Patch Fast](/blog/2026/07/camel-security-advisories-4.21.0/) for the full timeline
 and the process behind the July 2026 one — including two fixes that turned out to be incomplete and a
 vulnerability we introduced ourselves.
 
@@ -209,10 +215,14 @@ major release.
 
 ## A proven bug fix track record
 
-When we counted in June 2026, the community had fixed [7,070 out of 7,081 reported bugs](/blog/2026/06/camel-bug-fix-track-record/)
-— a **99.8% resolution rate** — with a median fix time of **1 day**. That track record has been
-sustained for 17 of the 19 years up to then, across {{< stat "components" >}} connectors and the 272 production releases
-shipped by that date, and only 6 bugs were open at the time. When something breaks, it gets fixed fast, and the data is there to prove it.
+Reported bugs are fixed within a few days: the median is about **1 day**, over the 8,379 bugs fixed
+since 2007, and three out of four are fixed within a week.
+
+In 2026 we searched for bugs ourselves, with AI-assisted scans. 2,938 bugs were reported, about nine times
+as many as in 2025, and the median was still between one and two days. We do not fix every bug we find
+ourselves at once: some stay open while we work on something more important, and before a release we go
+through the open ones, so that as many as possible are fixed in it. The numbers for every year up to June
+2026 are in the blog post.
 
 <p>
 <a class="button dark" href="/blog/2026/06/camel-bug-fix-track-record/">See the data</a>
@@ -232,8 +242,8 @@ shipped by that date, and only 6 bugs were open at the time. When something brea
 
 Every pull request and every commit to `main` and the LTS branches is built and tested on GitHub
 Actions and the ASF Jenkins, across multiple JDK versions and on x86_64, ppc64le, and s390x. The
-load keeps growing: through October 2026 alone, more than 6,000 pull requests were merged on `main`
-and 820 fixes were backported to the LTS lines, five times the year before. So we
+load keeps growing: in 2026 more than 10,000 pull requests were merged on `main`, three times as many as
+in 2025, and more than 1,200 on the LTS branches. So we
 [invested in the CI](/blog/2026/11/camel-core-ci-improvements/). A year ago, the full Jenkins test
 matrix came up green only one to four times a year. Today it is green several times a day, and a
 full build of `main` takes **1h24 instead of 5h45**. Flaky tests are tracked in Develocity and
@@ -364,28 +374,26 @@ in the endpoint URIs of your routes, or at the messages.
 
 {{< div "content" >}}
 
-## AI already knows Camel
+## Measured with AI, not only claimed
 
-AI coding assistants are remarkably good at Apache Camel — and it is not an accident. [Nineteen
-years of stable APIs](/blog/2026/06/camel-ai-trained/) mean training data does not go stale,
-11,600+ Stack Overflow questions provide real-world examples, and a predictable component model
-lets LLMs generalize across {{< stat "components" >}} connectors. Add a built-in [MCP server](/manual/camel-jbang-mcp.html),
-machine-readable catalog metadata, a schema-validated YAML DSL, and dedicated
-[AI integration patterns](/components/next/eips/ai-patterns.html) for building AI-powered
-routes, and Camel is one of the best-trained integration frameworks for AI-assisted development today.
+AI coding assistants know Camel well: it has been open source [for 19 years](/blog/2026/06/camel-ai-trained/),
+with a stable API and more than 11,600 questions on Stack Overflow. But what a model learned gets old, and
+it does not know the newest release. So Camel gives the assistant what it needs while it works: the
+documentation in Markdown, a catalog of every option, a schema for YAML routes, and a
+[CLI](/manual/camel-jbang.html) that checks and runs a route in seconds.
 
-We measure that rather than claim it. Given the Camel CLI as tools, a frontier model
+We measure if that works. Given the Camel CLI as tools, a frontier model
 [built all 13 beginner examples](/blog/2026/09/camel-local-model-benchmark/) from a one-line
-description each. A 22 GB local model running on a 64 GB Mac mini went from 0 of 13 with a bare prompt to
-12 of 13 once it had the Camel MCP server and error messages that say what to write — and 99 of
-the 117 things it tripped over along the way were wrong for people too, so they were fixed for
-everyone and shipped in Camel 4.23. It works in the other direction as well: for the 4.22 LTS
+description each. Since then we run the harder examples with a local model on a 64 GB Mac mini. In December
+2026 a new model [started at 74%, and reached 93%](/blog/2026/12/camel-local-model-benchmark-round-5/) after
+one week of fixes in Camel. Many of the things that stop a model are wrong for people too, so the fixes help
+everybody. It works in the other direction as well: for the 4.22 LTS
 release, we [pointed a frontier AI model at the codebase](/blog/2026/07/camel-not-afraid-of-ai/)
 and fixed 165 bugs it found — concurrency races, silent data loss, and security gaps that are
 hard for humans to spot.
 
 <p>
-<a class="button dark" href="/blog/2026/06/camel-ai-trained/">Read why</a>
+<a class="button dark" href="/ai/">Camel and AI</a>
 </p>
 
 {{< /div >}}
@@ -395,4 +403,4 @@ hard for humans to spot.
 Trust is not a feeling. It is a record. Camel's is public and unbroken: every release, every
 advisory, and every line of code is out in the open for you to check.
 
-**Read next:** [Secure by default](/secure-by-default/), what Camel does to protect your integration. Part of [Why Camel](/why-camel/).
+**Read next:** [Camel and AI](/ai/), building routes with AI, and routes as tools for AI agents. Part of [Why Camel](/why-camel/).

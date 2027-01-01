@@ -1,6 +1,6 @@
 ---
 title: "Camel DNA"
-description: "The origin story of Apache Camel — from the very first JMS-to-File route in 2007 to the Camel CLI today. The core idea hasn't changed in nearly two decades."
+description: "The origin story of Apache Camel — from the very first JMS-to-File route in 2007 to the Camel CLI and AI agents today. The core idea hasn't changed in nearly two decades."
 keywords:
 - apache camel
 - camel history
@@ -92,6 +92,33 @@ camel run jms-to-file.camel.yaml
 ```
 
 No Maven project. No build step. No manual wiring. Just one YAML file and one command.
+
+## And when an AI agent is the sender
+
+Change the first endpoint, and the same route is a tool that an AI agent can call
+([Preview, since Camel 4.22](/components/next/ai-tool-component.html)):
+
+```yaml
+- route:
+    from:
+      uri: ai-tool:save-note
+      parameters:
+        tags: notes
+        description: Save a note to a file
+        parameter.text: string
+        parameter.text.description: The text of the note
+      steps:
+        - setBody:
+            expression:
+              simple:
+                expression: "${header.text}"
+        - to:
+            uri: file
+            parameters:
+              directoryName: test
+```
+
+In 2007 nobody had an AI agent in mind. It is still one endpoint, some steps, and another endpoint.
 
 ## What changed, what didn't
 
