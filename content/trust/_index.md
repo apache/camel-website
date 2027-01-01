@@ -113,8 +113,8 @@ Each one costs work you never see: triage against the [Security Model](/manual/s
 a fix with regression tests, a CVE assignment, and a written, signed advisory carrying the affected
 version ranges and a workaround you can apply today — and then the backport. The fixes go to
 the supported LTS lines as well. Only in rare cases, **6 of the 167**, a fix did not go to every LTS line it
-affects, because the change was too risky for a maintenance release. The advisory then says which release has
-the fix. None of it becomes public until the fixes have shipped, and we publish even when a
+affects. We decide that case by case: how risky the change is for a maintenance release, and how commonly the
+component is used. The advisory then says which release has the fix. None of it becomes public until the fixes have shipped, and we publish even when a
 hardening change has no known exploit path — because the alternative is asking you to trust a silence
 you cannot check. Read [the October 2026 advisories](/blog/2026/10/camel-security-advisories-4.23.0/) for how
 one batch of 38 was handled, and [Built to Patch Fast](/blog/2026/07/camel-security-advisories-4.21.0/) for the full timeline
