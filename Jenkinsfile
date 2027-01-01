@@ -59,7 +59,8 @@ pipeline {
                 // cached by locator hash only, so a node holding a stale copy fails yarn install with
                 // YN0018 forever. Evict them so they are rebuilt from the GitHub release on every build.
                 sh 'cd $WORKSPACE/camel-website && rm -f "$(yarn config get cacheFolder)"/@deadlinks-cargo-deadlinks*'
-                sh "cd $WORKSPACE/camel-website && yarn install && yarn clean && yarn workspaces foreach --all install && HUGO_PARAMS_GitHubUsername=$GITHUB_USR HUGO_PARAMS_GitHubToken=$GITHUB_PSW yarn build-all"
+                // Single quotes: the shell reads the token from the environment, so Groovy does not put it in the script
+                sh 'cd "$WORKSPACE/camel-website" && yarn install && yarn clean && yarn workspaces foreach --all install && HUGO_PARAMS_GitHubUsername="$GITHUB_USR" HUGO_PARAMS_GitHubToken="$GITHUB_PSW" yarn build-all'
             }
         }
 

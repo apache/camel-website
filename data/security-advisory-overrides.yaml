@@ -18,8 +18,12 @@
 #   fixed_versions   the releases that first contain the fix
 
 CVE-2026-132172:
+  project: camel-kamelets
   # A Kamelet; the text names camel-spring-rabbitmq only as what to use instead.
   components: [camel-kamelets]
+  # The text says in sentences that 4.18.x and 4.22.x have no fix.
+  affected_ranges:
+    - {from: "4.4.0", before: "4.24.0"}
 CVE-2026-128984:
   # The summary names the sftp component; the artifact is camel-ftp.
   components: [camel-ftp]
