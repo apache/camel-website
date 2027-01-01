@@ -213,8 +213,9 @@ features:
     - tag: SEC
       title: Secure by default
       body: >-
-        Messages from outside cannot steer your route, the prod profile refuses
-        insecure settings, and one command checks your dependencies for known CVEs.
+        Camel filters out control headers that come from outside, the prod profile
+        refuses insecure settings, and one command checks your dependencies for
+        known CVEs.
       url: /secure-by-default/
   ctas:
     - label: "See all the features →"
