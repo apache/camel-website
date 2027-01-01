@@ -58,6 +58,8 @@ Number of security advisories (CVEs) published in 2026: **167** (2025: 3)
 
 Number of blog posts in 2026: **126**
 
+Number of users in [Apache Camel LinkedIn](https://www.linkedin.com/groups/2447439/) group at end of 2026: **5996** (2025: 5756)
+
 ## The AI year
 
 Git commits can carry a `Co-authored-by` trailer that names an AI coding assistant. In 2025 there were none.
