@@ -5,6 +5,7 @@ const { generateToonSitemaps } = require('../helpers/toon-format');
 const { generateLlmsTxt } = require('../helpers/llms-txt');
 const { generateReleasesIndex, generateBlogIndex } = require('../helpers/rss-feed');
 const { generateAllIndexes } = require('../helpers/html-index');
+const { addLlmsTxtNote } = require('../helpers/llms-links');
 
 /**
  * Generates Markdown (.md) files from HTML files for LLM consumption.
@@ -20,7 +21,7 @@ const { generateAllIndexes } = require('../helpers/html-index');
  * when it is a content page (has an article.doc): the .md then sits next to it as
  * <page>/index.md, which keeps the page's relative links valid. List and section pages
  * (home, download, community, ...) have no article.doc and are skipped; Hugo renders the
- * Markdown copy of some of them itself (home, download, security). Blog posts are
+ * Markdown copy of some of them itself (home, download, security, ai, why-camel). Blog posts are
  * content pages too and are reduced to their title, byline and body, see trimBlogPost.
  */
 async function generateMarkdown() {
@@ -40,7 +41,7 @@ async function generateMarkdown() {
   });
 
   // The Markdown copies Hugo renders itself, of list pages the conversion below skips: the
-  // home, download and security pages (`outputs: [..., markdown]` in their front matter)
+  // home, download, security, ai and why-camel pages (`outputs: [..., markdown]` in their front matter)
   const renderedPages = glob.sync('public/**/index.md').map(f => f.slice('public'.length));
 
   let processedCount = 0;
@@ -116,6 +117,17 @@ async function generateMarkdown() {
 
   // Generate all other index files
   await generateAllIndexes();
+
+  // Every page is written now, by whichever step: lead a reader of any of them to llms.txt. The
+  // sitemaps are lists of URLs, and the topic guides point back to llms.txt themselves.
+  const pages = glob.sync('public/**/*.md', { ignore: ['public/sitemap*.md', 'public/llms/**'] });
+  for (const mdFile of pages) {
+    const markdown = fs.readFileSync(mdFile, 'utf8');
+    const noted = addLlmsTxtNote(markdown);
+    if (noted !== markdown) {
+      fs.writeFileSync(mdFile, noted, 'utf8');
+    }
+  }
 }
 
 module.exports = generateMarkdown;

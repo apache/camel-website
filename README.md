@@ -614,15 +614,20 @@ and in the guides:
 
 `versions.json` lists them too, as `yamlSchema` of each release.
 
-The home, download and security pages have a Markdown copy too: `/index.md`, `/download/index.md`
-and `/security/index.md`. The gulp task only converts pages with an `article.doc`, so these are a
+The home, download, security, AI and Why Camel pages have a Markdown copy too: `/index.md`,
+`/download/index.md`, `/security/index.md`, `/ai/index.md` and `/why-camel/index.md`. The gulp task only converts pages with an `article.doc`, so these are a
 Hugo output format (`markdown` in `config.toml`, opted in by `outputs` in the page's `_index.md`)
-rendered by `layouts/index.markdown.md`, `layouts/download/list.markdown.md` and
-`layouts/security/list.markdown.md`, from the same data as the HTML page (`data/home.yaml`, the
+rendered by `layouts/index.markdown.md` and the `list.markdown.md` in `layouts/download`,
+`layouts/security`, `layouts/ai` and `layouts/why-camel`, from the same data as the HTML page (`data/home.yaml`, the
 download partials, the advisory front matter and `security/advisory-data.html`). Their links are
 absolute; `partials/markdown-url.html` turns a docs link into its `.md` copy, and the gulp task
 appends `index.md` to a directory link where that page has a Markdown copy, as it does in the pages
 it converts. An agent that asks for the home page with `Accept: text/markdown` still gets `llms.txt`.
+
+Every Markdown copy has a line below its title that leads to `llms.txt`, because an agent often opens
+a page from a search result. The last step of the gulp task adds it (`gulp/helpers/llms-links.js`).
+`yarn check:llms`, part of `yarn checks`, fails when `llms.txt` or a topic guide links to a page of
+this site that was not built.
 
 The download copy lists the same releases and links as the HTML page: both use the partials in
 `layouts/partials/download/` (`versions.html`, `artifacts.html` and `note.html`). The home page takes its latest and LTS version
