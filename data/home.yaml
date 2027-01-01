@@ -213,8 +213,8 @@ features:
     - tag: SEC
       title: Secure by default
       body: >-
-        Messages from outside cannot steer your route, insecure settings stop a
-        production start, and one command checks your dependencies for known CVEs.
+        Messages from outside cannot steer your route, the prod profile refuses
+        insecure settings, and one command checks your dependencies for known CVEs.
       url: /secure-by-default/
   ctas:
     - label: "See all the features →"
