@@ -103,7 +103,9 @@ Collect telemetry from IoT devices via MQTT, CoAP, or HTTP. Filter, aggregate, a
 
 ### AI-powered integration workflows
 
-Build AI agent workflows: triage incoming emails with an LLM, classify and route support tickets, orchestrate multi-agent systems. Camel's MCP server gives AI coding assistants full catalog context. LangChain4j and OpenAI components connect to LLMs. The A2A protocol enables agent-to-agent communication. YAML DSL + Camel CLI lets you prototype AI workflows without writing Java.
+Use a model as one step in a route: triage incoming emails, classify and route support tickets, or take the data out of a document. The OpenAI, LangChain4j and Spring AI components call the model, and the route around it does what it does for every other step: retries, error handling and tracing.
+
+It works the other way too. An AI agent can call your routes as tools over MCP, or work with them as agents over A2A, and a policy decides what each caller may do. Parts of this are still Preview. See [Camel and AI](/ai/).
 
 ## Common integration patterns
 
@@ -177,7 +179,11 @@ Camel isn't the right tool for everything.
 
 ### vs custom integration code
 
-Custom code gives you full control but no reuse. Every new integration — Kafka, FTP, database, cloud service — means writing and maintaining protocol-specific code, error handling, retry logic, and connection management from scratch. Camel provides this out of the box for {{< stat "components" >}} systems with significantly less code, and the error handling is more robust. Camel also includes a built-in test framework — mock endpoints, adviceWith, and auto-wired test support — so you can unit test routes without deploying them.
+Custom code gives you full control but no reuse. Every new integration — Kafka, FTP, database, cloud service — means writing and maintaining protocol-specific code, error handling, retry logic, and connection management from scratch. Camel provides this out of the box for {{< stat "components" >}} systems with significantly less code, and the error handling is more robust. Camel also has test support: mock endpoints and `adviceWith` for unit tests in Java, and `camel test run` for end-to-end tests written in YAML with Citrus.
+
+### vs letting AI write the integration code
+
+An AI assistant can write a Kafka consumer or an SFTP client in minutes. The code still has to handle retries, duplicates, a service that is down and a restart in the middle of the work, and your team has to review and maintain all of it. With Camel the assistant writes a short route that a person can read, and the connectors and error handling under it are the same ones that others run in production. When Camel fixes a bug or a CVE, you upgrade. You do not have to find the same mistake in your own generated code.
 
 ### vs Spring Integration
 
@@ -202,4 +208,4 @@ Managed platforms (MuleSoft, Dell Boomi, Informatica) provide a cloud-hosted env
 - [Spring Boot Examples](https://github.com/apache/camel-spring-boot-examples) — Spring Boot integration examples
 - [Quarkus Examples](https://github.com/apache/camel-quarkus-examples) — Quarkus integration examples
 
-**Read next:** [Why teams trust Apache Camel](/trust/), release cadence, security and community. Part of [Why Camel](/why-camel/).
+**Read next:** [Features](/features/), the parts you don't have to write, or [who uses Camel](/community/user-stories/). Part of [Why Camel](/why-camel/).

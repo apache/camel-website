@@ -7,8 +7,8 @@
 # figure is updated in one place only. Blog posts keep the figures of the day
 # they were written and do not use the shortcode.
 #
-# Commits rechecked on 2026-11-29 (88,051), releases on 2026-11-29 (285); the
-# other figures were measured on 2026-09-04 and still hold. Recheck with:
+# Commits (90,084), contributors (1,649) and bugs rechecked on 2027-01-01,
+# releases on 2026-11-29 (285), components on 2026-11-29. Recheck with:
 #   gh api "repos/apache/camel/commits?per_page=1&sha=main" -i | grep -i '^link:'
 #   gh api "repos/apache/camel/contributors?per_page=1&anon=true" -i | grep -i '^link:'
 #   gh api repos/apache/camel/tags --paginate --jq '.[].name' | grep -cE '^camel-[0-9]+\.[0-9]+\.[0-9]+$'
@@ -63,21 +63,22 @@ stats:
         "running in production since 2007" on /trust/. The label is not "in
         production", as the first figure of the strip says that
     - key: bugfixes
-      num: 99.8%
-      label: of reported bugs fixed
+      num: 1 day
+      label: median bug fix time
       url: /trust/
       source: >-
-        7,070 of 7,081 reported bugs fixed, median fix time 1 day, counted in
-        June 2026 (/blog/2026/06/camel-bug-fix-track-record/)
+        median 1.1 days over all 8,379 fixed bugs in Jira, 1.4 days for those
+        reported in 2026, counted on 2027-01-01. No percentage of
+        fixed bugs: it goes up and down with the bugs found before a release
     - key: commits
-      num: 88,000+
+      num: 90,000+
       label: commits
-      source: 88,051 on apache/camel main, GitHub API, 2026-11-29
+      source: 90,084 on apache/camel main, git rev-list, 2027-01-01
       home: false
     - key: contributors
-      num: 1,500+
+      num: 1,600+
       label: contributors
-      source: 1,583 distinct authors (anon=true), GitHub API, 2026-09-04; 1,621 on 2026-11-29
+      source: 1,649 distinct authors (anon=true), GitHub API, 2027-01-01
     - key: components
       num: 350+
       label: components
@@ -188,7 +189,7 @@ features:
     - tag: OSS
       title: Open source
       body: >-
-        Apache License 2.0, 1,500+ contributors. Fully open community, no vendor
+        Apache License 2.0, 1,600+ contributors. Fully open community, no vendor
         lock-in.
       url: /community/
   ctas:

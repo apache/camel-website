@@ -60,7 +60,7 @@ from("kafka:incoming-orders")
 
 Read from Kafka, log each order, insert into a database. A few lines that describe *what* should happen — not *how*. It reads like an architecture diagram written as code. Camel handles the Kafka consumer, the JDBC connection, and the error handling.
 
-This declarative style also means AI coding assistants generate reliable Camel routes — the intent is clear, and the [Camel MCP server](#works-with-ai-coding-assistants) provides first-class coding assistance to the AI.
+A route is also easy to work with for an [AI assistant](#works-with-ai): it is short, and the Camel CLI checks and runs it in seconds.
 
 ### It runs where you already run
 
@@ -68,11 +68,11 @@ Camel is a library, not a server. It embeds in your application:
 
 - **Spring Boot** — `camel-spring-boot-starter`, auto-configuration, Spring beans, dependency injection. The most popular choice for running Camel in production.
 - **Quarkus** — cloud-native, GraalVM-optimized, sub-second startup, low memory footprint. Ideal for serverless, Kubernetes, and resource-constrained environments.
-- **Standalone** — the Camel CLI for lightweight deployments and rapid prototyping.
+- **Standalone** — Camel Main, plain Java without a framework. The Camel CLI runs on it, so you can start with one file and no project.
 
 You deploy Camel the same way you deploy any Java application — as a JAR, a container image, on Kubernetes, or on bare metal. No separate server to manage.
 
-Start lightweight with the CLI, then run `camel export` to produce a standard Spring Boot or Quarkus Maven project — ready for your CI/CD pipeline. No rewrite, same routes, production-ready.
+Start lightweight with the CLI, then run `camel export` to produce a standard Spring Boot, Quarkus or Camel Main project with Maven — ready for your CI/CD pipeline. No rewrite, same routes, production-ready.
 
 ### You don't need to be a Java developer
 
@@ -121,11 +121,13 @@ Apache Camel has been running in production for nearly two decades. [Organizatio
 
 [See who uses Apache Camel →](/community/user-stories/)
 
-## Works with AI coding assistants
+## Works with AI
 
-Apache Camel's entire source code, documentation, tests, examples, and two decades of commit history are open source on apache.org — making it well-represented in AI training data. AI coding assistants can generate routes, explain components, troubleshoot errors, and suggest patterns.
+**Build routes with AI.** Use the assistant and the model you already have, even a local model. With the Camel CLI it looks up a component (`camel doc`), checks the route (`camel validate`), runs it (`camel run`) and tests it (`camel test run`). What changes with each release, such as versions and options, comes from Camel and not from what the model remembers. Point your assistant at [llms.txt](/llms.txt), which lists the documentation written for AI. If your tool works best with MCP, there is a [Camel MCP server](/manual/camel-jbang-mcp.html) too.
 
-Camel also provides an **MCP server** (Model Context Protocol) that connects AI assistants directly to Camel's component catalog — giving tools like Claude Code, GitHub Copilot, and Cursor full context awareness when helping you build integrations.
+**Give AI agents your routes as tools.** An agent calls a route over MCP or A2A, and the route can add retries, access control and tracing. This is newer, and parts of it are still Preview.
+
+[Camel and AI →](/ai/)
 
 ## The numbers
 
@@ -136,26 +138,31 @@ Camel also provides an **MCP server** (Model Context Protocol) that connects AI 
 | **Integration patterns** | 65+ |
 | **Contributors** | {{< stat "contributors" >}} |
 | **Commits** | {{< stat "commits" >}} |
-| **Years in production** | Nearly two decades |
-| **Bugs fixed** | 7,070 of 7,081 reported, 99.8% ([counted in June 2026](/blog/2026/06/camel-bug-fix-track-record/)) |
-| **Median bug fix time** | 1 day (June 2026 count) |
+| **In production** | Since 2007 |
+| **Releases** | {{< stat "releases" >}} |
+| **Median bug fix time** | 1 day ([the bug fix track record](/trust/#a-proven-bug-fix-track-record)) |
 | **License** | Apache License 2.0 — free, no cost, forever |
 {{< /table >}}
 
 ## Try it in 60 seconds
 
+You need Java 21 or later.
+
 ```bash
+# Install the Camel CLI (on Windows: irm https://camel.apache.org/install.ps1 | iex)
+curl -fsSL https://camel.apache.org/install.sh | sh
+
 # Create a route
 camel init hello.yaml
 
 # Run it
 camel run hello.yaml
 
-# Monitor it — live route visualization, tracing, and diagnostics
+# See the messages move through it, from a second terminal
 camel tui
 ```
 
-Or if you already use Spring Boot or Quarkus, just add the dependency to your `pom.xml`:
+Or if you already use Spring Boot or Quarkus, add Camel to your `pom.xml`:
 
 **Spring Boot:**
 
@@ -175,11 +182,11 @@ Or if you already use Spring Boot or Quarkus, just add the dependency to your `p
 </dependency>
 ```
 
-Then write a route — Camel auto-discovers it on startup. No CLI needed.
+The versions come from the BOM of your runtime, see [Adding Camel to an existing project](/manual/getting-started.html#_adding_camel_to_an_existing_project). Then write a route — Camel auto-discovers it on startup. No CLI needed.
 
 Or design visually: [Kaoto](https://kaoto.io) | [Karavan](https://github.com/apache/camel-karavan)
 
-[Install the Camel CLI →](/manual/camel-jbang.html)
+[Get started with the Camel CLI →](/manual/camel-jbang-getting-started.html)
 
 ## Go deeper
 

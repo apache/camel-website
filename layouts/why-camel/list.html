@@ -10,6 +10,9 @@
 
         <header class="community-hero">
           <h1 id="why-camel-title" class="page-hero-title">{{ .Title }}</h1>
+          {{- with .Params.answer }}
+          <p class="page-hero-lead">{{ . }}</p>
+          {{- end }}
           <p class="page-hero-lead">{{ .Params.lead }}</p>
         </header>
 

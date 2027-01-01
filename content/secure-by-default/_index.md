@@ -56,6 +56,27 @@ Without the profile you get a warning. The [security policy](/manual/security-po
 Camel, on Spring Boot too, and you choose what is a warning and what stops the start. It checks the
 configuration, and not the options in the endpoint URIs of your routes, so review those yourself.
 
+## Know what you run
+
+Most of what runs in an application was written by somebody else. Ask Camel which of it has a known
+vulnerability, and which version fixes it:
+
+```shell
+$ camel dependency audit
+
+SEVERITY  SCORE  CVE             ARTIFACT                               FIX
+CRITICAL    9.8  CVE-2022-42889  org.apache.commons:commons-text:1.9    1.10.0
+MEDIUM      6.5  CVE-2025-48924  org.apache.commons:commons-lang3:3.11  3.18.0
+```
+
+It looks at all your dependencies, and what they bring in, and it fails a CI build when it finds
+something. [Dependency audit](/manual/camel-jbang-projects.html#_checking_dependencies_for_known_vulnerabilities)
+
+Need the full list, for a customer or for the EU Cyber Resilience Act? `camel sbom` writes one for your
+application, and every Camel release comes with its own, signed. [SBOM](/manual/sbom.html)
+
+Your AI assistant can do these checks as well, with the [Camel MCP server](/manual/camel-jbang-mcp.html).
+
 ## Secrets stay in the vault
 
 Refer to a secret where you need its value, and it is never in your files:
@@ -94,36 +115,19 @@ Traffic that is recorded today can be read the day a quantum computer breaks its
 for connections, where TLS prefers a post-quantum key exchange when your JDK has one, and for the
 messages themselves, with ML-KEM to encrypt and ML-DSA to sign.
 
-## Know what you run
-
-Most of what runs in an application was written by somebody else. Ask Camel which of it has a known
-vulnerability, and which version fixes it:
-
-```shell
-$ camel dependency audit
-
-SEVERITY  SCORE  CVE             ARTIFACT                               FIX
-CRITICAL    9.8  CVE-2022-42889  org.apache.commons:commons-text:1.9    1.10.0
-MEDIUM      6.5  CVE-2025-48924  org.apache.commons:commons-lang3:3.11  3.18.0
-```
-
-It looks at all your dependencies, and what they bring in, and it fails a CI build when it finds
-something. [Dependency audit](/manual/camel-jbang-projects.html#_checking_dependencies_for_known_vulnerabilities)
-
-Need the full list, for a customer or for the EU Cyber Resilience Act? `camel sbom` writes one for your
-application, and every Camel release comes with its own, signed. [SBOM](/manual/sbom.html)
-
-Your AI assistant can do these checks as well, with the [Camel MCP server](/manual/camel-jbang-mcp.html).
-
 ## And when somebody finds something in Camel
 
-They will, as in any software that is looked at this closely. Then it is fixed, released and published
-with the versions it affects. [How we handle it](/trust/#security-handled-in-the-open) is on the Trust page,
-and every advisory is on the [Security](/security/) page.
+They will, as in any software that is looked at this closely. In 2026 Camel published 167 security
+advisories, and 3 the year before. AI tools were used to search Camel for security problems, and what
+they found was fixed, released and published with the versions it affects.
+
+So stay on a supported release, and take the patch releases: that is how you get these fixes.
+[How we handle it](/trust/#a-busy-advisory-page-is-a-good-sign) is on the Trust page, and every advisory is
+on the [Security](/security/) page.
 
 <p>
 <a class="button dark" href="/manual/security.html">Secure your integration</a>
 <a class="button light" href="/security/">Security advisories</a>
 </p>
 
-**Read next:** [Camel DNA](/camel-dna/), the first route ever written and the idea that has not changed since. Part of [Why Camel](/why-camel/).
+**Read next:** [Why teams trust Apache Camel](/trust/), release cadence, security in the open and the community. Part of [Why Camel](/why-camel/).
