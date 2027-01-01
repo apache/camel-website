@@ -23,7 +23,7 @@
     "test": "gulp test"
   },
   "devDependencies": {
-    "@asciidoctor/core": "^3.0.2",
+    "@asciidoctor/core": "^4.4.0",
     "@asciidoctor/tabs": "1.0.0-beta.6",
     "@fontsource/archivo": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",

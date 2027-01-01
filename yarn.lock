@@ -269,13 +269,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@asciidoctor/core@npm:^3.0.2":
-  version: 3.0.4
-  resolution: "@asciidoctor/core@npm:3.0.4"
-  dependencies:
-    "@asciidoctor/opal-runtime": "npm:3.0.1"
-    unxhr: "npm:1.2.0"
-  checksum: 10/dfef391c56a82ec807a2c204a1e5c423ba205942a8a428b055faae791ae17f4c0555f4f068387cc691334965f2804eb668d6e0d063a896742c5abb9e1c821368
+"@asciidoctor/core@npm:^4.4.0":
+  version: 4.4.0
+  resolution: "@asciidoctor/core@npm:4.4.0"
+  peerDependencies:
+    highlight.js: ^11.0.0
+  peerDependenciesMeta:
+    highlight.js:
+      optional: true
+  checksum: 10/de0bcbc03167a2b19607c00052c81b620c2f1c07b84c08c69c0ef033c36f5e8ccf032f6d4718a8df125c2a8da052a15b962a6db64f2d22adea893b5574917691
   languageName: node
   linkType: hard
 
@@ -286,16 +288,6 @@ __metadata:
     asciidoctor-opal-runtime: "npm:0.3.4"
     unxhr: "npm:~1.2"
   checksum: 10/ceb38f3d984e1da4f55cdbdc968c61483be4404a57578eeb385e7e2ecb5d97661bd79107e45237977b74ac786652639bb3746853c1956e982a23c125653aa4b1
-  languageName: node
-  linkType: hard
-
-"@asciidoctor/opal-runtime@npm:3.0.1":
-  version: 3.0.1
-  resolution: "@asciidoctor/opal-runtime@npm:3.0.1"
-  dependencies:
-    glob: "npm:8.1.0"
-    unxhr: "npm:1.2.0"
-  checksum: 10/49939d197e591564908ee7474b1408b3d5081704b1cb541368beb3967af29854b61d4c0290a9293c9f7e034aaf7cb71df3d890339ad39d78220dc352e726c5b4
   languageName: node
   linkType: hard
 
@@ -1559,7 +1551,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "antora-ui-camel@workspace:antora-ui-camel"
   dependencies:
-    "@asciidoctor/core": "npm:^3.0.2"
+    "@asciidoctor/core": "npm:^4.4.0"
     "@asciidoctor/tabs": "npm:1.0.0-beta.6"
     "@fontsource/archivo": "npm:^5.3.0"
     "@fontsource/jetbrains-mono": "npm:^5.3.0"
@@ -5111,19 +5103,6 @@ __metadata:
     async-done: "npm:^2.0.0"
     chokidar: "npm:^3.5.3"
   checksum: 10/404c4be88d55b9f1a2f5ee49ec92d7fc70b1522411e2d8c94713a421ef983ef6b3c532ce990893eade70285c6b7ad25d33def7367560ce3d5b27f5905d2b6223
-  languageName: node
-  linkType: hard
-
-"glob@npm:8.1.0":
-  version: 8.1.0
-  resolution: "glob@npm:8.1.0"
-  dependencies:
-    fs.realpath: "npm:^1.0.0"
-    inflight: "npm:^1.0.4"
-    inherits: "npm:2"
-    minimatch: "npm:^5.0.1"
-    once: "npm:^1.3.0"
-  checksum: 10/9aab1c75eb087c35dbc41d1f742e51d0507aa2b14c910d96fb8287107a10a22f4bbdce26fc0a3da4c69a20f7b26d62f1640b346a4f6e6becfff47f335bb1dc5e
   languageName: node
   linkType: hard
 
@@ -10825,7 +10804,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unxhr@npm:1.2.0, unxhr@npm:~1.2":
+"unxhr@npm:~1.2":
   version: 1.2.0
   resolution: "unxhr@npm:1.2.0"
   checksum: 10/1a5accbb25005e2034954f3fb4402eefce40ad5ebeac52df8ee247dbf18cb4b7e3fc2ad7d61365c9445c2b727e4e693c6202b5f442ca522c3e289322f7bea8cf
