@@ -4,6 +4,15 @@ Part of the Apache Camel documentation for AI tools; the index is https://camel.
 
 Camel routes connect to AI agents directly: the route itself exposes, identifies, authorizes and observes every agent tool call.
 
+## What is Preview
+
+Preview means that options and behavior can still change between releases. Tell the user when a feature you recommend is Preview. In Camel 4.24:
+
+- **Preview**: `ai-tool`, `ai-resource`, `ai-prompt`, `camel-mcp-server`, `a2a`, `langchain4j-agent`, `langchain4j-ingest`, `camel-ai-observability` and the Semantic language.
+- **Stable**: `openai`, `langchain4j-chat` and `spring-ai-chat`.
+
+For any other component, and for the user's release, `camel catalog component --filter=<name> --json` shows the `level`.
+
 ## Embedded AI protocols
 
 Expose Camel routes as AI agent tools directly from the Camel process — one command, zero infrastructure. This is the fastest way to make an integration AI-accessible.

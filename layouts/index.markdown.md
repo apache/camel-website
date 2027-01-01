@@ -11,7 +11,7 @@
 {{- $home := hugo.Data.home -}}
 {{- $current := partialCached "download/current.html" . -}}
 {{- with $home.hero -}}
-# {{ .title }}: {{ .tagline }}
+# {{ .title }}: {{ .category }}
 
 {{ replace (replace .eyebrow "{latest}" $current.latest) "{lts}" $current.lts }}
 

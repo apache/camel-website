@@ -24,21 +24,27 @@ hero:
   # download page (layouts/partials/download/versions.html).
   eyebrow: "Latest {latest} · LTS {lts} · Apache License 2.0"
   title: Apache Camel
-  tagline: The Open Source Integration Framework for applications and AI agents
-  # The proven Java base first, then AI: any assistant, any model (#2011).
-  # What agents do with Camel at run time is the AI section further down, not
-  # the hero, because much of it is still Preview.
+  # What Camel is, for the browser title, search engines and the Markdown copy.
+  # Visitors see `tagline` instead.
+  category: The Open Source Integration Framework for applications and AI agents
+  # Why before how (#2075): the problem the reader has, then what Camel does
+  # about it, in words that need no knowledge of integration. The runtimes are
+  # in get_started just below, the languages in the example, and the Enterprise
+  # Integration Patterns have a card in `features`.
+  tagline: Connect your systems. Write only your own logic.
   lead: >-
-    Connect anything with 350+ connectors and proven Enterprise Integration
-    Patterns. Write routes in Java, YAML, or XML, run them on Spring Boot,
-    Quarkus, or standalone with the Camel CLI, and build them with any AI
-    assistant, even a local model.
+    Every application needs to talk to other systems: databases, message
+    brokers, cloud services, files. Camel is an open source integration
+    framework with 350+ ready-made connectors, and it handles the protocols,
+    data formats and errors for you. Build it yourself or with any AI
+    assistant, and let AI agents use it too.
   primary_cta:
     label: "Get Started →"
     url: /manual/getting-started.html
   secondary_cta:
-    label: What is Camel?
-    url: /what-is-apache-camel/
+    # The same words and the same page as in the header menu
+    label: Why Camel?
+    url: /why-camel/
 
 stats:
   # The first figure of the strip, because it evidences adoption where the
@@ -47,7 +53,7 @@ stats:
   # and no more.
   users:
     num: 100+
-    label: known organizations in production
+    label: known organizations in production, such as UPS, CERN and IndiGo
     url: /community/user-stories/
     source: 166 entries on /community/user-stories/ (users and products built on Camel), 2026-11-29
   # `key` is what the stat shortcode looks up; letters only, because llms.txt
@@ -96,8 +102,8 @@ get_started:
   items:
     - name: Camel CLI
       description: >-
-        Zero project setup. Just YAML and a terminal, perfect for prototyping,
-        learning, and AI-assisted workflows.
+        Write a route in one file and run it from your terminal, with no
+        project to set up. You only need Java 21 or later.
       code: |
         curl -fsSL https://camel.apache.org/install.sh | sh
         camel init hello.yaml
@@ -137,8 +143,8 @@ get_started:
       kind: prompt
       description: >-
         Any AI assistant and any tool, even a local model. Point it at
-        llms.txt, and it checks and runs the route with the Camel CLI. Nothing
-        else to install.
+        llms.txt, and it checks and runs the route with the Camel CLI, which is
+        all it needs.
       code: |
         Read https://camel.apache.org/llms.txt. Then write a Camel route in YAML
         that picks up CSV files from an inbox folder, turns each row into JSON,
@@ -168,7 +174,7 @@ features:
     - tag: QA
       title: Reliable by design
       body: >-
-        Over 1,200 bug fixes in Camel 4.24, and chaos testing that breaks your
+        Reported bugs are fixed within a few days. And chaos testing breaks your
         routes on purpose while you develop them, before production does.
       url: /blog/2026/12/camel424-whatsnew/
     - tag: EIP
@@ -186,12 +192,14 @@ features:
         Kubernetes the way you already run Spring Boot or Quarkus: no operator
         to install, nothing new to learn.
       url: /manual/camel-jbang-kubernetes.html
-    - tag: OSS
-      title: Open source
+    # No card for open source: the license is in the hero badge, the contributors
+    # in the stats, and the community in `closing`.
+    - tag: SEC
+      title: Secure by default
       body: >-
-        Apache License 2.0, 1,600+ contributors. Fully open community, no vendor
-        lock-in.
-      url: /community/
+        Messages from outside cannot steer your route, insecure settings stop a
+        production start, and one command checks your dependencies for known CVEs.
+      url: /secure-by-default/
   ctas:
     - label: "See all the features →"
       url: /features/
@@ -201,7 +209,9 @@ features:
 example:
   eyebrow: See it in action
   heading: Route messages from Kafka to a database
-  subhead: The same route, in your choice of syntax. No boilerplate.
+  subhead: >-
+    The same route, in your choice of syntax. To run it you need a Kafka broker, a
+    database, and a few lines of settings that say where they are.
   # Java first: the page opens on the first tab, and Java is the shortest of
   # the three, so the panel is short too.
   tabs:
@@ -255,7 +265,8 @@ example:
 # when AI helps (Coding, Runtime), not when a feature arrives: both are usable now.
 ai:
   eyebrow: Camel and AI
-  heading: AI writes the routes. Agents use them.
+  # The person steers: nothing here may sound like full automation (#2011)
+  heading: Build routes with AI. Give AI agents tools you control.
   subhead: >-
     Use the coding assistant and model you already have, even a local one. And
     give AI agents Camel routes as their tools to reach real systems.

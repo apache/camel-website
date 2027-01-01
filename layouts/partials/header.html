@@ -26,7 +26,7 @@
     {{ $title := .Title }}
     {{ $fullTitle := printf "%s - %s" .Title .Site.Title }}
     {{ if .IsHome }}{{ with hugo.Data.home.hero }}
-    {{ $title = printf "%s - %s" .title .tagline }}
+    {{ $title = printf "%s - %s" .title .category }}
     {{ $fullTitle = $title }}
     {{ end }}{{ end }}
     <meta property="og:title" content="{{ $title }}">
