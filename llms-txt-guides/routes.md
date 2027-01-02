@@ -57,6 +57,29 @@ Minimal, correct examples that can be run instantly with `camel run route.yaml` 
             uri: file:data/outbox
 ```
 
+### CSV rows to JSON, one file per row (split)
+
+```yaml
+- route:
+    from:
+      uri: file:inbox?includeExt=csv
+      steps:
+        - unmarshal:
+            csv:
+              useMaps: true
+        - split:
+            expression:
+              simple:
+                expression: "${body}"
+            steps:
+              - marshal:
+                  json: {}
+              - to:
+                  uri: file:outbox?fileName=${file:onlyname.noext}-${exchangeProperty.CamelSplitIndex}.json
+```
+
+With `orders.csv` of two rows in `inbox`, this writes `orders-0.json` and `orders-1.json`. Without `fileName`, each row is written to a file with the name of the CSV file, so only the last row is left, and there is no error. Use the row number in the name, not a column such as `id`, as the next CSV file may not have that column. Camel moves the CSV file to `inbox/.camel` when it is done; `noop=true` leaves it in `inbox`.
+
 ### Content-Based Router (choice)
 
 ```yaml
@@ -722,6 +745,7 @@ These are the errors models make most often when writing Camel YAML, taken from 
 
 - The file must be a **list** (`- route:`), not a map. A map loads zero routes without an error in older releases.
 - Simple operators go **outside** the function braces: `${body} contains 'critical'`, not `${body contains 'critical'}`. Text outside `${...}` is a literal, so `body contains 'critical'` is a string, not a predicate — functions are always written as `${body}`, `${header.name}`.
+- `replace` has the expression last, and in braces: `${replace('.csv','',${header.name})}`, not `${replace(header.name,'.csv','')}`. The null-safe operator has a dot: `${header.name?.trim()}`, not `${header.name?trim()}`. Up to Camel 4.24 both mistakes give an empty text without an error.
 - Bean methods use a dot or `?method=`: `${bean:myBean.getCount}` or `${bean:myBean?method=getCount}`, never `${bean:myBean:getCount}` (the whole `myBean:getCount` is looked up as the bean name).
 - `onException:` and `errorHandler:` are top-level list items placed before the routes, not steps inside a route.
 - `handled` is a predicate, not a boolean: `handled: {constant: {expression: "true"}}`.
