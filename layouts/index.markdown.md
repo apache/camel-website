@@ -36,7 +36,15 @@ Prompt:
 ```sh
 {{ trim .code "\n" }}
 ```
-{{ end }}
+{{ with .output }}
+It prints:
+
+```text
+{{ trim . "\n" }}
+```
+{{ end }}{{ if .note }}
+{{ .note }} `{{ .note_code }}`
+{{ end }}{{ end }}
 [{{ with .link_label }}{{ . }}{{ else }}Start with {{ .name }}{{ end }}]({{ partial "markdown-url.html" .url }})
 {{ end }}
 {{- end }}

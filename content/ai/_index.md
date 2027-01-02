@@ -63,7 +63,8 @@ build:
     each release (versions, options) comes from Camel when the agent runs, not from the model's
     training. That is why a local model works too.
   cards:
-    - title: Any AI, any tool
+    - id: any-ai
+      title: Any AI, any tool
       body: >-
         Keep the assistant, the harness and the model you know. llms.txt and a Markdown copy of
         every page tell any assistant how to write Camel routes. A local model on your own machine

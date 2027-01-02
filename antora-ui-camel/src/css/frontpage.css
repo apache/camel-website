@@ -287,6 +287,14 @@ a.button.ink:hover {
   padding: calc(6 / var(--rem-base) * 1rem) calc(12 / var(--rem-base) * 1rem);
 }
 
+.home-hero-badge a {
+  color: inherit;
+}
+
+.home-hero-badge a:hover {
+  text-decoration: underline;
+}
+
 .home-hero h1 {
   color: var(--color-on-dark);
   font-family: var(--display-font-family);
@@ -559,6 +567,32 @@ a.button.ink:hover {
 .home-path-prompt {
   color: var(--color-prompt);
   user-select: none;
+}
+
+/* What the commands print, and how to install on another system. */
+.home-path-output,
+.home-path-note {
+  color: var(--color-on-dark-soft);
+}
+
+.home-path-output {
+  user-select: none;
+}
+
+.home-path-note {
+  font-size: calc(13.5 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  margin: 0;
+  padding: calc(6 / var(--rem-base) * 1rem) calc(22 / var(--rem-base) * 1rem) 0;
+}
+
+.home-path-note code {
+  background: none;
+  color: var(--syntax-text);
+  display: inline-block;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+  padding: 0;
 }
 
 /* A prompt for an AI assistant: one paragraph of text that wraps, where the

@@ -23,6 +23,7 @@ hero:
   # LTS release, worked out from the release notes the same way as the
   # download page (layouts/partials/download/versions.html).
   eyebrow: "Latest {latest} · LTS {lts} · Apache License 2.0"
+  eyebrow_url: /download/
   title: Apache Camel
   # What Camel is, for the browser title, search engines and the Markdown copy.
   # Visitors see `tagline` instead.
@@ -124,6 +125,15 @@ get_started:
         curl -fsSL https://camel.apache.org/install.sh | sh
         camel init hello.yaml
         camel run hello.yaml
+      # What the last command prints, so a newcomer knows what to expect. From
+      # Camel 4.24.0, without the time and the thread of each log line. The copy
+      # button leaves it out.
+      output: |
+        INFO  hello.yaml:11 : Hello Camel from route1
+        INFO  hello.yaml:11 : Hello Camel from route1
+      # The first command is for macOS and Linux
+      note: "On Windows, install with PowerShell:"
+      note_code: irm https://camel.apache.org/install.ps1 | iex
       url: /manual/camel-jbang.html
     - name: Spring Boot
       description: >-
@@ -176,8 +186,8 @@ features:
     - tag: 350+
       title: Connectors out of the box
       body: >-
-        Kafka, REST, JDBC, AWS, Azure, GCP, SAP, Salesforce. Connect to
-        anything, all out of the box.
+        Kafka, REST, databases, AWS, Azure, Google Cloud, SAP, Salesforce and
+        many more. They all work the same way in a route.
       url: /components/latest/index.html
     - tag: 3 DSL
       title: Write it your way
@@ -185,14 +195,16 @@ features:
         Java DSL, YAML, or XML. The same routes, your choice of syntax, mixed
         and matched across a project.
       url: /manual/dsl.html
-    # AI has its own section (`ai` below), so this card tells the reliability
-    # story of 4.24 instead (#2011). Chaos testing is Preview in 4.24.
-    - tag: QA
+    # The hero says that Camel handles the errors, and this card says how. Camel
+    # does not retry by default, so it says that you set it. The
+    # bug fix time is in the stats. Chaos testing is Preview in 4.24.
+    - tag: Retry
       title: Reliable by design
       body: >-
-        Reported bugs are fixed within a few days. And chaos testing breaks your
-        routes on purpose while you develop them, before production does.
-      url: /blog/2026/12/camel424-whatsnew/
+        Say once how often Camel tries again when a system is down, and where it
+        keeps a message that still fails. With chaos testing you see it work
+        before you are in production.
+      url: /manual/error-handler.html
     - tag: EIP
       title: Battle-tested routing
       body: >-
@@ -225,10 +237,10 @@ features:
 
 example:
   eyebrow: See it in action
-  heading: Route messages from Kafka to a database
+  heading: Save large orders from Kafka in a database
   subhead: >-
-    The same route, in your choice of syntax. To run it you need a Kafka broker, a
-    database, and a few lines of settings that say where they are.
+    The filter is your logic, and Camel does the rest. To run it you need a Kafka
+    broker, a database, and a few lines of settings that say where they are.
   # Java first: the page opens on the first tab. Each sample is a whole file that
   # its command can run, with the settings and the table of the tutorial below.
   tabs:
@@ -242,25 +254,31 @@ example:
           public void configure() {
             from("kafka:orders")
               .unmarshal().json()
-              .to("sql:INSERT INTO orders (id, total) "
-                + "VALUES (:#id, :#total)");
+              .filter(simple("${body[total]} > 100"))
+                .to("sql:INSERT INTO orders (id, total) "
+                  + "VALUES (:#id, :#total)");
           }
         }
     - id: yaml
       label: YAML
       run: camel run kafka-to-db.yaml
       code: |
-        # Route messages from Kafka into a database
+        # Save large orders from Kafka in a database
         - route:
             from:
               uri: kafka:orders
               steps:
                 - unmarshal:
                     json: {}
-                - to:
-                    uri: >-
-                      sql:INSERT INTO orders (id, total)
-                      VALUES (:#id, :#total)
+                - filter:
+                    expression:
+                      simple:
+                        expression: "${body[total]} > 100"
+                    steps:
+                      - to:
+                          uri: >-
+                            sql:INSERT INTO orders (id, total)
+                            VALUES (:#id, :#total)
     - id: xml
       label: XML
       run: camel run kafka-to-db.xml
@@ -268,8 +286,11 @@ example:
         <route>
           <from uri="kafka:orders"/>
           <unmarshal><json/></unmarshal>
-          <to uri="sql:INSERT INTO orders (id, total)
-                   VALUES (:#id, :#total)"/>
+          <filter>
+            <simple>${body[total]} &gt; 100</simple>
+            <to uri="sql:INSERT INTO orders (id, total)
+                     VALUES (:#id, :#total)"/>
+          </filter>
         </route>
   ctas:
     - label: "Run it yourself, step by step →"
@@ -296,9 +317,10 @@ ai:
   subhead: >-
     Use the coding assistant and model you already have, even a local one. And
     give AI agents Camel routes as their tools to reach real systems.
-  # Kept short on purpose: four links a column, names only. /ai/ has every
+  # Kept short on purpose: three links a column, names only. /ai/ has every
   # item with its description, so add there first and swap here only if the
-  # new one is stronger. No `status` (Preview) pills here either: on the front
+  # new one is stronger. A link opens what its name says: a card on /ai/ or a
+  # page of the manual before a blog post about one release. No `status` (Preview) pills here either: on the front
   # page they read as beta software, and /ai/ already marks each feature.
   columns:
     - title: Build with AI
@@ -308,11 +330,9 @@ ai:
         in seconds. The agent sees what went wrong and fixes it, again and again.
       items:
         - name: Any AI, any tool
-          url: /blog/2026/12/camel-local-model-benchmark-round-5/
+          url: /ai/#any-ai
         - name: The Camel CLI is all it needs
           url: /ai/#cli
-        - name: A fast feedback loop
-          url: /blog/2026/12/camel-cli-424/
         - name: Tests in YAML
           url: /manual/camel-jbang-test.html
     - title: Connect AI agents to real systems
@@ -327,8 +347,6 @@ ai:
           url: /blog/2026/08/camel-ai-tools-mcp-422/
         - name: Authorize each tool call
           url: /blog/2026/09/securing-ai-agent-tools/
-        - name: 40+ AI components
-          url: /components/latest/ai-summary.html
   cta:
     label: "Camel and AI →"
     url: /ai/
@@ -401,7 +419,7 @@ closing:
     complete open community, always listening to proposals, comments, and
     contributions.
   primary_cta:
-    label: Be involved
+    label: Get involved
     url: /community/
   secondary_cta:
     label: How to contribute

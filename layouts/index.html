@@ -12,7 +12,7 @@
   <div class="home-lead">
     <section class="home-hero" aria-label="Apache Camel">
       {{- $current := partialCached "download/current.html" . }}
-      <p class="home-hero-badge">{{ replace (replace .eyebrow "{latest}" $current.latest) "{lts}" $current.lts }}</p>
+      <p class="home-hero-badge"><a href="{{ .eyebrow_url | relURL }}">{{ replace (replace .eyebrow "{latest}" $current.latest) "{lts}" $current.lts }}</a></p>
       <h1>{{ .title }}</h1>
       <p class="home-hero-tagline">{{ .tagline }}</p>
       <p class="home-hero-lead">{{ .lead }}</p>
@@ -87,7 +87,12 @@
         {{- range split $code "\n" -}}
         {{ if not (hasPrefix . " ") }}<span class="home-path-prompt">$ </span>{{ end }}{{ . }}
 {{ end -}}
+        {{- with .output }}<span class="home-path-output">{{ trim . "\n" }}</span>
+{{ end -}}
       </pre>
+      {{- with .note }}
+      <p class="home-path-note">{{ . }} <code>{{ $item.note_code }}</code></p>
+      {{- end }}
       {{- end }}
       <a class="home-path-link" href="{{ .url | relURL }}">{{ with .link_label }}{{ . }}{{ else }}Start with {{ $item.name }}{{ end }} &rarr;</a>
     </div>
