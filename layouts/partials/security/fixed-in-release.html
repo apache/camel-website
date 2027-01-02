@@ -10,7 +10,7 @@
 <p>This release fixes the following {{ len . }} published {{ cond (eq (len .) 1) "vulnerability" "vulnerabilities" }}. See the <a href="{{ "security/" | relURL }}">security advisories</a> for all advisories.</p>
 <ul class="release-security-fixes">
   {{ range . }}
-  <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a> <span class="severity-chip release-severity severity-chip--{{ .Params.severity | lower }}">{{ .Params.severity | lower | title }}</span> {{ .Params.summary }}</li>
+  <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a> <span class="severity-chip release-severity severity-chip--{{ .Params.severity | lower }}">{{ .Params.severity | lower | title }}</span> {{ .RawSummary }}</li>
   {{ end }}
 </ul>
 {{- end -}}

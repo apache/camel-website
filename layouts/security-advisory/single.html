@@ -9,9 +9,9 @@
         <div class="advisory-article">
           <div class="advisory-eyebrow">Apache Camel security advisory</div>
           <h1 id="advisory-title" class="advisory-title">{{ .Params.cve }}</h1>
-          <p class="detail-lead">{{ .Params.summary }}</p>
+          <p class="detail-lead">{{ .RawSummary }}</p>
 
-          {{ with .Params.description }}
+          {{ with .Description }}
           <section class="advisory-section">
             <h2 class="advisory-section-title">Description</h2>
             <p class="advisory-section-body">{{ . }}</p>

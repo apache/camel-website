@@ -14,7 +14,7 @@
 */ -}}
 {{- $description := "" -}}
 {{- if eq .Type "security-advisory" -}}
-  {{- $description = .Params.summary -}}
+  {{- $description = .RawSummary -}}
 {{- end -}}
 {{- $description = $description | default .Description | default .Params.preview -}}
 {{- $limit := 300 -}}
