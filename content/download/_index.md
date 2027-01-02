@@ -9,14 +9,16 @@ sbom_card_body: "Every release since 4.0.3 includes PGP-signed CycloneDX SBOMs (
 verify_card_body: "You can verify your download by following these [procedures](http://www.apache.org/info/verification.html) and using these [KEYS](https://www.apache.org/dist/camel/KEYS)."
 ---
 
-We do frequent releases, a release almost every month, and even though we strive to maintain backward compatibility, we may on occasion introduce a breaking change in the interest of the long-term evolution of the project. We document backward compatibility breaking changes in the [Migration and Upgrade](/manual/migration-and-upgrade.html) section of the user manual.
+Apache Camel is an open source integration framework for Java. A route reads from one system, transforms the message, and sends it to another, with 350+ connectors, error handling and retries. You write routes in Java, YAML or XML, and run them on Spring Boot, Quarkus or standalone.
 
-Unless you need the latest features, you might consider using a Long Term Support (LTS) version that will receive bug and security fixes for a longer time - up to one year.
+**New to Camel?** You do not need the source archives on this page. Install the [Camel CLI](/download/camel-cli-launcher/) and follow [Getting Started](/manual/getting-started.html) to run your first route. In a Maven or Gradle project, the build downloads Camel from Maven Central. [Why Camel](/why-camel/) says when Camel fits, and when another tool is the better choice.
 
-A good strategy to prepare for future LTS releases might be to test the latest releases. You can do this on less impactful projects or by running tests of your codebase against newer releases. Please do [report any issues](/community/contributing/) with functionality or backward compatibility so they can be addressed in time for the LTS version.
+**Which version?** Unless you need the latest features, consider a Long Term Support (LTS) version. It gets bug and security fixes for a longer time, up to one year.
 
-To see what a release brings, read its *What's New* post on the [blog](/blog/).
+There is a new release almost every month. We work to keep releases backward compatible, but a release can have breaking changes. [Migration and Upgrade](/manual/migration-and-upgrade.html) in the user manual lists them, and the *What's New* posts on the [blog](/blog/) show what is new.
 
-Here you will only find the supported releases, older unsupported releases can be found in the [Releases archive](/releases/).
+To prepare for the next LTS version, test the latest release with a less critical project, or run your tests with it. Please [report any issues](/community/contributing/), so we can fix them in time for the LTS version.
+
+This page has only the supported releases. Older releases are in the [Releases archive](/releases/).
 
 **Note:** Apache Camel Spring Boot is released together with Apache Camel (core) and uses the same version number.
