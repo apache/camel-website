@@ -1,5 +1,6 @@
 /* The category badges of the components, and the filter above a list with such badges, see
-   15-category-filter.js. */
+   15-category-filter.js. The filter above a long table of options looks the same, see
+   16-option-filter.js. */
 .doc a.component-category,
 .doc .category-filter button.component-category {
   background: var(--color-orange-tint);
@@ -99,6 +100,7 @@
 }
 
 .doc .category-filter-more,
+.doc .option-filter-more,
 .doc .category-filter-clear {
   background: none;
   border: 0;
@@ -116,6 +118,81 @@
 }
 
 .doc .category-filter-more[hidden],
+.doc .option-filter-more[hidden],
+.doc .category-filter-categories[hidden],
 .doc .category-filter-clear[hidden] {
   display: none;
+}
+
+.doc .option-filter {
+  margin: calc(20 / var(--rem-base) * 1rem) 0;
+}
+
+.doc .option-filter-more {
+  margin-right: calc(14 / var(--rem-base) * 1rem);
+}
+
+/* The options of a component as a list: the name, the type and the default on one line, and the
+   description below it at full width. In a table with four columns the description gets a third of the
+   width, which makes the page of Kafka more than twice as long. 16-option-filter.js sets the class. */
+.doc table.option-list,
+.doc table.option-list tbody {
+  display: block;
+}
+
+.doc table.option-list colgroup {
+  display: none;
+}
+
+.doc table.option-list thead {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.doc table.option-list tbody tr {
+  align-items: baseline;
+  border-bottom: 1px solid var(--color-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(14 / var(--rem-base) * 1rem);
+  padding: calc(14 / var(--rem-base) * 1rem) calc(16 / var(--rem-base) * 1rem);
+}
+
+.doc table.option-list tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.doc table.option-list tbody tr.is-filtered-out {
+  display: none;
+}
+
+.doc table.option-list tbody tr > td:nth-child(n) {
+  border: 0;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  width: auto;
+}
+
+.doc table.option-list tbody td:nth-child(2) {
+  flex: 0 0 100%;
+  order: 1;
+}
+
+.doc table.option-list tbody td:nth-child(3),
+.doc table.option-list tbody td:nth-child(4) {
+  color: var(--color-ink-muted);
+  font-size: calc(15 / var(--rem-base) * 1rem);
+}
+
+.doc table.option-list tbody td:nth-child(3):not(:empty)::before {
+  content: "default ";
+}
+
+.doc table.option-list tbody td:nth-child(3) p {
+  display: inline;
 }

@@ -619,6 +619,25 @@
   }
 }
 
+.doc .imageblock img.is-zoomable {
+  cursor: zoom-in;
+}
+
+.doc .imageblock img.is-zoomable:focus-visible {
+  outline: 3px solid var(--color-orange-deep);
+  outline-offset: 2px;
+}
+
+/* In the documentation a picture gets the size of the window, such as a screenshot of a terminal. On a
+   phone it keeps its own size, and scrolls. */
+@media screen and (width >= 1025px) {
+  .image-zoom-overlay.is-doc img {
+    max-height: 95vh;
+    max-width: 95vw;
+    transform: none;
+  }
+}
+
 .post-related {
   margin-top: calc(56 / var(--rem-base) * 1rem);
   padding-top: calc(28 / var(--rem-base) * 1rem);
