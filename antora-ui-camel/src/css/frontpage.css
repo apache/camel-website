@@ -34,11 +34,12 @@ a.button.navbar-cta {
   }
 }
 
-/* A button that opens a paragraph of a static page (the Trust page has one
-   under every section) starts at the left edge of the text: a.button's margin
-   set it 9px in from the prose above it. Set here for the same reason as the
+/* A button in a paragraph of a static page (the Trust page has one under every
+   section) starts at the left edge of the text: a.button's margin set it 9px
+   in from the prose above it. Every button, not only the first: the two on
+   Secure by Default stack on a phone. Set here for the same reason as the
    header's button: static.css is in the content layer, below this sheet. */
-.static p > a.button:first-child {
+.static p > a.button {
   margin-left: 0;
 }
 
