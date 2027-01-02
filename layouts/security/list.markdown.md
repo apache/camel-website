@@ -51,6 +51,6 @@ Newest first. Each advisory gives its CVE (a link to the advisory in Markdown), 
 {{- $d := partial "security/advisory-data.html" . }}
 {{- $base := strings.TrimSuffix ".html" .RelPermalink }}
 {{- $dot := `\.\s*$` }}
-- **[{{ .Params.cve }}]({{ $site }}{{ $base }}.md)** ([signed text]({{ $site }}{{ $base }}.txt.asc)), published {{ .Date.Format "2006-01-02" }}{{ if ne $d.project "camel" }}, {{ index $projects $d.project | default $d.project }}{{ end }}, {{ .Params.severity | lower }}: {{ .Params.summary | replaceRE $dot "" }}. Affected: {{ .Params.affected | replaceRE $dot "" }}. Fixed: {{ .Params.fixed | replaceRE $dot "" }}.{{ with $d.components }} Components: {{ delimit . ", " }}.{{ end }}
+- **[{{ .Params.cve }}]({{ $site }}{{ $base }}.md)** ([signed text]({{ $site }}{{ $base }}.txt.asc)), published {{ .Date.Format "2006-01-02" }}{{ if ne $d.project "camel" }}, {{ index $projects $d.project | default $d.project }}{{ end }}, {{ .Params.severity | lower }}: {{ .RawSummary | replaceRE $dot "" }}. Affected: {{ .Params.affected | replaceRE $dot "" }}. Fixed: {{ .Params.fixed | replaceRE $dot "" }}.{{ with $d.components }} Components: {{ delimit . ", " }}.{{ end }}
 {{- end }}
 {{ end -}}
