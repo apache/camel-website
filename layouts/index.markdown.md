@@ -61,6 +61,9 @@ Prompt:
 
 Run it with `{{ .run }}`.
 {{ end }}
+{{- range .ctas }}
+[{{ trim (replace .label "→" "") " " }}]({{ partial "markdown-url.html" .url }})
+{{ end }}
 {{- end }}
 {{- with $home.ai }}
 ## {{ .heading }}
