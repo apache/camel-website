@@ -229,17 +229,23 @@ example:
   subhead: >-
     The same route, in your choice of syntax. To run it you need a Kafka broker, a
     database, and a few lines of settings that say where they are.
-  # Java first: the page opens on the first tab, and Java is the shortest of
-  # the three, so the panel is short too.
+  # Java first: the page opens on the first tab. Each sample is a whole file that
+  # its command can run, with the settings and the table of the tutorial below.
   tabs:
     - id: java
       label: Java
       run: camel run KafkaToDb.java
       code: |
-        from("kafka:orders")
-            .unmarshal().json()
-            .to("sql:INSERT INTO orders (id, amount) "
-              + "VALUES (:#id, :#amount)");
+        import org.apache.camel.builder.RouteBuilder;
+
+        public class KafkaToDb extends RouteBuilder {
+          public void configure() {
+            from("kafka:orders")
+              .unmarshal().json()
+              .to("sql:INSERT INTO orders (id, total) "
+                + "VALUES (:#id, :#total)");
+          }
+        }
     - id: yaml
       label: YAML
       run: camel run kafka-to-db.yaml
@@ -253,8 +259,8 @@ example:
                     json: {}
                 - to:
                     uri: >-
-                      sql:INSERT INTO orders (id, amount)
-                      VALUES (:#id, :#amount)
+                      sql:INSERT INTO orders (id, total)
+                      VALUES (:#id, :#total)
     - id: xml
       label: XML
       run: camel run kafka-to-db.xml
@@ -262,9 +268,12 @@ example:
         <route>
           <from uri="kafka:orders"/>
           <unmarshal><json/></unmarshal>
-          <to uri="sql:INSERT INTO orders (id, amount)
-                   VALUES (:#id, :#amount)"/>
+          <to uri="sql:INSERT INTO orders (id, total)
+                   VALUES (:#id, :#total)"/>
         </route>
+  ctas:
+    - label: "Run it yourself, step by step →"
+      url: /manual/kafka-to-database.html
 
 # Camel and AI (#2011), after the features, so a visitor reads why Camel first
 # (the Markdown copy, layouts/index.markdown.md, keeps it before the features,
