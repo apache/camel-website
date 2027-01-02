@@ -29,20 +29,39 @@
 
   if (params.get('table') && !window.location.hash) {
     filters.forEach(function (filter) {
-      if (filter.id === params.get('table')) filter.show()
+      if (filter.id !== params.get('table')) return
+      filter.show()
+      // The page above it can still change its height while it loads
+      window.addEventListener('load', filter.show)
     })
   }
 
-  // A link to an option that is filtered out shows all the options of its table again
+  // A link to an option that is filtered out shows all the options of its table again, also when the
+  // page is opened with such a link. 03-fragment-jumper.js scrolls to it when the page has loaded.
   window.addEventListener('hashchange', showTarget)
+  revealTarget()
 
-  function showTarget () {
-    var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+  function revealTarget () {
+    var target = document.getElementById(decode(window.location.hash.slice(1)))
     var row = target && target.closest('tr.' + HIDDEN)
     if (!row) return
     filters.forEach(function (filter) {
       if (filter.table.contains(row)) filter.clear()
     })
+    return target
+  }
+
+  function decode (fragment) {
+    try {
+      return decodeURIComponent(fragment)
+    } catch (e) {
+      return fragment
+    }
+  }
+
+  function showTarget () {
+    var target = revealTarget()
+    if (!target) return
     target.scrollIntoView()
     var toolbar = document.querySelector('.toolbar')
     if (toolbar) window.scrollBy(0, -toolbar.getBoundingClientRect().bottom)
@@ -64,6 +83,8 @@
   function createFilter (table) {
     var head = table.querySelector('thead th')
     if (!head || table.querySelector('a.component-category')) return
+    // A cell that spans several rows belongs to all of them, and is gone when its first row is hidden
+    if (table.querySelector('tbody [rowspan]')) return
     var noun = NOUNS[normalize(head.textContent)] || 'rows'
     var options = find('tbody > tr', table).filter(function (row) {
       return row.cells.length > 1
@@ -141,7 +162,13 @@
       })
     }
     update()
-    return { id: id, table: table, clear: reset, show: function () { box.scrollIntoView({ block: 'center' }) } }
+    return { id: id, table: table, clear: reset, show: show }
+
+    // The options of a component can be in a section that is closed at first
+    function show () {
+      for (var el = box.closest('details'); el; el = el.parentElement.closest('details')) el.open = true
+      box.scrollIntoView({ block: 'center' })
+    }
 
     function change () {
       update()
@@ -178,7 +205,7 @@
         button.textContent = button.dataset.group + ' ' + count
         button.parentNode.hidden = !count && !isPressed(button)
       })
-      table.hidden = !shown.length
+      frame.hidden = !shown.length
       status.textContent = shown.length === options.length ? options.length + ' ' + noun
         : 'Showing ' + shown.length + ' of ' + options.length + ' ' + noun
       more.hidden = !extra || onlyInText

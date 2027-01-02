@@ -34,6 +34,15 @@ a.button.navbar-cta {
   }
 }
 
+/* A button in a paragraph of a static page (the Trust page has one under every
+   section) starts at the left edge of the text: a.button's margin set it 9px
+   in from the prose above it. Every button, not only the first: the two on
+   Secure by Default stack on a phone. Set here for the same reason as the
+   header's button: static.css is in the content layer, below this sheet. */
+.static p > a.button {
+  margin-left: 0;
+}
+
 /* Ink on the brand orange: white on #e97826 is 2.93:1, ink is 5.78:1, and the
    memo keeps the orange itself. Hover lifts to the lighter orange, where ink
    reads at 7.30:1 (a darker hover would drop ink below 4.5:1). */
@@ -126,12 +135,16 @@ a.button.ink:hover {
   letter-spacing: -0.025em;
   line-height: 1.15;
   margin: calc(12 / var(--rem-base) * 1rem) 0 0;
+  text-wrap: balance;
 }
 
 .home-section-sub {
   color: var(--color-ink-soft);
   font-size: calc(16 / var(--rem-base) * 1rem);
   margin: calc(6 / var(--rem-base) * 1rem) 0 0;
+
+  /* Centred, so a last line of one word ("are.") reads as a mistake */
+  text-wrap: balance;
 }
 
 .home-grid {
@@ -707,6 +720,7 @@ a.button.ink:hover {
   position: relative;
 }
 
+.home-tab:hover,
 .home-tab[aria-selected='true'] {
   color: var(--syntax-text);
 }
@@ -992,7 +1006,6 @@ a.button.ink:hover {
     display: none;
   }
 
-  .home-grid--three,
   .home-grid--features,
   .home-grid--four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1000,6 +1013,20 @@ a.button.ink:hover {
 
   .home-closing-inner {
     padding: calc(36 / var(--rem-base) * 1rem) calc(32 / var(--rem-base) * 1rem);
+  }
+}
+
+/* The projects and news grids hold three cards, so two columns leave one card
+   alone in a second row. They keep three columns while a card has room for its
+   text, and below that the third card takes the whole row. */
+
+@media screen and (width <= 880px) {
+  .home-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-grid--three > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

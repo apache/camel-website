@@ -124,6 +124,10 @@
   display: none;
 }
 
+.doc .option-filter + [hidden] {
+  display: none;
+}
+
 .doc .option-filter {
   margin: calc(20 / var(--rem-base) * 1rem) 0;
 }

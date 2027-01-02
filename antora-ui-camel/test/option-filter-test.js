@@ -126,6 +126,39 @@ test('a link to an option that is filtered out shows it', () => {
   assert.equal(page.names().length, 22)
 })
 
+test('a page that is opened with a link to an option that its filter hides shows it', () => {
+  const page = render({ address: '?table=_query_parameters&q=timeout#_endpoint_query_option_groupId' })
+  assert.equal(page.names().length, 22)
+  assert.equal(page.window.location.search, '')
+  const match = render({ address: '?table=_query_parameters&q=timeout#_endpoint_query_option_pollTimeoutMs' })
+  assert.deepEqual(match.names(), ['pollTimeoutMs', 'requestTimeoutMs'])
+  assert.equal(render({ address: '#100%' }).filters(), 1)
+})
+
+test('a filter in the address opens the closed section that its table is in', () => {
+  const closed = (id) => section(id, 'Component Options',
+    `<details><summary>All</summary><div>${table(HEADS, OPTIONS.map(option))}</div></details>`)
+  const page = render({ content: closed('_component_options'), address: '?table=_component_options&q=sasl' })
+  assert.ok(page.document.querySelector('details').open)
+  assert.deepEqual(page.scrolled, [page.filter()])
+  assert.ok(!render({ content: closed('_component_options') }).document.querySelector('details').open)
+})
+
+test('no matches hides the table with its frame', () => {
+  const page = render()
+  page.type('zzzz')
+  assert.equal(page.status(), 'Showing 0 of 22 options')
+  assert.ok(page.document.querySelector('.table-wrapper').hidden)
+  page.type('')
+  assert.ok(!page.document.querySelector('.table-wrapper').hidden)
+})
+
+test('a table with cells that span several rows has no filter', () => {
+  const rows = Array.from({ length: 24 }, (_, i) =>
+    `<tr>${i % 4 ? '' : `<td rowspan="4">g${i}</td>`}<td>tab${i}</td><td>Text.</td></tr>`)
+  assert.equal(render({ content: section('_tabs', 'Tabs', table(['Group', 'Tab', 'Listed when'], rows)) }).filters(), 0)
+})
+
 test('another long table has the filter too, without groups and as a table', () => {
   const rows = Array.from({ length: 20 }, (_, i) => `<tr><td>fn${i}(a)</td><td>String</td><td>Text ${i}.</td></tr>`)
   const page = render({ content: section('_functions', 'Functions', table(['Function', 'Type', 'Description'], rows)) })
