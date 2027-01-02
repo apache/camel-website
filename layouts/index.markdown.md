@@ -32,7 +32,16 @@ For AI tools, [llms.txt]({{ $site }}/llms.txt) is the index of the documentation
 Prompt:
 
 > {{ replace (trim .code "\n") "\n" " " }}
-{{ else }}
+{{ else if eq .kind "files" }}
+{{- range .files }}
+`{{ .name }}`:
+
+```{{ .lang }}
+{{ replace (trim .code "\n") "{latest}" $current.latest }}
+```
+{{ end }}{{ if .note }}
+{{ .note }} `{{ .note_code }}`
+{{ end }}{{ else }}
 ```sh
 {{ trim .code "\n" }}
 ```
@@ -46,6 +55,10 @@ It prints:
 {{ .note }} `{{ .note_code }}`
 {{ end }}{{ end }}
 [{{ with .link_label }}{{ . }}{{ else }}Start with {{ .name }}{{ end }}]({{ partial "markdown-url.html" .url }})
+{{- with .new_project }}
+
+[{{ .label }}]({{ .url }})
+{{- end }}
 {{ end }}
 {{- end }}
 {{- with $home.stats }}

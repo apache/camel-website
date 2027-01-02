@@ -135,27 +135,87 @@ get_started:
       note: "On Windows, install with PowerShell:"
       note_code: irm https://camel.apache.org/install.ps1 | iex
       url: /manual/camel-jbang.html
+    # Most developers on Spring Boot or Quarkus have an application already, and
+    # work in an IDE or with an AI assistant. So these two show what to add to
+    # it, and not commands: `kind: files` shows each file with its name. The
+    # route is the same in both, and needs no broker or account. `{latest}` in
+    # the code is the latest release. `new_project` is for those who start from
+    # nothing. Both were built and run in a project of each generator with a web
+    # server, with Spring Boot 4.2.1 and Quarkus 4.0.2 (2027-01-02).
     - name: Spring Boot
+      kind: files
       description: >-
-        Generate a Spring Boot project with Camel from Spring Initializr, then
-        add the starters of the components you need.
-      code: |
-        curl https://start.spring.io/starter.tgz -d dependencies=camel \
-          -d type=maven-project -d baseDir=camel-app | tar -xzf -
-        cd camel-app && ./mvnw spring-boot:run
+        Add Camel to the Spring Boot application you have: one starter for each
+        connector, and a route is a bean like your others.
+      files:
+        - name: pom.xml
+          lang: xml
+          code: |
+            <dependency>
+              <groupId>org.apache.camel.springboot</groupId>
+              <artifactId>camel-file-starter</artifactId>
+              <version>{latest}</version>
+            </dependency>
+        - name: InboxRoute.java
+          lang: java
+          code: |
+            import org.apache.camel.builder.RouteBuilder;
+            import org.springframework.stereotype.Component;
+
+            @Component
+            public class InboxRoute extends RouteBuilder {
+              public void configure() {
+                from("file:inbox")
+                  .log("New file: ${file:name}")
+                  .to("file:archive");
+              }
+            }
+      # Without it, an application without a web server stops right after the start
+      note: "If your application has no web server, keep it running with this setting:"
+      note_code: camel.main.run-controller=true
       url: /camel-spring-boot/latest/
+      new_project:
+        label: New project on start.spring.io
+        url: https://start.spring.io/
     - name: Quarkus
+      kind: files
       description: >-
-        Cloud-native Camel with fast startup and native compilation. Create a
-        project with the Quarkus CLI, then add the extensions you need.
-      # Like the other tabs, from nothing to a running Camel. The two extensions
-      # need no broker or container, and are those of the first steps guide of
-      # Camel Quarkus.
-      code: |
-        quarkus create app com.acme:camel-app \
-          -x camel-quarkus-log,camel-quarkus-timer
-        cd camel-app && quarkus dev
+        Add Camel to the Quarkus application you have: one extension for each
+        connector, with fast startup and native compilation.
+      files:
+        - name: pom.xml
+          lang: xml
+          code: |
+            <!-- in dependencyManagement, next to quarkus-bom -->
+            <dependency>
+              <groupId>io.quarkus.platform</groupId>
+              <artifactId>quarkus-camel-bom</artifactId>
+              <version>${quarkus.platform.version}</version>
+              <type>pom</type>
+              <scope>import</scope>
+            </dependency>
+
+            <!-- in dependencies -->
+            <dependency>
+              <groupId>org.apache.camel.quarkus</groupId>
+              <artifactId>camel-quarkus-file</artifactId>
+            </dependency>
+        - name: InboxRoute.java
+          lang: java
+          code: |
+            import org.apache.camel.builder.RouteBuilder;
+
+            public class InboxRoute extends RouteBuilder {
+              public void configure() {
+                from("file:inbox")
+                  .log("New file: ${file:name}")
+                  .to("file:archive");
+              }
+            }
       url: /camel-quarkus/latest/
+      new_project:
+        label: New project on code.quarkus.io
+        url: https://code.quarkus.io/?e=org.apache.camel.quarkus:camel-quarkus-file
     # Any AI and any tool: no vendor's assistant is named, so the panel shows
     # a prompt that works in all of them, local models included, instead of
     # one assistant's setup commands. `kind: prompt` shows it as text to paste

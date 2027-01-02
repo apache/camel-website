@@ -40,6 +40,7 @@
        and each command gets the full width instead of scrolling in a third of
        it. Same tab pattern as the route example below: 09-home.js drives every
        tablist on the page, and without JS the first panel shows. */}}
+  {{- $current := partialCached "download/current.html" . }}
   {{- with $home.get_started }}
   <section class="home-paths" aria-labelledby="home-paths-title">
     <h2 id="home-paths-title" class="home-visually-hidden">{{ .eyebrow }}</h2>
@@ -60,13 +61,35 @@
       {{- end }}
     </div>
     {{- range $i, $item := .items }}
-    {{- $code := trim .code "\n" }}
+    {{- $code := trim (.code | default "") "\n" }}
     {{- $isPrompt := eq .kind "prompt" }}
     <div class="home-path-panel" role="tabpanel"
          id="home-path-panel-{{ $i }}"
          aria-labelledby="home-path-tab-{{ $i }}"
          tabindex="0"
          {{ if ne $i 0 }}hidden{{ end }}>
+      {{- if eq .kind "files" }}
+      {{/* What to add to an application: each file with its name and its own
+           copy button, side by side where there is room. The code has no $ and
+           no dots, so that it does not look like a terminal. */}}
+      <div class="home-path-files">
+        {{- range .files }}
+        {{- $file := replace (trim .code "\n") "{latest}" $current.latest }}
+        <div class="home-path-file">
+          <div class="home-path-bar">
+            <span class="home-path-title">{{ .name }}</span>
+            <button class="home-tab-copy home-path-copy" type="button"
+                    data-copy-value="{{ $file }}"
+                    aria-label="Copy {{ .name }} for {{ $item.name }}">Copy</button>
+          </div>
+          {{ highlight $file .lang "" }}
+        </div>
+        {{- end }}
+      </div>
+      {{- with .note }}
+      <p class="home-path-note">{{ . }} <code>{{ $item.note_code }}</code></p>
+      {{- end }}
+      {{- else }}
       <div class="home-path-bar">
         <span class="home-path-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="home-path-title">{{ .name }}</span>
@@ -94,7 +117,11 @@
       <p class="home-path-note">{{ . }} <code>{{ $item.note_code }}</code></p>
       {{- end }}
       {{- end }}
+      {{- end }}
       <a class="home-path-link" href="{{ .url | relURL }}">{{ with .link_label }}{{ . }}{{ else }}Start with {{ $item.name }}{{ end }} &rarr;</a>
+      {{- with .new_project }}
+      <a class="home-path-link" href="{{ .url }}">{{ .label }} &rarr;</a>
+      {{- end }}
     </div>
     {{- end }}
   </section>
