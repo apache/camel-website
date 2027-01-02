@@ -101,6 +101,7 @@ asciidoc:
     - ./extensions/table.js
     - ./extensions/anchor-links.js
     - ./extensions/inline-styles.js
+    - ./extensions/literal-code.js
     - "@asciidoctor/tabs"
 
 runtime:

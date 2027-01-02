@@ -36,6 +36,7 @@ const ASCIIDOC_EXTENSIONS = [
   require('../../../extensions/table.js'),
   require('../../../extensions/anchor-links.js'),
   require('../../../extensions/inline-styles.js'),
+  require('../../../extensions/literal-code.js'),
 ]
 
 // NOTE @springio/antora-extensions ships the asciinema partials, helpers and player assets from an
