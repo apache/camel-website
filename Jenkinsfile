@@ -30,6 +30,9 @@ pipeline {
         )
 
         checkoutToSubdirectory('camel-website')
+
+        // One build at a time: an older build on a slow node could finish last, and publish an older website over a newer one
+        disableConcurrentBuilds()
     }
 
     environment {
