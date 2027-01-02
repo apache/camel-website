@@ -144,6 +144,14 @@ footer .footer .footer-column dd a:hover {
   font-size: calc(13 / var(--rem-base) * 1rem);
 }
 
+/* On the pages of Hugo, in line with the columns of the footer. The docs pages
+   have their own column layout, and keep it at the edge. */
+main + footer .footer-tools {
+  margin-inline: auto;
+  max-width: var(--static-max-width--desktop);
+  padding-inline: calc(var(--page-padding-x) - 0.4rem);
+}
+
 .footer-tools a {
   display: inline-block;
   padding: 0.4rem;
