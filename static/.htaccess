@@ -1136,7 +1136,9 @@ RedirectMatch 301 ^/manual/faq/(how-to-avoid-sending-some-or-all-message-headers
 RedirectMatch 301 ^/manual/faq/how-to-use-a-dynamic-uri-in-to\.(html|md)$ /components/latest/eips/toD-eip.html
 RedirectMatch 301 ^/manual/faq(\.html|/.*)?$ /manual/
 
-Redirect 301 /docs/getting-started /manual/getting-started.html
+# Anchored: with a plain Redirect /docs/getting-started/ went to /manual/getting-started.html/, a 404.
+# People and AI agents also guess /getting-started/
+RedirectMatch 301 ^/(docs/)?getting-started/?$ /manual/getting-started.html
 
 # the Roadmap blog category was retired (#1881): its numbers posts moved to Community,
 # the Camel K release posts to Camel K and the Camel 3 end-of-life posts to Camel
